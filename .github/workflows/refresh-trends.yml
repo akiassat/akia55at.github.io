@@ -53,7 +53,8 @@ jobs:
           git config user.name "hotgiftlist-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh trending gifts $(date -u +%Y-%m-%d)"
-          git push
+          # If main moved while this ran (a manual push or another run), replay this run's data on top; this run's files win.
+          git push || { git pull --rebase -X theirs origin main && git push; }
           # Keep the published branch in sync (GitHub Pages serves gh-pages on this repo).
           git push origin HEAD:gh-pages --force
       - name: Publish today's Shorts to the shorts-daily branch (replaced each day)
