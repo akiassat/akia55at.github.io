@@ -110,11 +110,15 @@ const listPage = (file, cat, h1, sub, kids = false) => layout({
   body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for her", him: "for him" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}`
 });
 
+// Cyber Monday promo bar: shows through Dec 2 (Eastern) while the deals guide has picks.
+const DEALS = DATA0.gifts.filter((g) => g.price != null && g.basePrice && g.price <= g.basePrice * 0.9).length;
+const PROMO = Date.now() < Date.parse("2026-12-03T05:00:00Z") && DEALS >= 4
+  ? `<a class="promo" href="guides/cyber-monday-gift-deals/"><b>Cyber Monday</b><span>${DEALS} trending gifts at least 10% below their usual price</span><i>See the deals →</i></a>` : "";
 const pages = {
   "index.html": layout({
     file: "index.html", page: "home",
     title: `${SITE} | The hottest gifts for kids, her and him right now`,
-    body: `
+    body: `${PROMO}
 <div class="hero">
 <canvas class="gen" data-aurora="all" data-seed="home"></canvas>
 <div class="kicker" id="countdown"></div>
