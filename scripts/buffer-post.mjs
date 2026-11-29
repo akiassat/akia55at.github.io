@@ -86,7 +86,7 @@ const CREATE = `mutation($input: CreatePostInput!) { createPost(input: $input) {
   ... on MutationError { message } } }`;
 let ok = 0;
 for (const p of plan) {
-  const input = { text: p.text, channelId: p.channel.id, schedulingType: "automatic", mode: "customScheduled", dueAt: p.dueAt, assets: [{ video: { url: p.url } }] };
+  const input = { text: p.text, channelId: p.channel.id, schedulingType: "automatic", mode: "customScheduled", needsApproval: false, dueAt: p.dueAt, assets: [{ video: { url: p.url } }] };
   if (p.channel.service === "youtube") input.metadata = { youtube: { title: p.title, privacy: "public", madeForKids: false, notifySubscribers: true, embeddable: true, type: "short", isAiGenerated: false, categoryId: "26" } };
   try {
     const { createPost: res } = await gql(CREATE, { input });
