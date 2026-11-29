@@ -4,25 +4,13 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { boardFor } from "./pin-boards.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://hotgiftlist.com";
 const YEAR = new Date().getUTCFullYear();
 const perDay = Number(process.argv[2] || 5);
 const start = process.argv[3] ? new Date(process.argv[3]) : new Date(Date.now() + 30 * 60000);
-
-// Board names must match the boards on pinterest.com/hotgiftlist exactly.
-const BOARD = {
-  "Gift Ideas for Her": /for-her|^beauty-|^fragrance/,
-  "Gift Ideas for Him": /for-him|^fitness/,
-  "Gift Ideas for Kids": /kids|toddler|stem-toys|interactive-toys|^games-gifts/,
-  "Gifts Under $50": /^gifts-under-(25|50)$|white-elephant/,
-  "Stocking Stuffer Ideas": /stocking/,
-  "Gifts for Mom": /mom|self-care|cozy|^home-|kitchen|sleep/,
-  "Gifts for Dad": /dad|outdoor/,
-  "Tech Gift Ideas": /^tech-gifts$|gamers|gifts-under-100/
-};
-const boardFor = (slug) => Object.keys(BOARD).find((b) => BOARD[b].test(slug));
 
 const guides = JSON.parse(readFileSync(join(root, "data", "guides.json"), "utf8"));
 const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;

@@ -40,6 +40,9 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/build-pins.mjs
           node scripts/build-pages.mjs
+      - name: Pinterest auto-publish feeds (a few new pins a day, one RSS feed per board)
+        continue-on-error: true
+        run: node scripts/pinterest-feed.mjs
       - name: Daily Shorts (YouTube Shorts / X), 3 per day
         id: shorts
         continue-on-error: true
