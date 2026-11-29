@@ -104,7 +104,9 @@ function applyResults(g, results) {
   if (g.basePrice == null && g.price != null) g.basePrice = g.price;
   // Guard: ignore a shopping price that is wildly off the usual price (usually an accessory, a bundle or a pricier model).
   if (p && (g.basePrice == null || (p >= g.basePrice * 0.5 && p <= g.basePrice * 2))) g.price = Math.round(p);
-  const pic = results.find((r) => r.thumbnail && storeOf(r.source)) || results.find((r) => r.thumbnail);
+  // Photo only from a listing that matches this product (a "Summer Fridays" search can return a Buxom lipstick first).
+  const fits = results.filter((r) => r.thumbnail && (g.source !== "shopping" || relevant(g, r)));
+  const pic = fits.find((r) => storeOf(r.source)) || fits[0];
   if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; }
   g.shoppingChecked = NOW;
 }
