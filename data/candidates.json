@@ -1,24 +1,24 @@
 {
- "updated": "2026-11-29T11:13:10.081Z",
+ "updated": "2026-11-29T19:29:53.155Z",
  "candidates": [
   {
-   "phrase": "Men Who Have Everything",
-   "sources": 2,
-   "mentions": 8,
-   "score": 4.15,
-   "category": "him",
+   "phrase": "Beauty Advent Calendars",
+   "sources": 3,
+   "mentions": 3,
+   "score": 2.09,
+   "category": "her",
    "seenAt": {
-    "Target": 8
+    "Target": 3
    }
   },
   {
-   "phrase": "Everyone's Wishlist Right Now",
-   "sources": 4,
-   "mentions": 4,
-   "score": 3.58,
-   "category": "kids",
+   "phrase": "Worth the Splurge",
+   "sources": 3,
+   "mentions": 3,
+   "score": 1.36,
+   "category": "her",
    "seenAt": {
-    "Target": 4
+    "Target": 3
    }
   }
  ]
