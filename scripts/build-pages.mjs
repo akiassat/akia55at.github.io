@@ -15,7 +15,7 @@ const nav = [
   ["him.html", "For Him"], ["all.html", "All gifts"], ["about.html", "How we pick"]
 ];
 
-function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "" }) {
+function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "", attrs = "" }) {
   const canon = ORIGIN + (path ?? (file === "index.html" ? "/" : "/" + file));
   const links = nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -41,7 +41,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <script src="assets/config.js"></script>
 <script>(function(){var t=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1]||(window.GIFTPULSE_CONFIG||{}).theme;if(t)document.write('<link rel="stylesheet" href="assets/themes/'+t+'.css">')})()</script>
 </head>
-<body data-page="${page}" data-cat="${cat}"${id ? ` data-id="${id}"` : ""}>
+<body data-page="${page}" data-cat="${cat}"${id ? ` data-id="${id}"` : ""}${attrs}>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><i></i>HotGiftList</a>
 <nav class="main" aria-label="Main">${links}</nav>
@@ -54,7 +54,7 @@ ${body}
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a></div>
 <div><b>Budget</b><a href="all.html?max=25">Under $25</a><a href="all.html?max=50">Under $50</a><a href="all.html?max=100">Under $100</a></div>
-<div><b>About</b><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></div>
 </div>
 <p class="disclosure">As an Amazon Associate and partner of other retailers, ${SITE} may earn from qualifying purchases at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -208,10 +208,98 @@ ${stores.length ? `<p>Available at: ${stores.map(escH).join(", ")}</p>` : ""}
   writeFileSync(join(root, "gift", g.id, "index.html"), html);
 }
 
+
+// Evergreen gift guides: each targets one search ("gifts under $25", "tech gifts for him"...).
+// The ranked list is written into the HTML so search engines see it; app.js upgrades it to the card grid.
+const GUIDES = [
+  { slug: "gifts-under-25", h1: "Best gifts under $25", max: "25",
+    intro: "Cheap does not have to look cheap. These are the most-wanted gifts under $25 right now, ranked by how much buzz they are getting across gift guides and shopping trends this week. Perfect for stockings, coworkers, Secret Santa and teachers." },
+  { slug: "gifts-under-50", h1: "Best gifts under $50", max: "50",
+    intro: "The sweet spot for most gift lists. Every pick here is under $50 and trending right now, so you get something that feels thoughtful without blowing the budget." },
+  { slug: "gifts-under-100", h1: "Best gifts under $100", max: "100",
+    intro: "Gifts that feel like a real treat, all under $100. Ranked daily by what people are actually searching for and talking about." },
+  { slug: "gifts-for-her-under-50", h1: "Gifts for her under $50", cat: "her", max: "50",
+    intro: "Trending gifts for your wife, girlfriend, mom or best friend, all under $50. Beauty favorites, cozy upgrades and little luxuries she will actually use." },
+  { slug: "gifts-for-him-under-50", h1: "Gifts for him under $50", cat: "him", max: "50",
+    intro: "Trending gifts for your husband, boyfriend, dad or brother, all under $50. Practical gear, gadgets and upgrades he would not buy for himself." },
+  { slug: "luxury-gifts-for-her", h1: "Luxury gifts for her", cat: "her", max: "200+",
+    intro: "When it needs to be special. The most-wanted splurge gifts for her right now, $200 and up, from designer favorites to the tech everyone is asking for." },
+  { slug: "luxury-gifts-for-him", h1: "Luxury gifts for him", cat: "him", max: "200+",
+    intro: "Big-ticket gifts he will remember. The most-wanted splurges for him right now, $200 and up." },
+  { slug: "tech-gifts-for-him", h1: "Tech gifts for him", cat: "him", tag: "tech",
+    intro: "The gadgets topping this year's gift guides, ranked by real-time buzz. Headphones, smart gear and upgrades for the guy who has everything." },
+  { slug: "beauty-gifts-for-her", h1: "Beauty gifts for her", cat: "her", tag: "beauty",
+    intro: "The skincare, makeup and fragrance sets everyone is talking about right now, ranked by how fast they are trending." },
+  { slug: "stocking-stuffers", h1: "Best stocking stuffers", tag: "stocking-stuffer",
+    intro: "Small, fun and genuinely wanted. The trending stocking stuffers for kids and adults this season." },
+  { slug: "cozy-gifts", h1: "Cozy gifts", tag: "cozy",
+    intro: "Soft, warm and made for staying in. The coziest gifts trending right now, from loungewear to blankets." },
+  { slug: "fitness-gifts", h1: "Fitness and wellness gifts", tag: "fitness",
+    intro: "Gifts for the gym regular, the runner and anyone with a health goal for the new year, ranked by what is trending." },
+  { slug: "home-gifts", h1: "Gifts for the home", tag: "home",
+    intro: "Kitchen upgrades, decor and home gadgets people are adding to their wish lists right now." },
+  { slug: "games-gifts", h1: "Best games to gift", tag: "games",
+    intro: "Board games, party games and play-together gifts that are trending this season. Great for families and game nights." },
+  { slug: "gifts-for-kids-ages-3-5", h1: "Best gifts for kids ages 3 to 5", cat: "kids", age: "3-5",
+    intro: "The toys preschoolers are asking for this year, ranked by daily buzz across hot-toy lists and parent gift guides." },
+  { slug: "gifts-for-kids-ages-6-8", h1: "Best gifts for kids ages 6 to 8", cat: "kids", age: "6-8",
+    intro: "Trending toys and gifts for 6, 7 and 8 year olds, from the characters they love to building and creative sets." },
+  { slug: "gifts-for-kids-ages-9-12", h1: "Best gifts for kids ages 9 to 12", cat: "kids", age: "9-12",
+    intro: "The gifts tweens actually want right now: tech, building sets, games and screen-free cameras." }
+];
+const byScore = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0);
+const guideMatch = (gd) => data.gifts.filter((g) => {
+  if (gd.cat && g.category !== gd.cat) return false;
+  if (gd.age && g.ages !== gd.age) return false;
+  if (gd.tag && !(g.tags || []).includes(gd.tag)) return false;
+  if (gd.max) {
+    if (g.price == null) return false;
+    if (gd.max === "200+") { if (g.price < 200) return false; }
+    else if (g.price > parseFloat(gd.max)) return false;
+  }
+  return true;
+}).sort(byScore);
+const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd) })).filter((gd) => gd.items.length >= 4);
+for (const gd of liveGuides) {
+  const n = gd.items.length;
+  const title = `${gd.h1} (${YEAR}): ${n} trending picks | ${SITE}`;
+  const desc = escH(`${gd.intro.split(". ")[0]}. ${n} picks, updated daily.`.slice(0, 300));
+  const others = liveGuides.filter((o) => o.slug !== gd.slug).slice(0, 8);
+  const attrs = ` data-guide="${gd.slug}"` + (gd.max ? ` data-max="${gd.max}"` : "") + (gd.tag ? ` data-tag="${gd.tag}"` : "") + (gd.age ? ` data-age="${gd.age}"` : "");
+  const ld = {
+    "@context": "https://schema.org", "@type": "ItemList", name: gd.h1,
+    itemListElement: gd.items.slice(0, 30).map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/gift/${g.id}/`, name: g.name }))
+  };
+  const html = layout({
+    file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc,
+    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p><div class="updated" data-updated><span class="dot"></span>Updated daily from live trend data</div></div>
+<div class="ad-slot" data-slot="list-top"></div>
+<div class="grid" id="list"><ol class="prose">
+${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
+</ol></div>
+<section class="prose"><h2>More gift guides</h2><p>${others.map((o) => `<a href="guides/${o.slug}/">${escH(o.h1)}</a>`).join(" · ")}</p></section>`
+  });
+  mkdirSync(join(root, "guides", gd.slug), { recursive: true });
+  writeFileSync(join(root, "guides", gd.slug, "index.html"), html);
+}
+// Guides index.
+mkdirSync(join(root, "guides"), { recursive: true });
+writeFileSync(join(root, "guides", "index.html"), layout({
+  file: "", page: "static", path: "/guides/", title: `Gift guides (${YEAR}): trending gifts by budget, person and age | ${SITE}`,
+  desc: "Every HotGiftList gift guide in one place: by budget, for her, for him, for kids by age, and by interest. Updated daily from live trend data.",
+  body: `<div class="page-head prose"><h1>Gift guides</h1><p>Every guide is rebuilt daily from live trend data, so the rankings always reflect what people want right now.</p></div>
+<div class="prose"><ul>
+${liveGuides.map((gd) => `<li><a href="guides/${gd.slug}/">${escH(gd.h1)}</a> (${gd.items.length} picks)</li>`).join("\n")}
+</ul></div>`
+}));
+console.log("Wrote", liveGuides.length, "guides:", liveGuides.map((g) => g.slug + "=" + g.items.length).join(" "));
+
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
 const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
+  .concat([{ u: "/guides/", p: "0.8" }], liveGuides.map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -30,7 +30,7 @@ jobs:
         run: node scripts/build-pages.mjs
       - name: Commit updated data
         run: |
-          git add -A data/ gift/ sitemap.xml robots.txt *.html
+          git add -A data/ gift/ guides/ sitemap.xml robots.txt *.html
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "hotgiftlist-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

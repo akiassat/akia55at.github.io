@@ -217,7 +217,8 @@
   // ---------- Listing ----------
   function renderList(data, cat) {
     var params = new URLSearchParams(location.search);
-    var state = { max: params.get("max") || "", age: params.get("age") || "", tag: params.get("tag") || "", sort: params.get("sort") || "trending", q: params.get("q") || "" };
+    var B = document.body.dataset;
+    var state = { max: params.get("max") || B.max || "", age: params.get("age") || B.age || "", tag: params.get("tag") || B.tag || "", sort: params.get("sort") || "trending", q: params.get("q") || "" };
     var pool = data.gifts.filter(function (g) { return !cat || g.category === cat; });
     var tagCount = {};
     pool.forEach(function (g) { (g.tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
@@ -263,12 +264,12 @@
       var html = list.map(card);
       if (html.length > 8) html.splice(8, 0, '<div class="ad-slot" data-slot="list-inline" style="grid-column:1/-1"></div>');
       grid.innerHTML = html.length ? html.join("") : '<div class="empty">Nothing matches those filters yet. Try a wider budget.</div>';
-      document.getElementById("count").textContent = list.length + " gift" + (list.length === 1 ? "" : "s");
+      var cnt = document.getElementById("count"); if (cnt) cnt.textContent = list.length + " gift" + (list.length === 1 ? "" : "s");
       if (chips) Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === state.tag)); });
       if (bands) Array.prototype.forEach.call(bands.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-max") === state.max)); });
       var p = new URLSearchParams();
       Object.keys(state).forEach(function (k) { if (state[k] && !(k === "sort" && state[k] === "trending")) p.set(k, state[k]); });
-      history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+      if (!B.guide) history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
       hydrate(grid); initAds();
     }
     var history = window.history;
