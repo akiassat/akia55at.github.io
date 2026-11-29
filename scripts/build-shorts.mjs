@@ -32,8 +32,7 @@ const usd = (p) => (p != null ? `$${Math.round(p)}` : "");
 // Short display name: drop the brand prefix and anything after a comma or dash.
 const shortName = (g) => {
   let n = String(g.name || "");
-  // Drop a leading brand only when the rest still names the product on its own ("Ring 4" needs "Oura").
-  if (g.brand && n.toLowerCase().startsWith(g.brand.toLowerCase() + " ") && n.slice(g.brand.length + 1).split(" ").length > 2) n = n.slice(g.brand.length + 1);
+  // Keep the brand: "Bluey", "Pokemon" and "MrBeast" are often the whole reason a kid wants it.
   n = n.split(/\s[-–|]\s|,\s/)[0];
   return n.length > 42 ? n.slice(0, 40).replace(/\s\S*$/, "") + "…" : n;
 };

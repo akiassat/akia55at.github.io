@@ -63,7 +63,7 @@ function dropOddOffers(g) {
 
 function applyResults(g, results) {
   const offers = new Map((g.offers || []).map((o) => [o.retailer, o]));
-  const prices = [];
+  const prices = [], storePrices = []; // storePrices: big retailers only, not resellers marking up sold-out toys
   if (g.source !== "shopping") results = results.filter((r) => relevant(g, r));
   for (const r of results.slice(0, 12)) {
     const store = storeOf(r.source);
@@ -72,13 +72,14 @@ function applyResults(g, results) {
     // A store listing at a wildly different price is usually an accessory, a refill or a bundle: don't link it.
     const ref = g.basePrice || g.price;
     if (ref && r.extracted_price && (r.extracted_price < ref * 0.5 || r.extracted_price > ref * 2)) continue;
+    if (r.extracted_price) storePrices.push(r.extracted_price);
     const o = offers.get(store) || { retailer: store, seen: 0 };
     Object.assign(o, { price: r.extracted_price || o.price, url: r.product_link && /^https?:/.test(r.product_link) && !/google\./.test(r.product_link) ? r.product_link : o.url, verified: true, checked: NOW });
     offers.set(store, o);
   }
   g.offers = [...offers.values()].slice(0, 6);
   dropOddOffers(g);
-  const p = median(prices.slice(0, 8));
+  const p = median(storePrices.length ? storePrices : prices.slice(0, 8));
   if (g.basePrice == null && g.price != null) g.basePrice = g.price;
   // Guard: ignore a shopping price that is wildly off the usual price (usually an accessory, a bundle or a pricier model).
   if (p && (g.basePrice == null || (p >= g.basePrice * 0.5 && p <= g.basePrice * 2))) g.price = Math.round(p);
