@@ -4296,6 +4296,724 @@
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTTKHBKnIElzGL-fze-yk3ZqgLlDimxFQ7U-GjZ8QAli5_9ct49nrSuzUGdKXBySYvBRcxYNlvfC2I4a6cKU7Q4CycdYgQRaA",
    "credit": "Depop",
    "shoppingChecked": "2026-11-29T07:30:23.865Z"
+  },
+  {
+   "id": "stickerbox-sticker-printer",
+   "category": "kids",
+   "name": "Stickerbox Sticker Printer",
+   "brand": "Stickerbox",
+   "price": 105,
+   "basePrice": 105,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "tech",
+    "creative",
+    "unique"
+   ],
+   "blurb": "Kids draw or ask for a picture and it prints right away as a black-and-white sticker to color in.",
+   "retailer": "Brand site",
+   "search_query": "Stickerbox kids sticker printer",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "magic-jellykins-surprise-plush",
+   "category": "kids",
+   "name": "Magic Jellykins Surprise Plush",
+   "brand": "Magic Jellykins",
+   "price": 12,
+   "basePrice": 12,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "plush",
+    "unique"
+   ],
+   "blurb": "Add water to the jar, shake, and a squishy plush friend appears; a blind-box surprise on this year's hot-toy lists.",
+   "retailer": "Brand site",
+   "search_query": "Magic Jellykins surprise plush",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "peekimo-interactive-pet-charm",
+   "category": "kids",
+   "name": "Peekimo Interactive Pet Charm",
+   "brand": "Peekimo",
+   "price": 25,
+   "basePrice": 25,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "interactive",
+    "unique"
+   ],
+   "blurb": "A tiny clip-on pet that reacts to sound and touch, worn on a bag like a charm.",
+   "retailer": "Brand site",
+   "search_query": "Peekimo interactive pet charm",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "tamagotchi-paradise",
+   "category": "kids",
+   "name": "Tamagotchi Paradise",
+   "brand": "Bandai",
+   "price": 45,
+   "basePrice": 45,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "tech",
+    "interactive",
+    "unique"
+   ],
+   "blurb": "The new Tamagotchi with a zoom dial that moves from planet to cell view, and thousands of ways a pet can grow.",
+   "retailer": "Brand site",
+   "search_query": "Tamagotchi Paradise",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "kpop-demon-hunters-furblets",
+   "category": "kids",
+   "name": "KPop Demon Hunters Furblets",
+   "brand": "Hasbro",
+   "price": 15,
+   "basePrice": 15,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "interactive",
+    "unique"
+   ],
+   "blurb": "Pocket-size electronic Furblets dressed as the KPop Demon Hunters crew, two of this year's biggest kid crazes in one.",
+   "retailer": "Brand site",
+   "search_query": "KPop Demon Hunters Furblets",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "rainbow-loom-spin-studio",
+   "category": "kids",
+   "name": "Rainbow Loom Spin Studio",
+   "brand": "Rainbow Loom",
+   "price": 25,
+   "basePrice": 25,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "creative",
+    "unique"
+   ],
+   "blurb": "A spinning bracelet station that makes rubber-band bracelets faster, a new twist on a playground classic.",
+   "retailer": "Brand site",
+   "search_query": "Rainbow Loom Spin Studio",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "vtech-kidi-star-rockstar-guitar",
+   "category": "kids",
+   "name": "VTech Kidi Star Rockstar Guitar",
+   "brand": "VTech",
+   "price": 50,
+   "basePrice": 50,
+   "ages": "6-8",
+   "tags": [
+    "trending",
+    "tech",
+    "music",
+    "unique"
+   ],
+   "blurb": "A kid-size guitar with touch strings, Bluetooth and built-in games that teach songs.",
+   "retailer": "Brand site",
+   "search_query": "VTech Kidi Star Rockstar Guitar",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "needoh-nice-cube",
+   "category": "kids",
+   "name": "NeeDoh Nice Cube",
+   "brand": "NeeDoh",
+   "price": 12,
+   "basePrice": 12,
+   "ages": "3-5",
+   "tags": [
+    "trending",
+    "sensory",
+    "unique"
+   ],
+   "blurb": "A squishy, ice-cube-shaped stress toy from the NeeDoh line that kids collect and trade.",
+   "retailer": "Brand site",
+   "search_query": "NeeDoh Nice Cube",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "orivell-mini-bud-vase-magnets-10-pack",
+   "category": "her",
+   "name": "Orivell Mini Bud Vase Magnets (10-Pack)",
+   "brand": "Orivell",
+   "price": 15,
+   "basePrice": 15,
+   "ages": null,
+   "tags": [
+    "trending",
+    "home",
+    "unique"
+   ],
+   "blurb": "Tiny glass vases that stick to the fridge for clippings or faux flowers, a charming gift under $20.",
+   "retailer": "Brand site",
+   "search_query": "Orivell mini bud vase magnets",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "nodpod-weighted-sleep-mask",
+   "category": "her",
+   "name": "Nodpod Weighted Sleep Mask",
+   "brand": "Nodpod",
+   "price": 38,
+   "basePrice": 38,
+   "ages": null,
+   "tags": [
+    "trending",
+    "wellness",
+    "unique"
+   ],
+   "blurb": "A gently weighted mask that drapes over the eyes for darker, calmer sleep.",
+   "retailer": "Brand site",
+   "search_query": "Nodpod weighted sleep mask",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "higherdose-pro-laser-renewal-wand",
+   "category": "her",
+   "name": "HigherDose Pro Laser Renewal Wand",
+   "brand": "HigherDose",
+   "price": 299,
+   "basePrice": 299,
+   "ages": null,
+   "tags": [
+    "trending",
+    "beauty",
+    "tech",
+    "unique"
+   ],
+   "blurb": "A handheld skincare wand that pairs cold laser with red, near-infrared and blue light, for the at-home spa fan.",
+   "retailer": "Brand site",
+   "search_query": "HigherDose Pro Laser Renewal Wand",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "canopy-portable-humidifier-2-0",
+   "category": "her",
+   "name": "Canopy Portable Humidifier 2.0",
+   "brand": "Canopy",
+   "price": 79,
+   "basePrice": 79,
+   "ages": null,
+   "tags": [
+    "trending",
+    "wellness",
+    "home",
+    "unique"
+   ],
+   "blurb": "A cordless, travel-size humidifier that runs for hours, for dry winter skin in hotel rooms or at a desk.",
+   "retailer": "Brand site",
+   "search_query": "Canopy Portable Humidifier 2.0",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "nori-cloud-garment-steamer",
+   "category": "her",
+   "name": "Nori Cloud Garment Steamer",
+   "brand": "Nori",
+   "price": 90,
+   "basePrice": 90,
+   "ages": null,
+   "tags": [
+    "trending",
+    "home",
+    "unique"
+   ],
+   "blurb": "A sleek handheld steamer that heats in under half a minute and smooths clothes on or off the hanger.",
+   "retailer": "Brand site",
+   "search_query": "Nori Cloud garment steamer",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "buddha-board-water-painting-board",
+   "category": "her",
+   "name": "Buddha Board Water Painting Board",
+   "brand": "Buddha Board",
+   "price": 36,
+   "basePrice": 36,
+   "ages": null,
+   "tags": [
+    "trending",
+    "wellness",
+    "creative",
+    "unique"
+   ],
+   "blurb": "Paint with plain water and watch it fade as it dries, a calming, no-mess art gift.",
+   "retailer": "Brand site",
+   "search_query": "Buddha Board water painting",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "murdoku-murder-mystery-logic-puzzles",
+   "category": "him",
+   "name": "Murdoku Murder Mystery Logic Puzzles",
+   "brand": "Murdoku",
+   "price": 19,
+   "basePrice": 19,
+   "ages": null,
+   "tags": [
+    "trending",
+    "games",
+    "unique"
+   ],
+   "blurb": "A puzzle book that mixes Sudoku-style grids with whodunit clues, 80 mysteries to crack.",
+   "retailer": "Brand site",
+   "search_query": "Murdoku murder mystery logic puzzles book",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "huion-note-e-digital-notebook",
+   "category": "him",
+   "name": "Huion Note E Digital Notebook",
+   "brand": "Huion",
+   "price": null,
+   "ages": null,
+   "tags": [
+    "trending",
+    "tech",
+    "unique"
+   ],
+   "blurb": "An A5 paper-feel notebook that saves handwriting digitally and syncs it with recorded audio.",
+   "retailer": "Brand site",
+   "search_query": "Huion Note E",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "xiaomi-ultrathin-magnetic-power-bank",
+   "category": "him",
+   "name": "Xiaomi UltraThin Magnetic Power Bank",
+   "brand": "Xiaomi",
+   "price": null,
+   "ages": null,
+   "tags": [
+    "trending",
+    "tech",
+    "unique"
+   ],
+   "blurb": "A 6 mm power bank that snaps onto the back of a phone, thin enough to forget it is there.",
+   "retailer": "Brand site",
+   "search_query": "Xiaomi UltraThin Magnetic Power Bank 5000",
+   "source": "seed",
+   "curated": "novel",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "pins": 0,
+    "lastSeen": null,
+    "isNew": true,
+    "added": "2026-11-29T09:58:08.669Z"
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
   }
  ],
  "feeds": 20
