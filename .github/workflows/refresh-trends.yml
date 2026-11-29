@@ -38,3 +38,6 @@ jobs:
           git push
           # Keep the published branch in sync (GitHub Pages serves gh-pages on this repo).
           git push origin HEAD:gh-pages --force
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        run: sleep 90 && node scripts/indexnow.mjs

@@ -1,0 +1,18 @@
+// Tells IndexNow search engines (Bing, Yandex, Seznam, Naver...) which pages changed.
+// No account needed: ownership is proven by the key file at the site root.
+// Run after a deploy: node scripts/indexnow.mjs
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const HOST = "hotgiftlist.com";
+const KEY = "0cb1bd5069042c85d9e7ae2d46b60366";
+const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
+const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).slice(0, 10000);
+const r = await fetch("https://api.indexnow.org/indexnow", {
+  method: "POST",
+  headers: { "Content-Type": "application/json; charset=utf-8" },
+  body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList })
+});
+console.log("IndexNow:", r.status, urlList.length, "URLs");
