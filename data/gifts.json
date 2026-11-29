@@ -865,7 +865,6 @@
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z",
    "basePrice": 52
   },
   {
@@ -2460,8 +2459,7 @@
      "seen": 0
     }
    ],
-   "basePrice": 131,
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
+   "basePrice": 131
   },
   {
    "id": "ora-recovery-slide-3",
@@ -2558,8 +2556,7 @@
      "seen": 0
     }
    ],
-   "basePrice": 80,
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
+   "basePrice": 80
   },
   {
    "id": "santal-33-eau-de-parfum",
@@ -2608,8 +2605,7 @@
      "seen": 0
     }
    ],
-   "basePrice": 220,
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
+   "basePrice": 220
   },
   {
    "id": "quietcomfort-headphones",
@@ -3134,8 +3130,7 @@
      "seen": 0
     }
    ],
-   "basePrice": 98,
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
+   "basePrice": 98
   },
   {
    "id": "classic-laptop-backpack",
@@ -3220,8 +3215,7 @@
      "seen": 0
     }
    ],
-   "basePrice": 120,
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
+   "basePrice": 120
   },
   {
    "id": "cs-8-digital-video-camera",
@@ -3601,8 +3595,7 @@
      "seen": 0
     }
    ],
-   "basePrice": 99,
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
+   "basePrice": 99
   },
   {
    "id": "the-original-cashmere-crewneck-sweater",
@@ -5043,8 +5036,7 @@
      "retailer": "Target",
      "seen": 0
     }
-   ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
+   ]
   },
   {
    "id": "magic-jellykins-surprise-plush",
@@ -5144,8 +5136,7 @@
      "retailer": "Target",
      "seen": 0
     }
-   ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
+   ]
   },
   {
    "id": "tamagotchi-paradise",
@@ -5193,8 +5184,7 @@
      "retailer": "Target",
      "seen": 0
     }
-   ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
+   ]
   },
   {
    "id": "kpop-demon-hunters-furblets",
@@ -5504,8 +5494,7 @@
      "retailer": "Walmart",
      "seen": 0
     }
-   ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
+   ]
   },
   {
    "id": "higherdose-pro-laser-renewal-wand",
@@ -5557,8 +5546,7 @@
      "retailer": "Target",
      "seen": 0
     }
-   ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
+   ]
   },
   {
    "id": "nori-cloud-garment-steamer",
