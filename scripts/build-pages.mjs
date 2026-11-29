@@ -319,7 +319,7 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
     else if (g.price > parseFloat(gd.max)) return false;
   }
   return true;
-}).sort(gd.deal ? (a, b) => a.price / a.basePrice - b.price / b.basePrice : byScore);
+}).sort(byScore);
 const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd) })).filter((gd) => gd.items.length >= 4);
 // build-pins.mjs renders a Pinterest image per guide from this list.
 writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
@@ -354,7 +354,7 @@ for (const gd of liveGuides) {
   const html = layout({
     file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin,
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
-    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.price)}, usually about ${usd(g.basePrice)}, ${Math.round((1 - g.price / g.basePrice) * 100)}% off)`).join("; ")}.</p>` : ""}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => a.price / a.basePrice - b.price / b.basePrice).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.price)}, usually about ${usd(g.basePrice)}, ${Math.round((1 - g.price / g.basePrice) * 100)}% off)`).join("; ")}.</p>` : ""}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
