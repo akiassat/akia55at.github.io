@@ -47,4 +47,6 @@ order.forEach((g, i) => {
 });
 writeFileSync(join(root, "pins", "pinterest-bulk.csv"),
   ["Title,Media URL,Pinterest board,Thumbnail,Description,Link,Publish date,Keywords"].concat(rows.map((r) => r.map(csvEsc).join(","))).join("\n") + "\n");
+// A .txt twin opens as a page in a browser (the .csv downloads), which makes manual uploads easier.
+writeFileSync(join(root, "pins", "pinterest-bulk.txt"), readFileSync(join(root, "pins", "pinterest-bulk.csv")));
 console.log(`Wrote ${rows.length} pins to pins/pinterest-bulk.csv (${perDay}/day from ${start.toISOString().slice(0, 16)}Z)`);
