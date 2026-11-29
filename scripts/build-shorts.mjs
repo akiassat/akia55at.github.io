@@ -178,7 +178,7 @@ function guess(gd) {
 
 const BUILD = { ranked, kinetic, guess };
 const caption = (gd, style) => {
-  const top = gd.items.slice(0, 5);
+  const top = style === "guess" ? gd.items.filter((g) => g.price != null).slice(0, 4) : gd.items.slice(0, 5);
   const tags = ["giftideas", "christmasgifts", "giftguide", `giftideas${YEAR}`, "shorts"]
     .concat(/kids|toddler|toys/.test(gd.slug) ? ["giftsforkids"] : /her|mom/.test(gd.slug) ? ["giftsforher"] : /him|dad/.test(gd.slug) ? ["giftsforhim"] : []);
   const title = style === "guess" ? `Guess the price: ${gd.h1.toLowerCase()}` : `${gd.h1}: top 5 trending right now`;
