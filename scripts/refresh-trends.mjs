@@ -240,7 +240,7 @@ for (const c of candidates) {
   });
   perCat[c.category]++;
 }
-data.gifts = gifts.filter((g) => !(g.source === "auto" && (BAD.test(g.name) || PUBLISHERS.has(norm(g.name).trim())))).filter((g) => g.source !== "auto" || (g.trend.lastSeen && NOW - Date.parse(g.trend.lastSeen) < SOURCES.discover.expireDays * DAY));
+data.gifts = gifts.filter((g) => !(g.source === "auto" && (BAD.test(g.name) || /^(the|your|our|my|this|these|why|how|all|every|best|top|new)\b/i.test(g.name) || PUBLISHERS.has(norm(g.name).trim())))).filter((g) => g.source !== "auto" || (g.trend.lastSeen && NOW - Date.parse(g.trend.lastSeen) < SOURCES.discover.expireDays * DAY));
 for (const g of data.gifts) if (g.source === "auto" && g.trend.added && NOW - Date.parse(g.trend.added) > 7 * DAY) g.trend.isNew = false;
 
 // Attach the stores that carry each item, then verify through APIs where we can.
