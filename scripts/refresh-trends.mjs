@@ -92,7 +92,7 @@ function matcher(g) {
 
 // ---------- discovery of new products ----------
 // Candidate = a capitalized phrase (2-5 words) that appears in several different articles.
-const BAD = /\b(magazine|lifestyle|insider|design|health|news|times|post|journal|daily|weekly|today|living|housekeeping|vogue|gq|esquire|wired|verge|cnet|forbes|yahoo|msn|cnn|nbc|abc|cbs|fox|usa|canada|york|life|world|guide|guides|editor|editors|select|strategist|wirecutter|black friday|cyber monday|gift guide|best gifts|deals?|sale|amazon|walmart|target|christmas|holiday|people|shop|review|news|story|how|why|what|where|when|top|best|our|we|you|i|editors?|reddit|google|today|week|year|stocking stuffers?|subscribe|newsletter|tiktok shop|daily|price|prices|free shipping|wishlist|wish list|right now|everyone|everything|must-haves?|ideas?|picks|favorites|trends?|trending)\b/i;
+const BAD = /\b(magazine|lifestyle|insider|design|health|news|times|post|journal|daily|weekly|today|living|housekeeping|vogue|gq|esquire|wired|verge|cnet|forbes|yahoo|msn|cnn|nbc|abc|cbs|fox|usa|canada|york|life|world|guide|guides|editor|editors|select|strategist|wirecutter|black friday|cyber monday|gift guide|best gifts|deals?|sale|amazon|walmart|target|christmas|holiday|people|shop|review|news|story|how|why|what|where|when|top|best|our|we|you|i|editors?|reddit|google|today|week|year|stocking stuffers?|subscribe|newsletter|tiktok shop|daily|price|prices|free shipping|wishlist|wish list|right now|everyone|everything|must-haves?|ideas?|picks|favorites|trends?|trending|splurges?|worth it|worth the|advent calendars)\b/i;
 function candidatesFrom(text) {
   const out = new Set();
   const re = /\b((?:[A-Z][A-Za-z0-9'’+-]*|[0-9]+)(?:\s+(?:[A-Z][A-Za-z0-9'’+-]*|[0-9]+|&|of|the|by)){1,4})/g;

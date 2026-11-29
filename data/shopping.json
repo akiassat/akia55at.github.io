@@ -112,6 +112,22 @@
    "q": "cool toys for 10 year olds",
    "category": "kids",
    "novel": true
+  },
+  {
+   "q": "secret santa gifts under 25",
+   "category": "her"
+  },
+  {
+   "q": "stocking stuffers for men",
+   "category": "him"
+  },
+  {
+   "q": "stocking stuffers for women",
+   "category": "her"
+  },
+  {
+   "q": "gifts for coworkers under 30",
+   "category": "him"
   }
  ],
  "novelMinReviews": 80,

@@ -303,6 +303,21 @@ const GUIDES = [
     intro: "Crowd-pleasing white elephant and Secret Santa gifts everyone will fight over, all under $40." },
   { slug: "cyber-monday-gift-deals", h1: "Cyber Monday gift deals", deal: true,
     intro: "Trending gifts that are selling below their usual price right now. We compare each gift's current price with its typical price and list the ones at least 10% lower, ranked by how much buzz they have this week. Prices move fast during Cyber Monday week, so check the store before you buy." },
+  // December searches (peak Dec 1-24): Secret Santa, coworkers, stocking stuffers by who, last-minute.
+  { slug: "secret-santa-gifts-under-25", h1: "Secret Santa gifts under $25", cats: ["her", "him"], max: "25",
+    intro: "Drew a name and have a $25 limit? These are the trending gifts that land well with almost anyone, all under $25: small luxuries, clever gadgets and treats people actually use. Ranked daily by what's getting the most buzz." },
+  { slug: "gifts-for-coworkers", h1: "Gifts for coworkers", cats: ["her", "him"], max: "35",
+    intro: "Office-friendly gifts that feel thoughtful without being personal, all under $35. Good for teammates, your boss, the office gift exchange and anyone you only know from meetings." },
+  { slug: "stocking-stuffers-for-adults", h1: "Stocking stuffers for adults", cats: ["her", "him"], max: "30",
+    intro: "Grown-up stocking stuffers that aren't junk: trending beauty minis, gadgets and little upgrades, all under $30, ranked by this week's buzz." },
+  { slug: "stocking-stuffers-for-kids", h1: "Stocking stuffers for kids", cat: "kids", max: "25",
+    intro: "The small toys and treats kids are asking for this year, all under $25 and small enough for a stocking. Ranked by what's trending with kids and parents right now." },
+  { slug: "last-minute-gifts", h1: "Last-minute gifts", bigbox: true, limit: 30,
+    intro: "Running out of time? Every gift here is trending and sold at big stores like Amazon, Target, Walmart and Best Buy, where fast shipping or same-day pickup is usually an option. Check delivery dates at the store before you order." },
+  { slug: "gifts-for-her-who-has-everything", h1: "Gifts for her who has everything", cat: "her", tags: ["unique", "novelty", "quirky", "gadget"],
+    intro: "For the woman who already owns the obvious: unusual, well-reviewed finds she probably hasn't seen yet, picked from this season's gift guides and shopping trends." },
+  { slug: "gifts-for-him-who-has-everything", h1: "Gifts for him who has everything", cat: "him", tags: ["unique", "novelty", "quirky", "gadget"],
+    intro: "For the guy who buys whatever he wants: clever, less-expected gifts he probably doesn't own yet, picked from this season's gift guides and shopping trends." },
   { slug: "gifts-for-mom", h1: "Gifts for mom", cat: "her", tags: ["cozy", "home", "wellness", "sentimental", "kitchen", "sleep"],
     intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
   { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
@@ -320,6 +335,7 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
     const kwHit = gd.kw ? gd.kw.test(`${g.brand || ""} ${g.name}`) : false;
     if (!tagHit && !kwHit) return false;
   }
+  if (gd.bigbox && !(g.offers || []).some((o) => /^(Amazon|Target|Walmart|Best Buy)$/.test(o.retailer)) && !/^(Amazon|Target|Walmart|Best Buy)$/.test(g.retailer || "")) return false;
   if (gd.deal && !(g.price != null && g.basePrice && g.price <= g.basePrice * 0.9)) return false;
   if (gd.max) {
     if (g.price == null) return false;
@@ -328,7 +344,7 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
   }
   return true;
 }).sort(byScore);
-const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd) })).filter((gd) => gd.items.length >= 4);
+const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4);
 // build-pins.mjs renders a Pinterest image per guide from this list.
 writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
 const pinUrl = (slug) => existsSync(join(root, "pins", `${slug}.jpg`)) ? `${ORIGIN}/pins/${slug}.jpg` : "";
