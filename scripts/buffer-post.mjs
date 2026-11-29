@@ -79,7 +79,7 @@ vids.slice(0, 3).forEach((f, i) => {
   if (yt) plan.push({ channel: yt, dueAt: SLOTS[i], url, title: section(txt, "YOUTUBE TITLE").slice(0, 100), text: section(txt, "YOUTUBE DESCRIPTION") });
   if (x) plan.push({ channel: x, dueAt: SLOTS[i], url, text: section(txt, "X POST") });
   // Older caption files have no Instagram section: reuse the YouTube description without its link.
-  const igText = section(txt, "INSTAGRAM CAPTION") || `${section(txt, "YOUTUBE TITLE")}\n\n${section(txt, "YOUTUBE DESCRIPTION").replace(/Prices are approximate[\s\S]*?https:\/\/\S+/, "Full list with prices and stores: link in bio.")}`;
+  const igText = section(txt, "INSTAGRAM CAPTION") || `${section(txt, "YOUTUBE TITLE")}\n\n${section(txt, "YOUTUBE DESCRIPTION").replace(/Prices are approximate[\s\S]*?https:\/\/\S+/, "Full list with prices and stores at hotgiftlist.com")}`;
   if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText });
 });
 // BUFFER_ONLY=instagram (comma list) limits a manual run to some channels, e.g. one connected mid-day.
