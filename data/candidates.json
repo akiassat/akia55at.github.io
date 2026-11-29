@@ -1,4 +1,15 @@
 {
- "updated": "2026-11-29T06:21:47.216Z",
- "candidates": []
+ "updated": "2026-11-29T07:29:55.083Z",
+ "candidates": [
+  {
+   "phrase": "Men Who Have Everything",
+   "sources": 2,
+   "mentions": 8,
+   "score": 4.27,
+   "category": "him",
+   "seenAt": {
+    "Target": 8
+   }
+  }
+ ]
 }
