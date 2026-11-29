@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T03:10:33.522841Z",
- "sources": null,
+ "updated": "2026-11-29T04:01:23.084Z",
+ "sources": 7,
  "gifts": [
   {
    "id": "tickle-me-elmo-giggle-max-18-inch-interactive-plush",
@@ -18,11 +18,11 @@
    "search_query": "Tickle Me Elmo Giggle Max 18 inch",
    "source": "seed",
    "trend": {
-    "score": 6.0,
-    "mentions": 0,
-    "sources": 0,
-    "rank": 1,
-    "lastSeen": null
+    "score": 5.24,
+    "mentions": 1,
+    "sources": 1,
+    "lastSeen": "2026-11-29T04:01:23.084Z",
+    "rank": 4
    },
    "offers": [
     {
@@ -30,11 +30,11 @@
      "seen": 0
     },
     {
-     "retailer": "Walmart",
-     "seen": 0
+     "retailer": "Target",
+     "seen": 1
     },
     {
-     "retailer": "Target",
+     "retailer": "Walmart",
      "seen": 0
     }
    ]
@@ -55,11 +55,11 @@
    "search_query": "Bluey Light and Surprise Heeler House",
    "source": "seed",
    "trend": {
-    "score": 5.8,
+    "score": 3.03,
     "mentions": 0,
     "sources": 0,
-    "rank": 2,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 5
    },
    "offers": [
     {
@@ -92,11 +92,11 @@
    "search_query": "furReal Gabby the Grow and Roar Tiger",
    "source": "seed",
    "trend": {
-    "score": 5.6,
+    "score": 2.96,
     "mentions": 0,
     "sources": 0,
-    "rank": 3,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 6
    },
    "offers": [
     {
@@ -129,11 +129,11 @@
    "search_query": "Play-Doh Super Sizzlin Kitchen Playset",
    "source": "seed",
    "trend": {
-    "score": 5.4,
+    "score": 2.89,
     "mentions": 0,
     "sources": 0,
-    "rank": 4,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 7
    },
    "offers": [
     {
@@ -166,11 +166,11 @@
    "search_query": "PAW Patrol Dino Movie Megasaurus Dino Vehicle",
    "source": "seed",
    "trend": {
-    "score": 5.2,
+    "score": 2.82,
     "mentions": 0,
     "sources": 0,
-    "rank": 5,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 8
    },
    "offers": [
     {
@@ -203,11 +203,11 @@
    "search_query": "MAGNA-TILES Undersea Adventure 58 piece",
    "source": "seed",
    "trend": {
-    "score": 5.0,
+    "score": 2.75,
     "mentions": 0,
     "sources": 0,
-    "rank": 6,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 9
    },
    "offers": [
     {
@@ -240,11 +240,11 @@
    "search_query": "Melissa & Doug Cheery Lane Modular Play House",
    "source": "seed",
    "trend": {
-    "score": 4.8,
+    "score": 2.68,
     "mentions": 0,
     "sources": 0,
-    "rank": 7,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 10
    },
    "offers": [
     {
@@ -278,11 +278,11 @@
    "search_query": "Tonies Cuddle Minnie Mouse",
    "source": "seed",
    "trend": {
-    "score": 4.6,
+    "score": 2.61,
     "mentions": 0,
     "sources": 0,
-    "rank": 8,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 11
    },
    "offers": [
     {
@@ -316,11 +316,11 @@
    "search_query": "Pokemon Pikachu Puppetronic RealFX",
    "source": "seed",
    "trend": {
-    "score": 4.4,
+    "score": 2.54,
     "mentions": 0,
     "sources": 0,
-    "rank": 9,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 12
    },
    "offers": [
     {
@@ -353,11 +353,11 @@
    "search_query": "KPop Demon Hunters Zoey singing doll Mattel",
    "source": "seed",
    "trend": {
-    "score": 4.2,
-    "mentions": 0,
-    "sources": 0,
-    "rank": 10,
-    "lastSeen": null
+    "score": 7.42,
+    "mentions": 1,
+    "sources": 1,
+    "lastSeen": "2026-11-29T04:01:23.084Z",
+    "rank": 2
    },
    "offers": [
     {
@@ -366,11 +366,11 @@
     },
     {
      "retailer": "Amazon",
-     "seen": 0
+     "seen": 1
     },
     {
      "retailer": "Target",
-     "seen": 0
+     "seen": 1
     }
    ]
   },
@@ -391,23 +391,23 @@
    "search_query": "Furby KPop Demon Hunters Derpy Tiger",
    "source": "seed",
    "trend": {
-    "score": 4.0,
-    "mentions": 0,
-    "sources": 0,
-    "rank": 11,
-    "lastSeen": null
+    "score": 7.35,
+    "mentions": 1,
+    "sources": 1,
+    "lastSeen": "2026-11-29T04:01:23.084Z",
+    "rank": 3
    },
    "offers": [
     {
      "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
+     "seen": 1
     },
     {
      "retailer": "Target",
+     "seen": 1
+    },
+    {
+     "retailer": "Walmart",
      "seen": 0
     }
    ]
@@ -429,11 +429,11 @@
    "search_query": "GUI GUI Mega Slime Haul",
    "source": "seed",
    "trend": {
-    "score": 3.8,
+    "score": 2.33,
     "mentions": 0,
     "sources": 0,
-    "rank": 12,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 13
    },
    "offers": [
     {
@@ -466,11 +466,11 @@
    "search_query": "Primal Hatch Megalodon Hatching Shark Egg",
    "source": "seed",
    "trend": {
-    "score": 3.6,
+    "score": 2.26,
     "mentions": 0,
     "sources": 0,
-    "rank": 13,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 14
    },
    "offers": [
     {
@@ -503,11 +503,11 @@
    "search_query": "LEGO City Lava Land Roller Coaster Park 60501",
    "source": "seed",
    "trend": {
-    "score": 3.4,
+    "score": 2.19,
     "mentions": 0,
     "sources": 0,
-    "rank": 14,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 15
    },
    "offers": [
     {
@@ -541,11 +541,11 @@
    "search_query": "Pokemon TCG 30th Celebration Elite Trainer Box",
    "source": "seed",
    "trend": {
-    "score": 3.2,
+    "score": 2.12,
     "mentions": 0,
     "sources": 0,
-    "rank": 15,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 16
    },
    "offers": [
     {
@@ -579,11 +579,11 @@
    "search_query": "LEGO Star Wars SMART Play Throne Room Duel A-Wing",
    "source": "seed",
    "trend": {
-    "score": 3.0,
+    "score": 2.05,
     "mentions": 0,
     "sources": 0,
-    "rank": 16,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 17
    },
    "offers": [
     {
@@ -616,11 +616,11 @@
    "search_query": "Disney Lorcana Collection Starter Set Rapunzel",
    "source": "seed",
    "trend": {
-    "score": 2.8,
+    "score": 1.98,
     "mentions": 0,
     "sources": 0,
-    "rank": 17,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 18
    },
    "offers": [
     {
@@ -654,11 +654,11 @@
    "search_query": "ChompSaw kid safe cardboard saw",
    "source": "seed",
    "trend": {
-    "score": 2.6,
+    "score": 1.91,
     "mentions": 0,
     "sources": 0,
-    "rank": 18,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 19
    },
    "offers": [
     {
@@ -691,11 +691,11 @@
    "search_query": "CrunchLabs Crunchinator Mark Rober",
    "source": "seed",
    "trend": {
-    "score": 2.4,
+    "score": 1.84,
     "mentions": 0,
     "sources": 0,
-    "rank": 19,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 20
    },
    "offers": [
     {
@@ -729,11 +729,11 @@
    "search_query": "Camp Snap 201 screen free camera",
    "source": "seed",
    "trend": {
-    "score": 2.2,
-    "mentions": 0,
-    "sources": 0,
-    "rank": 20,
-    "lastSeen": null
+    "score": 8.74,
+    "mentions": 2,
+    "sources": 2,
+    "lastSeen": "2026-11-29T04:01:23.084Z",
+    "rank": 1
    },
    "offers": [
     {
@@ -741,11 +741,11 @@
      "seen": 0
     },
     {
-     "retailer": "Walmart",
-     "seen": 0
+     "retailer": "Target",
+     "seen": 1
     },
     {
-     "retailer": "Target",
+     "retailer": "Walmart",
      "seen": 0
     }
    ]
@@ -766,11 +766,11 @@
    "search_query": "MrBeast The Ultimate Game board game",
    "source": "seed",
    "trend": {
-    "score": 2.0,
+    "score": 1.7,
     "mentions": 0,
     "sources": 0,
-    "rank": 21,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 21
    },
    "offers": [
     {
@@ -804,11 +804,11 @@
    "search_query": "Kanoodle Fan Edition 20th Anniversary",
    "source": "seed",
    "trend": {
-    "score": 1.8,
+    "score": 1.63,
     "mentions": 0,
     "sources": 0,
-    "rank": 22,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 22
    },
    "offers": [
     {
@@ -842,11 +842,11 @@
    "search_query": "Board tabletop game console 24 inch",
    "source": "seed",
    "trend": {
-    "score": 1.6,
+    "score": 1.56,
     "mentions": 0,
     "sources": 0,
-    "rank": 23,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 23
    },
    "offers": [
     {
@@ -880,11 +880,11 @@
    "search_query": "NBA wall basketball game",
    "source": "seed",
    "trend": {
-    "score": 1.4,
+    "score": 1.49,
     "mentions": 0,
     "sources": 0,
-    "rank": 24,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 24
    },
    "offers": [
     {
@@ -917,11 +917,11 @@
    "search_query": "Apple Watch Series 12",
    "source": "seed",
    "trend": {
-    "score": 6.0,
+    "score": 3.1,
     "mentions": 0,
     "sources": 0,
-    "rank": 1,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 2
    },
    "offers": [
     {
@@ -959,11 +959,11 @@
    "search_query": "Lake Pajamas DreamModal long long set",
    "source": "seed",
    "trend": {
-    "score": 5.8,
+    "score": 3.03,
     "mentions": 0,
     "sources": 0,
-    "rank": 2,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 3
    },
    "offers": [
     {
@@ -992,11 +992,11 @@
    "search_query": "Bodum Bistro electric water kettle",
    "source": "seed",
    "trend": {
-    "score": 5.6,
+    "score": 2.96,
     "mentions": 0,
     "sources": 0,
-    "rank": 3,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 4
    },
    "offers": [
     {
@@ -1030,11 +1030,11 @@
    "search_query": "Skylight Calendar 2",
    "source": "seed",
    "trend": {
-    "score": 5.4,
+    "score": 2.89,
     "mentions": 0,
     "sources": 0,
-    "rank": 4,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 5
    },
    "offers": [
     {
@@ -1071,11 +1071,11 @@
    "search_query": "Comfrt Dreamer Blanket",
    "source": "seed",
    "trend": {
-    "score": 5.2,
+    "score": 2.82,
     "mentions": 0,
     "sources": 0,
-    "rank": 5,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 6
    },
    "offers": [
     {
@@ -1108,11 +1108,11 @@
    "search_query": "UGG Women's Scuffette II slipper",
    "source": "seed",
    "trend": {
-    "score": 5.0,
+    "score": 2.75,
     "mentions": 0,
     "sources": 0,
-    "rank": 6,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 7
    },
    "offers": [
     {
@@ -1142,11 +1142,11 @@
    "search_query": "LEGO Botanicals Orchid",
    "source": "seed",
    "trend": {
-    "score": 4.8,
+    "score": 2.68,
     "mentions": 0,
     "sources": 0,
-    "rank": 7,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 8
    },
    "offers": [
     {
@@ -1179,11 +1179,11 @@
    "search_query": "Laneige Lip Sleeping Mask gift set",
    "source": "seed",
    "trend": {
-    "score": 4.6,
+    "score": 2.61,
     "mentions": 0,
     "sources": 0,
-    "rank": 8,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 9
    },
    "offers": [
     {
@@ -1220,11 +1220,11 @@
    "search_query": "Bombas women's gripper slipper socks",
    "source": "seed",
    "trend": {
-    "score": 4.4,
+    "score": 2.54,
     "mentions": 0,
     "sources": 0,
-    "rank": 9,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 10
    },
    "offers": [
     {
@@ -1257,11 +1257,11 @@
    "search_query": "Ember Mug temperature control smart mug",
    "source": "seed",
    "trend": {
-    "score": 4.2,
+    "score": 2.47,
     "mentions": 0,
     "sources": 0,
-    "rank": 10,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 11
    },
    "offers": [
     {
@@ -1298,11 +1298,11 @@
    "search_query": "Amazon Kindle 6 inch",
    "source": "seed",
    "trend": {
-    "score": 4.0,
+    "score": 2.4,
     "mentions": 0,
     "sources": 0,
-    "rank": 11,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 12
    },
    "offers": [
     {
@@ -1340,11 +1340,11 @@
    "search_query": "Canopy portable humidifier",
    "source": "seed",
    "trend": {
-    "score": 3.8,
+    "score": 2.33,
     "mentions": 0,
     "sources": 0,
-    "rank": 12,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 13
    },
    "offers": [
     {
@@ -1382,11 +1382,11 @@
    "search_query": "Loop Quiet 2 ear plugs",
    "source": "seed",
    "trend": {
-    "score": 3.6,
+    "score": 2.26,
     "mentions": 0,
     "sources": 0,
-    "rank": 13,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 14
    },
    "offers": [
     {
@@ -1420,11 +1420,11 @@
    "search_query": "Hatch Restore 3",
    "source": "seed",
    "trend": {
-    "score": 3.4,
+    "score": 2.19,
     "mentions": 0,
     "sources": 0,
-    "rank": 14,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 15
    },
    "offers": [
     {
@@ -1461,11 +1461,11 @@
    "search_query": "Sol de Janeiro Jet Set",
    "source": "seed",
    "trend": {
-    "score": 3.2,
+    "score": 2.12,
     "mentions": 0,
     "sources": 0,
-    "rank": 15,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 16
    },
    "offers": [
     {
@@ -1502,11 +1502,11 @@
    "search_query": "Biodance Bio-Collagen Real Deep Mask",
    "source": "seed",
    "trend": {
-    "score": 3.0,
+    "score": 2.05,
     "mentions": 0,
     "sources": 0,
-    "rank": 16,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 17
    },
    "offers": [
     {
@@ -1543,11 +1543,11 @@
    "search_query": "Stanley Quencher H2.0 FlowState Tumbler 40 oz",
    "source": "seed",
    "trend": {
-    "score": 2.8,
+    "score": 1.98,
     "mentions": 0,
     "sources": 0,
-    "rank": 17,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 18
    },
    "offers": [
     {
@@ -1580,11 +1580,11 @@
    "search_query": "Le Creuset Signature Round Dutch Oven 3.5 qt",
    "source": "seed",
    "trend": {
-    "score": 2.6,
+    "score": 1.91,
     "mentions": 0,
     "sources": 0,
-    "rank": 18,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 19
    },
    "offers": [
     {
@@ -1617,11 +1617,11 @@
    "search_query": "Shark FlexStyle Air Styling Drying System",
    "source": "seed",
    "trend": {
-    "score": 2.4,
+    "score": 1.84,
     "mentions": 0,
     "sources": 0,
-    "rank": 19,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 20
    },
    "offers": [
     {
@@ -1658,11 +1658,11 @@
    "search_query": "Pandora Sparkling Tennis Bracelet",
    "source": "seed",
    "trend": {
-    "score": 2.2,
+    "score": 1.77,
     "mentions": 0,
     "sources": 0,
-    "rank": 20,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 21
    },
    "offers": [
     {
@@ -1692,11 +1692,11 @@
    "search_query": "Aura Carver Mat digital picture frame",
    "source": "seed",
    "trend": {
-    "score": 2.0,
+    "score": 1.7,
     "mentions": 0,
     "sources": 0,
-    "rank": 21,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 22
    },
    "offers": [
     {
@@ -1734,11 +1734,11 @@
    "search_query": "Jolie filtered showerhead",
    "source": "seed",
    "trend": {
-    "score": 1.8,
+    "score": 1.63,
     "mentions": 0,
     "sources": 0,
-    "rank": 22,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 23
    },
    "offers": [
     {
@@ -1775,11 +1775,11 @@
    "search_query": "Burberry Goddess Eau de Parfum",
    "source": "seed",
    "trend": {
-    "score": 1.6,
+    "score": 1.56,
     "mentions": 0,
     "sources": 0,
-    "rank": 23,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 24
    },
    "offers": [
     {
@@ -1817,11 +1817,11 @@
    "search_query": "Cozy Earth women's stretch knit bamboo pajama set",
    "source": "seed",
    "trend": {
-    "score": 1.4,
+    "score": 1.49,
     "mentions": 0,
     "sources": 0,
-    "rank": 24,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 25
    },
    "offers": [
     {
@@ -1850,11 +1850,11 @@
    "search_query": "Hoka Ora Recovery Slide 3",
    "source": "seed",
    "trend": {
-    "score": 6.0,
+    "score": 3.1,
     "mentions": 0,
     "sources": 0,
-    "rank": 1,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 1
    },
    "offers": [
     {
@@ -1887,11 +1887,11 @@
    "search_query": "Apple AirTag 4 pack",
    "source": "seed",
    "trend": {
-    "score": 5.8,
+    "score": 3.03,
     "mentions": 0,
     "sources": 0,
-    "rank": 2,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 2
    },
    "offers": [
     {
@@ -1928,11 +1928,11 @@
    "search_query": "Le Labo Santal 33",
    "source": "seed",
    "trend": {
-    "score": 5.6,
+    "score": 2.96,
     "mentions": 0,
     "sources": 0,
-    "rank": 3,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 3
    },
    "offers": [
     {
@@ -1969,11 +1969,11 @@
    "search_query": "Bose QuietComfort headphones",
    "source": "seed",
    "trend": {
-    "score": 5.4,
+    "score": 2.89,
     "mentions": 0,
     "sources": 0,
-    "rank": 4,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 4
    },
    "offers": [
     {
@@ -2010,11 +2010,11 @@
    "search_query": "Anker Nano power bank",
    "source": "seed",
    "trend": {
-    "score": 5.2,
+    "score": 2.82,
     "mentions": 0,
     "sources": 0,
-    "rank": 5,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 5
    },
    "offers": [
     {
@@ -2052,11 +2052,11 @@
    "search_query": "Nebula Capsule 3 projector",
    "source": "seed",
    "trend": {
-    "score": 5.0,
+    "score": 2.75,
     "mentions": 0,
     "sources": 0,
-    "rank": 6,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 6
    },
    "offers": [
     {
@@ -2093,11 +2093,11 @@
    "search_query": "Owala FreeSip 32 oz",
    "source": "seed",
    "trend": {
-    "score": 4.8,
+    "score": 2.68,
     "mentions": 0,
     "sources": 0,
-    "rank": 7,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 7
    },
    "offers": [
     {
@@ -2131,11 +2131,11 @@
    "search_query": "Ninja Slushi frozen drink maker",
    "source": "seed",
    "trend": {
-    "score": 4.6,
+    "score": 2.61,
     "mentions": 0,
     "sources": 0,
-    "rank": 8,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 8
    },
    "offers": [
     {
@@ -2168,11 +2168,11 @@
    "search_query": "YETI Rambler French Press",
    "source": "seed",
    "trend": {
-    "score": 4.4,
+    "score": 2.54,
     "mentions": 0,
     "sources": 0,
-    "rank": 9,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 9
    },
    "offers": [
     {
@@ -2205,11 +2205,11 @@
    "search_query": "Theragun Mini 3rd generation",
    "source": "seed",
    "trend": {
-    "score": 4.2,
+    "score": 2.47,
     "mentions": 0,
     "sources": 0,
-    "rank": 10,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 10
    },
    "offers": [
     {
@@ -2243,11 +2243,11 @@
    "search_query": "Garmin Forerunner 165",
    "source": "seed",
    "trend": {
-    "score": 4.0,
+    "score": 2.4,
     "mentions": 0,
     "sources": 0,
-    "rank": 11,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 11
    },
    "offers": [
     {
@@ -2285,11 +2285,11 @@
    "search_query": "Oura Ring 4",
    "source": "seed",
    "trend": {
-    "score": 3.8,
+    "score": 2.33,
     "mentions": 0,
     "sources": 0,
-    "rank": 12,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 12
    },
    "offers": [
     {
@@ -2326,11 +2326,11 @@
    "search_query": "lululemon Steady State crew",
    "source": "seed",
    "trend": {
-    "score": 3.6,
+    "score": 2.26,
     "mentions": 0,
     "sources": 0,
-    "rank": 13,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 13
    },
    "offers": [
     {
@@ -2359,11 +2359,11 @@
    "search_query": "Carhartt classic laptop backpack",
    "source": "seed",
    "trend": {
-    "score": 3.4,
+    "score": 2.19,
     "mentions": 0,
     "sources": 0,
-    "rank": 14,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 14
    },
    "offers": [
     {
@@ -2392,11 +2392,11 @@
    "search_query": "adidas Gazelle Indoor shoes",
    "source": "seed",
    "trend": {
-    "score": 3.2,
+    "score": 2.12,
     "mentions": 0,
     "sources": 0,
-    "rank": 15,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 15
    },
    "offers": [
     {
@@ -2425,11 +2425,11 @@
    "search_query": "Camp Snap CS-8 video camera",
    "source": "seed",
    "trend": {
-    "score": 3.0,
+    "score": 2.05,
     "mentions": 0,
     "sources": 0,
-    "rank": 16,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 16
    },
    "offers": [
     {
@@ -2466,11 +2466,11 @@
    "search_query": "Nintendo Switch 2 console",
    "source": "seed",
    "trend": {
-    "score": 2.8,
+    "score": 1.98,
     "mentions": 0,
     "sources": 0,
-    "rank": 17,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 17
    },
    "offers": [
     {
@@ -2508,11 +2508,11 @@
    "search_query": "Meta Quest 3 512GB",
    "source": "seed",
    "trend": {
-    "score": 2.6,
+    "score": 1.91,
     "mentions": 0,
     "sources": 0,
-    "rank": 18,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 18
    },
    "offers": [
     {
@@ -2549,11 +2549,11 @@
    "search_query": "JBL Vibe Beam 2",
    "source": "seed",
    "trend": {
-    "score": 2.4,
+    "score": 1.84,
     "mentions": 0,
     "sources": 0,
-    "rank": 19,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 19
    },
    "offers": [
     {
@@ -2591,11 +2591,11 @@
    "search_query": "Ooni Koda 12 gas pizza oven",
    "source": "seed",
    "trend": {
-    "score": 2.2,
+    "score": 1.77,
     "mentions": 0,
     "sources": 0,
-    "rank": 20,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 20
    },
    "offers": [
     {
@@ -2628,11 +2628,11 @@
    "search_query": "Ray-Ban Meta Wayfarer Gen 2 smart glasses",
    "source": "seed",
    "trend": {
-    "score": 2.0,
+    "score": 1.7,
     "mentions": 0,
     "sources": 0,
-    "rank": 21,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 21
    },
    "offers": [
     {
@@ -2669,11 +2669,11 @@
    "search_query": "ButcherBox gift",
    "source": "seed",
    "trend": {
-    "score": 1.8,
+    "score": 1.63,
     "mentions": 0,
     "sources": 0,
-    "rank": 22,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 22
    },
    "offers": [
     {
@@ -2706,11 +2706,11 @@
    "search_query": "NAADAM men's cashmere crewneck sweater",
    "source": "seed",
    "trend": {
-    "score": 1.6,
+    "score": 1.56,
     "mentions": 0,
     "sources": 0,
-    "rank": 23,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 23
    },
    "offers": [
     {
@@ -2739,11 +2739,11 @@
    "search_query": "YETI Rambler 20 oz tumbler",
    "source": "seed",
    "trend": {
-    "score": 1.4,
+    "score": 1.49,
     "mentions": 0,
     "sources": 0,
-    "rank": 24,
-    "lastSeen": null
+    "lastSeen": null,
+    "rank": 24
    },
    "offers": [
     {
@@ -2752,6 +2752,44 @@
     },
     {
      "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "auto-yahoo-lifestyle-canada",
+   "category": "her",
+   "name": "Yahoo Lifestyle Canada",
+   "brand": "",
+   "price": null,
+   "ages": null,
+   "tags": [
+    "trending"
+   ],
+   "blurb": "Popping up across 3 gift guides and trend feeds this week.",
+   "retailer": "Target",
+   "search_query": "Yahoo Lifestyle Canada",
+   "source": "auto",
+   "trend": {
+    "score": 13.2,
+    "mentions": 3,
+    "sources": 3,
+    "isNew": true,
+    "added": "2026-11-29T04:01:23.084Z",
+    "lastSeen": "2026-11-29T04:01:23.084Z",
+    "rank": 1
+   },
+   "offers": [
+    {
+     "retailer": "Target",
+     "seen": 3
+    },
+    {
+     "retailer": "Amazon",
      "seen": 0
     },
     {
