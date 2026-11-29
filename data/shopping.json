@@ -1,0 +1,21 @@
+{
+ "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). ~50 searches/day keeps the Developer plan well within quota.",
+ "country": "us",
+ "maxCallsPerRun": 50,
+ "minReviews": 300,
+ "minRating": 4.4,
+ "maxNewPerCategory": 8,
+ "expireDays": 21,
+ "useProductPhotos": true,
+ "discoveryQueries": [
+  { "q": "hottest toys 2026", "category": "kids" },
+  { "q": "best gifts for kids 2026", "category": "kids" },
+  { "q": "trending toys for 8 year olds", "category": "kids" },
+  { "q": "best gifts for her 2026", "category": "her" },
+  { "q": "luxury gifts for wife", "category": "her" },
+  { "q": "trending beauty gift sets", "category": "her" },
+  { "q": "best gifts for him 2026", "category": "him" },
+  { "q": "tech gifts for men", "category": "him" },
+  { "q": "unique gifts for husband", "category": "him" }
+ ]
+}

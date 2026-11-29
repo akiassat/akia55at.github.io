@@ -22,6 +22,10 @@ jobs:
           node-version: 22
       - name: Pull feeds and re-score gifts
         run: node scripts/refresh-trends.mjs
+      - name: Shopping data (prices, photos, stores, new hot products)
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: node scripts/shopping-data.mjs
       - name: Commit updated data
         run: |
           if git diff --quiet -- data/; then echo "No changes"; exit 0; fi
