@@ -3,7 +3,7 @@
 window.GIFTPULSE_CONFIG = {
   siteName: "GiftPulse",
   // Visual theme: "champagne", "midnight", "sage", or "" for the neutral base. Preview any page with ?theme=name.
-  theme: "",
+  theme: "champagne",
 
   // Retailers we can send a gift to. For each one:
   //   search:  where to land if we don't have an exact product URL ({q} = search phrase)
