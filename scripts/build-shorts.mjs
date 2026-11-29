@@ -194,7 +194,7 @@ const caption = (gd, style, slot) => {
     ? pickOf([`Guess the price: ${topic}`, `Can you guess these prices? ${gd.h1}`, `${gd.h1}: guess what they cost`, `How well do you know prices? ${topic}`], seed)
     : pickOf([`${gd.h1}: top 5 trending right now`, `Top 5 ${topic} people are buying this week`, `${gd.h1}, ranked by this week's trend data`, `The 5 most wanted ${topic} right now`], seed);
   const ask = style === "guess" ? pickOf(["How many did you get right?", "Which price surprised you most?", "Drop your score below.", "Which one would you actually gift?"], seed + 1)
-    : pickOf(["Which one would you pick?", "Did your favorite make the list?", "Agree with #1?", "Which one is going on your list?"], seed + 1);
+    : pickOf(["Which one would you pick?", "Did your favorite make the list?", "Agree with No. 1?", "Which one is going on your list?"], seed + 1);
   const list = top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(g.price)})` : ""}`).join("\n");
   const url = `https://hotgiftlist.com/guides/${gd.slug}/`;
   const yt = `${ask}${fact ? " " + fact : ""}
