@@ -1,0 +1,36 @@
+name: Design screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Site paths to capture, space separated"
+        default: "/ /her.html"
+
+permissions:
+  contents: write
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Capture
+        run: |
+          (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2
+          node scripts/screens.mjs shots ${{ inputs.paths }}
+      - name: Publish to the screens branch (one commit, replaced each run)
+        run: |
+          cd shots
+          git init -q -b screens
+          git config user.name "hotgiftlist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Screens from ${{ github.ref_name }} $(date -u +%Y-%m-%dT%H:%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens
