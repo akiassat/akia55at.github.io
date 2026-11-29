@@ -175,40 +175,32 @@ console.log("Wrote", Object.keys(pages).length, "pages");
 const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
 const WHO = { kids: ["Kids", "kids.html", "kids"], her: ["For Her", "her.html", "her"], him: ["For Him", "him.html", "him"] };
 const YEAR = new Date().getUTCFullYear();
+
+// Shopping-discovered gifts arrive with only a "trending" tag; infer interest tags from the name
+// (build-time only, so the data file stays as the pipeline wrote it).
+const TAG_RULES = [
+  ["tech", /speaker|headphone|earbud|keyboard|mouse\b|smartwatch|watch|kindle|tablet|ipad|camera|console|bluetooth|charger|airpods|projector|hume band|digital pet/i],
+  ["games", /\bgame\b|tapple|tcg|puzzle|uno\b|card game/i],
+  ["plush", /plush|jellycat|teddy|stuffed|\bbear\b/i],
+  ["interactive", /interactive|digital pet|bitzee|teeter|popper/i],
+  ["pretend-play", /play ?set|dentist|doctor kit|pretend/i],
+  ["building", /fort builder|lego|magna|blocks|building/i],
+  ["stem", /fort builder|stem|coding|robot|science/i],
+  ["kitchen", /dutch oven|kettle|\bmug\b|skillet|cookware|blender|espresso|coffee|le creuset/i],
+  ["home", /dutch oven|le creuset|candle|lamp|throw\b|blanket/i],
+  ["beauty", /laneige|lip|serum|skincare|makeup|moistur|sheet mask/i],
+  ["fragrance", /eau de|parfum|cologne|perfume|sauvage/i],
+  ["cozy", /ugg|slipper|blanket|robe|tasman|fleece/i],
+  ["fashion", /ugg|sneaker|boot|tasman|hoodie|jacket/i],
+  ["fitness", /hume|fitness|whoop|gym|yoga|dumbbell|massage gun/i],
+  ["wellness", /hume|massage|sleep|meditat/i],
+  ["sensory", /teeter|popper|fidget|sensory/i]
+];
 for (const g of data.gifts) {
-  const [label, catUrl, whoWord] = WHO[g.category] || ["Gifts", "all.html", "everyone"];
-  const price = g.price != null ? `~$${Math.round(g.price)}` : "";
-  const name = escH(g.name);
-  const blurb = g.blurb || `${g.name} is one of the most-wanted gifts for ${whoWord} right now.`;
-  const stores = [...new Set([g.retailer, ...(g.offers || []).map((o) => o.retailer)].filter(Boolean))];
-  const desc = escH(`${blurb} ${price ? "Around $" + Math.round(g.price) + ". " : ""}${stores.length ? "Compare prices at " + stores.slice(0, 3).join(", ") + "." : ""}`.trim().slice(0, 300));
-  const img = g.image && /^https:/.test(g.image) ? escH(g.image) : "";
-  const ld = {
-    "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: SITE, item: ORIGIN + "/" },
-      { "@type": "ListItem", position: 2, name: label, item: ORIGIN + "/" + catUrl },
-      { "@type": "ListItem", position: 3, name: g.name, item: `${ORIGIN}/gift/${g.id}/` }
-    ]
-  };
-  const html = layout({
-    file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img,
-    title: `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`,
-    desc,
-    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
-    body: `<div id="pdp"><article class="prose page-head">
-<p><a href="${catUrl}">${label}</a></p>
-<h1>${name}</h1>
-<p>${escH(blurb)}</p>
-${price ? `<p>Price: about ${price}</p>` : ""}
-${stores.length ? `<p>Available at: ${stores.map(escH).join(", ")}</p>` : ""}
-</article></div>`
-  });
-  mkdirSync(join(root, "gift", g.id), { recursive: true });
-  writeFileSync(join(root, "gift", g.id, "index.html"), html);
+  const t = new Set(g.tags || []);
+  for (const [tag, re] of TAG_RULES) if (re.test(`${g.brand || ""} ${g.name}`)) t.add(tag);
+  g.tags = [...t];
 }
-
-
 // Evergreen gift guides: each targets one search ("gifts under $25", "tech gifts for him"...).
 // The ranked list is written into the HTML so search engines see it; app.js upgrades it to the card grid.
 const GUIDES = [
@@ -345,6 +337,107 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
   mkdirSync(join(root, "guides", gd.slug), { recursive: true });
   writeFileSync(join(root, "guides", gd.slug, "index.html"), html);
 }
+
+// Per-gift write-up, kept outside #pdp so it stays on the page after app.js renders the product view.
+// Everything is drawn from the data, so each page says something specific about its gift.
+const TAG_FOR = {
+  tech: "anyone who loves a good gadget", games: "game-night regulars", plush: "kids who still sleep with a favorite stuffed friend",
+  interactive: "kids who love toys that talk back", "pretend-play": "little ones who love make-believe", building: "builders and tinkerers",
+  stem: "curious kids who like to figure out how things work", kitchen: "the home cook", home: "someone setting up a cozy home",
+  beauty: "the skincare devotee", fragrance: "someone who loves a signature scent", cozy: "anyone who lives in loungewear",
+  fashion: "someone who cares how they look", fitness: "the gym regular or runner", wellness: "someone who needs to slow down",
+  sleep: "the person who never gets enough rest", sleepwear: "the person who never gets enough rest", outdoors: "people who would rather be outside",
+  travel: "the frequent traveler", grooming: "the guy who takes his routine seriously", entertaining: "the friend who always hosts",
+  creative: "kids who love making things", crafts: "kids who love making things", music: "budding musicians", audio: "music lovers",
+  photography: "anyone who documents everything", reading: "the bookworm", jewelry: "someone who loves a little sparkle",
+  sentimental: "someone who keeps every card", collectibles: "collectors", pokemon: "Pokemon fans", lego: "LEGO fans",
+  "screen-free": "parents trying to cut screen time", sensory: "kids who need to move and fidget", dolls: "kids who love dolls",
+  vehicles: "kids obsessed with cars and trucks", sports: "sports-mad kids", "room-decor": "tweens decorating their room",
+  family: "families who play together", puzzle: "puzzle lovers", organization: "the person who loves everything in its place",
+  sneakers: "sneaker fans", food: "food lovers", experience: "someone who would rather do than own", entertainment: "movie and TV lovers"
+};
+const WHO_LONG = { her: "your wife, girlfriend, mom or best friend", him: "your husband, boyfriend, dad or brother" };
+const money = (x) => `$${Math.round(x)}`;
+const linkGift = (x) => `<a href="gift/${x.id}/">${escH(x.name)}</a>${x.price != null ? ` (about ${money(x.price)})` : ""}`;
+const listJoin = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : (a[0] || "");
+const guidesFor = (g) => liveGuides.filter((gd) => gd.items.some((x) => x.id === g.id));
+function giftWriteup(g, label) {
+  const tags = (g.tags || []).filter((t) => t !== "trending");
+  const sameCat = data.gifts.filter((x) => x.category === g.category && x.id !== g.id);
+  const catRank = [g, ...sameCat].sort(byScore).findIndex((x) => x.id === g.id) + 1;
+  const t = g.trend || {};
+  const why = [];
+  why.push(`${g.name} is number ${catRank} of ${sameCat.length + 1} in our ${{ kids: "gifts for kids", her: "gifts for her", him: "gifts for him" }[g.category] || "gift"} rankings today.`);
+  if (t.mentions === 1) why.push(`It turned up again in our latest scan of gift guides, retail bestseller coverage and search trends.`);
+  else if (t.mentions) why.push(`It was mentioned ${t.mentions} time${t.mentions > 1 ? "s" : ""} across ${t.sources} source${t.sources > 1 ? "s" : ""} in our latest scan of gift guides, retail bestseller coverage and search trends.`);
+  else if (g.source === "shopping") why.push(`It surfaced through shopping trend data, where it is one of the best-reviewed options people are buying right now.`);
+  else why.push(`It keeps showing up on this season's ${g.category === "kids" ? "hot-toy lists and parent gift guides" : "gift guides"}, and we track it daily to see whether the buzz is rising or fading.`);
+  if (g.source === "shopping" && /★/.test(g.blurb || "")) why.push(g.blurb.replace(/^A top-rated pick right now: /, "Shoppers rate it ").replace(/\.$/, "") + ".");
+  const fits = [...new Set(tags.map((x) => TAG_FOR[x]).filter(Boolean))].slice(0, 3);
+  const whoS = g.category === "kids"
+    ? `It is a gift for kids${g.ages ? `, best for ages ${g.ages.replace("-", " to ")}` : ""}.`
+    : `It is a gift for ${WHO_LONG[g.category] || "someone special"}.`;
+  const fitS = fits.length ? ` It is a great fit for ${listJoin(fits)}.` : "";
+  const ov = (x) => (x.tags || []).filter((y) => y !== "trending" && tags.includes(y)).length;
+  const alike = sameCat.filter((x) => x.price != null && ov(x) > 0);
+  const pool = alike.length >= 2 ? alike : sameCat.filter((x) => x.price != null);
+  const cheaper = g.price != null ? pool.filter((x) => x.price < g.price * 0.8).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0] : null;
+  const pricier = g.price != null ? pool.filter((x) => x.price > g.price * 1.25).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0] : null;
+  const similar = sameCat.filter((x) => ov(x) > 0 && x !== cheaper && x !== pricier).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0];
+  const alts = [
+    cheaper && `<li>Want to spend less? ${linkGift(cheaper)}.</li>`,
+    similar && `<li>Something similar: ${linkGift(similar)}.</li>`,
+    pricier && `<li>Ready to splurge? ${linkGift(pricier)}.</li>`
+  ].filter(Boolean);
+  const gl = guidesFor(g);
+  const stores = [...new Set([g.retailer, ...(g.offers || []).map((o) => o.retailer)].filter(Boolean))].map((x) => x === "Brand site" ? "the brand's own site" : x);
+  const priceS = g.price != null
+    ? `It usually sells for about ${money(g.price)}${stores.length ? `, and you can find it at ${listJoin(stores)}` : ""}. Holiday prices move daily, so compare a couple of stores before you buy.`
+    : `Prices vary by store${stores.length ? `, and you can find it at ${listJoin(stores)}` : ""}, so compare before you buy.`;
+  return `<section class="prose giftnotes" id="notes">
+<h2>Why ${escH(g.name)} is trending</h2>
+<p>${escH(why.join(" "))}</p>
+<h2>Who it is best for</h2>
+<p>${escH(whoS + fitS)} ${escH(priceS)}</p>
+${alts.length ? `<h2>Alternatives worth a look</h2>\n<ul>${alts.join("")}</ul>` : ""}
+${gl.length ? `<h2>Featured in these gift guides</h2>\n<p>${gl.map((gd) => `<a href="guides/${gd.slug}/">${escH(gd.h1)}</a>`).join(" · ")}</p>` : ""}
+</section>`;
+}
+for (const g of data.gifts) {
+  const [label, catUrl, whoWord] = WHO[g.category] || ["Gifts", "all.html", "everyone"];
+  const price = g.price != null ? `~$${Math.round(g.price)}` : "";
+  const name = escH(g.name);
+  const blurb = g.blurb || `${g.name} is one of the most-wanted gifts for ${whoWord} right now.`;
+  const stores = [...new Set([g.retailer, ...(g.offers || []).map((o) => o.retailer)].filter(Boolean))];
+  const desc = escH(`${blurb} ${price ? "Around $" + Math.round(g.price) + ". " : ""}${stores.length ? "Compare prices at " + stores.slice(0, 3).join(", ") + "." : ""}`.trim().slice(0, 300));
+  const img = g.image && /^https:/.test(g.image) ? escH(g.image) : "";
+  const ld = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE, item: ORIGIN + "/" },
+      { "@type": "ListItem", position: 2, name: label, item: ORIGIN + "/" + catUrl },
+      { "@type": "ListItem", position: 3, name: g.name, item: `${ORIGIN}/gift/${g.id}/` }
+    ]
+  };
+  const html = layout({
+    file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img,
+    title: `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`,
+    desc,
+    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    body: `<div id="pdp"><article class="prose page-head">
+<p><a href="${catUrl}">${label}</a></p>
+<h1>${name}</h1>
+<p>${escH(blurb)}</p>
+${price ? `<p>Price: about ${price}</p>` : ""}
+${stores.length ? `<p>Available at: ${stores.map(escH).join(", ")}</p>` : ""}
+</article></div>
+${giftWriteup(g, label)}`
+  });
+  mkdirSync(join(root, "gift", g.id), { recursive: true });
+  writeFileSync(join(root, "gift", g.id, "index.html"), html);
+}
+
+
 // Guides index.
 mkdirSync(join(root, "guides"), { recursive: true });
 writeFileSync(join(root, "guides", "index.html"), layout({

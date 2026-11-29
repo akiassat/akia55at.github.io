@@ -340,6 +340,8 @@
       "<details><summary>Why is it trending?</summary><p>" + esc(proofLine) + " We rescan gift guides, news and social feeds every day.</p></details>" +
       "</section>" +
       '<section class="related reveal"><h2>They might also love.</h2><p class="lead">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";
+    var notes = document.getElementById("notes");
+    if (notes) { notes.classList.add("reveal"); root.insertBefore(notes, root.querySelector(".faq")); }
     hydrate(root);
 
     var bar = document.getElementById("buybar"), ctas = root.querySelector(".pdp-hero .ctas");
