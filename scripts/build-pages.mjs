@@ -1,6 +1,6 @@
 // Generates the static HTML pages from one shared layout.
 // Run: node scripts/build-pages.mjs
-import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -295,8 +295,12 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
   return true;
 }).sort(byScore);
 const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd) })).filter((gd) => gd.items.length >= 4);
+// build-pins.mjs renders a Pinterest image per guide from this list.
+writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
+const pinUrl = (slug) => existsSync(join(root, "pins", `${slug}.jpg`)) ? `${ORIGIN}/pins/${slug}.jpg` : "";
 for (const gd of liveGuides) {
   const n = gd.items.length;
+  const pin = pinUrl(gd.slug);
   const title = `${gd.h1} (${YEAR}): ${n} trending picks | ${SITE}`;
   const desc = escH(`${gd.intro.split(". ")[0]}. ${n} picks, updated daily.`.slice(0, 300));
   const others = liveGuides.filter((o) => o.slug !== gd.slug)
@@ -322,9 +326,9 @@ for (const gd of liveGuides) {
     itemListElement: gd.items.slice(0, 30).map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/gift/${g.id}/`, name: g.name }))
   };
   const html = layout({
-    file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc,
+    file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin,
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
-    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p><div class="updated" data-updated><span class="dot"></span>Updated daily from live trend data</div></div>
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p><div class="updated" data-updated><span class="dot"></span>Updated daily from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
@@ -372,6 +376,7 @@ function giftWriteup(g, label) {
   else if (t.mentions) why.push(`It was mentioned ${t.mentions} time${t.mentions > 1 ? "s" : ""} across ${t.sources} source${t.sources > 1 ? "s" : ""} in our latest scan of gift guides, retail bestseller coverage and search trends.`);
   else if (g.source === "shopping") why.push(`It surfaced through shopping trend data, where it is one of the best-reviewed options people are buying right now.`);
   else why.push(`It keeps showing up on this season's ${g.category === "kids" ? "hot-toy lists and parent gift guides" : "gift guides"}, and we track it daily to see whether the buzz is rising or fading.`);
+  if (t.pins) why.push(`It also showed up in ${t.pins} recent Pinterest pin${t.pins > 1 ? "s" : ""} from major gift and lifestyle accounts.`);
   if (g.source === "shopping" && /★/.test(g.blurb || "")) why.push(g.blurb.replace(/^A top-rated pick right now: /, "Shoppers rate it ").replace(/\.$/, "") + ".");
   const fits = [...new Set(tags.map((x) => TAG_FOR[x]).filter(Boolean))].slice(0, 3);
   const whoS = g.category === "kids"

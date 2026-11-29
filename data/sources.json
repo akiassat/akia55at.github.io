@@ -1,5 +1,5 @@
 {
- "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products.",
+ "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts.",
  "windowDays": 21,
  "halfLifeDays": 4,
  "discover": {
@@ -69,6 +69,118 @@
    "id": "gnews-ca-gifts",
    "category": null,
    "url": "https://news.google.com/rss/search?q=%22gift+guide%22+canada+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
+  },
+  {
+   "id": "pinterest-etsy",
+   "category": null,
+   "url": "https://www.pinterest.com/etsy/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-goodhousemag",
+   "category": null,
+   "url": "https://www.pinterest.com/goodhousemag/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-buzzfeed",
+   "category": null,
+   "url": "https://www.pinterest.com/buzzfeed/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-oprahdaily",
+   "category": "her",
+   "url": "https://www.pinterest.com/oprahdaily/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-realsimple",
+   "category": null,
+   "url": "https://www.pinterest.com/realsimple/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-bhg",
+   "category": null,
+   "url": "https://www.pinterest.com/bhg/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-popsugar",
+   "category": null,
+   "url": "https://www.pinterest.com/popsugar/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-nordstrom",
+   "category": null,
+   "url": "https://www.pinterest.com/nordstrom/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-target",
+   "category": null,
+   "url": "https://www.pinterest.com/target/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-sephora",
+   "category": "her",
+   "url": "https://www.pinterest.com/sephora/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-uncommongoods",
+   "category": null,
+   "url": "https://www.pinterest.com/uncommongoods/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-parents",
+   "category": "kids",
+   "url": "https://www.pinterest.com/parents/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-todayshow",
+   "category": null,
+   "url": "https://www.pinterest.com/todayshow/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-menshealthmag",
+   "category": "him",
+   "url": "https://www.pinterest.com/menshealthmag/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-people",
+   "category": null,
+   "url": "https://www.pinterest.com/people/feed.rss",
+   "discover": false,
+   "enabled": false
+  },
+  {
+   "id": "pinterest-refinery29",
+   "category": "her",
+   "url": "https://www.pinterest.com/refinery29/feed.rss",
+   "discover": false,
+   "enabled": false
   }
  ]
 }

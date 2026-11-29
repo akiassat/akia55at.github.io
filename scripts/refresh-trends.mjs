@@ -166,12 +166,14 @@ const prev = Object.fromEntries(gifts.map((g) => [g.id, g.trend || {}]));
 let ok = 0;
 const docs = []; // {text, raw, date, category, sourceId}
 for (const src of SOURCES.feeds) {
+  // Feeds marked enabled:false wait on the publisher's permission (e.g. Pinterest only admits allowlisted bots).
+  if (src.enabled === false) continue;
   try {
     const items = parseFeed(await fetchFeed(src)).filter((i) => NOW - i.date < SOURCES.windowDays * DAY);
     if (items.length) ok++;
     for (const it of items) {
       const raw = it.title + ". " + it.body;
-      docs.push({ raw, text: norm(raw), date: it.date, category: src.category || null, sourceId: src.id });
+      docs.push({ raw, text: norm(raw), date: it.date, category: src.category || null, sourceId: src.id, discover: src.discover !== false, pinterest: /pinterest\.com/.test(src.url) });
     }
     console.log(`✓ ${src.id}: ${items.length} items`);
   } catch (e) {
@@ -188,24 +190,26 @@ if (!docs.length) {
 const decay = (d) => Math.exp(-(NOW - d) / (SOURCES.halfLifeDays * DAY / Math.LN2));
 for (const g of gifts) {
   const m = matcher(g);
-  let fresh = 0, hits = 0;
+  let fresh = 0, hits = 0, pins = 0;
   const srcs = new Set();
   const seenAt = {};
   for (const d of docs) if (m(d.text)) {
-    fresh += decay(d.date); hits++; srcs.add(d.sourceId);
+    fresh += decay(d.date); hits++; srcs.add(d.sourceId); if (d.pinterest) pins++;
     for (const [name, re] of RETAILER_RE) if (re.test(d.raw)) seenAt[name] = (seenAt[name] || 0) + 1;
   }
   g.seenAt = seenAt;
   const old = prev[g.id].score || 0;
   const base = g.source === "seed" ? 1 : 0; // curated picks keep a floor
   const score = +(0.65 * (fresh * 10 + srcs.size * 2) + 0.35 * old + base).toFixed(2);
-  g.trend = { score, mentions: hits, sources: srcs.size, lastSeen: hits ? new Date(NOW).toISOString() : prev[g.id].lastSeen || null };
+  g.trend = { score, mentions: hits, sources: srcs.size, pins, lastSeen: hits ? new Date(NOW).toISOString() : prev[g.id].lastSeen || null };
 }
 
 // Discover new products that many sources mention but we don't list yet.
 const known = gifts.map((g) => norm(g.brand + " " + g.name));
 const cand = new Map();
 for (const d of docs) {
+  // Pinterest boards mix gifts with recipes and decor, so they score known gifts but never add new ones.
+  if (!d.discover) continue;
   for (const p of candidatesFrom(d.raw)) {
     const k = norm(p);
     if (known.some((kn) => kn.includes(k) || k.includes(kn.trim()))) continue;
@@ -256,7 +260,7 @@ for (const cat of ["kids", "her", "him"]) {
 
 data.updated = new Date(NOW).toISOString();
 data.sources = ok;
-data.feeds = SOURCES.feeds.length;
+data.feeds = SOURCES.feeds.filter((f) => f.enabled !== false).length;
 writeFileSync(DATA, JSON.stringify(data, null, 1));
 writeFileSync(join(root, "data", "candidates.json"), JSON.stringify({ updated: data.updated, candidates }, null, 1));
 console.log(`Scored ${data.gifts.length} gifts from ${docs.length} items across ${ok} sources; ${candidates.length} candidates.`);

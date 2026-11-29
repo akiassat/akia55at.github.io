@@ -28,9 +28,16 @@ jobs:
         run: node scripts/shopping-data.mjs
       - name: Rebuild pages (gift pages + sitemap)
         run: node scripts/build-pages.mjs
+      - name: Pinterest images for each guide
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/build-pins.mjs
+          node scripts/build-pages.mjs
       - name: Commit updated data
         run: |
-          git add -A data/ gift/ guides/ sitemap.xml robots.txt *.html
+          git add -A data/ gift/ guides/ pins/ sitemap.xml robots.txt *.html
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "hotgiftlist-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
