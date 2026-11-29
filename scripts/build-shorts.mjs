@@ -72,7 +72,7 @@ function ranked(gd) {
   const css = `body{background:#fffdf9;color:#211b16}.prog{background:#c9a35f}
 .k{font-size:32px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:700}
 .ph{background:#fff;border-radius:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 80px rgba(60,40,20,.12);overflow:hidden}
-.ph img{max-width:84%;max-height:84%;object-fit:contain}
+.ph img{width:84%;height:84%;object-fit:contain}
 .brand{position:absolute;left:90px;right:90px;bottom:110px;display:flex;justify-content:space-between;font-size:34px;color:#7a6f64}.brand b{color:#211b16}`;
   let t = 0, body = "";
   body += scene(t, HOOK, `<div style="padding:170px 90px">
@@ -111,7 +111,7 @@ function kinetic(gd) {
 .hl{background:#e6c27a;color:#0e0c0a;padding:0 18px;border-radius:14px}
 .img{position:absolute;left:0;right:0;top:330px;height:1000px;display:flex;align-items:center;justify-content:center}
 .img .card{width:900px;height:1000px;border-radius:60px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.img img{max-width:86%;max-height:86%;object-fit:contain}
+.img img{width:86%;height:86%;object-fit:contain}
 .rk{position:absolute;left:70px;top:150px;font-size:110px;font-weight:900;color:#e6c27a}
 .url{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:34px;color:#a99f93;letter-spacing:.08em}`;
   const hookWords = gd.h1.replace(/^Best /, "").split(" ");
@@ -146,7 +146,7 @@ function guess(gd) {
   const css = `body{background:#f4efe6;color:#211b16}.prog{background:#211b16}
 .cap{position:absolute;left:80px;right:80px;text-align:center}
 .card{position:absolute;left:90px;right:90px;top:300px;height:1000px;border-radius:56px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 90px rgba(60,40,20,.14);overflow:hidden}
-.card img{max-width:84%;max-height:84%;object-fit:contain}
+.card img{width:84%;height:84%;object-fit:contain}
 .ring{position:absolute;right:120px;top:330px;width:190px;height:190px}
 .price{display:inline-block;background:#211b16;color:#fffdf9;border-radius:28px;padding:16px 46px;font-size:120px;font-weight:900}
 .was{font-size:52px;color:#9a8f83;text-decoration:line-through;margin-right:24px}
@@ -154,7 +154,7 @@ function guess(gd) {
   let t = 0, body = "";
   body += scene(t, HOOK, `<div class="cap t a" style="top:470px;font-size:150px;font-weight:900;line-height:1;${a("slam", 0, .3)}">Guess<br>the price.</div>
 <div class="cap t a" style="top:860px;font-size:68px;font-weight:800;color:#8a6a33;${a("up", .45, .4)}">${esc(gd.h1)}</div>
-<div class="cap a" style="top:1050px;font-size:54px;font-weight:600;color:#5d544b;${a("up", .8, .4)}">Comment your score. Most people get 1 of ${top.length}.</div>
+<div class="cap a" style="top:1050px;font-size:54px;font-weight:600;color:#5d544b;${a("up", .8, .4)}">How many can you get right?</div>
 <div class="url">HOTGIFTLIST.COM</div>`);
   t += HOOK;
   top.forEach((g, i) => {
