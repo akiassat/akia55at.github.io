@@ -1,0 +1,39 @@
+name: Buffer (schedule today's Shorts)
+
+# On-demand: inspect Buffer's API, dry-run, or schedule the Shorts already rendered today (branch shorts-daily).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "introspect, dry or live"
+        default: "introspect"
+
+permissions:
+  contents: write
+
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get today's Shorts
+        run: |
+          git fetch --depth 1 origin shorts-daily
+          mkdir -p videos && git --work-tree=videos checkout FETCH_HEAD -- . && git reset -q
+          ls -la videos
+      - name: Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "introspect" ]; then node scripts/buffer-post.mjs --introspect; exit 0; fi
+          TAG="shorts-$(date -u +%Y-%m-%d)"
+          gh release view "$TAG" >/dev/null 2>&1 && gh release upload "$TAG" videos/*.mp4 --clobber || gh release create "$TAG" videos/*.mp4 --title "Shorts $(date -u +%Y-%m-%d)" --notes "Daily Shorts, hosted for scheduled posting."
+          gh release view "$TAG" --json assets --jq '[.assets[] | {(.name): .url}] | add' > videos/urls.json
+          cat videos/urls.json
+          if [ "$MODE" = "live" ]; then export BUFFER_LIVE=1; fi
+          node scripts/buffer-post.mjs
