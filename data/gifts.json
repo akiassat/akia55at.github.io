@@ -1098,7 +1098,7 @@
    "category": "her",
    "name": "Apple Watch Series 12",
    "brand": "Apple",
-   "price": 700,
+   "price": 399,
    "ages": null,
    "tags": [
     "tech",
@@ -1106,7 +1106,7 @@
    ],
    "blurb": "Apple's latest smartwatch with health tracking she will wear every day, topping nearly every 2026 gift guide.",
    "retailer": "Amazon",
-   "search_query": "Apple Watch Series 12",
+   "search_query": "Apple Watch Series 12 GPS 42mm aluminum",
    "source": "seed",
    "trend": {
     "score": 1.56,
@@ -3250,13 +3250,13 @@
    "id": "shop-bitzee-disney-interactive-toy-digital-pet",
    "category": "kids",
    "name": "Bitzee Disney Interactive Toy & Digital Pet",
-   "brand": "",
+   "brand": "Bitzee",
    "price": 30,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.7★ from 489 reviews.",
+   "blurb": "A pocket digital pet that kids care for and play with by swiping and tilting, with Disney characters to collect.",
    "retailer": "Walmart",
    "search_query": "Bitzee Disney Interactive Toy & Digital Pet",
    "source": "shopping",
@@ -3294,13 +3294,13 @@
    "id": "shop-bartholomew-bear-jellycat",
    "category": "kids",
    "name": "Bartholomew Bear Jellycat",
-   "brand": "",
+   "brand": "Jellycat",
    "price": 65,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.9★ from 1,400 reviews.",
+   "blurb": "Jellycat's famously soft brown bear, a cuddly classic that works for babies and grown-ups alike.",
    "retailer": "Amazon",
    "search_query": "Bartholomew Bear Jellycat",
    "source": "shopping",
@@ -3335,13 +3335,13 @@
    "id": "shop-tapple-game",
    "category": "kids",
    "name": "Tapple Game",
-   "brand": "",
+   "brand": "Tapple",
    "price": 20,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.6★ from 1,300 reviews.",
+   "blurb": "A fast word game: name something in the category before the timer runs out, then tap your letter. Great for family game night.",
    "retailer": "Target",
    "search_query": "Tapple Game",
    "source": "shopping",
@@ -3379,13 +3379,13 @@
    "id": "shop-lakeshore-ultimate-fort-builder",
    "category": "kids",
    "name": "Lakeshore Ultimate Fort Builder",
-   "brand": "",
+   "brand": "Lakeshore",
    "price": 50,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 861 reviews.",
+   "blurb": "Rods and connectors that let kids build their own play forts, then drape blankets over them for hours of hideout fun.",
    "retailer": "Amazon",
    "search_query": "Lakeshore Ultimate Fort Builder",
    "source": "shopping",
@@ -3420,13 +3420,13 @@
    "id": "shop-melissa-doug-super-smile-dentist-play-set",
    "category": "kids",
    "name": "Melissa & Doug Super Smile Dentist Play Set",
-   "brand": "",
+   "brand": "Melissa & Doug",
    "price": 23,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 1,100 reviews.",
+   "blurb": "A pretend dentist kit with tools and a set of teeth, perfect for role play and making real check-ups less scary.",
    "retailer": "Amazon",
    "search_query": "Melissa & Doug Super Smile Dentist Play Set",
    "source": "shopping",
@@ -3461,13 +3461,13 @@
    "id": "shop-fat-brain-teeter-popper",
    "category": "kids",
    "name": "Fat Brain Teeter Popper",
-   "brand": "",
+   "brand": "Fat Brain",
    "price": 50,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 628 reviews.",
+   "blurb": "A wobbly standing toy with suction cups that pop as kids rock and spin, building balance while burning energy.",
    "retailer": "Amazon",
    "search_query": "Fat Brain Teeter Popper",
    "source": "shopping",
@@ -3502,13 +3502,13 @@
    "id": "shop-le-creuset-oval-dutch-oven",
    "category": "her",
    "name": "Le Creuset Oval Dutch Oven",
-   "brand": "",
+   "brand": "Le Creuset",
    "price": 680,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.8★ from 3,100 reviews.",
+   "blurb": "A larger oval enameled cast-iron Dutch oven, made for roasts and big-batch winter cooking.",
    "retailer": "Amazon",
    "search_query": "Le Creuset Oval Dutch Oven",
    "source": "shopping",
@@ -3543,13 +3543,13 @@
    "id": "shop-laneige-icons-to-go-set",
    "category": "her",
    "name": "LANEIGE Icons To Go Set",
-   "brand": "",
+   "brand": "LANEIGE",
    "price": 21,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 1,200 reviews.",
+   "blurb": "A travel-size set of LANEIGE favorites, an easy beauty gift or stocking stuffer.",
    "retailer": "Amazon",
    "search_query": "LANEIGE Icons To Go Set",
    "source": "shopping",
@@ -3584,13 +3584,13 @@
    "id": "shop-christian-dior-sauvage-eau-de-toilette",
    "category": "him",
    "name": "Christian Dior Sauvage Eau de Toilette",
-   "brand": "",
+   "brand": "Dior",
    "price": 115,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.6★ from 36,000 reviews.",
+   "blurb": "Dior's best-selling Sauvage, a fresh, spicy everyday scent that's a go-to fragrance gift for men.",
    "retailer": "Amazon",
    "search_query": "Christian Dior Sauvage Eau de Toilette",
    "source": "shopping",
@@ -3625,13 +3625,13 @@
    "id": "shop-ugg-men-s-tasman-ii",
    "category": "him",
    "name": "UGG Men's Tasman II",
-   "brand": "",
+   "brand": "UGG",
    "price": 130,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.7★ from 1,100 reviews.",
+   "blurb": "UGG's suede slip-on slipper with a sheepskin lining, made to wear around the house or on a quick errand.",
    "retailer": "Amazon",
    "search_query": "UGG Men's Tasman II",
    "source": "shopping",
@@ -3666,13 +3666,13 @@
    "id": "shop-jbl-grip-portable-bluetooth-speaker",
    "category": "him",
    "name": "JBL Grip Portable Bluetooth Speaker",
-   "brand": "",
+   "brand": "JBL",
    "price": 70,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.5★ from 1,100 reviews.",
+   "blurb": "A compact Bluetooth speaker with a grippy build, small enough for a bag or bike and loud enough for a room.",
    "retailer": "Amazon",
    "search_query": "JBL Grip Portable Bluetooth Speaker",
    "source": "shopping",
@@ -3707,13 +3707,13 @@
    "id": "shop-hume-band-2-0",
    "category": "him",
    "name": "Hume Band 2.0",
-   "brand": "",
+   "brand": "Hume",
    "price": 199,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.8★ from 9,800 reviews.",
+   "blurb": "A screen-free health band that tracks sleep, activity and body metrics without the distraction of a smartwatch.",
    "retailer": "Amazon",
    "search_query": "Hume Band 2.0",
    "source": "shopping",
@@ -3748,13 +3748,13 @@
    "id": "shop-logitech-mx-keys-mini-wireless-keyboard",
    "category": "him",
    "name": "Logitech MX Keys Mini Wireless Keyboard",
-   "brand": "",
+   "brand": "Logitech",
    "price": 80,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.6★ from 4,800 reviews.",
+   "blurb": "A slim, backlit wireless keyboard that pairs with up to three devices, a desk upgrade for anyone who types all day.",
    "retailer": "Amazon",
    "search_query": "Logitech MX Keys Mini Wireless Keyboard",
    "source": "shopping",
@@ -3789,14 +3789,14 @@
    "id": "shop-mega-bloks-first-builders-big-building-bag",
    "category": "kids",
    "name": "Mega Bloks First Builders Big Building Bag",
-   "brand": "",
+   "brand": "Mega Bloks",
    "price": 23,
    "basePrice": 23,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 4,500 reviews.",
+   "blurb": "A big bag of chunky, easy-to-grip blocks sized for toddlers' first building projects.",
    "retailer": "Amazon",
    "search_query": "Mega Bloks First Builders Big Building Bag",
    "source": "shopping",
@@ -3830,14 +3830,14 @@
    "id": "shop-essential-front-pocket-hoodie-in-gray",
    "category": "kids",
    "name": "Essential Front Pocket Hoodie In Gray",
-   "brand": "",
+   "brand": "Essentials",
    "price": 80,
    "basePrice": 80,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 7,100 reviews.",
+   "blurb": "A relaxed, heavyweight gray hoodie with a front pocket, the everyday streetwear piece teens keep asking for.",
    "retailer": "Amazon",
    "search_query": "Essential Front Pocket Hoodie In Gray",
    "source": "shopping",
@@ -3871,14 +3871,14 @@
    "id": "shop-coach-6-7-oz-eau-de-toilette-spray-for-men",
    "category": "him",
    "name": "Coach 6.7 oz Eau de Toilette Spray for Men",
-   "brand": "",
+   "brand": "Coach",
    "price": 65,
    "basePrice": 65,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.6★ from 857 reviews.",
+   "blurb": "A large bottle of Coach for Men, a light, fresh scent that's an easy, crowd-pleasing fragrance gift.",
    "retailer": "Amazon",
    "search_query": "Coach 6.7 oz Eau de Toilette Spray for Men",
    "source": "shopping",
@@ -3912,14 +3912,14 @@
    "id": "shop-samsung-galaxy-watch-ultra2",
    "category": "him",
    "name": "Samsung Galaxy Watch Ultra2",
-   "brand": "",
+   "brand": "Samsung",
    "price": 700,
    "basePrice": 700,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.8★ from 10,000 reviews.",
+   "blurb": "Samsung's rugged top-end smartwatch, built for outdoor training with long battery life and detailed fitness tracking.",
    "retailer": "Amazon",
    "search_query": "Samsung Galaxy Watch Ultra2",
    "source": "shopping",
@@ -3947,54 +3947,6 @@
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT3pk2AGVpZkshdLldI6lipwA2-dHesEYdsKl0karAE-ANeU_cYpJS-t5nMG1X1F6BVukUGKOBPfvBMUGs3gO1dxo9RJSzw-VdAOnRU4OdOLPhK8BakEmZg",
    "credit": "Samsung",
-   "shoppingChecked": "2026-11-29T06:07:54.593Z"
-  },
-  {
-   "id": "shop-oura-smart-ring-4",
-   "category": "him",
-   "name": "Oura Smart Ring 4",
-   "brand": "",
-   "price": 249,
-   "basePrice": 249,
-   "ages": null,
-   "tags": [
-    "trending"
-   ],
-   "blurb": "A top-rated pick right now: 4.5★ from 5,000 reviews.",
-   "retailer": "Best Buy",
-   "search_query": "Oura Smart Ring 4",
-   "source": "shopping",
-   "trend": {
-    "score": 4.58,
-    "mentions": 1,
-    "sources": 1,
-    "pins": 0,
-    "lastSeen": "2026-11-29T06:21:47.216Z",
-    "rank": 1
-   },
-   "offers": [
-    {
-     "retailer": "Best Buy",
-     "seen": 1,
-     "price": 249,
-     "verified": true,
-     "checked": "2026-11-29T06:07:54.593Z"
-    },
-    {
-     "retailer": "Target",
-     "seen": 1
-    },
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    }
-   ],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSpDpalqcTXXwwWlMbdAfIncD70Os1rBLxJhVHE11TRzZYAqKCR4p-N9j83XoA7IvGGtFd3-hzq42qFs-PFffp9OJUyhvcp7JDuWcxvw8ZtsfmckfidQs1cbA",
-   "credit": "Best Buy",
    "shoppingChecked": "2026-11-29T06:07:54.593Z"
   }
  ],

@@ -175,14 +175,17 @@
       var mv = d == null ? '<span>' + esc(CATS[g.category].label) + "</span>" : '<span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "▲ " : "▼ ") + Math.abs(Math.round(d * 100)) + "%</span>";
       return '<a class="rise" href="gift/' + encodeURIComponent(g.id) + '/"><span class="th">' + media(g) + '</span><span><span class="t">' + esc(g.name) + '</span><span class="m">' + mv + (g.price ? "<span>~$" + Math.round(g.price) + "</span>" : "") + "</span></span></a>";
     }).join("");
+    // Each home section shows gifts not already shown above it, so nothing repeats down the page.
+    var shown = {};
+    var take = function (list, n) { var out = list.filter(function (g) { return !shown[g.id]; }).slice(0, n); out.forEach(function (g) { shown[g.id] = 1; }); return out; };
     var hot = document.getElementById("hot");
-    if (hot) hot.innerHTML = gifts.slice(0, 8).map(card).join("");
+    if (hot) hot.innerHTML = take(gifts, 8).map(card).join("");
     ["kids", "her", "him"].forEach(function (c) {
       var el = document.getElementById("top-" + c);
-      if (el) el.innerHTML = gifts.filter(function (g) { return g.category === c; }).slice(0, 4).map(card).join("");
+      if (el) el.innerHTML = take(gifts.filter(function (g) { return g.category === c; }), 4).map(card).join("");
     });
     var under = document.getElementById("under25");
-    if (under) under.innerHTML = gifts.filter(function (g) { return g.price != null && g.price <= 25; }).slice(0, 4).map(card).join("");
+    if (under) under.innerHTML = take(gifts.filter(function (g) { return g.price != null && g.price <= 25; }), 4).map(card).join("");
     initPicker(data);
     hydrate(document);
   }
