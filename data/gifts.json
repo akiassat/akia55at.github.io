@@ -4764,49 +4764,6 @@
    ]
   },
   {
-   "id": "canopy-portable-humidifier-2-0",
-   "category": "her",
-   "name": "Canopy Portable Humidifier 2.0",
-   "brand": "Canopy",
-   "price": 79,
-   "basePrice": 79,
-   "ages": null,
-   "tags": [
-    "trending",
-    "wellness",
-    "home",
-    "unique"
-   ],
-   "blurb": "A cordless, travel-size humidifier that runs for hours, for dry winter skin in hotel rooms or at a desk.",
-   "retailer": "Brand site",
-   "search_query": "Canopy Portable Humidifier 2.0",
-   "source": "seed",
-   "curated": "novel",
-   "trend": {
-    "score": 1.6,
-    "mentions": 0,
-    "sources": 0,
-    "pins": 0,
-    "lastSeen": null,
-    "isNew": true,
-    "added": "2026-11-29T09:58:08.669Z"
-   },
-   "offers": [
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    },
-    {
-     "retailer": "Target",
-     "seen": 0
-    }
-   ]
-  },
-  {
    "id": "nori-cloud-garment-steamer",
    "category": "her",
    "name": "Nori Cloud Garment Steamer",
