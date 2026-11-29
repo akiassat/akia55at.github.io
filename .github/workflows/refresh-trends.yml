@@ -35,6 +35,18 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/build-pins.mjs
           node scripts/build-pages.mjs
+      - name: Daily short video (YouTube Shorts / X)
+        continue-on-error: true
+        run: node scripts/build-videos.mjs
+      - name: Keep the video for posting
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-video
+          path: videos/
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Commit updated data
         run: |
           git add -A data/ gift/ guides/ pins/ trend-index/ sitemap.xml robots.txt *.html
