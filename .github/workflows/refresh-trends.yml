@@ -77,7 +77,9 @@ jobs:
           [ -n "$BUFFER_API_KEY" ] || { echo "No Buffer key yet; skipping."; exit 0; }
           [ -n "$(ls videos/*.mp4 2>/dev/null)" ] || exit 0
           TAG="shorts-$(date -u +%Y-%m-%d)"
-          gh release create "$TAG" videos/*.mp4 --title "Shorts $(date -u +%Y-%m-%d)" --notes "Daily Shorts, hosted for scheduled posting." || gh release upload "$TAG" videos/*.mp4 --clobber
+          # A release for today means today's Shorts were already scheduled: never post them twice.
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Today's Shorts already scheduled; skipping."; exit 0; fi
+          gh release create "$TAG" videos/*.mp4 --title "Shorts $(date -u +%Y-%m-%d)" --notes "Daily Shorts, hosted for scheduled posting."
           gh release view "$TAG" --json assets --jq '[.assets[] | {(.name): .url}] | add' > videos/urls.json
           node scripts/buffer-post.mjs
           # Keep two weeks of daily releases, then clean up.
