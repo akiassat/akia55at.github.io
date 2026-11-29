@@ -16,7 +16,7 @@ const STATE = join(root, "data", "pin-feed.json");
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : { items: [], last: {}, boardCursor: 0 };
 const guides = JSON.parse(readFileSync(join(root, "data", "guides.json"), "utf8"));
 const gifts = new Map(JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8")).gifts.map((g) => [g.id, g]));
-const now = new Date(), today = now.toISOString().slice(0, 10), YEAR = now.getUTCFullYear();
+const now = process.env.NOW ? new Date(process.env.NOW) : new Date(), today = now.toISOString().slice(0, 10), YEAR = now.getUTCFullYear();
 const dayNum = Math.floor(now.getTime() / 864e5);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 const short = (n) => {
