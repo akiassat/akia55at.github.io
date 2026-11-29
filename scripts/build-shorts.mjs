@@ -212,7 +212,17 @@ ${ask}${fact ? "\n" + fact : ""}
 ${pickOf(["Full list with prices:", "All the picks, with prices and stores:", "The whole list, updated daily:"], seed + 2)} ${url}?utm_source=x&utm_medium=social
 
 ${tags.slice(0, 2).map((t) => "#" + t).join(" ")}`;
-  return `YOUTUBE TITLE:\n${title.slice(0, 100)}\n\nYOUTUBE DESCRIPTION:\n${yt}\n\nX POST:\n${x}\n`;
+  // Instagram captions can't hold clickable links, so point to the link in the bio instead.
+  const ig = `${title}
+
+${ask}
+
+${list}
+
+${pickOf(["Full list with prices and stores: link in bio.", "Prices and where to buy each one: link in bio.", "The whole list, updated every morning: link in bio."], seed + 3)}
+
+${tags.map((t) => "#" + t).join(" ")}`;
+  return `YOUTUBE TITLE:\n${title.slice(0, 100)}\n\nYOUTUBE DESCRIPTION:\n${yt}\n\nX POST:\n${x}\n\nINSTAGRAM CAPTION:\n${ig}\n`;
 };
 
 const FPS = 30;

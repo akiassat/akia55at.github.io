@@ -69,6 +69,7 @@ function etToday(hour) {
 const SLOTS = [11, 17, 20].map(etToday);
 const yt = channels.find((c) => c.service === "youtube" && !c.isDisconnected);
 const x = channels.find((c) => c.service === "twitter" && !c.isDisconnected);
+const ig = channels.find((c) => c.service === "instagram" && !c.isDisconnected);
 const plan = [];
 vids.slice(0, 3).forEach((f, i) => {
   const txt = readFileSync(join(VID, f.replace(/\.mp4$/, ".txt")), "utf8");
@@ -77,6 +78,9 @@ vids.slice(0, 3).forEach((f, i) => {
   if (Date.parse(SLOTS[i]) < Date.now() + 10 * 60 * 1000) return console.warn("Slot already passed for", f, "- skipped");
   if (yt) plan.push({ channel: yt, dueAt: SLOTS[i], url, title: section(txt, "YOUTUBE TITLE").slice(0, 100), text: section(txt, "YOUTUBE DESCRIPTION") });
   if (x) plan.push({ channel: x, dueAt: SLOTS[i], url, text: section(txt, "X POST") });
+  // Older caption files have no Instagram section: reuse the YouTube description without its link.
+  const igText = section(txt, "INSTAGRAM CAPTION") || `${section(txt, "YOUTUBE TITLE")}\n\n${section(txt, "YOUTUBE DESCRIPTION").replace(/Prices are approximate[\s\S]*?https:\/\/\S+/, "Full list with prices and stores: link in bio.")}`;
+  if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText });
 });
 for (const p of plan) console.log(`${p.dueAt}  ${p.channel.service}  ${p.title || p.text.split("\n")[0]}  ${p.url}`);
 if (!LIVE) { console.log("Dry run (set BUFFER_LIVE=1 to schedule)."); process.exit(0); }
@@ -87,6 +91,7 @@ const CREATE = `mutation($input: CreatePostInput!) { createPost(input: $input) {
 let ok = 0;
 for (const p of plan) {
   const input = { text: p.text, channelId: p.channel.id, schedulingType: "automatic", mode: "customScheduled", needsApproval: false, dueAt: p.dueAt, assets: [{ video: { url: p.url } }] };
+  if (p.channel.service === "instagram") input.metadata = { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: false } };
   if (p.channel.service === "youtube") input.metadata = { youtube: { title: p.title, privacy: "public", madeForKids: false, notifySubscribers: true, embeddable: true, type: "short", isAiGenerated: false, categoryId: "26" } };
   try {
     const { createPost: res } = await gql(CREATE, { input });
