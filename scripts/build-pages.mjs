@@ -12,7 +12,7 @@ const escH = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 // Most AI crawlers (GPTBot, PerplexityBot) read the raw HTML and never run app.js,
 // so every list page also ships its ranking as plain HTML; app.js swaps in the card grid.
 const DATA0 = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
-const byTrend0 = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0);
+const byTrend0 = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0) || ((a.trend && a.trend.rank) || 99) - ((b.trend && b.trend.rank) || 99) || (a.price || 0) - (b.price || 0);
 const UPDATED = new Date(DATA0.updated || Date.now()).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 const usd = (x) => `$${Math.round(x)}`;
 const staticList = (gifts, n = 40) => `<ol class="prose">\n${gifts.slice().sort(byTrend0).slice(0, n).map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about ${usd(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}\n</ol>`;
@@ -448,7 +448,11 @@ for (const g of data.gifts) {
   const name = escH(g.name);
   const blurb = g.blurb || `${g.name} is one of the most-wanted gifts for ${whoWord} right now.`;
   const stores = [...new Set([g.retailer, ...(g.offers || []).map((o) => o.retailer)].filter(Boolean))];
-  const desc = escH(`${blurb} ${price ? "Around $" + Math.round(g.price) + ". " : ""}${stores.length ? "Compare prices at " + stores.slice(0, 3).join(", ") + "." : ""}`.trim().slice(0, 300));
+  // Keep descriptions under ~160 characters so search results show them whole: trim the blurb, keep price and stores.
+  const fit = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/[\s,;:.-]+\S*$/, "") + "…";
+  let tail = `${price ? "Around $" + Math.round(g.price) + "." : ""}${stores.length ? " Compare prices at " + stores.slice(0, 3).join(", ") + "." : ""}`.trim();
+  if (158 - tail.length < 70) tail = price ? "Around $" + Math.round(g.price) + "." : "";
+  const desc = escH(`${fit(blurb, 157 - tail.length)} ${tail}`.trim());
   const img = g.image && /^https:/.test(g.image) ? escH(g.image) : "";
   const ld = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -460,7 +464,8 @@ for (const g of data.gifts) {
   };
   const html = layout({
     file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img,
-    title: `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`,
+    title: [`${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`, `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`,
+      `${name}: Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`, `${name} | ${SITE}`].find((t) => t.length <= 65) || name,
     desc,
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
     body: `<div id="pdp"><article class="prose page-head">

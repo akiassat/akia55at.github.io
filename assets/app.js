@@ -67,7 +67,7 @@
 
   // ---------- Trend signals ----------
   function trendScore(g) { return (g.trend && g.trend.score) || 0; }
-  function byTrend(a, b) { return trendScore(b) - trendScore(a) || (a.price || 0) - (b.price || 0); }
+  function byTrend(a, b) { return trendScore(b) - trendScore(a) || ((a.trend && a.trend.rank) || 99) - ((b.trend && b.trend.rank) || 99) || (a.price || 0) - (b.price || 0); }
   function history(g) { return (g.trend && g.trend.history) || []; }
   function delta(g) {
     var h = history(g); if (h.length < 2) return null;
@@ -302,7 +302,8 @@
     var price = g.price == null ? "" : "~$" + Math.round(g.price);
     var bestLabel = best.retailer === "Brand site" ? "See best price" : "See price at " + esc(best.retailer);
     var mentions = g.trend && g.trend.mentions, srcs = g.trend && g.trend.sources;
-    var proofLine = mentions ? "Mentioned " + mentions + " times across " + srcs + " sources recently." : "Featured in this season's major gift guides and hot-toy lists.";
+    var proofLine = srcs > 1 ? "Picked up by " + srcs + " separate gift guides and news sources in the past few weeks." :
+      mentions ? "Featured in recent gift coverage, and ranked in our daily scan of guides and news." : "Featured in this season's major gift guides and hot-toy lists.";
     var related = data.gifts.filter(function (x) { return x.category === g.category && x.id !== g.id; })
       .sort(function (a, b) {
         var ov = function (x) { return (x.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length; };
@@ -310,7 +311,7 @@
       }).slice(0, 4);
     var storeNote = function (o, i) {
       if (i === 0) return o.seen ? "Where the buzz is pointing. Check here first." : "Our pick to check first.";
-      return o.seen ? "Spotted here in recent coverage." : "Compare price and delivery date.";
+      return o.seen ? "Recent gift coverage linked to this store." : "Compare price and delivery date.";
     };
     var tagsLine = (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return t.replace(/-/g, " "); });
 

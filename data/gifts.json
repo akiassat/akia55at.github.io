@@ -774,8 +774,6 @@
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
-   "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT3zthB7Ms1XdNOoz_klUK2Tyja9sYkAnG8PLE3byeKQWs4lOEHBUPeKqJKAJXRIc-4B03ptvbGOP0O3CpXCwbAlvLVm_ugksLyD-MCxGKODoXgeQFNVQW1",
-   "credit": "Target",
    "shoppingChecked": "2026-11-29T06:21:51.645Z",
    "basePrice": 52
   },
@@ -3887,47 +3885,6 @@
    "shoppingChecked": "2026-11-29T06:07:54.593Z"
   },
   {
-   "id": "shop-essential-front-pocket-hoodie-in-gray",
-   "category": "kids",
-   "name": "Essential Front Pocket Hoodie In Gray",
-   "brand": "Essentials",
-   "price": 80,
-   "basePrice": 80,
-   "ages": null,
-   "tags": [
-    "trending"
-   ],
-   "blurb": "A relaxed, heavyweight gray hoodie with a front pocket, the everyday streetwear piece teens keep asking for.",
-   "retailer": "Amazon",
-   "search_query": "Essential Front Pocket Hoodie In Gray",
-   "source": "shopping",
-   "trend": {
-    "score": 0.96,
-    "mentions": 0,
-    "sources": 0,
-    "pins": 0,
-    "lastSeen": "2026-11-29T06:07:54.593Z",
-    "rank": 26
-   },
-   "offers": [
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    },
-    {
-     "retailer": "Target",
-     "seen": 0
-    }
-   ],
-   "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTBWNKdo9UWYJ26tc-k_oLFw2f-4TH0NL3KTesHsG_Qm2DcGzLE18C2FTkiwJzT94Uh1dV4veq3yb1kT7N2AW2ZgntosdDhPzZntExzOemYOKiwp0gAZsBO",
-   "credit": "ModeSens",
-   "shoppingChecked": "2026-11-29T06:07:54.593Z"
-  },
-  {
    "id": "shop-coach-6-7-oz-eau-de-toilette-spray-for-men",
    "category": "him",
    "name": "Coach 6.7 oz Eau de Toilette Spray for Men",
@@ -4020,7 +3977,7 @@
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.8★ from 266,000 reviews.",
+   "blurb": "A mulberry silk pillowcase that is gentler on hair and skin overnight, one of the most-reviewed beauty-sleep gifts online.",
    "retailer": "Nordstrom",
    "search_query": "Blissy Silk Pillowcase",
    "source": "shopping",
@@ -4051,14 +4008,14 @@
    "id": "shop-summer-fridays-lip-butter-balm",
    "category": "her",
    "name": "Summer Fridays Lip Butter Balm",
-   "brand": "Summer",
+   "brand": "Summer Fridays",
    "price": 20,
    "basePrice": 20,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.6★ from 62,000 reviews.",
+   "blurb": "The cult vanilla lip balm in a squeezy tube, an easy stocking stuffer that beauty fans actually use up.",
    "retailer": "Amazon",
    "search_query": "Summer Fridays Lip Butter Balm",
    "source": "shopping",
@@ -4088,7 +4045,7 @@
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.7★ from 42,000 reviews.",
+   "blurb": "Dyson’s newest Airwrap curls, smooths and dries with air instead of extreme heat, the splurge gift at the top of many wish lists.",
    "retailer": "Amazon",
    "search_query": "Dyson Airwrap i.d. Multi",
    "source": "shopping",
@@ -4110,15 +4067,15 @@
   {
    "id": "shop-almost-perfect-metro-crossbody",
    "category": "her",
-   "name": "'Almost Perfect' Metro Crossbody",
-   "brand": "'Almost",
+   "name": "Almost Perfect Metro Crossbody",
+   "brand": "",
    "price": 70,
    "basePrice": 70,
    "ages": null,
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 5★ from 4,100 reviews.",
+   "blurb": "A compact everyday crossbody with a perfect 5★ rating from thousands of shoppers, sized for phone, keys and cards.",
    "retailer": "Amazon",
    "search_query": "'Almost Perfect' Metro Crossbody",
    "source": "shopping",
@@ -4148,7 +4105,7 @@
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.7★ from 12,000 reviews.",
+   "blurb": "Lancôme’s best-selling sweet floral perfume, boxed with travel extras, so it arrives gift-ready.",
    "retailer": "Nordstrom",
    "search_query": "Lancôme La Vie Est Belle Eau de Parfum Gift Set",
    "source": "shopping",
@@ -4186,7 +4143,7 @@
    "tags": [
     "trending"
    ],
-   "blurb": "A top-rated pick right now: 4.6★ from 654 reviews.",
+   "blurb": "A big-faced Swiss chronograph on a leather strap, a classic watch upgrade that looks far pricier than it is.",
    "retailer": "Amazon",
    "search_query": "Tissot Men's Chrono XL Classic Watch",
    "source": "shopping",
@@ -4208,8 +4165,8 @@
   {
    "id": "shop-garden-tea-tray-gift",
    "category": "her",
-   "name": "Garden Tea Tray Gift",
-   "brand": "Garden",
+   "name": "Garden Tea Tray Gift Set",
+   "brand": "",
    "price": 45,
    "basePrice": 45,
    "ages": null,
@@ -4217,7 +4174,7 @@
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 81 reviews.",
+   "blurb": "A ready-to-give tray of loose-leaf teas with a garden theme, for the tea lover who already owns every mug.",
    "retailer": "Amazon",
    "search_query": "Garden Tea Tray Gift",
    "source": "shopping",
@@ -4237,243 +4194,18 @@
    "shoppingChecked": "2026-11-29T07:30:23.865Z"
   },
   {
-   "id": "shop-gourmet-wine-gift-basket-kosher-gift-baskets-from-broadway-b",
-   "category": "her",
-   "name": "Gourmet Wine Gift Basket Kosher Gift Baskets from Broadway Basketeers",
-   "brand": "Gourmet",
-   "price": 67,
-   "basePrice": 67,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 110 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Gourmet Wine Gift Basket Kosher Gift Baskets from Broadway Basketeers",
-   "source": "shopping",
-   "trend": {
-    "score": 6.045322978786658,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSIie9rJhfHorX3d3P5DKh0mSxPjObt9W3zHJ26yRbX4fEBoqqIs7XfnELZrQ3mfA4fC0BIVs_W6BORrBUuCMQR-jvmQWFbgSKOO9xW-_g",
-   "credit": "Broadway Basketeers",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
-   "id": "shop-caymus-cabernet-sauvignon-napa",
-   "category": "her",
-   "name": "Caymus Cabernet Sauvignon Napa",
-   "brand": "Caymus",
-   "price": 140,
-   "basePrice": 140,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 630 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Caymus Cabernet Sauvignon Napa",
-   "source": "shopping",
-   "trend": {
-    "score": 6.800029359244134,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTcPPehaLs0QqlkOqiloBhGLMBomF2xa71Z_rhFuV18SRjA_Rdkn7mtz-EvHwBQI2Ba4EKMZJGX_MOSZl7Ums8_PZMIiap_55BE3W6KWxLmTawCzxuSatDOdw",
-   "credit": "Rare Bourbon Shop",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
-   "id": "shop-rosefield-ladies-small-watch",
-   "category": "her",
-   "name": "Rosefield Ladies Small Watch",
-   "brand": "Rosefield",
-   "price": 89,
-   "basePrice": 89,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 97 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Rosefield Ladies Small Watch",
-   "source": "shopping",
-   "trend": {
-    "score": 5.991226075692495,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTVy4To3oF0QV7o3iXqWEYMNpD2R30JpiB4vObQl-C-UmDWQjRRAx1xpI6ENBsWoqye8S3yYevY4jnVnj_H-Sw3jffLuLgj5BQc4_2ZIpvFB7HJ3xHFOskI",
-   "credit": "Rosefield",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
-   "id": "shop-brooks-levitate-3-running-men-s-shoes",
-   "category": "him",
-   "name": "Brooks Levitate 3 Running Men's Shoes",
-   "brand": "Brooks",
-   "price": 30,
-   "basePrice": 30,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 89 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Brooks Levitate 3 Running Men's Shoes",
-   "source": "shopping",
-   "trend": {
-    "score": 5.954242509439325,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRGwdNXjddNiRqmeDRV_tc_zsl1iMT6FTE9iGtA3JIGG-j6YeWxAqhrii36CJqnesDqOpfIVV8jSKJJQ56DZf-xsB3GvcaqhhUj6u-2tD0PQiHrRZFqBWh-",
-   "credit": "eBay",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
-   "id": "shop-men-s-reebok-charge-shoes",
-   "category": "him",
-   "name": "Men's Reebok Charge Shoes",
-   "brand": "Men's",
-   "price": 45,
-   "basePrice": 45,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 93 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Men's Reebok Charge Shoes",
-   "source": "shopping",
-   "trend": {
-    "score": 5.973127853599698,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRkBSnHkmreXeDcETgwzpHdxBBFk5Gw2bmPY-fe2zwWfbrEDhoqwBhPX8Ev3vOLmPRm2r2PjcQHkzWqdTVlLu7UeAJWkwHntyToUqr708RccimMNQTNA5t02A",
-   "credit": "Reebok",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
-   "id": "shop-clarks-mens-torhill-hi",
-   "category": "him",
-   "name": "Clarks Mens Torhill Hi",
-   "brand": "Clarks",
-   "price": 78,
-   "basePrice": 78,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 144 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Clarks Mens Torhill Hi",
-   "source": "shopping",
-   "trend": {
-    "score": 6.161368002234974,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT2mk2sPkKky2YtqDWxFQyKKM8_zrZAZwse6OHWIJhLhZvez5Gom6RjiZ7DJiKjX5jtpRgvwPwSGCGM91XbuA5Koot-dUIlPkcyJicgQR-gEdzeFmzb0EhLMA",
-   "credit": "Clarks Shoes",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
-   "id": "shop-funny-gag-gift-for-someone-who-has-everything",
-   "category": "him",
-   "name": "Funny gag gift for someone who has everything",
-   "brand": "Funny",
-   "price": 4,
-   "basePrice": 4,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 4.9★ across 86 reviews.",
-   "retailer": "Etsy",
-   "search_query": "Funny gag gift for someone who has everything",
-   "source": "shopping",
-   "trend": {
-    "score": 5.939519252618618,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T07:30:23.865Z",
-    "since": "2026-11-29T07:30:23.865Z",
-    "lastSeen": "2026-11-29T07:30:23.865Z",
-    "history": []
-   },
-   "offers": [
-    {
-     "retailer": "Etsy",
-     "seen": 0,
-     "price": 4.21,
-     "verified": true,
-     "checked": "2026-11-29T07:30:23.865Z"
-    }
-   ],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQyn4D2i61-M5nWJFeyUrEwWd7_pqJYEPadtz-Fjr73KZbmFL2kFAhm60m80NN0DnVa8bImbiwXXFgvtYL6WcnI6p3IxJAQrcjcUWX-S14",
-   "credit": "Etsy - Seller",
-   "shoppingChecked": "2026-11-29T07:30:23.865Z"
-  },
-  {
    "id": "shop-djeco-crazy-motors-crazy-truck",
    "category": "kids",
    "name": "Djeco Crazy Motors Crazy Truck",
    "brand": "Djeco",
    "price": 22,
    "basePrice": 22,
-   "ages": null,
+   "ages": "3-5",
    "tags": [
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 106 reviews.",
+   "blurb": "A pull-back truck from the French toy maker Djeco with wild, hand-drawn styling, a charming change from plastic movie tie-ins.",
    "retailer": "Amazon",
    "search_query": "Djeco Crazy Motors Crazy Truck",
    "source": "shopping",
@@ -4495,16 +4227,16 @@
   {
    "id": "shop-melissa-doug-vroom-zoom-interactive-dashboard",
    "category": "kids",
-   "name": "Melissa Doug Vroom Zoom Interactive Dashboard",
-   "brand": "Melissa",
+   "name": "Melissa & Doug Vroom & Zoom Interactive Dashboard",
+   "brand": "Melissa & Doug",
    "price": 54,
    "basePrice": 54,
-   "ages": null,
+   "ages": "3-5",
    "tags": [
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 201 reviews.",
+   "blurb": "A pretend driving dashboard with a working wheel, horn, signals and sounds, so little kids can drive like a grown-up.",
    "retailer": "Amazon",
    "search_query": "Melissa Doug Vroom Zoom Interactive Dashboard",
    "source": "shopping",
@@ -4526,16 +4258,16 @@
   {
    "id": "shop-joyfy-236-pcs-glowing-marble-run-with-motorized-elevator-con",
    "category": "kids",
-   "name": "Joyfy 236 Pcs Glowing Marble Run with Motorized Elevator Construction ",
+   "name": "Joyfy Glowing Marble Run with Motorized Elevator",
    "brand": "Joyfy",
    "price": 32,
    "basePrice": 32,
-   "ages": null,
+   "ages": "6-8",
    "tags": [
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 279 reviews.",
+   "blurb": "A 236-piece marble run with glow-in-the-dark track and a motorized lift that keeps the marbles going, a building toy with a payoff.",
    "retailer": "Best Buy",
    "search_query": "Joyfy 236 Pcs Glowing Marble Run with Motorized Elevator Construction ",
    "source": "shopping",
@@ -4565,8 +4297,8 @@
   {
    "id": "shop-smush-mart-squishy-banana-toy",
    "category": "kids",
-   "name": "Smush Mart Squishy Banana Toy",
-   "brand": "Smush",
+   "name": "Smush Mart Squishy Banana",
+   "brand": "Smush Mart",
    "price": 15,
    "basePrice": 15,
    "ages": null,
@@ -4574,7 +4306,7 @@
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 82 reviews.",
+   "blurb": "A slow-rise squishy banana from the Smush Mart line, a cheap, oddly satisfying stocking stuffer kids collect.",
    "retailer": "Amazon",
    "search_query": "Smush Mart Squishy Banana Toy",
    "source": "shopping",

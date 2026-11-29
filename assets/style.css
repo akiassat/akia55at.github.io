@@ -157,9 +157,12 @@ footer a:hover{color:var(--ink)}
 .pdp-hero .btn{font-size:1rem;padding:13px 24px}
 .link-btn{color:var(--ink);font-weight:600;text-decoration:none;opacity:.75}
 .link-btn:hover{opacity:1}
-.page-head .pin-save{display:inline-block;margin-top:14px;font-size:.9rem;text-underline-offset:3px}
+.page-head .pin-save{display:table;margin-top:14px;font-size:.9rem;text-underline-offset:3px}
 .stage{margin:44px auto 0;aspect-ratio:16/9;max-height:620px;width:100%;border-radius:32px;position:relative;overflow:hidden;box-shadow:var(--shadow);background:var(--surface-2)}
 .stage img,.stage canvas{width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:center}
+/* Product photos are small store thumbnails: show them whole on white instead of stretching and cropping them. */
+.stage:has(img){background:#fff}
+.stage img{object-fit:contain;padding:7% 12%}
 .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:72px 0}
 .hl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
 .hl .k{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}

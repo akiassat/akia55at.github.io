@@ -88,12 +88,17 @@ const sameProduct = (a, b) => {
   return nums(A) === nums(B) && inter / Math.min(A.size, B.size) >= 0.8;
 };
 // Brand from the product name: a known brand (multi-word ones included), else the first word.
-const BRANDS = ["Melissa & Doug", "Fat Brain", "Le Creuset", "Christian Dior", "Mega Bloks", "Fisher-Price", "Hot Wheels", "Jellycat", "Lakeshore", "LANEIGE", "Logitech", "Samsung", "Apple", "Oura", "Coach", "UGG", "JBL", "Hume", "Bitzee", "Tapple", "Essentials"]
+const BRANDS = ["Melissa & Doug", "Summer Fridays", "Smush Mart", "Fat Brain", "Le Creuset", "Christian Dior", "Mega Bloks", "Fisher-Price", "Hot Wheels", "Jellycat", "Lakeshore", "LANEIGE", "Logitech", "Samsung", "Apple", "Oura", "Coach", "UGG", "JBL", "Hume", "Bitzee", "Tapple", "Essentials"]
   .concat(data.gifts.map((g) => g.brand).filter(Boolean));
+const GENERIC_WORD = /^(mens?|womens?|ladies|kids|boys|girls|baby|funny|garden|gourmet|summer|winter|unique|personalized|custom|cute|mini|best|large|small|premium|luxury|classic|new|gift|set|the)$/i;
 const brandOf = (name) => {
   const low = name.toLowerCase();
   const hit = BRANDS.filter((b) => new RegExp(`(^|\\s)${b.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`).test(low)).sort((a, b) => b.length - a.length)[0];
-  return hit === "Christian Dior" ? "Dior" : hit || name.split(" ")[0];
+  if (hit) return hit === "Christian Dior" ? "Dior" : hit;
+  if (/^melissa (and )?doug\b/i.test(name)) return "Melissa & Doug";
+  // Fall back to the first word only when it looks like a brand, never "Men's", "Funny" or "Garden".
+  const w = name.split(" ")[0];
+  return /^[A-Z][A-Za-z0-9-]{2,}$/.test(w) && !GENERIC_WORD.test(w) ? w : "";
 };
 
 // 1) Discovery: top shopping results for "hot gift" queries, scored by reviews x rating.
@@ -102,13 +107,17 @@ data.gifts.forEach((g) => { if (g.source === "shopping") perCat[g.category]++; }
 const known = data.gifts.map((g) => (g.brand + " " + g.name).toLowerCase());
 // Novel queries ("unique gifts", "cool gadgets") favor the best-rated finds with fewer reviews, so they surface
 // things people haven't seen everywhere yet; they get their own small allowance on top of the per-category cap.
+// Adult clothing that shows up in kids searches ("Essentials hoodie") is not a kids gift.
+const ADULT_WEAR = /\b(hoodie|sweatshirt|sweatpants|joggers|leggings|t-shirt|jacket)\b/i, KID_WORD = /\b(kids?|toddlers?|youth|boys?|girls?|baby|infant|children)\b/i;
+// "Unique gift" searches also return shoes, wine, plain watches and nameless gag items; none of those are novel finds.
+const NOT_NOVEL = /\b(shoes?|sneakers?|boots?|running|slippers?|wine|cabernet|whiske?y|vodka|bourbon|champagne|basket|watch|gag gift|gift for (someone|him|her|men|women))\b/i;
 const BIG = /\b(airpods|apple watch|ipad|iphone|kindle|playstation|xbox|nintendo switch|stanley|yeti|lego|barbie|hot wheels)\b/i;
 const perNovel = { kids: 0, her: 0, him: 0 };
 data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includes("unique")) perNovel[g.category]++; });
 for (const { q, category, novel } of CFG.discoveryQueries) {
   const res = await shopping(q);
   const minRev = novel ? (CFG.novelMinReviews || 80) : CFG.minReviews;
-  const ranked = res.filter((r) => r.title && r.extracted_price && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !(novel && BIG.test(r.title)))
+  const ranked = res.filter((r) => r.title && r.extracted_price && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)))
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
     const name = clean(r.title), low = name.toLowerCase();
