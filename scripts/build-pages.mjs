@@ -293,6 +293,8 @@ const GUIDES = [
     intro: "Toys that talk, giggle, hatch and react: the interactive toys kids are most excited about this year." },
   { slug: "white-elephant-gifts", h1: "White elephant gift ideas", cats: ["her", "him"], max: "40",
     intro: "Crowd-pleasing white elephant and Secret Santa gifts everyone will fight over, all under $40." },
+  { slug: "cyber-monday-gift-deals", h1: "Cyber Monday gift deals", deal: true,
+    intro: "Trending gifts that are selling below their usual price right now. We compare each gift's current price with its typical price and list the ones at least 10% lower, ranked by how much buzz they have this week. Prices move fast during Cyber Monday week, so check the store before you buy." },
   { slug: "gifts-for-mom", h1: "Gifts for mom", cat: "her", tags: ["cozy", "home", "wellness", "sentimental", "kitchen", "sleep"],
     intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
   { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
@@ -310,13 +312,14 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
     const kwHit = gd.kw ? gd.kw.test(`${g.brand || ""} ${g.name}`) : false;
     if (!tagHit && !kwHit) return false;
   }
+  if (gd.deal && !(g.price != null && g.basePrice && g.price <= g.basePrice * 0.9)) return false;
   if (gd.max) {
     if (g.price == null) return false;
     if (gd.max === "200+") { if (g.price < 200) return false; }
     else if (g.price > parseFloat(gd.max)) return false;
   }
   return true;
-}).sort(byScore);
+}).sort(gd.deal ? (a, b) => a.price / a.basePrice - b.price / b.basePrice : byScore);
 const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd) })).filter((gd) => gd.items.length >= 4);
 // build-pins.mjs renders a Pinterest image per guide from this list.
 writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
@@ -351,7 +354,7 @@ for (const gd of liveGuides) {
   const html = layout({
     file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin,
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
-    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.price)}, usually about ${usd(g.basePrice)}, ${Math.round((1 - g.price / g.basePrice) * 100)}% off)`).join("; ")}.</p>` : ""}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
