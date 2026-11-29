@@ -210,3 +210,13 @@ footer a:hover{color:var(--ink)}
   .cat{min-height:280px}
   .stage{border-radius:22px;aspect-ratio:4/3}
 }
+.grid>ol.prose{grid-column:1/-1;padding-left:1.2em}
+.grid>ol.prose li{margin:8px 0;color:var(--muted)}
+.grid>ol.prose a{color:var(--ink)}
+.page-head .answer{max-width:720px;margin-top:12px;color:var(--ink);opacity:.86}
+.trend-table{max-width:960px;overflow-x:auto}
+.trend-table table{width:100%;border-collapse:collapse;font-size:.92rem;margin:24px 0 8px}
+.trend-table th,.trend-table td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.trend-table th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}
+.trend-table td:first-child,.trend-table td:nth-child(n+4){font-variant-numeric:tabular-nums;white-space:nowrap}
+.trend-table td a{color:var(--ink);text-underline-offset:3px}

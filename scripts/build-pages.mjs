@@ -9,6 +9,24 @@ const SITE = "HotGiftList";
 const ORIGIN = "https://hotgiftlist.com";
 const THEME = (readFileSync(join(root, "assets", "config.js"), "utf8").match(/theme:\s*"([a-z]*)"/) || [])[1] || "champagne";
 const escH = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// Most AI crawlers (GPTBot, PerplexityBot) read the raw HTML and never run app.js,
+// so every list page also ships its ranking as plain HTML; app.js swaps in the card grid.
+const DATA0 = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
+const byTrend0 = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0);
+const UPDATED = new Date(DATA0.updated || Date.now()).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+const usd = (x) => `$${Math.round(x)}`;
+const staticList = (gifts, n = 40) => `<ol class="prose">\n${gifts.slice().sort(byTrend0).slice(0, n).map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about ${usd(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}\n</ol>`;
+// One answer-first sentence pair for the top of a list: the kind of line AI answers quote.
+function quickAnswer(gifts, forWhom) {
+  const r = gifts.slice().sort(byTrend0);
+  if (r.length < 3) return "";
+  const p = (g) => (g.price != null ? ` (about ${usd(g.price)})` : "");
+  const top10 = r.slice(0, 10).filter((g) => g.price != null);
+  const value = top10.length ? top10.reduce((a, b) => (b.price < a.price ? b : a)) : null;
+  let t = `As of ${UPDATED}, the most popular gift ${forWhom} is ${r[0].name}${p(r[0])}, followed by ${r[1].name} and ${r[2].name}.`;
+  if (value && ![r[0], r[1], r[2]].includes(value)) t += ` Best value in the top 10: ${value.name}${p(value)}.`;
+  return `<p class="answer">${escH(t)}</p>`;
+}
 const DESC = "The hottest, most-wanted gifts right now for kids, her and him. Trend-tracked daily and sorted by budget.";
 
 const nav = [
@@ -57,7 +75,7 @@ ${body}
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a></div>
 <div><b>Budget</b><a href="all.html?max=25">Under $25</a><a href="all.html?max=50">Under $50</a><a href="all.html?max=100">Under $100</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -70,7 +88,7 @@ ${body}
 `;
 }
 
-const filters = (kids) => `
+const filters = (kids, cat) => `
 <form class="filters" id="filters" onsubmit="return false">
 <label>Budget<select name="max"><option value="">Any price</option><option value="10">Under $10</option><option value="25">Under $25</option><option value="50">Under $50</option><option value="100">Under $100</option><option value="200">Under $200</option><option value="200+">$200 and up</option></select></label>
 ${kids ? `<label>Age<select name="age"><option value="">All ages</option><option value="0-2">0–2</option><option value="3-5">3–5</option><option value="6-8">6–8</option><option value="9-12">9–12</option><option value="13+">13+</option></select></label>` : ""}
@@ -81,13 +99,13 @@ ${kids ? `<label>Age<select name="age"><option value="">All ages</option><option
 <div class="chips" id="bands"><button class="chip" data-max="">Any budget</button><button class="chip" data-max="25">Under $25</button><button class="chip" data-max="50">Under $50</button><button class="chip" data-max="100">Under $100</button><button class="chip" data-max="200+">Splurge</button></div>
 <div class="chips" id="chips"></div>
 <div class="ad-slot" data-slot="list-top"></div>
-<div class="grid" id="list"><div class="empty">Loading the hottest gifts…</div></div>`;
+<div class="grid" id="list">${staticList(DATA0.gifts.filter((g) => !cat || g.category === cat))}</div>`;
 
 const listPage = (file, cat, h1, sub, kids = false) => layout({
   file, page: "list", cat,
   title: `${h1} | ${SITE}`,
   desc: sub,
-  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p><div class="updated" data-updated><span class="dot"></span>Live trend tracking</div></div>${filters(kids)}`
+  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for her", him: "for him" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}`
 });
 
 const pages = {
@@ -115,7 +133,7 @@ const pages = {
 <a class="cat" href="him.html"><span class="media" id="cat-him"></span><h2>For Him</h2><p>Husband, boyfriend, partner. Gifts he'll actually use.</p><span class="arrow">Explore</span></a>
 <a class="cat" href="kids.html"><span class="media" id="cat-kids"></span><h2>Kids</h2><p>The toys they're asking for, by age.</p><span class="arrow">Explore</span></a>
 </div>
-<section><div class="sec-head"><div><h2>Trending right now</h2><p>Ranked by daily buzz across the web.</p></div><a href="all.html">See all</a></div><div class="grid" id="hot"></div></section>
+<section><div class="sec-head"><div><h2>Trending right now</h2><p>Ranked by daily buzz across the web.</p></div><a href="all.html">See all</a></div><div class="grid" id="hot">${staticList(DATA0.gifts, 10)}</div></section>
 <section><div class="sec-head"><h2>Shop by budget</h2></div>
 <div class="tiers">
 <a class="tier" href="all.html?max=25"><canvas data-gen="tier25" data-pal="kids"></canvas><b>Under $25</b><span>Stocking stuffers</span></a>
@@ -331,7 +349,7 @@ for (const gd of liveGuides) {
   const html = layout({
     file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin,
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
-    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p><div class="updated" data-updated><span class="dot"></span>Updated daily from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
@@ -458,9 +476,43 @@ ${liveGuides.map((gd) => `<li><a href="guides/${gd.slug}/">${escH(gd.h1)}</a> ($
 }));
 console.log("Wrote", liveGuides.length, "guides:", liveGuides.map((g) => g.slug + "=" + g.items.length).join(" "));
 
+// Trend Index: the full daily ranking as a table plus a CSV, so people and AI answers can cite our numbers.
+{
+  const CAT = { kids: "Kids", her: "For her", him: "For him" };
+  const rows = DATA0.gifts.slice().sort(byTrend0).map((g, i) => ({ rank: i + 1, g, t: g.trend || {} }));
+  const csvEsc = (v) => /[",\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+  mkdirSync(join(root, "trend-index"), { recursive: true });
+  writeFileSync(join(root, "trend-index", "trend-index.csv"),
+    ["rank,gift,brand,category,price_usd,trend_score,mentions,sources,url"].concat(rows.map(({ rank, g, t }) =>
+      [rank, g.name, g.brand, CAT[g.category] || g.category, g.price != null ? Math.round(g.price) : "", t.score != null ? (+t.score).toFixed(2) : "", t.mentions ?? 0, t.sources ?? 0, `${ORIGIN}/gift/${g.id}/`].map(csvEsc).join(","))).join("\n") + "\n");
+  const top = rows[0].g;
+  const ld = { "@context": "https://schema.org", "@type": "Dataset", name: "HotGiftList Trend Index", url: `${ORIGIN}/trend-index/`,
+    description: "A daily ranking of the most-wanted gifts in the US, scored by recency-weighted mentions across gift guides, retail bestseller coverage, shopping data and search trends.",
+    dateModified: DATA0.updated, creator: { "@type": "Organization", name: SITE, url: ORIGIN + "/" }, isAccessibleForFree: true,
+    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${ORIGIN}/trend-index/trend-index.csv` }] };
+  writeFileSync(join(root, "trend-index", "index.html"), layout({
+    file: "", page: "static", path: "/trend-index/",
+    title: `Gift Trend Index (${UPDATED}): the ${rows.length} most-wanted gifts right now | ${SITE}`,
+    desc: escH(`The HotGiftList Trend Index ranks the most-wanted gifts in the US every day. Today's number one: ${top.name}. Updated ${UPDATED}.`),
+    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    body: `<div class="page-head prose"><h1>Gift Trend Index</h1>
+<p>The HotGiftList Trend Index is a daily ranking of the most-wanted gifts in the US. Each morning we scan gift guides, retail bestseller coverage, shopping data and search trends, then score every product by how often it is mentioned, how many separate sources mention it, and how recent those mentions are. Recent mentions count more, and a single source can't push a product to the top.</p>
+${quickAnswer(DATA0.gifts, "overall")}
+<div class="updated"><span class="dot"></span>Updated ${UPDATED}. ${rows.length} gifts tracked. <a href="trend-index/trend-index.csv">Download as CSV</a></div></div>
+<div class="prose trend-table"><table>
+<thead><tr><th>Rank</th><th>Gift</th><th>For</th><th>Price</th><th>Trend score</th><th>Mentions</th></tr></thead>
+<tbody>
+${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">${escH(g.name)}</a></td><td>${CAT[g.category] || ""}</td><td>${g.price != null ? usd(g.price) : "Varies"}</td><td>${t.score != null ? (+t.score).toFixed(1) : ""}</td><td>${t.mentions || 0}</td></tr>`).join("\n")}
+</tbody></table>
+<h2>How to cite this data</h2>
+<p>Please link to this page and include the date, for example: "HotGiftList Trend Index, ${UPDATED}". Rankings change daily. Scores are relative within the day and are not sales figures.</p>
+<p>Read more about <a href="about.html">how we pick and rank gifts</a>, or browse <a href="guides/">every gift guide</a>.</p></div>`
+  }));
+}
+
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
@@ -469,5 +521,6 @@ writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(({ u, p }) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${p}</priority></url>`).join("\n")}
 </urlset>
 `);
-writeFileSync(join(root, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+const AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "meta-externalagent", "MistralAI-User"];
+writeFileSync(join(root, "robots.txt"), `# Search engines and AI assistants are welcome to read and cite HotGiftList.\nUser-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log("Wrote", data.gifts.length, "gift pages + sitemap.xml");
