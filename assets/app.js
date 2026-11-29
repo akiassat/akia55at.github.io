@@ -52,7 +52,7 @@
   function media(g, opts) {
     opts = opts || {};
     var im = imageFor(g);
-    if (im) return '<img src="' + esc(im.src) + '" alt="' + esc(g.name) + '" loading="' + (opts.eager ? "eager" : "lazy") + '" decoding="async" data-seed="' + esc(g.id) + '" data-pal="' + esc(g.category) + '" onerror="GPfallback(this)">' +
+    if (im) return '<img src="' + esc(im.src) + '" alt="' + esc(g.name) + '" loading="' + (opts.eager ? 'eager" fetchpriority="high' : "lazy") + '" decoding="async" data-seed="' + esc(g.id) + '" data-pal="' + esc(g.category) + '" onerror="GPfallback(this)">' +
       (opts.credit && im.credit ? '<span class="credit">Photo: ' + esc(im.credit) + "</span>" : "");
     return '<canvas data-gen="' + esc(g.id) + '" data-pal="' + esc(g.category) + '" aria-hidden="true"></canvas>';
   }
