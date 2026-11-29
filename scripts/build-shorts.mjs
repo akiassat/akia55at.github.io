@@ -201,7 +201,7 @@ const caption = (gd, style, slot) => {
 
 ${list}
 
-Prices are approximate and change often. Full list with stores, updated every morning:
+Prices are approximate and change often. We may earn a commission from links on the site. Full list with stores, updated every morning:
 ${url}
 
 ${tags.map((t) => "#" + t).join(" ")}`;
@@ -209,7 +209,7 @@ ${tags.map((t) => "#" + t).join(" ")}`;
 
 ${ask}${fact ? "\n" + fact : ""}
 
-${pickOf(["Full list with prices:", "All the picks, with prices and stores:", "The whole list, updated daily:"], seed + 2)} ${url}?utm_source=x&utm_medium=social
+${pickOf(["Full list with prices:", "All the picks, with prices and stores:", "The whole list, updated daily:"], seed + 2)} ${url}?utm_source=x&utm_medium=social (we may earn from links)
 
 ${tags.slice(0, 2).map((t) => "#" + t).join(" ")}`;
   // Instagram captions can't hold clickable links, so name the site in plain text.
@@ -219,7 +219,7 @@ ${ask}
 
 ${list}
 
-${pickOf(["Full list with prices and stores at hotgiftlist.com", "Prices and where to buy each one: hotgiftlist.com", "The whole list, updated every morning, at hotgiftlist.com"], seed + 3)}
+${pickOf(["Full list with prices and stores at hotgiftlist.com", "Prices and where to buy each one: hotgiftlist.com", "The whole list, updated every morning, at hotgiftlist.com"], seed + 3)} (we may earn from links there)
 
 ${tags.map((t) => "#" + t).join(" ")}`;
   return `YOUTUBE TITLE:\n${title.slice(0, 100)}\n\nYOUTUBE DESCRIPTION:\n${yt}\n\nX POST:\n${x}\n\nINSTAGRAM CAPTION:\n${ig}\n`;

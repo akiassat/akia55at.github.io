@@ -25,9 +25,19 @@ const ORIGIN = "https://hotgiftlist.com";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const off = (g) => Math.round((1 - g.price / g.basePrice) * 100);
+// "Usual price" = median of our own daily price checks over the last 30 days once we have 14+ days
+// (data/price-history.json), otherwise the list price. A drop must be at least 10% under it.
+const HIST = existsSync(join(root, "data", "price-history.json")) ? JSON.parse(readFileSync(join(root, "data", "price-history.json"), "utf8")).items || {} : {};
+const usual = (g) => {
+  const h = (HIST[g.id] || []).slice(-30).map((r) => r[1]);
+  if (h.length < 14) return g.basePrice;
+  const s = h.slice().sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)];
+};
+for (const g of data.gifts) g.usualPrice = usual(g);
+const off = (g) => Math.round((1 - g.price / g.usualPrice) * 100);
 
-const drops = data.gifts.filter((g) => g.trend && g.price != null && g.basePrice && g.price <= g.basePrice * 0.9);
+const drops = data.gifts.filter((g) => g.trend && g.price != null && g.usualPrice && g.price <= g.usualPrice * 0.9);
 const isNew = (g) => { const a = state.alerted[g.id]; return !a || now - Date.parse(a.at) > 30 * DAY || g.price <= a.price * 0.95; };
 const fresh = drops.filter(PREVIEW ? () => true : isNew).sort((a, b) => off(b) - off(a) || (b.trend.score || 0) - (a.trend.score || 0)).slice(0, 5);
 const recent = state.sent.filter((t) => now - Date.parse(t) < 7 * DAY).length;
@@ -56,7 +66,7 @@ const row = (g) => `
    <td style="padding:14px 16px;vertical-align:top;font-family:${font}">
     <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${T.muted}">${cat[g.category] || ""}</div>
     <a href="${link(g)}" style="display:block;color:${T.ink};text-decoration:none;font-size:16px;font-weight:600;line-height:1.3;margin:3px 0 6px">${esc(g.name)}</a>
-    <div style="white-space:nowrap"><span style="color:${T.muted};text-decoration:line-through;font-size:14px">${usd(g.basePrice)}</span>
+    <div style="white-space:nowrap"><span style="color:${T.muted};text-decoration:line-through;font-size:14px">${usd(g.usualPrice)}</span>
     <span style="color:${T.ink};font-weight:700;font-size:18px;margin-left:6px">${usd(g.price)}</span>
     <span style="color:${T.up};font-weight:600;font-size:14px;margin-left:6px">-${off(g)}%</span></div>
     <a href="${link(g)}" style="display:inline-block;margin-top:10px;background:${T.btnBg};color:${T.btnInk};font-size:13px;font-weight:600;text-decoration:none;padding:8px 16px;border-radius:999px">See today's price</a>
@@ -72,7 +82,7 @@ const html = `<div style="display:none;max-height:0;overflow:hidden">${esc(previ
    <div style="font-size:15px;font-weight:700;color:${T.ink};letter-spacing:-.02em">HotGiftList</div>
    <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${T.accent};margin:26px 0 8px">Price drop alert</div>
    <h1 style="margin:0 0 10px;font-size:28px;line-height:1.15;letter-spacing:-.03em;color:${T.ink}">${fresh.length === 1 ? "A trending gift just got cheaper." : `${fresh.length} trending gifts just got cheaper.`}</h1>
-   <p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:${T.muted}">We check prices every morning. These are under their usual price today. Prices can change fast, so check before you buy.</p>
+   <p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:${T.muted}">We check prices every morning. These are under their usual price today. Prices can change fast, so check before you buy. We may earn a commission when you buy through these links.</p>
   </td></tr>
   <tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${fresh.map(row).join("")}</table></td></tr>
   <tr><td style="padding:14px 24px 30px;font-family:${font}">

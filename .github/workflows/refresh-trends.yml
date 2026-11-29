@@ -31,6 +31,9 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/search-interest.mjs
+      - name: Record today's prices (price history for gift pages and price-drop checks)
+        continue-on-error: true
+        run: node scripts/price-history.mjs
       - name: Rebuild pages (gift pages + sitemap)
         run: node scripts/build-pages.mjs
       - name: Pinterest images for each guide
@@ -43,12 +46,12 @@ jobs:
       - name: Pinterest auto-publish feeds (a few new pins a day, one RSS feed per board)
         continue-on-error: true
         run: node scripts/pinterest-feed.mjs
-      - name: Daily Shorts (YouTube Shorts / X), 3 per day
+      - name: Daily Short (YouTube Shorts / X / Instagram), 1 per day
         id: shorts
         continue-on-error: true
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          node scripts/build-shorts.mjs --n=3
+          node scripts/build-shorts.mjs --n=1   # 1 a day (growth plan 2026-11-29: fewer, better Shorts; YouTube inauthentic-content policy)
       - name: Price-drop alert email (Kit; only on a new drop, max 2 per week)
         continue-on-error: true
         env:

@@ -60,7 +60,7 @@ if (!state.items.some((i) => i.date === today)) {
     state.items.push({
       guid: `${pick.slug}-${today}`, date: today, board, slug: pick.slug,
       title: TITLES[v % TITLES.length](pick).slice(0, 100),
-      desc: DESCS[v % DESCS.length](pick, names.join(", ")).slice(0, 500)
+      desc: (DESCS[v % DESCS.length](pick, names.join(", ")) + " We may earn a commission from links on our site.").slice(0, 500)
     });
     state.last[pick.slug] = today;
     added++;

@@ -34,7 +34,7 @@ const nav = [
   ["him.html", "For Him"], ["all.html", "All gifts"], ["about.html", "How we pick"]
 ];
 
-function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "", attrs = "" }) {
+function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "", attrs = "", robots = "" }) {
   const canon = ORIGIN + (path ?? (file === "index.html" ? "/" : "/" + file));
   const links = nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -50,7 +50,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${canon}">
 <meta property="og:site_name" content="${SITE}">${image ? `\n<meta property="og:image" content="${image}">` : ""}
-<link rel="canonical" href="${canon}">${head}
+<link rel="canonical" href="${canon}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}${head}
 <meta name="theme-color" content="#f7f3ec">
 <meta name="p:domain_verify" content="4c27b3ff9c6568c493cebd758a428fe3">
 <meta name="google-site-verification" content="acmAcPz0vO0Oh6-MiohqwprYRMh2lKpWBGxOOeG7dD4">
@@ -70,14 +70,14 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <nav class="main" aria-label="Main">${links}</nav>
 </div></header>
 <main class="wrap">
-${body}
+${page === "static" ? "" : `<p class="aff-note">We may earn a commission when you buy through links on this page, at no extra cost to you. <a href="about.html">How we pick</a></p>\n`}${body}
 </main>
 <footer><div class="wrap">
 <div class="cols">
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a></div>
 <div><b>Budget</b><a href="all.html?max=25">Under $25</a><a href="all.html?max=50">Under $50</a><a href="all.html?max=100">Under $100</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -162,17 +162,32 @@ const pages = {
     body: `<div id="pdp"><div class="empty">Loading…</div></div>`
   }),
   "about.html": layout({
-    file: "about.html", page: "static", title: `How we pick | ${SITE}`,
-    body: `<div class="page-head prose"><h1>How we pick</h1></div>
+    file: "about.html", page: "static", title: `How we pick and rank gifts | ${SITE}`,
+    desc: "How HotGiftList finds trending gifts, ranks them, checks prices every day and makes money.",
+    body: `<div class="page-head prose"><h1>How we pick</h1><p>${SITE} is a gift finder, not a store. Here is exactly how a gift gets on the list, how it is ranked, and how we check prices.</p></div>
 <div class="prose">
-<p>${SITE} is a gift finder, not a store. Every day an automated job reads public gift guides, bestseller lists and trend feeds, counts how often each product is being talked about, and ranks our picks by that buzz. New products that keep showing up get flagged for the list.</p>
-<h2>What "trending" means</h2>
-<p>Each gift gets a trend score built from recent mentions across sources, weighted toward the last few days. The top three in each list get a "Top pick" badge, and every card shows whether a gift is breaking out, hot or steady.</p>
-<h2>Prices</h2>
-<p>Prices shown are approximate and change often, especially around the holidays. The retailer's price at checkout is the final word.</p>
+<h2>1. Finding gifts</h2>
+<p>Every morning an automated job reads public gift guides, hot-toy lists, retail bestseller coverage and news about this season's gifts. It also runs shopping searches for each audience we cover (kids by age, her, him, budgets and occasions) to catch well-reviewed products the guides missed. Products that keep showing up across sources are added; accessories, refills, replacement parts and off-topic items are filtered out.</p>
+<h2>2. Ranking</h2>
+<p>Each gift gets a trend score from recent mentions across sources, weighted toward the last few days, plus US Google search interest for that product compared with a fixed reference product. Lists are ordered by that score. A gift page only says searches are "up" when interest has clearly risen and is meaningful in absolute terms.</p>
+<h2>3. Checking prices</h2>
+<p>We check prices at major retailers every day and keep a daily price history for each gift. The price we show is the typical price across big stores, because resellers often mark up sold-out items. Store offers far above or below that price are dropped as likely errors.</p>
+<p>When we say a gift's price has dropped, we compare today's price with its usual price: the median of our own daily checks over the last 30 days once we have two weeks of history, and the list price before that. We only call it a drop when it is at least 10% under the usual price.</p>
+<h2>4. Keeping the list honest</h2>
+<p>We review the lists regularly and remove products that are off-topic, sold out or priced wrong. Prices change often around the holidays, so the store's price at checkout is always the final word.</p>
 <h2>How we make money</h2>
-<p>When you buy through our links we may earn a small commission, at no extra cost to you. That never changes what ranks; the trend data does. See our <a href="disclosure.html">affiliate disclosure</a>.</p>
+<p>When you buy through our links we may earn a commission from the retailer or an affiliate network, at no extra cost to you. That never changes what ranks; the trend data does. We link to several stores where we can so you can compare. See our <a href="disclosure.html">affiliate disclosure</a>.</p>
+<h2>Data you can use</h2>
+<p>Our daily rankings are published as the <a href="trend-index/">HotGiftList Trend Index</a>, with a downloadable CSV. Questions or corrections: <a href="contact.html">contact us</a>.</p>
 </div>`
+  }),
+  "contact.html": layout({
+    file: "contact.html", page: "static", title: `Contact | ${SITE}`,
+    desc: "Contact HotGiftList with questions, corrections or partnership requests.",
+    body: `<div class="page-head prose"><h1>Contact</h1></div><div class="prose">
+<p>Spotted a wrong price, a broken link or a gift that doesn't belong? Want to suggest something we're missing? Email <a href="mailto:hello@hotgiftlist.com">hello@hotgiftlist.com</a>. We read everything and fix errors quickly.</p>
+<p>For press and data requests, our daily rankings are available as the <a href="trend-index/">HotGiftList Trend Index</a>. Please cite "HotGiftList Trend Index" with the date.</p>
+<p>To stop price-drop alert emails, use the unsubscribe link at the bottom of any email.</p></div>`
   }),
   "disclosure.html": layout({
     file: "disclosure.html", page: "static", title: `Affiliate disclosure | ${SITE}`,
@@ -183,7 +198,7 @@ const pages = {
   "privacy.html": layout({
     file: "privacy.html", page: "static", title: `Privacy | ${SITE}`,
     body: `<div class="page-head prose"><h1>Privacy policy</h1></div><div class="prose">
-<p>We don't ask you to create an account and we don't collect personal information directly. Like most websites, we and our partners may use cookies and similar technologies for analytics, to measure affiliate referrals, and to show advertising.</p>
+<p>We don't ask you to create an account. If you sign up for price-drop alerts, we collect your email address through our email provider, Kit, only to send those alerts; every email has an unsubscribe link, and you can ask us to delete your address at hello@hotgiftlist.com. Like most websites, we and our partners may use cookies and similar technologies for analytics, to measure affiliate referrals, and to show advertising.</p>
 <p>Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this or other websites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads">Google Ads Settings</a>.</p>
 <p>When you click a product link you leave ${SITE}, and the retailer's own privacy policy applies.</p></div>`
   }),
@@ -200,6 +215,31 @@ console.log("Wrote", Object.keys(pages).length, "pages");
 // Pages for gifts that drop off the list are left in place; app.js shows "That gift moved on" for them,
 // and they are no longer listed in the sitemap.
 const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
+// Daily price checks (scripts/price-history.mjs): [[date, price, lowestStorePrice, storesWithPrice], ...]
+const HIST = existsSync(join(root, "data", "price-history.json")) ? JSON.parse(readFileSync(join(root, "data", "price-history.json"), "utf8")).items || {} : {};
+// A gift page is offered to search engines only once it carries data of its own: 14+ days of price history
+// and prices from at least two stores. Until then it is noindex,follow and left out of the sitemap
+// (Google's thin-affiliate and scaled-content policies; see the growth strategy report).
+const priceStores = (g) => new Set((g.offers || []).filter((o) => o.price != null).map((o) => o.retailer)).size;
+const qualifies = (g) => (HIST[g.id] || []).length >= 14 && priceStores(g) >= 2;
+function priceHistory(g) {
+  const h = (HIST[g.id] || []).slice(-90);
+  if (h.length < 7) return "";
+  const ps = h.map((r) => r[1]), last30 = ps.slice(-30), now = ps[ps.length - 1];
+  const sorted = last30.slice().sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)];
+  const lo = sorted[0], hi = sorted[sorted.length - 1];
+  let lowestRun = 0; for (let i = ps.length - 2; i >= 0 && now <= ps[i]; i--) lowestRun++;
+  const W = 300, H = 60, min = Math.min(...ps), max = Math.max(...ps), span = max - min || 1;
+  const pts = ps.map((p, i) => `${Math.round(i / (ps.length - 1) * W)},${Math.round(H - 4 - (p - min) / span * (H - 8))}`).join(" ");
+  const lines = [`Over the last ${last30.length} days of our daily checks it ranged from ${money(lo)} to ${money(hi)}, with a typical price of ${money(med)}.`];
+  if (now <= med * 0.9) lines.push(`Today's price, about ${money(now)}, is ${Math.round((1 - now / med) * 100)}% under that typical price.`);
+  else if (now >= med * 1.1) lines.push(`Today's price, about ${money(now)}, is above its typical price, so it may be worth waiting or comparing stores.`);
+  else lines.push(`Today's price, about ${money(now)}, is close to its typical price.`);
+  if (lowestRun >= 7 && now < med) lines.push(`That is the lowest we have seen in ${lowestRun + 1} days.`);
+  return `<h2>Price history</h2>
+<svg class="pricechart" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Daily price over the last ${ps.length} days"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts}"/></svg>
+<p>${escH(lines.join(" "))}</p>`;
+}
 const WHO = { kids: ["Kids", "kids.html", "kids"], her: ["For Her", "her.html", "her"], him: ["For Him", "him.html", "him"] };
 const YEAR = new Date().getUTCFullYear();
 
@@ -365,9 +405,6 @@ for (const gd of liveGuides) {
       `${top.name} is number one in our trend data today${top.price != null ? ` (about $${Math.round(top.price)})` : ""}. ${top.blurb || ""}${second ? ` ${second.name} is close behind.` : ""}`.trim()],
     prices.length ? [`How much do ${lower} usually cost?`,
       `The picks in this guide range from about $${Math.round(prices[0])} to $${Math.round(prices[prices.length - 1])}, with a typical price around $${mid}. Prices change often during the holidays, so check the store before you buy.`] : null,
-    [`How does ${SITE} rank these gifts?`,
-      `We scan gift guides, retail bestseller coverage and search trends every day, then rank each product by how much buzz it is getting right now. Commissions never change the order.`],
-    [`How often is this guide updated?`, `Every day. The list is rebuilt each morning from fresh trend and price data, so it always reflects what people want right now.`]
   ].filter(Boolean);
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
@@ -455,6 +492,7 @@ function giftWriteup(g, label) {
 <h2>Who it is best for</h2>
 <p>${escH(whoS + fitS)} ${escH(priceS)}</p>
 ${alts.length ? `<h2>Alternatives worth a look</h2>\n<ul>${alts.join("")}</ul>` : ""}
+${priceHistory(g)}
 ${gl.length ? `<h2>Featured in these gift guides</h2>\n<p>${gl.map((gd) => `<a href="guides/${gd.slug}/">${escH(gd.h1)}</a>`).join(" · ")}</p>` : ""}
 </section>`;
 }
@@ -479,7 +517,7 @@ for (const g of data.gifts) {
     ]
   };
   const html = layout({
-    file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img,
+    file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img, robots: qualifies(g) ? "" : "noindex,follow",
     title: [`${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`, `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`,
       `${name}: Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`, `${name} | ${SITE}`].find((t) => t.length <= 65) || name,
     desc,
@@ -546,10 +584,10 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
-  .concat(data.gifts.map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
+  .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(({ u, p }) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${p}</priority></url>`).join("\n")}
@@ -557,4 +595,4 @@ ${urls.map(({ u, p }) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmo
 `);
 const AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "meta-externalagent", "MistralAI-User"];
 writeFileSync(join(root, "robots.txt"), `# Search engines and AI assistants are welcome to read and cite HotGiftList.\nUser-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-console.log("Wrote", data.gifts.length, "gift pages + sitemap.xml");
+console.log("Wrote", data.gifts.length, "gift pages (" + data.gifts.filter(qualifies).length + " indexable) + sitemap.xml");

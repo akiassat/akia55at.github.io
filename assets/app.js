@@ -369,15 +369,9 @@
           '<span class="nm">' + esc(o.retailer) + "</span>" + (o.price ? "<b>$" + Math.round(o.price) + "</b>" : "") +
           '<span class="note">' + storeNote(o, i) + "</span>" + storeLink(g, o, "btn", "Check " + esc(o.retailer === "Brand site" ? "price" : o.retailer)) + "</div>";
       }).join("") + '</div><p class="fineprint">We may earn a small commission if you buy through these links. It never costs you more, and it never changes what ranks.</p></section>' +
-      '<section class="faq reveal"><h2>Quick answers.</h2><p class="lead">So you can buy with confidence.</p>' +
-      "<details><summary>Will it arrive in time?</summary><p>Every store shows a delivery date before you pay. Popular gifts sell out closer to the holidays, so order early and check the date at checkout.</p></details>" +
-      "<details><summary>Is this the best price?</summary><p>Prices change daily, which is why we list several stores. Open two and compare in seconds.</p></details>" +
-      "<details><summary>What if they don't love it?</summary><p>You buy directly from the store, so its return policy applies. Most big retailers extend returns over the holidays. Ask for a gift receipt.</p></details>" +
-      "<details><summary>Why is it trending?</summary><p>" + esc(proofLine) + " We rescan gift guides, news and social feeds every day.</p></details>" +
-      "</section>" +
       '<section class="related reveal"><h2>They might also love.</h2><p class="lead">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";
     var notes = document.getElementById("notes");
-    if (notes) { notes.classList.add("reveal"); root.insertBefore(notes, root.querySelector(".faq")); }
+    if (notes) { notes.classList.add("reveal"); root.insertBefore(notes, root.querySelector(".related")); }
     mountSignup(data, root.querySelector("#where"), g);
     hydrate(root);
 

@@ -260,3 +260,7 @@ footer a:hover{color:var(--ink)}
 .signup .row .pr{white-space:nowrap}
 .signup .row s{color:#9c8f7c;margin-right:8px}.signup .row b{color:#fffaf2}.signup .row i{font-style:normal;color:#7fd3a3;font-weight:600;font-size:.85rem;margin-left:10px}
 @media (max-width:700px){.signup{margin:36px 0;padding:32px 22px}.signup .in{grid-template-columns:minmax(0,1fr);gap:28px}.signup .row{font-size:.88rem;padding:12px 14px}}
+/* Inline affiliate disclosure (FTC/Ad Standards: near the links) and price-history chart */
+.aff-note{margin:14px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted)}
+.aff-note a{color:inherit}
+.pricechart{display:block;max-width:420px;color:var(--up);margin:6px 0 4px}
