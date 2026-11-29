@@ -246,6 +246,7 @@ for (const cat of ["kids", "her", "him"]) {
 
 data.updated = new Date(NOW).toISOString();
 data.sources = ok;
+data.feeds = SOURCES.feeds.length;
 writeFileSync(DATA, JSON.stringify(data, null, 1));
 writeFileSync(join(root, "data", "candidates.json"), JSON.stringify({ updated: data.updated, candidates }, null, 1));
 console.log(`Scored ${data.gifts.length} gifts from ${docs.length} items across ${ok} sources; ${candidates.length} candidates.`);

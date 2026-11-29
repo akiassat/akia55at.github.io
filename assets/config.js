@@ -2,6 +2,8 @@
 // Drop monetization IDs in here as you get approved; everything else picks them up.
 window.GIFTPULSE_CONFIG = {
   siteName: "GiftPulse",
+  // Visual theme: "" (Warm Coral), "midnight", "holiday", "mono" or "pastel".
+  theme: "",
 
   // Retailers we can send a gift to. For each one:
   //   search:  where to land if we don't have an exact product URL ({q} = search phrase)

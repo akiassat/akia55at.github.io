@@ -1,0 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap");
+:root{--bg:#fdf7ff;--surface:#ffffff;--ink:#2b2244;--muted:#7a7194;--line:#efe4fb;--brand:#7c5cff;--accent:#ffcf5c;--kids:#5ccfb0;--her:#ff8fb8;--him:#79a6ff;--radius:26px;--shadow:0 8px 24px rgba(124,92,255,.10)}
+body{font-family:"Nunito",system-ui,sans-serif}
+.hero h1{font-weight:900}
+.hero h1 em{color:var(--brand)}
+.hero{background:radial-gradient(circle at 20% 20%,#ffe3f1,transparent 45%),radial-gradient(circle at 80% 10%,#dff3ff,transparent 45%);border-radius:0 0 40px 40px}
+.cat.kids{background:linear-gradient(135deg,#7fe0c4,#4fc3a3)}.cat.her{background:linear-gradient(135deg,#ffb0cd,#ff7fae)}.cat.him{background:linear-gradient(135deg,#a3c0ff,#6e95ff)}
+.btn{border-radius:999px;background:var(--brand)}
+.badge{background:var(--accent);color:#2b2244}
+.card .art{border-radius:20px;margin:8px 8px 0}

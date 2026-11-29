@@ -30,6 +30,8 @@ function layout({ file, title, desc = DESC, page, cat = "", body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script>if(window.GIFTPULSE_CONFIG&&GIFTPULSE_CONFIG.theme)document.write('<link rel="stylesheet" href="assets/themes/'+GIFTPULSE_CONFIG.theme+'.css">')</script>
 </head>
 <body data-page="${page}" data-cat="${cat}">
 <header class="top"><div class="wrap">
@@ -48,7 +50,6 @@ ${body}
 </div>
 <p class="disclosure">As an Amazon Associate and partner of other retailers, ${SITE} may earn from qualifying purchases at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
-<script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
@@ -80,9 +81,17 @@ const pages = {
     title: `${SITE} | The hottest gifts for kids, her and him right now`,
     body: `
 <div class="hero">
-<h1>The gifts everyone <em>actually</em> wants right now.</h1>
-<p>We track what's trending across gift guides, bestseller lists and social buzz, then sort it by who it's for and what you want to spend.</p>
-<div class="updated" id="updated"><span class="dot"></span>Live trend tracking</div>
+<div class="countdown" id="countdown"></div>
+<h1>Find a gift they'll <em>actually</em> love, in 60 seconds.</h1>
+<p>No more guessing or scrolling for hours. We track what's trending across gift guides, news and social feeds every day, so you only see the gifts people really want right now.</p>
+<div class="picker" id="picker">
+<div class="step"><b>1. Who's it for?</b><div class="chips" style="margin:0">
+<button class="chip" data-k="who" data-v="kids" aria-pressed="true">🧸 Kids</button><button class="chip" data-k="who" data-v="her" aria-pressed="false">💐 Wife / girlfriend</button><button class="chip" data-k="who" data-v="him" aria-pressed="false">🎧 Husband / boyfriend</button></div></div>
+<div class="step"><b>2. What's your budget?</b><div class="chips" style="margin:0">
+<button class="chip" data-k="max" data-v="" aria-pressed="true">Any</button><button class="chip" data-k="max" data-v="25" aria-pressed="false">Under $25</button><button class="chip" data-k="max" data-v="50" aria-pressed="false">Under $50</button><button class="chip" data-k="max" data-v="100" aria-pressed="false">Under $100</button><button class="chip" data-k="max" data-v="200+" aria-pressed="false">$200+</button></div></div>
+<a class="btn go" href="kids.html">Show me gifts →</a>
+</div>
+<div class="proof" id="proof"></div>
 </div>
 <div class="cats">
 <a class="cat kids" href="kids.html"><h2>Kids</h2><p>Hot toys by age, from toddlers to teens.</p><span class="emo">🧸</span></a>
@@ -107,6 +116,10 @@ const pages = {
   "her.html": listPage("her.html", "her", "Hot gifts for her", "Trending gifts for your wife, girlfriend or partner, from cozy splurges to beauty must-haves."),
   "him.html": listPage("him.html", "him", "Hot gifts for him", "Trending gifts for your husband, boyfriend or partner: gear, gadgets and things he'll actually use."),
   "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest."),
+  "gift.html": layout({
+    file: "gift.html", page: "gift", title: `Gift | ${SITE}`,
+    body: `<div id="pdp"><div class="empty">Loading…</div></div>`
+  }),
   "about.html": layout({
     file: "about.html", page: "static", title: `How we pick | ${SITE}`,
     body: `<div class="page-head prose"><h1>How we pick</h1></div>

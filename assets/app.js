@@ -59,10 +59,10 @@
     var offers = offersFor(g), best = offers[0], more = offers.slice(1, 4);
     return (
       '<article class="card">' +
-      '<div class="art ' + esc(g.category) + '" aria-hidden="true">' + emojiFor(g) + badge + "</div>" +
+      '<a class="art ' + esc(g.category) + '" href="gift.html?id=' + encodeURIComponent(g.id) + '" aria-hidden="true" tabindex="-1">' + emojiFor(g) + badge + "</a>" +
       '<div class="body">' +
       (g.brand ? '<div class="brand">' + esc(g.brand) + "</div>" : "") +
-      "<h3>" + esc(g.name) + "</h3>" +
+      '<h3><a href="gift.html?id=' + encodeURIComponent(g.id) + '">' + esc(g.name) + "</a></h3>" +
       '<p class="blurb">' + esc(g.blurb) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
       '<div class="row"><span class="price">' + (g.price == null ? "See price" : "~$" + Math.round(g.price)) + "</span>" +
@@ -200,6 +200,114 @@
     document.body.appendChild(s);
   }
 
+  // ---------- Home: 2-tap gift picker + honest urgency ----------
+  function daysToXmas() {
+    var now = new Date(), y = now.getFullYear(), x = new Date(y, 11, 25);
+    if (now > x) return 0;
+    return Math.ceil((x - now) / 864e5);
+  }
+  function initPicker(data) {
+    var el = document.getElementById("picker"); if (!el) return;
+    var choice = { who: "kids", max: "" };
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b) return;
+      var k = b.getAttribute("data-k"); choice[k] = b.getAttribute("data-v");
+      Array.prototype.forEach.call(el.querySelectorAll('.chip[data-k="' + k + '"]'), function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      update();
+    });
+    function update() {
+      var n = data.gifts.filter(function (g) {
+        if (g.category !== choice.who) return false;
+        if (!choice.max) return true;
+        if (choice.max === "200+") return g.price >= 200;
+        return g.price != null && g.price <= +choice.max;
+      }).length;
+      var go = el.querySelector(".go");
+      go.href = CATS[choice.who].url + (choice.max ? "?max=" + encodeURIComponent(choice.max) : "");
+      go.textContent = "Show me " + n + " gift" + (n === 1 ? "" : "s") + " →";
+    }
+    update();
+    var cd = document.getElementById("countdown"), d = daysToXmas();
+    if (cd && d > 0 && d < 60) cd.textContent = "🎄 " + d + " days until Christmas. Popular gifts sell out first.";
+    else if (cd) cd.remove();
+    var pr = document.getElementById("proof");
+    if (pr) pr.innerHTML = "<span><b>" + data.gifts.length + "</b> trending gifts tracked</span><span><b>" + (data.feeds || 10) + "</b> sources scanned daily</span><span>Updated <b>" + esc(fmtDate(data.updated)) + "</b></span><span><b>0</b> sign-ups needed</span>";
+  }
+
+  // ---------- Product page ----------
+  function tierLabel(p) {
+    if (p == null) return "See price";
+    if (p <= 25) return "Under $25"; if (p <= 50) return "Under $50"; if (p <= 100) return "Under $100"; if (p <= 200) return "Under $200";
+    return "Splurge";
+  }
+  function renderGift(data) {
+    var id = new URLSearchParams(location.search).get("id");
+    var g = data.gifts.filter(function (x) { return x.id === id; })[0];
+    var root = document.getElementById("pdp");
+    if (!g) { root.innerHTML = '<div class="hero"><h1>That gift moved on. 🎁</h1><p><a href="all.html">See what\'s trending now →</a></p></div>'; return; }
+    document.title = g.name + " | " + (CFG.siteName || "GiftPulse");
+    var offers = offersFor(g), best = offers[0];
+    var who = { kids: "kids" + (g.ages ? " ages " + g.ages : ""), her: "her", him: "him" }[g.category];
+    var catRank = g.trend && g.trend.rank;
+    var price = g.price == null ? "See price" : "~$" + Math.round(g.price);
+    var bestBtn = function (cls) {
+      return '<a class="btn ' + (cls || "") + '" href="' + esc(offerUrl(g, best)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(best.retailer) + '">' +
+        (best.retailer === "Brand site" ? "Check price" : "Check price at " + esc(best.retailer)) + "</a>";
+    };
+    var mentions = g.trend && g.trend.mentions, srcs = g.trend && g.trend.sources;
+    var proofLine = mentions ? "Mentioned " + mentions + " times across " + srcs + " sources in the last few weeks." :
+      "Picked from this season's major gift guides and hot-toy lists.";
+    var related = data.gifts.filter(function (x) { return x.category === g.category && x.id !== g.id; })
+      .sort(function (a, b) {
+        var ta = (a.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length;
+        var tb = (b.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length;
+        return tb - ta || trendScore(b) - trendScore(a);
+      }).slice(0, 4);
+    var storeNote = function (o, i) {
+      if (i === 0) return "Our top pick to check first" + (o.seen ? ", and it's where the buzz is pointing." : ".");
+      if (o.seen) return "Spotted here in recent coverage.";
+      return "Also likely in stock. Compare price and delivery.";
+    };
+
+    root.innerHTML =
+      '<div class="buybar" id="buybar"><div class="wrap"><span class="n">' + esc(g.name) + '</span><span class="p">' + price + "</span>" + bestBtn() + "</div></div>" +
+      '<section class="pdp-hero">' +
+      '<div class="eyebrow">' + (catRank && catRank <= 10 ? "🔥 #" + catRank + " trending gift for " + esc(who) : "Trending gift for " + esc(who)) + "</div>" +
+      "<h1>" + esc(g.name) + "</h1>" +
+      '<p class="sub">' + esc(g.blurb) + "</p>" +
+      '<div class="ctas">' + bestBtn() + '<a class="link-btn" href="#where">Compare stores ›</a></div>' +
+      '<div class="stage ' + esc(g.category) + '"><span>' + emojiFor(g) + "</span></div>" +
+      "</section>" +
+      '<section class="highlights">' +
+      '<div class="hl reveal"><div class="k">Price</div><div class="v">' + price + "</div><p>" + tierLabel(g.price) + ". Final price is set at checkout.</p></div>" +
+      '<div class="hl reveal"><div class="k">Perfect for</div><div class="v">' + esc({ kids: "Kids", her: "Her", him: "Him" }[g.category]) + "</div><p>" + (g.ages ? "Best for ages " + esc(g.ages) + "." : (g.category === "her" ? "Wife, girlfriend or partner." : "Husband, boyfriend or partner.")) + "</p></div>" +
+      '<div class="hl reveal"><div class="k">Trend rank</div><div class="v">' + (catRank ? "#" + catRank : "Rising") + "</div><p>" + esc(proofLine) + "</p></div>" +
+      '<div class="hl reveal"><div class="k">Where to get it</div><div class="v">' + offers.length + " store" + (offers.length > 1 ? "s" : "") + "</div><p>" + esc(offers.map(function (o) { return o.retailer; }).join(", ")) + ".</p></div>" +
+      "</section>" +
+      '<p class="statement reveal">The gift they\'ve been <em>hinting at</em>, without the guesswork. ' + (g.tags && g.tags.length ? "Great if they love " + esc(g.tags.slice(0, 2).join(" and ")) + "." : "") + "</p>" +
+      '<section class="wtb reveal" id="where"><h2>Where to buy.</h2><p class="lead">Same gift, different stores. Check price and delivery date, then grab it before it sells out.</p><div class="stores">' +
+      offers.map(function (o, i) {
+        return '<div class="store' + (i === 0 ? " best" : "") + '">' + (i === 0 ? '<span class="pill">Start here</span>' : "") +
+          '<span class="nm">' + esc(o.retailer) + "</span>" + (o.price ? "<b>$" + Math.round(o.price) + "</b>" : "") +
+          '<span class="note">' + storeNote(o, i) + "</span>" +
+          '<a class="btn" href="' + esc(offerUrl(g, o)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(o.retailer) + '">Check ' + esc(o.retailer === "Brand site" ? "price" : o.retailer) + " →</a></div>";
+      }).join("") + "</div></section>" +
+      '<section class="faq reveal"><h2>Quick answers.</h2><p class="lead">So you can buy with confidence.</p>' +
+      "<details><summary>Will it arrive in time?</summary><p>Each store shows a delivery date before you pay. Popular gifts sell out closer to the holidays, so it's safest to order early and check the date at checkout.</p></details>" +
+      "<details><summary>Is this the best price?</summary><p>Prices change daily. That's why we list several stores. Open two and compare in seconds.</p></details>" +
+      "<details><summary>What if they don't like it?</summary><p>You buy directly from the store, so their return policy applies, and most big retailers extend returns over the holidays. Ask for a gift receipt.</p></details>" +
+      "<details><summary>Why is it trending?</summary><p>" + esc(proofLine) + " We rescan gift guides, news and social feeds every day.</p></details>" +
+      "</section>" +
+      '<section class="related reveal"><h2>They might also love.</h2><p class="lead" style="text-align:center;color:var(--muted)">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";
+
+    var bar = document.getElementById("buybar"), hero = root.querySelector(".pdp-hero .ctas");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { bar.classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(hero);
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+      Array.prototype.forEach.call(root.querySelectorAll(".reveal"), function (el) { io.observe(el); });
+    } else Array.prototype.forEach.call(root.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+  }
+
   function start() {
     var page = document.body.getAttribute("data-page");
     var yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
@@ -210,7 +318,8 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         setUpdated(data);
-        if (page === "home") { renderHome(data); initAds(); }
+        if (page === "home") { renderHome(data); initPicker(data); initAds(); }
+        else if (page === "gift") { renderGift(data); initAds(); }
         else renderList(data, document.body.getAttribute("data-cat") || "");
       })
       .catch(function (err) {

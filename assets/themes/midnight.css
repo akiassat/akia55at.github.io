@@ -1,0 +1,6 @@
+:root{--bg:#0e0b1a;--surface:#1a1530;--ink:#f4f0ff;--muted:#a79fc4;--line:#2d2650;--brand:#c86bff;--accent:#3ee0d0;--kids:#3ee0d0;--her:#ff5fa2;--him:#6b8bff;--shadow:0 0 0 1px rgba(200,107,255,.08),0 10px 30px rgba(0,0,0,.35)}
+.hero h1 em{background:linear-gradient(90deg,#c86bff,#3ee0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(90deg,#c86bff,#7a5cff)}
+.badge{background:linear-gradient(90deg,#ff5fa2,#c86bff)}
+.cat{box-shadow:0 10px 40px rgba(200,107,255,.18)}
+.logo .pulse{color:var(--accent)}
