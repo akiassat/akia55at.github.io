@@ -100,7 +100,7 @@
     var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">Top pick</span>' : "");
     var tags = (g.ages ? '<span class="tag">Ages ' + esc(g.ages) + "</span>" : "") +
       (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t.replace(/-/g, " ")) + "</span>"; }).join("");
-    var href = "gift.html?id=" + encodeURIComponent(g.id);
+    var href = "gift/" + encodeURIComponent(g.id) + "/";
     return (
       '<article class="card">' +
       '<a class="art" href="' + href + '" tabindex="-1" aria-hidden="true">' + media(g) + badge + "</a>" +
@@ -173,7 +173,7 @@
     if (rs) rs.innerHTML = movers.slice(0, 6).map(function (g) {
       var d = delta(g);
       var mv = d == null ? '<span>' + esc(CATS[g.category].label) + "</span>" : '<span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "▲ " : "▼ ") + Math.abs(Math.round(d * 100)) + "%</span>";
-      return '<a class="rise" href="gift.html?id=' + encodeURIComponent(g.id) + '"><span class="th">' + media(g) + '</span><span><span class="t">' + esc(g.name) + '</span><span class="m">' + mv + (g.price ? "<span>~$" + Math.round(g.price) + "</span>" : "") + "</span></span></a>";
+      return '<a class="rise" href="gift/' + encodeURIComponent(g.id) + '/"><span class="th">' + media(g) + '</span><span><span class="t">' + esc(g.name) + '</span><span class="m">' + mv + (g.price ? "<span>~$" + Math.round(g.price) + "</span>" : "") + "</span></span></a>";
     }).join("");
     var hot = document.getElementById("hot");
     if (hot) hot.innerHTML = gifts.slice(0, 8).map(card).join("");
@@ -282,11 +282,11 @@
     return "A true splurge";
   }
   function renderGift(data) {
-    var id = new URLSearchParams(location.search).get("id");
+    var id = new URLSearchParams(location.search).get("id") || document.body.getAttribute("data-id");
     var g = data.gifts.filter(function (x) { return x.id === id; })[0];
     var root = document.getElementById("pdp");
     if (!g) { root.innerHTML = '<div class="hero"><h1>That gift moved on.</h1><p class="lede"><a href="all.html">See what\'s trending now</a></p></div>'; return; }
-    document.title = g.name + " | " + (CFG.siteName || "HotGiftList");
+    if (!document.body.getAttribute("data-id")) { location.replace("gift/" + encodeURIComponent(g.id) + "/"); return; }
     var offers = offersFor(g), best = offers[0], st = status(g);
     var who = { kids: "kids" + (g.ages ? " ages " + g.ages : ""), her: "her", him: "him" }[g.category];
     var r = g.trend && g.trend.rank;
@@ -311,7 +311,7 @@
       '<div class="eyebrow">' + (r && r <= 10 ? "#" + r + " trending gift for " + esc(who) : "Trending gift for " + esc(who)) + (since(g) ? " · " + esc(since(g)) : "") + "</div>" +
       "<h1>" + esc(g.name) + "</h1>" +
       '<p class="sub">' + esc(g.blurb) + "</p>" +
-      '<div class="ctas">' + storeLink(g, best, "btn", bestLabel) + '<a class="link-btn" href="#where">Compare stores</a></div>' +
+      '<div class="ctas">' + storeLink(g, best, "btn", bestLabel) + '<a class="link-btn" href="' + location.pathname + location.search + '#where">Compare stores</a></div>' +
       '<div class="stage" id="stage">' + media(g, { eager: true, credit: true }) + "</div>" +
       "</section>" +
       '<section class="highlights">' +

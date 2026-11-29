@@ -1,11 +1,13 @@
 // Generates the static HTML pages from one shared layout.
 // Run: node scripts/build-pages.mjs
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "HotGiftList";
+const ORIGIN = "https://hotgiftlist.com";
+const escH = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const DESC = "The hottest, most-wanted gifts right now for kids, her and him. Trend-tracked daily and sorted by budget.";
 
 const nav = [
@@ -13,18 +15,23 @@ const nav = [
   ["him.html", "For Him"], ["all.html", "All gifts"], ["about.html", "How we pick"]
 ];
 
-function layout({ file, title, desc = DESC, page, cat = "", body }) {
+function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "" }) {
+  const canon = ORIGIN + (path ?? (file === "index.html" ? "/" : "/" + file));
   const links = nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
+<meta property="og:url" content="${canon}">
+<meta property="og:site_name" content="${SITE}">${image ? `\n<meta property="og:image" content="${image}">` : ""}
+<link rel="canonical" href="${canon}">${head}
 <meta name="theme-color" content="#f7f3ec">
 <meta name="impact-site-verification" value="ab769a6d-a3a4-4b5a-b93c-c6983cc1d77e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d9798f'/><stop offset='.5' stop-color='%23c8a26b'/><stop offset='1' stop-color='%235b74c9'/></linearGradient></defs><circle cx='50' cy='50' r='44' fill='url(%23g)'/></svg>">
@@ -34,7 +41,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body }) {
 <script src="assets/config.js"></script>
 <script>(function(){var t=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1]||(window.GIFTPULSE_CONFIG||{}).theme;if(t)document.write('<link rel="stylesheet" href="assets/themes/'+t+'.css">')})()</script>
 </head>
-<body data-page="${page}" data-cat="${cat}">
+<body data-page="${page}" data-cat="${cat}"${id ? ` data-id="${id}"` : ""}>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><i></i>HotGiftList</a>
 <nav class="main" aria-label="Main">${links}</nav>
@@ -161,3 +168,55 @@ const pages = {
 
 for (const [name, html] of Object.entries(pages)) writeFileSync(join(root, name), html);
 console.log("Wrote", Object.keys(pages).length, "pages");
+
+// One static, indexable page per gift: /gift/<id>/ (app.js hydrates the full product page on top).
+// Pages for gifts that drop off the list are left in place; app.js shows "That gift moved on" for them,
+// and they are no longer listed in the sitemap.
+const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
+const WHO = { kids: ["Kids", "kids.html", "kids"], her: ["For Her", "her.html", "her"], him: ["For Him", "him.html", "him"] };
+const YEAR = new Date().getUTCFullYear();
+for (const g of data.gifts) {
+  const [label, catUrl, whoWord] = WHO[g.category] || ["Gifts", "all.html", "everyone"];
+  const price = g.price != null ? `~$${Math.round(g.price)}` : "";
+  const name = escH(g.name);
+  const blurb = g.blurb || `${g.name} is one of the most-wanted gifts for ${whoWord} right now.`;
+  const stores = [...new Set([g.retailer, ...(g.offers || []).map((o) => o.retailer)].filter(Boolean))];
+  const desc = escH(`${blurb} ${price ? "Around $" + Math.round(g.price) + ". " : ""}${stores.length ? "Compare prices at " + stores.slice(0, 3).join(", ") + "." : ""}`.trim().slice(0, 300));
+  const img = g.image && /^https:/.test(g.image) ? escH(g.image) : "";
+  const ld = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE, item: ORIGIN + "/" },
+      { "@type": "ListItem", position: 2, name: label, item: ORIGIN + "/" + catUrl },
+      { "@type": "ListItem", position: 3, name: g.name, item: `${ORIGIN}/gift/${g.id}/` }
+    ]
+  };
+  const html = layout({
+    file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img,
+    title: `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`,
+    desc,
+    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    body: `<div id="pdp"><article class="prose page-head">
+<p><a href="${catUrl}">${label}</a></p>
+<h1>${name}</h1>
+<p>${escH(blurb)}</p>
+${price ? `<p>Price: about ${price}</p>` : ""}
+${stores.length ? `<p>Available at: ${stores.map(escH).join(", ")}</p>` : ""}
+</article></div>`
+  });
+  mkdirSync(join(root, "gift", g.id), { recursive: true });
+  writeFileSync(join(root, "gift", g.id, "index.html"), html);
+}
+
+// Sitemap + robots for search engines.
+const today = new Date().toISOString().slice(0, 10);
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html"]
+  .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
+  .concat(data.gifts.map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
+writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(({ u, p }) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${p}</priority></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(join(root, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+console.log("Wrote", data.gifts.length, "gift pages + sitemap.xml");
