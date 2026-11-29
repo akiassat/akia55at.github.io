@@ -245,13 +245,56 @@ const GUIDES = [
   { slug: "gifts-for-kids-ages-6-8", h1: "Best gifts for kids ages 6 to 8", cat: "kids", age: "6-8",
     intro: "Trending toys and gifts for 6, 7 and 8 year olds, from the characters they love to building and creative sets." },
   { slug: "gifts-for-kids-ages-9-12", h1: "Best gifts for kids ages 9 to 12", cat: "kids", age: "9-12",
-    intro: "The gifts tweens actually want right now: tech, building sets, games and screen-free cameras." }
+    intro: "The gifts tweens actually want right now: tech, building sets, games and screen-free cameras." },
+  { slug: "gifts-for-toddlers", h1: "Best gifts for toddlers", cat: "kids", ages: ["0-2", "3-5"],
+    intro: "The toys little ones are reaching for this year, from giggling plush to pretend-play sets, ranked by what parents are buying right now." },
+  { slug: "gifts-for-kids-under-25", h1: "Best gifts for kids under $25", cat: "kids", max: "25",
+    intro: "Kid-approved gifts that do not cost much: trending toys, games and stocking stuffers, all under $25." },
+  { slug: "gifts-for-kids-under-50", h1: "Best gifts for kids under $50", cat: "kids", max: "50",
+    intro: "The toys kids are asking for this season, all under $50 and ranked by daily buzz." },
+  { slug: "gifts-for-her-under-100", h1: "Gifts for her under $100", cat: "her", max: "100",
+    intro: "Thoughtful, trending gifts for her that feel special without crossing $100." },
+  { slug: "gifts-for-him-under-100", h1: "Gifts for him under $100", cat: "him", max: "100",
+    intro: "The gifts guys are actually asking for, all under $100: gear, gadgets and everyday upgrades." },
+  { slug: "tech-gifts-for-her", h1: "Tech gifts for her", cat: "her", tags: ["tech"],
+    intro: "Smart, beautiful gadgets she will use every day, ranked by how fast they are trending." },
+  { slug: "tech-gifts", h1: "Best tech gifts", tags: ["tech"],
+    intro: "The gadgets everyone wants this year, for her, for him and for the kids, ranked by real-time buzz." },
+  { slug: "gifts-for-gamers", h1: "Gifts for gamers", tags: ["games"], kw: /switch|quest|console|tcg|game/i,
+    intro: "Consoles, VR, trading cards and game-night favorites that gamers are asking for right now." },
+  { slug: "self-care-gifts", h1: "Self-care and wellness gifts", tags: ["wellness", "sleep", "beauty"],
+    intro: "Gifts that say slow down: sleep upgrades, recovery tools and spa-at-home favorites trending this season." },
+  { slug: "kitchen-gifts", h1: "Best kitchen gifts", tags: ["kitchen"], kw: /kettle|mug|dutch oven|french press|pizza oven|slush/i,
+    intro: "For the home cook and the host: the kitchen gifts people are adding to their wish lists right now." },
+  { slug: "fragrance-gifts", h1: "Best fragrance gifts", tags: ["fragrance"], kw: /parfum|toilette|cologne|perfume|fragrance/i,
+    intro: "The perfumes and colognes everyone is talking about this season, for her and for him." },
+  { slug: "outdoor-gifts", h1: "Gifts for outdoor lovers", tags: ["outdoors"],
+    intro: "Gear for camping, the backyard and life on the go, ranked by what is trending now." },
+  { slug: "sleep-gifts", h1: "Gifts for better sleep", tags: ["sleep", "sleepwear"], kw: /pajama|sleep|blanket|slipper/i,
+    intro: "Pajamas, sunrise alarms and cozy upgrades for the person who needs more rest." },
+  { slug: "stem-toys", h1: "Best STEM and building toys", cat: "kids", tags: ["stem", "building", "lego"],
+    intro: "Building sets, engineering kits and hands-on STEM toys that keep kids busy and learning." },
+  { slug: "interactive-toys", h1: "Best interactive toys", cat: "kids", tags: ["interactive", "plush"],
+    intro: "Toys that talk, giggle, hatch and react: the interactive toys kids are most excited about this year." },
+  { slug: "white-elephant-gifts", h1: "White elephant gift ideas", cats: ["her", "him"], max: "40",
+    intro: "Crowd-pleasing white elephant and Secret Santa gifts everyone will fight over, all under $40." },
+  { slug: "gifts-for-mom", h1: "Gifts for mom", cat: "her", tags: ["cozy", "home", "wellness", "sentimental", "kitchen", "sleep"],
+    intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
+  { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
+    intro: "Trending gifts for dad: grilling and kitchen gear, fitness upgrades and everyday carry he will use for years." }
 ];
 const byScore = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0);
 const guideMatch = (gd) => data.gifts.filter((g) => {
   if (gd.cat && g.category !== gd.cat) return false;
+  if (gd.cats && !gd.cats.includes(g.category)) return false;
   if (gd.age && g.ages !== gd.age) return false;
+  if (gd.ages && !gd.ages.includes(g.ages)) return false;
   if (gd.tag && !(g.tags || []).includes(gd.tag)) return false;
+  if (gd.tags || gd.kw) {
+    const tagHit = (gd.tags || []).some((t) => (g.tags || []).includes(t));
+    const kwHit = gd.kw ? gd.kw.test(`${g.brand || ""} ${g.name}`) : false;
+    if (!tagHit && !kwHit) return false;
+  }
   if (gd.max) {
     if (g.price == null) return false;
     if (gd.max === "200+") { if (g.price < 200) return false; }
@@ -264,20 +307,39 @@ for (const gd of liveGuides) {
   const n = gd.items.length;
   const title = `${gd.h1} (${YEAR}): ${n} trending picks | ${SITE}`;
   const desc = escH(`${gd.intro.split(". ")[0]}. ${n} picks, updated daily.`.slice(0, 300));
-  const others = liveGuides.filter((o) => o.slug !== gd.slug).slice(0, 8);
-  const attrs = ` data-guide="${gd.slug}"` + (gd.max ? ` data-max="${gd.max}"` : "") + (gd.tag ? ` data-tag="${gd.tag}"` : "") + (gd.age ? ` data-age="${gd.age}"` : "");
+  const others = liveGuides.filter((o) => o.slug !== gd.slug)
+    .sort((a, b) => ((b.cat || "") === (gd.cat || "") ? 1 : 0) - ((a.cat || "") === (gd.cat || "") ? 1 : 0)).slice(0, 10);
+  const attrs = ` data-guide="${gd.slug}"`;
+  const prices = gd.items.map((g) => g.price).filter((x) => x != null).sort((a, b) => a - b);
+  const mid = prices.length ? Math.round(prices[Math.floor(prices.length / 2)]) : null;
+  const top = gd.items[0], second = gd.items[1];
+  const lower = gd.h1.replace(/^Best /, "").replace(/^./, (c) => c.toLowerCase());
+  const faq = [
+    [`What is the most popular pick in ${lower} right now?`,
+      `${top.name} is number one in our trend data today${top.price != null ? ` (about $${Math.round(top.price)})` : ""}. ${top.blurb || ""}${second ? ` ${second.name} is close behind.` : ""}`.trim()],
+    prices.length ? [`How much do ${lower} usually cost?`,
+      `The picks in this guide range from about $${Math.round(prices[0])} to $${Math.round(prices[prices.length - 1])}, with a typical price around $${mid}. Prices change often during the holidays, so check the store before you buy.`] : null,
+    [`How does ${SITE} rank these gifts?`,
+      `We scan gift guides, retail bestseller coverage and search trends every day, then rank each product by how much buzz it is getting right now. Commissions never change the order.`],
+    [`How often is this guide updated?`, `Every day. The list is rebuilt each morning from fresh trend and price data, so it always reflects what people want right now.`]
+  ].filter(Boolean);
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const ld = {
     "@context": "https://schema.org", "@type": "ItemList", name: gd.h1,
     itemListElement: gd.items.slice(0, 30).map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/gift/${g.id}/`, name: g.name }))
   };
   const html = layout({
     file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc,
-    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
     body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p><div class="updated" data-updated><span class="dot"></span>Updated daily from live trend data</div></div>
 <div class="ad-slot" data-slot="list-top"></div>
-<div class="grid" id="list"><ol class="prose">
+<div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
 </ol></div>
+<section class="prose faq"><h2>Quick answers</h2>
+${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+</section>
 <section class="prose"><h2>More gift guides</h2><p>${others.map((o) => `<a href="guides/${o.slug}/">${escH(o.h1)}</a>`).join(" · ")}</p></section>`
   });
   mkdirSync(join(root, "guides", gd.slug), { recursive: true });

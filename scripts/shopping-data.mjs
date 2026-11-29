@@ -42,9 +42,23 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const clean = (t) => t.replace(/\s*[,|(\-–].*$/, "").replace(/\s+/g, " ").trim().slice(0, 70);
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
+// Only trust results whose title clearly names this product (skips cases, bands, accessories, bundles).
+const STOP = new Set(["the", "and", "for", "with", "set", "pack", "new", "edition", "women's", "men's", "kids"]);
+const tokens = (t) => (t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+const ACCESSORY = /\b(case|cover|band|strap|screen protector|charger|cable|replacement|skin|stand|holder|refill|accessor(y|ies)|compatible|for apple|for kindle)\b/i;
+function relevant(g, r) {
+  const want = tokens(`${g.brand || ""} ${g.name}`), have = new Set(tokens(r.title));
+  if (!want.length) return true;
+  const nums = (`${g.name}`.match(/\b\d+\b/g) || []), haveNums = new Set((r.title || "").match(/\b\d+\b/g) || []);
+  if (nums.some((n) => !haveNums.has(n))) return false; // "Series 12" must not match "Series 10"
+  const hit = want.filter((w) => have.has(w)).length / want.length;
+  return hit >= 0.6 && !(ACCESSORY.test(r.title || "") && !ACCESSORY.test(g.name));
+}
+
 function applyResults(g, results) {
   const offers = new Map((g.offers || []).map((o) => [o.retailer, o]));
   const prices = [];
+  if (g.source !== "shopping") results = results.filter((r) => relevant(g, r));
   for (const r of results.slice(0, 12)) {
     const store = storeOf(r.source);
     if (r.extracted_price) prices.push(r.extracted_price);
@@ -55,7 +69,9 @@ function applyResults(g, results) {
   }
   g.offers = [...offers.values()].slice(0, 6);
   const p = median(prices.slice(0, 8));
-  if (p) g.price = Math.round(p);
+  if (g.basePrice == null && g.price != null) g.basePrice = g.price;
+  // Guard: ignore a shopping price that is wildly off the editorial price (usually an accessory or a bundle).
+  if (p && (g.basePrice == null || (p >= g.basePrice * 0.5 && p <= g.basePrice * 2))) g.price = Math.round(p);
   const pic = results.find((r) => r.thumbnail && storeOf(r.source)) || results.find((r) => r.thumbnail);
   if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; }
   g.shoppingChecked = NOW;
@@ -76,7 +92,7 @@ for (const { q, category } of CFG.discoveryQueries) {
     if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
     if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
     const g = {
-      id: "shop-" + slug(name), category, name, brand: "", price: Math.round(r.extracted_price), ages: null,
+      id: "shop-" + slug(name), category, name, brand: "", price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
       tags: ["trending"], blurb: `A top-rated pick right now: ${r.rating}★ from ${Number(r.reviews).toLocaleString("en-US")} reviews.`,
       retailer: storeOf(r.source) || "Amazon", search_query: name, source: "shopping",
       trend: { score: 4 + Math.log10(r.reviews + 1), mentions: 0, sources: 1, isNew: true, added: NOW, since: NOW, lastSeen: NOW, history: [] }

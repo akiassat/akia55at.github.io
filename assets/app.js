@@ -220,6 +220,11 @@
     var B = document.body.dataset;
     var state = { max: params.get("max") || B.max || "", age: params.get("age") || B.age || "", tag: params.get("tag") || B.tag || "", sort: params.get("sort") || "trending", q: params.get("q") || "" };
     var pool = data.gifts.filter(function (g) { return !cat || g.category === cat; });
+    var gl = document.getElementById("list"), ids = gl && gl.getAttribute("data-ids");
+    if (ids) {
+      var byId = {}; data.gifts.forEach(function (g) { byId[g.id] = g; });
+      pool = ids.split(",").map(function (id) { return byId[id]; }).filter(Boolean);
+    }
     var tagCount = {};
     pool.forEach(function (g) { (g.tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
     var topTags = Object.keys(tagCount).filter(function (t) { return t !== "trending"; }).sort(function (a, b) { return tagCount[b] - tagCount[a]; }).slice(0, 9);
