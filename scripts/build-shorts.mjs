@@ -198,7 +198,10 @@ if (process.env.VIDEO_FAKE_IMAGE) {
   const img = readFileSync(process.env.VIDEO_FAKE_IMAGE);
   await tab.route(/gstatic\.com|googleusercontent\.com/, (r) => r.fulfill({ status: 200, contentType: "image/png", body: img }));
 }
-for (const gd of pick) for (const style of STYLES) {
+// "mix" (Ali's pick, 2026-11-29): Guess the price, with every third Short a Ranked countdown.
+const jobs = STYLES[0] === "mix" ? pick.map((gd, i) => [gd, (day * N + i) % 3 === 2 ? "ranked" : "guess"])
+  : pick.flatMap((gd) => STYLES.map((st) => [gd, st]));
+for (const [gd, style] of jobs) {
   const { html, total } = BUILD[style](gd);
   await tab.setContent(html, { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
   await tab.evaluate(() => document.fonts.ready);

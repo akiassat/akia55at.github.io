@@ -35,20 +35,12 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/build-pins.mjs
           node scripts/build-pages.mjs
-      - name: Daily short video (YouTube Shorts / X)
+      - name: Daily Shorts (YouTube Shorts / X), 3 per day
+        id: shorts
         continue-on-error: true
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          node scripts/build-videos.mjs
-      - name: Keep the video for posting
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-video
-          path: videos/
-          retention-days: 14
-          if-no-files-found: ignore
+          node scripts/build-shorts.mjs --n=3
       - name: Commit updated data
         run: |
           git add -A data/ gift/ guides/ pins/ trend-index/ sitemap.xml robots.txt *.html
@@ -59,6 +51,16 @@ jobs:
           git push
           # Keep the published branch in sync (GitHub Pages serves gh-pages on this repo).
           git push origin HEAD:gh-pages --force
+      - name: Publish today's Shorts to the shorts-daily branch (replaced each day)
+        continue-on-error: true
+        run: |
+          [ -n "$(ls videos/*.mp4 2>/dev/null)" ] || exit 0
+          cd videos && rm -rf .git
+          git init -q -b shorts-daily
+          git config user.name "hotgiftlist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Shorts $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shorts-daily
       - name: Notify search engines (IndexNow)
         continue-on-error: true
         run: sleep 90 && node scripts/indexnow.mjs
