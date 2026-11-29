@@ -28,7 +28,7 @@ window.GIFTPULSE_CONFIG = {
 
   // Price-drop email sign-up (Ali's pick: design B). Paste the Kit (kit.com) form URL, e.g.
   // "https://app.kit.com/forms/1234567/subscriptions". Empty = the sign-up box stays hidden (preview with ?preview=signup).
-  newsletterForm: "",
+  newsletterForm: "https://app.kit.com/forms/10260108/subscriptions",
 
   // Google AdSense publisher ID, e.g. "ca-pub-1234567890123456". Empty = ad slots stay hidden.
   adsenseClient: "",
