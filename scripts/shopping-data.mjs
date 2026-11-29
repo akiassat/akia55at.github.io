@@ -2,7 +2,8 @@
 // Uses SerpApi's Google Shopping engine to:
 //   1. DISCOVER hot products straight from shopping results for gift queries (real names, prices, photos)
 //   2. ENRICH existing gifts with current price, product photo and the stores that carry them
-// Does nothing unless the SERPAPI_KEY secret is set. Budget-aware: ~50 searches/day (~1,500/month).
+// Does nothing unless the SERPAPI_KEY secret is set. Budget-aware: spends the plan's remaining searches evenly over
+// the rest of the month (SerpApi account API, free), keeping a reserve for search-interest and manual runs.
 //
 //   SERPAPI_KEY=... node scripts/shopping-data.mjs
 
@@ -19,6 +20,19 @@ const CFG = JSON.parse(readFileSync(join(root, "data", "shopping.json"), "utf8")
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 const NOW = new Date().toISOString();
 let calls = 0;
+
+// Daily budget = searches left this month / days left, minus what search-interest needs and a safety reserve.
+// The account endpoint doesn't count as a search. Falls back to maxCallsPerRun if it can't be read.
+try {
+  const a = await (await fetch(`https://serpapi.com/account.json?api_key=${KEY}`)).json();
+  const left = a.plan_searches_left ?? a.total_searches_left;
+  if (Number.isFinite(left)) {
+    const d = new Date(), daysLeft = Math.max(1, Math.ceil((Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - d) / 864e5));
+    const daily = Math.floor(left / daysLeft) - (CFG.reserveForTrends ?? 40) - (CFG.reservePerDay ?? 8);
+    CFG.maxCallsPerRun = Math.max(20, Math.min(CFG.maxCallsCap ?? 140, daily));
+    console.log(`SerpApi: ${left} searches left this month (${a.this_month_usage ?? "?"} used), ${daysLeft} days left -> ${CFG.maxCallsPerRun} shopping searches today.`);
+  }
+} catch (e) { console.warn("SerpApi account check failed; using maxCallsPerRun", CFG.maxCallsPerRun); }
 
 // Stores we know how to link to (and monetize). Shopping "source" names are mapped onto these.
 const STORE_MAP = [
@@ -160,8 +174,8 @@ for (const { q, category, novel } of CFG.discoveryQueries) {
 }
 
 // 2) Enrichment: refresh the gifts checked longest ago (or never), within budget.
-const queue = data.gifts.filter((g) => g.source !== "shopping" || !g.shoppingChecked)
-  .sort((a, b) => (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
+// Every gift, oldest check first, so prices (and price-drop alerts) stay as fresh as the budget allows.
+const queue = data.gifts.slice().sort((a, b) => (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
 for (const g of queue) {
   if (calls >= CFG.maxCallsPerRun) break;
   const res = await shopping(g.search_query || g.brand + " " + g.name);

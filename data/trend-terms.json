@@ -116,5 +116,6 @@
   "buddha-board-water-painting-board": "buddha board",
   "murdoku-murder-mystery-logic-puzzles": "murdoku",
   "xiaomi-ultrathin-magnetic-power-bank": "xiaomi magnetic power bank"
- }
+ },
+ "maxCalls": 40
 }

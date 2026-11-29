@@ -1,5 +1,5 @@
 {
- "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). ~50 searches/day keeps the Developer plan well within quota.",
+ "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The daily budget is set from the plan's remaining searches (see the script); maxCallsPerRun is only the fallback.",
  "country": "us",
  "maxCallsPerRun": 50,
  "minReviews": 300,
@@ -73,8 +73,50 @@
    "q": "creative gifts for kids ages 8-12",
    "category": "kids",
    "novel": true
+  },
+  {
+   "q": "gifts for girlfriend 2026",
+   "category": "her"
+  },
+  {
+   "q": "self care gifts for her",
+   "category": "her"
+  },
+  {
+   "q": "viral gifts for women 2026",
+   "category": "her",
+   "novel": true
+  },
+  {
+   "q": "gifts for boyfriend 2026",
+   "category": "him"
+  },
+  {
+   "q": "best gifts for gamers 2026",
+   "category": "him"
+  },
+  {
+   "q": "unique gifts for boyfriend",
+   "category": "him",
+   "novel": true
+  },
+  {
+   "q": "stocking stuffers for kids 2026",
+   "category": "kids"
+  },
+  {
+   "q": "trending gifts for teens 2026",
+   "category": "kids"
+  },
+  {
+   "q": "cool toys for 10 year olds",
+   "category": "kids",
+   "novel": true
   }
  ],
  "novelMinReviews": 80,
- "novelExtraPerCategory": 4
+ "novelExtraPerCategory": 4,
+ "maxCallsCap": 140,
+ "reserveForTrends": 40,
+ "reservePerDay": 8
 }
