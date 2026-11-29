@@ -66,8 +66,8 @@ function etToday(hour) {
     if (h === hour) return d.toISOString();
   }
 }
-// One Short a day at 5 PM ET since 2026-11-29 (BUFFER_SLOTS="11,17,20" restores three).
-const SLOTS = (process.env.BUFFER_SLOTS || "17").split(",").map(Number).map(etToday);
+// One Short a day at 2 PM ET (Ali, 2026-11-29) (BUFFER_SLOTS="11,17,20" restores three).
+const SLOTS = (process.env.BUFFER_SLOTS || "14").split(",").map(Number).map(etToday);
 const yt = channels.find((c) => c.service === "youtube" && !c.isDisconnected);
 const x = channels.find((c) => c.service === "twitter" && !c.isDisconnected);
 const ig = channels.find((c) => c.service === "instagram" && !c.isDisconnected);
