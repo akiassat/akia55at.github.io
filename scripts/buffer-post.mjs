@@ -38,7 +38,7 @@ if (process.argv.includes("--introspect")) {
   const seen = new Set();
   const show = async (name, depth) => {
     if (seen.has(name) || depth > 3) return; seen.add(name);
-    const { __type: t } = await gql(`query($n: String!) { __type(name: $n) { name kind inputFields { name type { kind name ofType { kind name ofType { kind name ofType { name } } } } } enumValues { name } } }`, { n: name });
+    const { __type: t } = await gql(`query($n: String!) { __type(name: $n) { name kind inputFields { name type { kind name ofType { kind name ofType { kind name ofType { kind name ofType { kind name } } } } } } enumValues { name } } }`, { n: name });
     if (!t) return console.log(name, ": not found");
     if (t.enumValues) return console.log(`enum ${name}: ${t.enumValues.map((e) => e.name).join(", ")}`);
     const base = (ty) => (ty.name ? ty : base(ty.ofType));
@@ -47,6 +47,7 @@ if (process.argv.includes("--introspect")) {
     for (const f of t.inputFields || []) { const b = base(f.type); if (b.kind === "INPUT_OBJECT" || b.kind === "ENUM") await show(b.name, depth + 1); }
   };
   await show("CreatePostInput", 0);
+  for (const n of ["AssetInput", "VideoAssetInput", "ImageAssetInput"]) await show(n, 0);
   process.exit(0);
 }
 
