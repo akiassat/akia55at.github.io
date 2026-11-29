@@ -1,0 +1,223 @@
+// Animated vertical Shorts (1080x1920, 30fps, silent so each platform can add trending audio).
+// Each style is one HTML page whose CSS animations are stepped frame by frame in Chromium,
+// then piped into ffmpeg. Hook in the first second, fast cuts, progress bar, on-screen prices.
+// Usage: node scripts/build-shorts.mjs [--style=ranked|kinetic|guess] [--n=3] [guide-slug ...]
+//   default: data/site.json shortStyle (or all three styles for previews), today's guides in rotation.
+// Env VIDEO_FAKE_IMAGE=path stands in a local image for product photos (offline tests).
+// Needs Playwright (Chromium) and ffmpeg; without them it logs and exits so the daily run continues.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync, spawn } from "node:child_process";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+let chromium;
+const { createRequire } = await import("node:module");
+try { ({ chromium } = await import("playwright").catch(() => createRequire(import.meta.url)("playwright"))); } catch { console.warn("Playwright not installed; skipping shorts."); process.exit(0); }
+try { execFileSync("ffmpeg", ["-version"], { stdio: "ignore" }); } catch { console.warn("ffmpeg not installed; skipping shorts."); process.exit(0); }
+
+const argv = process.argv.slice(2);
+const opt = Object.fromEntries(argv.filter((a) => a.startsWith("--")).map((a) => a.slice(2).split("=")));
+const slugs = argv.filter((a) => !a.startsWith("--"));
+const site = JSON.parse(readFileSync(join(root, "data", "site.json"), "utf8"));
+const STYLES = opt.style ? opt.style.split(",") : site.shortStyle ? [site.shortStyle] : ["ranked", "kinetic", "guess"];
+const N = Number(opt.n || 1);
+
+const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
+const guides = JSON.parse(readFileSync(join(root, "data", "guides.json"), "utf8"));
+const byId = new Map(data.gifts.map((g) => [g.id, g]));
+const YEAR = new Date().getUTCFullYear();
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const usd = (p) => (p != null ? `$${Math.round(p)}` : "");
+// Short display name: drop the brand prefix and anything after a comma or dash.
+const shortName = (g) => {
+  let n = String(g.name || "");
+  if (g.brand && n.toLowerCase().startsWith(g.brand.toLowerCase() + " ")) n = n.slice(g.brand.length + 1);
+  n = n.split(/\s[-–|]\s|,\s/)[0];
+  return n.length > 42 ? n.slice(0, 40).replace(/\s\S*$/, "") + "…" : n;
+};
+
+const usable = guides.map((gd) => ({ ...gd, items: gd.ids.map((id) => byId.get(id)).filter((g) => g && g.image && /^https:/.test(g.image)) }))
+  .filter((gd) => gd.items.length >= 5);
+const day = Math.floor(Date.now() / 86400000);
+const pick = slugs.length ? usable.filter((gd) => slugs.includes(gd.slug))
+  : Array.from({ length: Math.min(N, usable.length) }, (_, i) => usable[(day * N + i) % usable.length]);
+
+// ---------- shared page frame ----------
+const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">`;
+const BASE = `*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.t{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
+.sc{position:absolute;inset:0;opacity:0;animation-name:scene;animation-timing-function:linear;animation-fill-mode:both}
+@keyframes scene{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}
+.a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes slam{0%{opacity:0;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes inL{from{opacity:0;transform:translateX(-160px)}to{opacity:1;transform:none}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes flip{0%{opacity:0;transform:rotateX(90deg)}100%{opacity:1;transform:none}}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:540}}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+.prog{position:absolute;left:0;top:0;height:12px;width:100%;transform-origin:left;animation:bar linear both}`;
+// a(elementAnim, startSeconds, durationSeconds)
+const a = (name, at, dur = 0.5) => `animation-name:${name};animation-delay:${at}s;animation-duration:${dur}s`;
+const scene = (at, dur, inner, extra = "") => `<div class="sc" style="animation-delay:${at}s;animation-duration:${dur}s;${extra}">${inner}</div>`;
+const page = (css, body, total) => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}${css}</style></head><body>${body}<div class="prog" style="animation-duration:${total}s"></div></body></html>`;
+
+// ---------- style 1: Ranked (matches the Ranked pins: champagne, countdown) ----------
+function ranked(gd) {
+  const top = gd.items.slice(0, 5), HOOK = 2.0, EACH = 2.3, END = 2.4;
+  const css = `body{background:#fffdf9;color:#211b16}.prog{background:#c9a35f}
+.k{font-size:32px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:700}
+.ph{background:#fff;border-radius:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 80px rgba(60,40,20,.12);overflow:hidden}
+.ph img{max-width:84%;max-height:84%;object-fit:contain}
+.brand{position:absolute;left:90px;right:90px;bottom:110px;display:flex;justify-content:space-between;font-size:34px;color:#7a6f64}.brand b{color:#211b16}`;
+  let t = 0, body = "";
+  body += scene(t, HOOK, `<div style="padding:170px 90px">
+<div class="k a" style="${a("up", 0.05, .4)}">Trending this week</div>
+<h1 class="t a" style="font-size:132px;font-weight:900;line-height:.98;margin:50px 0 0;${a("up", 0.15, .5)}">${esc(gd.h1)}</h1>
+<div class="t a" style="font-size:64px;font-weight:800;color:#c9a35f;margin-top:40px;${a("up", 0.45, .5)}">Top 5, counted down</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:80px;height:640px">${top.slice(0, 4).map((g, i) => `<div class="ph a" style="${a("pop", 0.5 + i * 0.12, .5)}"><img src="${esc(g.image)}"></div>`).join("")}</div></div>
+<div class="brand"><b>hotgiftlist.com</b><span>${YEAR}</span></div>`);
+  t += HOOK;
+  top.slice().reverse().forEach((g, i) => {
+    const rank = 5 - i, s = t;
+    body += scene(s, EACH, `<div style="padding:150px 90px">
+<div style="display:flex;align-items:baseline;gap:30px"><div class="t a" style="font-size:240px;font-weight:900;color:#c9a35f;line-height:1;${a("inL", 0, .45)}">#${rank}</div>
+<div class="k a" style="${a("up", .15, .4)}">${esc(gd.h1)}</div></div>
+<div class="ph a" style="height:900px;margin-top:30px;${a("pop", .1, .5)}"><img class="a" style="${a("drift", 0, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
+<div class="t a" style="font-size:72px;font-weight:800;line-height:1.05;margin-top:56px;${a("up", .3, .45)}">${esc(shortName(g))}</div>
+${g.price != null ? `<div class="a" style="display:inline-block;margin-top:26px;background:#211b16;color:#fffdf9;font-size:50px;font-weight:700;padding:14px 34px;border-radius:999px;${a("pop", .55, .4)}">about ${usd(g.price)}</div>` : ""}
+</div><div class="brand"><b>hotgiftlist.com</b><span>Top 5 this week</span></div>`.replace(/animation-delay:([\d.]+)s/g, (m, d) => `animation-delay:${(s + Number(d)).toFixed(2)}s`));
+    t += EACH;
+  });
+  body += scene(t, END, `<div style="padding:260px 90px">
+<div class="k a" style="${a("up", t + .05, .4)}">Want the full list?</div>
+<h1 class="t a" style="font-size:118px;font-weight:900;line-height:1.02;margin:60px 0 50px;${a("up", t + .15, .5)}">${gd.ids.length} trending picks, updated every morning.</h1>
+<div class="t a" style="font-size:84px;font-weight:900;${a("pop", t + .5, .5)}">hotgiftlist.com</div></div>
+<div class="brand"><span>Link in bio</span><span>Prices and stores</span></div>`);
+  t += END;
+  return { html: page(css, body, t), total: t };
+}
+
+// ---------- style 2: Kinetic (dark, big words that slam in, fast cuts) ----------
+function kinetic(gd) {
+  const top = gd.items.slice(0, 5), HOOK = 1.8, EACH = 1.9, END = 2.2;
+  const css = `body{background:#0e0c0a;color:#fff}.prog{background:#e6c27a}
+.cap{position:absolute;left:70px;right:70px;text-align:center}
+.word{display:inline-block;margin:0 14px}
+.hl{background:#e6c27a;color:#0e0c0a;padding:0 18px;border-radius:14px}
+.img{position:absolute;left:0;right:0;top:330px;height:1000px;display:flex;align-items:center;justify-content:center}
+.img .card{width:900px;height:1000px;border-radius:60px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.img img{max-width:86%;max-height:86%;object-fit:contain}
+.rk{position:absolute;left:70px;top:150px;font-size:110px;font-weight:900;color:#e6c27a}
+.url{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:34px;color:#a99f93;letter-spacing:.08em}`;
+  const hookWords = gd.h1.replace(/^Best /, "").split(" ");
+  let t = 0, body = "";
+  body += scene(t, HOOK, `<div class="cap t" style="top:520px;font-size:150px;font-weight:900;line-height:1.05">
+${["Stop", "scrolling."].map((w, i) => `<span class="word a" style="${a("slam", .0 + i * .22, .25)}">${w}</span>`).join("")}</div>
+<div class="cap t" style="top:900px;font-size:92px;font-weight:800;line-height:1.1">${hookWords.map((w, i) => `<span class="word a" style="${a("slam", .55 + i * .12, .22)}">${esc(w)}</span>`).join("")}</div>
+<div class="cap t a" style="top:1250px;font-size:76px;font-weight:800;${a("pop", 1.0, .35)}"><span class="hl">people are buying now</span></div>
+<div class="url">HOTGIFTLIST.COM</div>`);
+  t += HOOK;
+  top.forEach((g, i) => {
+    const s = t;
+    const words = shortName(g).split(" ");
+    body += scene(s, EACH, `<div class="rk t a" style="${a("slam", s, .25)}">${i + 1}</div>
+<div class="img"><div class="card a" style="${a("pop", s, .35)}"><img class="a" style="${a("drift", s, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div></div>
+<div class="cap t" style="top:1400px;font-size:78px;font-weight:900;line-height:1.08">${words.map((w, j) => `<span class="word a" style="${a("slam", s + .15 + j * .08, .2)}">${esc(w)}</span>`).join("")}</div>
+${g.price != null ? `<div class="cap t a" style="top:1640px;font-size:84px;font-weight:900;${a("pop", s + .6, .3)}"><span class="hl">${usd(g.price)}</span></div>` : ""}
+<div class="url">HOTGIFTLIST.COM</div>`);
+    t += EACH;
+  });
+  body += scene(t, END, `<div class="cap t" style="top:560px;font-size:120px;font-weight:900;line-height:1.05">
+<span class="word a" style="${a("slam", t, .25)}">${gd.ids.length}</span><span class="word a" style="${a("slam", t + .2, .25)}">more</span><span class="word a" style="${a("slam", t + .4, .25)}">picks</span></div>
+<div class="cap t a" style="top:860px;font-size:70px;font-weight:700;color:#cfc6ba;${a("up", t + .6, .4)}">with prices, updated daily</div>
+<div class="cap t a" style="top:1150px;font-size:96px;font-weight:900;${a("pop", t + .9, .35)}"><span class="hl">hotgiftlist.com</span></div>`);
+  t += END;
+  return { html: page(css, body, t), total: t };
+}
+
+// ---------- style 3: Guess the price (interactive, drives comments) ----------
+function guess(gd) {
+  const top = gd.items.filter((g) => g.price != null).slice(0, 4), HOOK = 1.8, EACH = 3.0, END = 2.2;
+  const css = `body{background:#f4efe6;color:#211b16}.prog{background:#211b16}
+.cap{position:absolute;left:80px;right:80px;text-align:center}
+.card{position:absolute;left:90px;right:90px;top:300px;height:1000px;border-radius:56px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 90px rgba(60,40,20,.14);overflow:hidden}
+.card img{max-width:84%;max-height:84%;object-fit:contain}
+.ring{position:absolute;right:120px;top:330px;width:190px;height:190px}
+.price{display:inline-block;background:#211b16;color:#fffdf9;border-radius:28px;padding:16px 46px;font-size:120px;font-weight:900}
+.was{font-size:52px;color:#9a8f83;text-decoration:line-through;margin-right:24px}
+.url{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:34px;color:#7a6f64;letter-spacing:.08em}`;
+  let t = 0, body = "";
+  body += scene(t, HOOK, `<div class="cap t a" style="top:470px;font-size:150px;font-weight:900;line-height:1;${a("slam", 0, .3)}">Guess<br>the price.</div>
+<div class="cap t a" style="top:860px;font-size:68px;font-weight:800;color:#8a6a33;${a("up", .45, .4)}">${esc(gd.h1)}</div>
+<div class="cap a" style="top:1050px;font-size:54px;font-weight:600;color:#5d544b;${a("up", .8, .4)}">Comment your score. Most people get 1 of ${top.length}.</div>
+<div class="url">HOTGIFTLIST.COM</div>`);
+  t += HOOK;
+  top.forEach((g, i) => {
+    const s = t, reveal = s + 1.5;
+    const deal = g.basePrice && g.price <= g.basePrice * 0.9;
+    body += scene(s, EACH, `<div class="cap t a" style="top:130px;font-size:60px;font-weight:800;${a("up", s, .3)}">${i + 1} of ${top.length}</div>
+<div class="card a" style="${a("pop", s, .4)}"><img class="a" style="${a("drift", s, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
+<svg class="ring a" viewBox="0 0 190 190" style="${a("fadeout", reveal, .2)}"><circle cx="95" cy="95" r="86" fill="#fff" stroke="#e7dfd2" stroke-width="14"/>
+<circle cx="95" cy="95" r="86" fill="none" stroke="#211b16" stroke-width="14" stroke-dasharray="540" transform="rotate(-90 95 95)" class="a" style="${a("ring", s, 1.5)};animation-timing-function:linear"/></svg>
+<div class="cap t a" style="top:1350px;font-size:70px;font-weight:800;line-height:1.08;${a("up", s + .2, .35)}">${esc(shortName(g))}</div>
+<div class="cap a" style="top:1560px;${a("flip", reveal, .35)}">${deal ? `<span class="was">${usd(g.basePrice)}</span>` : ""}<span class="price t">${usd(g.price)}</span></div>
+<div class="url">HOTGIFTLIST.COM</div>`);
+    t += EACH;
+  });
+  body += scene(t, END, `<div class="cap t a" style="top:560px;font-size:120px;font-weight:900;line-height:1.02;${a("slam", t, .3)}">How many<br>did you get?</div>
+<div class="cap a" style="top:930px;font-size:58px;font-weight:600;color:#5d544b;${a("up", t + .5, .4)}">${gd.ids.length} more trending gifts, with prices and stores, at</div>
+<div class="cap t a" style="top:1150px;font-size:96px;font-weight:900;${a("pop", t + .8, .35)}">hotgiftlist.com</div>`);
+  t += END;
+  return { html: page(css, body, t), total: t };
+}
+
+const BUILD = { ranked, kinetic, guess };
+const caption = (gd, style) => {
+  const top = gd.items.slice(0, 5);
+  const tags = ["giftideas", "christmasgifts", "giftguide", `giftideas${YEAR}`, "shorts"]
+    .concat(/kids|toddler|toys/.test(gd.slug) ? ["giftsforkids"] : /her|mom/.test(gd.slug) ? ["giftsforher"] : /him|dad/.test(gd.slug) ? ["giftsforhim"] : []);
+  const title = style === "guess" ? `Guess the price: ${gd.h1.toLowerCase()}` : `${gd.h1}: top 5 trending right now`;
+  return `${title}
+${style === "guess" ? "Comment how many you got right.\n" : ""}${top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(g.price)})` : ""}`).join("\n")}
+Full list with prices: hotgiftlist.com/guides/${gd.slug}/
+${tags.map((t) => "#" + t).join(" ")}
+`;
+};
+
+const FPS = 30;
+const outDir = join(root, "videos");
+mkdirSync(outDir, { recursive: true });
+const browser = await chromium.launch();
+const tab = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+if (process.env.VIDEO_FAKE_IMAGE) {
+  const img = readFileSync(process.env.VIDEO_FAKE_IMAGE);
+  await tab.route(/gstatic\.com|googleusercontent\.com/, (r) => r.fulfill({ status: 200, contentType: "image/png", body: img }));
+}
+for (const gd of pick) for (const style of STYLES) {
+  const { html, total } = BUILD[style](gd);
+  await tab.setContent(html, { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
+  await tab.evaluate(() => document.fonts.ready);
+  const broken = await tab.evaluate(() => [...document.images].filter((im) => !im.complete || !im.naturalWidth).length);
+  if (broken) { console.warn(`short ${gd.slug} (${style}): ${broken} photo(s) failed, skipped`); continue; }
+  await tab.evaluate(() => document.getAnimations().forEach((x) => x.pause()));
+  const file = `${gd.slug}-${style}`;
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", join(outDir, `${file}.mp4`)], { stdio: ["pipe", "inherit", "inherit"] });
+  const done = new Promise((res, rej) => ff.on("close", (c) => (c ? rej(new Error(`ffmpeg exited ${c}`)) : res())));
+  const frames = Math.round(total * FPS);
+  for (let f = 0; f < frames; f++) {
+    await tab.evaluate((ms) => document.getAnimations().forEach((x) => { x.currentTime = ms; }), (f * 1000) / FPS);
+    const buf = await tab.screenshot({ type: "jpeg", quality: 90 });
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+  }
+  ff.stdin.end();
+  await done;
+  writeFileSync(join(outDir, `${file}.txt`), caption(gd, style));
+  console.log(`short ${file}: ${total.toFixed(1)}s, ${frames} frames -> videos/${file}.mp4`);
+}
+await browser.close();

@@ -1,0 +1,32 @@
+name: Shorts preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      guides:
+        description: "Guide slugs, space separated"
+        default: "gifts-for-her-under-50"
+      styles:
+        description: "Styles (ranked,kinetic,guess)"
+        default: "ranked,kinetic,guess"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Render
+        run: node scripts/build-shorts.mjs --style=${{ inputs.styles }} ${{ inputs.guides }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shorts-preview
+          path: videos/
+          retention-days: 14
