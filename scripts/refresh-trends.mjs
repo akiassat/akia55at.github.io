@@ -103,6 +103,9 @@ function candidatesFrom(text) {
     if (w.length < 2 || w.length > 5) continue;
     if (BAD.test(p)) continue;
     if (/^\d/.test(p)) continue;
+    // Headline fragments ("The 101", "Your List", "The Curator") aren't products.
+    if (/^(the|your|our|my|this|these|why|how|all|every|best|top|new)\b/i.test(p)) continue;
+    if (!/[a-z]{3,}/i.test(p.replace(/^\S+\s*/, ""))) continue;
     out.add(p);
   }
   return out;
