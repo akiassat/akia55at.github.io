@@ -54,12 +54,12 @@
     function frame(now) {
       var t = now - t0, w = S.w, h = S.h, m = Math.max(w, h);
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = dark() ? "lighter" : "source-over";
+      ctx.globalCompositeOperation = "source-over";
       for (var i = 0; i < blobs.length; i++) {
         var b = blobs[i];
         var x = w * (.5 + b.ax * Math.sin(t * b.fx + b.p)), y = h * (.45 + b.ay * Math.cos(t * b.fy + b.p * 1.3));
         var g = ctx.createRadialGradient(x, y, 0, x, y, m * b.r);
-        g.addColorStop(0, hexA(b.c, dark() ? .55 : .85)); g.addColorStop(1, hexA(b.c, 0));
+        g.addColorStop(0, hexA(b.c, dark() ? .14 : .85)); g.addColorStop(1, hexA(b.c, 0));
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       }
       if (!reduce && visible) raf = requestAnimationFrame(frame);
