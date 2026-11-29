@@ -105,7 +105,12 @@ function applyResults(g, results) {
   // Guard: ignore a shopping price that is wildly off the usual price (usually an accessory, a bundle or a pricier model).
   if (p && (g.basePrice == null || (p >= g.basePrice * 0.5 && p <= g.basePrice * 2))) g.price = Math.round(p);
   // Photo only from a listing that matches this product (a "Summer Fridays" search can return a Buxom lipstick first).
-  const fits = results.filter((r) => r.thumbnail && (g.source !== "shopping" || relevant(g, r)));
+  // Stricter for photos: at least half the product-name words (brand aside) must be in the listing title, so a
+  // brand match alone (e.g. a Lake Pajamas t-shirt for a Lake pajama set) can't supply the picture.
+  const brandW = new Set(tokens(g.brand || ""));
+  const nameW = [...new Set(tokens(g.name))].filter((w) => !brandW.has(w));
+  const photoFit = (r) => { const have = new Set(tokens(r.title)); return !nameW.length || nameW.filter((w) => have.has(w)).length / nameW.length >= 0.5; };
+  const fits = results.filter((r) => r.thumbnail && relevant(g, r) && photoFit(r));
   const pic = fits.find((r) => storeOf(r.source)) || fits[0];
   if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; }
   g.shoppingChecked = NOW;
