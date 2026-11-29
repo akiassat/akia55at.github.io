@@ -71,12 +71,11 @@ jobs:
         continue-on-error: true
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BUFFER_LIVE: ${{ vars.BUFFER_LIVE }}
+          BUFFER_LIVE: ${{ vars.BUFFER_LIVE || '1' }}  # set repo variable BUFFER_LIVE=0 to pause posting
           GH_TOKEN: ${{ github.token }}
         run: |
           [ -n "$BUFFER_API_KEY" ] || { echo "No Buffer key yet; skipping."; exit 0; }
           [ -n "$(ls videos/*.mp4 2>/dev/null)" ] || exit 0
-          [ "$BUFFER_LIVE" = "1" ] || node scripts/buffer-post.mjs --introspect || true
           TAG="shorts-$(date -u +%Y-%m-%d)"
           gh release create "$TAG" videos/*.mp4 --title "Shorts $(date -u +%Y-%m-%d)" --notes "Daily Shorts, hosted for scheduled posting." || gh release upload "$TAG" videos/*.mp4 --clobber
           gh release view "$TAG" --json assets --jq '[.assets[] | {(.name): .url}] | add' > videos/urls.json
