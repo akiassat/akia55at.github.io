@@ -46,6 +46,13 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           node scripts/build-shorts.mjs --n=3
+      - name: Price-drop alert email (Kit; only on a new drop, max 2 per week)
+        continue-on-error: true
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          KIT_ALERTS_LIVE: ${{ vars.KIT_ALERTS_LIVE }}  # until set to 1, alerts are saved as Kit drafts only
+          ALERT_STYLE: ${{ vars.ALERT_STYLE || 'dark' }}
+        run: node scripts/price-alerts.mjs
       - name: Commit updated data
         run: |
           git add -A data/ gift/ guides/ pins/ trend-index/ sitemap.xml robots.txt *.html
