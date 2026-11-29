@@ -91,10 +91,25 @@ const CREATE = `mutation($input: CreatePostInput!) { createPost(input: $input) {
 let ok = 0;
 for (const p of plan) {
   const input = { text: p.text, channelId: p.channel.id, schedulingType: "automatic", mode: "customScheduled", needsApproval: false, dueAt: p.dueAt, assets: [{ video: { url: p.url } }] };
+  // X shows posts with outside links to fewer people, so the link goes in a reply under the video post.
+  if (p.channel.service === "twitter") {
+    const linkLine = p.text.split("\n").find((l) => /https?:\/\//.test(l));
+    if (linkLine) {
+      const main = p.text.replace(linkLine + "\n", "").replace(linkLine, "").replace(/\n{3,}/g, "\n\n").trim();
+      input.text = main;
+      input.metadata = { twitter: { thread: [{ text: main, assets: input.assets }, { text: linkLine, assets: [] }] } };
+    }
+  }
   if (p.channel.service === "instagram") input.metadata = { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: false } };
   if (p.channel.service === "youtube") input.metadata = { youtube: { title: p.title, privacy: "public", madeForKids: false, notifySubscribers: true, embeddable: true, type: "short", isAiGenerated: false, categoryId: "26" } };
   try {
-    const { createPost: res } = await gql(CREATE, { input });
+    let { createPost: res } = await gql(CREATE, { input }).catch((e) => ({ createPost: { message: e.message } }));
+    if (!res.post && input.metadata?.twitter) {
+      // Thread refused: fall back to a single post with the link in it.
+      console.warn("X thread refused, posting without the reply:", res.message);
+      delete input.metadata; input.text = p.text;
+      ({ createPost: res } = await gql(CREATE, { input }));
+    }
     if (res.post) { ok++; console.log("Scheduled", p.channel.service, res.post.id, res.post.dueAt); } else console.warn("Buffer refused", p.channel.service, res.message);
   } catch (e) { console.warn("Buffer error", p.channel.service, e.message); }
 }
