@@ -142,8 +142,10 @@ const known = data.gifts.map((g) => (g.brand + " " + g.name).toLowerCase());
 // Adult clothing that shows up in kids searches ("Essentials hoodie") is not a kids gift.
 const ADULT_WEAR = /\b(hoodie|sweatshirt|sweatpants|joggers|leggings|t-shirt|jacket)\b/i, KID_WORD = /\b(kids?|toddlers?|youth|boys?|girls?|baby|infant|children)\b/i;
 // "Unique gift" searches also return shoes, wine, plain watches and nameless gag items; none of those are novel finds.
-const NOT_NOVEL = /\b(shoes?|sneakers?|boots?|running|slippers?|wine|cabernet|whiske?y|vodka|bourbon|champagne|basket|tower|gift box|sampler|chocolates?|candy|wallet|watch|gag gift|gift for (someone|him|her|men|women))\b/i;
+const NOT_NOVEL = /\b(shoes?|sneakers?|boots?|running|slippers?|wine|cabernet|whiske?y|vodka|bourbon|champagne|basket|tower|gift box|sampler|chocolates?|candy|wallets?|watch(es)?|gag gift|gift for (someone|him|her|men|women))\b/i;
 // Listing titles that are ad copy, not product names ("An Anson gift Box is a great gift idea!").
+// Parts and refills ("Guitar Picks Refill Bag", "Dive Strap") are accessories, not gifts.
+const PARTS = /\b(refills?|replacement|picks?|straps?|bands?|case|cover|cable|charger|adapter|parts?)\b/i;
 const AD_COPY = /!|\bgreat gift\b|\bgift ideas?\b|\bperfect gift\b|\bgifts for\b|\bbirthday gifts\b|\bwho has everything\b/i;
 const BIG = /\b(airpods|apple watch|ipad|iphone|kindle|playstation|xbox|nintendo switch|stanley|yeti|lego|barbie|hot wheels)\b/i;
 const perNovel = { kids: 0, her: 0, him: 0 };
@@ -151,7 +153,7 @@ data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includ
 for (const { q, category, novel } of CFG.discoveryQueries) {
   const res = await shopping(q);
   const minRev = novel ? (CFG.novelMinReviews || 80) : CFG.minReviews;
-  const ranked = res.filter((r) => r.title && r.extracted_price && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)))
+  const ranked = res.filter((r) => r.title && r.extracted_price && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !PARTS.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)))
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
     const name = clean(r.title), low = name.toLowerCase();
