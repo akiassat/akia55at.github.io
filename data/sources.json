@@ -203,16 +203,6 @@
    "discover": false
   },
   {
-   "id": "gearpatrol",
-   "url": "https://www.gearpatrol.com/feed/",
-   "discover": false
-  },
-  {
-   "id": "theawesomer",
-   "url": "https://www.theawesomer.com/feed/",
-   "discover": false
-  },
-  {
    "id": "gadgetflow",
    "url": "https://thegadgetflow.com/feed/",
    "discover": false

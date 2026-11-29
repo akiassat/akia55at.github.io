@@ -55,6 +55,12 @@ function relevant(g, r) {
   return hit >= 0.6 && !(ACCESSORY.test(r.title || "") && !ACCESSORY.test(g.name));
 }
 
+// Keep the store, but forget a price and link that are far off the product's usual price (falls back to a store search).
+function dropOddOffers(g) {
+  const ref = g.basePrice || g.price;
+  for (const o of g.offers || []) if (ref && o.price && (o.price < ref * 0.5 || o.price > ref * 2)) { delete o.price; delete o.url; delete o.verified; }
+}
+
 function applyResults(g, results) {
   const offers = new Map((g.offers || []).map((o) => [o.retailer, o]));
   const prices = [];
@@ -63,11 +69,15 @@ function applyResults(g, results) {
     const store = storeOf(r.source);
     if (r.extracted_price) prices.push(r.extracted_price);
     if (!store) continue;
+    // A store listing at a wildly different price is usually an accessory, a refill or a bundle: don't link it.
+    const ref = g.basePrice || g.price;
+    if (ref && r.extracted_price && (r.extracted_price < ref * 0.5 || r.extracted_price > ref * 2)) continue;
     const o = offers.get(store) || { retailer: store, seen: 0 };
     Object.assign(o, { price: r.extracted_price || o.price, url: r.product_link && /^https?:/.test(r.product_link) && !/google\./.test(r.product_link) ? r.product_link : o.url, verified: true, checked: NOW });
     offers.set(store, o);
   }
   g.offers = [...offers.values()].slice(0, 6);
+  dropOddOffers(g);
   const p = median(prices.slice(0, 8));
   if (g.basePrice == null && g.price != null) g.basePrice = g.price;
   // Guard: ignore a shopping price that is wildly off the usual price (usually an accessory, a bundle or a pricier model).
@@ -149,7 +159,7 @@ for (const g of queue) {
 }
 
 // Backfill brands on discovered items found before brand detection existed.
-data.gifts.forEach((g) => { if (g.source === "shopping" && !g.brand) g.brand = brandOf(g.name); });
+data.gifts.forEach((g) => { if (g.source === "shopping" && !g.brand) g.brand = brandOf(g.name); dropOddOffers(g); });
 // Merge near-duplicates (keep the editorial entry, or the one with more trend history).
 for (const g of [...data.gifts]) {
   if (g.source !== "shopping") continue;

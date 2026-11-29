@@ -161,8 +161,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 12.99,
-     "verified": true,
      "checked": "2026-11-29T07:30:23.865Z"
     },
     {
@@ -172,8 +170,6 @@
     {
      "retailer": "Target",
      "seen": 0,
-     "price": 0.99,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
@@ -302,8 +298,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 97.99,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     },
     {
@@ -398,8 +392,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 11.89,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     },
     {
@@ -439,8 +431,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 10.97,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     },
     {
@@ -678,8 +668,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 194.99,
-     "verified": true,
      "checked": "2026-11-29T06:21:51.645Z"
     }
    ],
@@ -769,8 +757,6 @@
     {
      "retailer": "Target",
      "seen": 0,
-     "price": 9.99,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
@@ -904,8 +890,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 199,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
@@ -1077,8 +1061,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 79.99,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     },
     {
@@ -1133,8 +1115,6 @@
     {
      "retailer": "Target",
      "seen": 0,
-     "price": 35.99,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
@@ -1314,8 +1294,6 @@
     {
      "retailer": "Target",
      "seen": 0,
-     "price": 39.49,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     },
     {
@@ -1544,8 +1522,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 15.95,
-     "verified": true,
      "checked": "2026-11-29T04:07:36.098Z"
     },
     {
@@ -2420,8 +2396,6 @@
     {
      "retailer": "Best Buy",
      "seen": 0,
-     "price": 62.99,
-     "verified": true,
      "checked": "2026-11-29T06:07:54.593Z"
     },
     {
@@ -3121,8 +3095,6 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 1798.92,
-     "verified": true,
      "checked": "2026-11-29T07:30:23.865Z"
     }
    ],
