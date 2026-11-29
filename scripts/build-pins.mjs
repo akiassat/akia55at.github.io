@@ -50,7 +50,7 @@ if (existsSync(FEED)) {
     let items = gd.ids.map((id) => byId.get(id)).filter((g) => g && g.image && /^https:/.test(g.image));
     if (items.length < 5) continue;
     const rank = it.rank || 1;
-    if (it.variant === "hero") items = [items[Math.min(rank, items.length) - 1]];
+    if (it.variant === "hero") { const k = Math.min(rank, items.length) - 1; items = [items[k], ...items.filter((_, i) => i !== k)]; }
     const badge = (gd.h1.match(/under \$\d+/i) || [""])[0].replace(/^u/, "U") || "Top 6";
     await page.setContent(pinHTML(it.variant, { title: gd.pinTitle || gd.h1, sub: `${gd.ids.length} trending picks for ${YEAR}, ranked daily`, items, badge, rank }), { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);

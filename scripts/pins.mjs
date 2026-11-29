@@ -79,16 +79,18 @@ h1{font-size:72px}
   // E: Hero. One featured product filling the pin, with its rank and price; the featured pick rotates.
   hero: ({ title, items, rank = 1 }) => `<style>${BASE}
 body{background:#fbf8f3;color:#211b16;display:flex;flex-direction:column}
-.img{height:980px;margin:0;border-radius:0 0 46px 46px;box-shadow:0 24px 60px rgba(60,40,20,.10)}
-.img img{max-width:78%;max-height:78%}
+.img{height:940px;margin:0;border-radius:0 0 46px 46px;box-shadow:0 24px 60px rgba(60,40,20,.10)}
+.img img{width:66%;height:auto;max-width:none;max-height:86%;object-fit:contain;border-radius:18px}
 .c{padding:50px 70px 56px;display:flex;flex-direction:column;flex:1}
 .k{font-size:21px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:600}
 h1{font-size:64px;margin:18px 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .m{font-size:30px;color:#6f6458}.m b{color:#211b16}
+.also{margin-top:26px;padding-top:22px;border-top:1px solid rgba(33,27,22,.12);font-size:24px;color:#6f6458;line-height:1.4}
 .f{margin-top:auto;display:flex;justify-content:space-between;font-size:24px;color:#6f6458}.f b{color:#211b16}</style>
 <div class="img ph"><img src="${esc(items[0].image)}"></div>
 <div class="c"><div class="k">No. ${rank} in ${esc(title.toLowerCase())}</div><h1>${esc(items[0].name)}</h1>
 <div class="m">${items[0].price != null ? `About <b>${price(items[0].price)}</b> today` : "Trending now"}</div>
+${items.length > 2 ? `<div class="also">Also trending: ${esc(items.slice(1, 3).map((g) => g.name.split(" - ")[0].slice(0, 38)).join(" · "))}</div>` : ""}
 <div class="f"><b>hotgiftlist.com</b><span>See the full list</span></div></div>`
 };
 
