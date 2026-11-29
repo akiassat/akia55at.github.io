@@ -1,4 +1,4 @@
-# GiftPulse
+# HotGiftList
 
 A static, trend-tracked gift directory for **Kids**, **For Her** (wife/girlfriend) and **For Him** (husband/boyfriend).
 

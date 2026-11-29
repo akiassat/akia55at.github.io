@@ -1,4 +1,4 @@
-// GiftPulse trend refresher.
+// HotGiftList trend refresher.
 // Reads public, automation-friendly feeds (RSS/Atom), scores every gift by how much
 // it's being talked about right now, and auto-adds new products that keep showing up.
 // No dependencies; Node 18+.
@@ -20,7 +20,7 @@ const args = process.argv.slice(2);
 const fixturesDir = args.includes("--fixtures") ? args[args.indexOf("--fixtures") + 1] : null;
 const NOW = Date.now();
 const DAY = 864e5;
-const UA = "GiftPulseBot/1.0 (+trend digest; respects robots.txt)";
+const UA = "HotGiftListBot/1.0 (+trend digest; respects robots.txt)";
 
 // ---------- feed fetching & parsing ----------
 async function fetchFeed(src) {

@@ -1,4 +1,4 @@
-/* GiftPulse generative art. No dependencies.
+/* HotGiftList generative art. No dependencies.
    GP.aurora(canvas, opts)  – slow, living gradient field for hero backdrops
    GP.art(canvas, seed, palette) – deterministic still artwork used wherever a photo is missing */
 (function () {

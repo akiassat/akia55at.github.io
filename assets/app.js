@@ -120,8 +120,8 @@
   function initAds() {
     var slots = document.querySelectorAll(".ad-slot");
     if (!CFG.adsenseClient || !slots.length) return;
-    if (!window.__gpAds) {
-      window.__gpAds = true;
+    if (!window.__hglAds) {
+      window.__hglAds = true;
       var s = document.createElement("script");
       s.async = true; s.crossOrigin = "anonymous";
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(CFG.adsenseClient);
@@ -286,7 +286,7 @@
     var g = data.gifts.filter(function (x) { return x.id === id; })[0];
     var root = document.getElementById("pdp");
     if (!g) { root.innerHTML = '<div class="hero"><h1>That gift moved on.</h1><p class="lede"><a href="all.html">See what\'s trending now</a></p></div>'; return; }
-    document.title = g.name + " | " + (CFG.siteName || "GiftPulse");
+    document.title = g.name + " | " + (CFG.siteName || "HotGiftList");
     var offers = offersFor(g), best = offers[0], st = status(g);
     var who = { kids: "kids" + (g.ages ? " ages " + g.ages : ""), her: "her", him: "him" }[g.category];
     var r = g.trend && g.trend.rank;

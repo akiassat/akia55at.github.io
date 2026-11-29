@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "GiftPulse";
+const SITE = "HotGiftList";
 const DESC = "The hottest, most-wanted gifts right now for kids, her and him. Trend-tracked daily and sorted by budget.";
 
 const nav = [
@@ -35,7 +35,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body }) {
 </head>
 <body data-page="${page}" data-cat="${cat}">
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html"><i></i>GiftPulse</a>
+<a class="logo" href="index.html"><i></i>HotGiftList</a>
 <nav class="main" aria-label="Main">${links}</nav>
 </div></header>
 <main class="wrap">
