@@ -241,3 +241,22 @@ footer a:hover{color:var(--ink)}
   .card .btn{justify-content:center;padding:8px 10px;font-size:.78rem}
   .card .badge{font-size:.6rem;padding:3px 8px}
 }
+
+/* Price-drop email sign-up (design B) */
+.signup{max-width:1100px;margin:64px auto;border-radius:28px;background:#17130f;color:#f6efe4;padding:56px 48px}
+.signup .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.signup.solo .in{grid-template-columns:minmax(0,1fr);max-width:640px}
+.signup h3{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.03em;color:#fffaf2}
+.signup p{color:#cdbfa9;margin:0 0 22px}
+.signup .em-f{display:flex;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px}
+.signup .em-f input{flex:1;min-width:0;border:0;background:transparent;font:inherit;padding:10px 14px;color:#fff;outline:none}
+.signup .em-f input::placeholder{color:#9c8f7c}
+.signup .small{font-size:.8rem;color:#a89a85;margin-top:10px}
+.signup .thanks{color:#fffaf2;font-weight:600;margin:0}
+.signup .rows{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.signup .lbl{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.signup .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;font-size:.95rem;color:#f6efe4;text-decoration:none}
+.signup .row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.signup .row .pr{white-space:nowrap}
+.signup .row s{color:#9c8f7c;margin-right:8px}.signup .row b{color:#fffaf2}.signup .row i{font-style:normal;color:#7fd3a3;font-weight:600;font-size:.85rem;margin-left:10px}
+@media (max-width:700px){.signup{margin:36px 0;padding:32px 22px}.signup .in{grid-template-columns:minmax(0,1fr);gap:28px}.signup .row{font-size:.88rem;padding:12px 14px}}

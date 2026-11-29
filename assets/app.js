@@ -158,6 +158,36 @@
     var now = new Date(), x = new Date(now.getFullYear(), 11, 25);
     return now > x ? 0 : Math.ceil((x - now) / 864e5);
   }
+  // ---------- Price-drop email sign-up ----------
+  // Rows are real: trending gifts whose current price is at least 10% under their usual price.
+  function signupBand(data, g) {
+    var preview = /[?&]preview=signup\b/.test(location.search);
+    if (!CFG.newsletterForm && !preview) return "";
+    var drops = data.gifts.filter(function (x) { return x.price && x.basePrice && x.price <= x.basePrice * 0.9; })
+      .sort(function (a, b) { return a.price / a.basePrice - b.price / b.basePrice; });
+    if (g) drops = drops.filter(function (x) { return x.id === g.id; }).concat(drops.filter(function (x) { return x.id !== g.id && x.category === g.category; })).slice(0, 3);
+    var rows = drops.slice(0, 3).map(function (x) {
+      return '<a class="row" href="gift/' + encodeURIComponent(x.id) + '/"><span class="n">' + esc(x.name) + '</span><span class="pr"><s>$' + Math.round(x.basePrice) + "</s><b>$" + Math.round(x.price) + "</b><i>-" + Math.round((1 - x.price / x.basePrice) * 100) + "%</i></span></a>";
+    }).join("");
+    var h = g ? "Want to know when " + esc(g.name) + " drops in price?" : "Know the moment a trending gift drops in price.";
+    return '<section class="signup' + (rows ? "" : " solo") + '"><div class="in"><div><h3>' + h + "</h3>" +
+      "<p>We check prices every morning. When something on the list falls, you hear first.</p>" +
+      '<form class="em-f" method="post" target="signup-frame" action="' + esc(CFG.newsletterForm || "about:blank") + '">' +
+      '<input type="email" name="email_address" required placeholder="you@email.com" aria-label="Email address" autocomplete="email">' +
+      '<button class="btn" type="submit">Get price alerts</button></form>' +
+      '<div class="small">No spam. Only real drops on gifts that are trending. Unsubscribe in one click.</div></div>' +
+      (rows ? '<div class="rows"><div class="lbl">Below their usual price now</div>' + rows + "</div>" : "") +
+      '</div><iframe name="signup-frame" title="" hidden></iframe></section>';
+  }
+  function mountSignup(data, after, g) {
+    var html = signupBand(data, g); if (!html || !after) return;
+    after.insertAdjacentHTML("afterend", html);
+    var f = after.nextElementSibling.querySelector("form");
+    f.addEventListener("submit", function () {
+      setTimeout(function () { f.outerHTML = '<p class="thanks">You\'re on the list. Check your inbox to confirm.</p>'; }, 400);
+    });
+  }
+
   function renderHome(data) {
     var gifts = data.gifts.slice().sort(byTrend);
     // Category tiles use the strongest photo we have for that category.
@@ -187,6 +217,7 @@
     var under = document.getElementById("under25");
     if (under) under.innerHTML = take(gifts.filter(function (g) { return g.price != null && g.price <= 25; }), 4).map(card).join("");
     initPicker(data);
+    if (hot) mountSignup(data, hot.closest("section") || hot);
     hydrate(document);
   }
   function initPicker(data) {
@@ -347,6 +378,7 @@
       '<section class="related reveal"><h2>They might also love.</h2><p class="lead">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";
     var notes = document.getElementById("notes");
     if (notes) { notes.classList.add("reveal"); root.insertBefore(notes, root.querySelector(".faq")); }
+    mountSignup(data, root.querySelector("#where"), g);
     hydrate(root);
 
     var bar = document.getElementById("buybar"), ctas = root.querySelector(".pdp-hero .ctas");
