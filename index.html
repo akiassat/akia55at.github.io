@@ -9,51 +9,53 @@
 <meta property="og:description" content="The hottest, most-wanted gifts right now for kids, her and him. Trend-tracked daily and sorted by budget.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ff4f5e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d9798f'/><stop offset='.5' stop-color='%23c8a26b'/><stop offset='1' stop-color='%235b74c9'/></linearGradient></defs><circle cx='50' cy='50' r='44' fill='url(%23g)'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/config.js"></script>
 <script>if(window.GIFTPULSE_CONFIG&&GIFTPULSE_CONFIG.theme)document.write('<link rel="stylesheet" href="assets/themes/'+GIFTPULSE_CONFIG.theme+'.css">')</script>
 </head>
 <body data-page="home" data-cat="">
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html">🎁 Gift<span class="pulse">Pulse</span></a>
-<nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="kids.html">🧸 Kids</a><a href="her.html">💐 For Her</a><a href="him.html">🎧 For Him</a><a href="all.html">All gifts</a></nav>
+<a class="logo" href="index.html"><i></i>GiftPulse</a>
+<nav class="main" aria-label="Main"><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="all.html">All gifts</a><a href="about.html">How we pick</a></nav>
 </div></header>
 <main class="wrap">
 
 <div class="hero">
-<div class="countdown" id="countdown"></div>
-<h1>Find a gift they'll <em>actually</em> love, in 60 seconds.</h1>
-<p>No more guessing or scrolling for hours. We track what's trending across gift guides, news and social feeds every day, so you only see the gifts people really want right now.</p>
+<canvas class="gen" data-aurora="all" data-seed="home"></canvas>
+<div class="kicker" id="countdown"></div>
+<h1>Find a gift they'll <em>actually</em> love. In 60 seconds.</h1>
+<p class="lede">We scan gift guides, news and social feeds every day, so you only see what people really want right now.</p>
 <div class="picker" id="picker">
-<div class="step"><b>1. Who's it for?</b><div class="chips" style="margin:0">
-<button class="chip" data-k="who" data-v="kids" aria-pressed="true">🧸 Kids</button><button class="chip" data-k="who" data-v="her" aria-pressed="false">💐 Wife / girlfriend</button><button class="chip" data-k="who" data-v="him" aria-pressed="false">🎧 Husband / boyfriend</button></div></div>
-<div class="step"><b>2. What's your budget?</b><div class="chips" style="margin:0">
-<button class="chip" data-k="max" data-v="" aria-pressed="true">Any</button><button class="chip" data-k="max" data-v="25" aria-pressed="false">Under $25</button><button class="chip" data-k="max" data-v="50" aria-pressed="false">Under $50</button><button class="chip" data-k="max" data-v="100" aria-pressed="false">Under $100</button><button class="chip" data-k="max" data-v="200+" aria-pressed="false">$200+</button></div></div>
-<a class="btn go" href="kids.html">Show me gifts →</a>
+<div class="step"><b>Who's it for?</b><div class="chips" style="margin:0">
+<button class="chip" data-k="who" data-v="her" aria-pressed="true">Wife or girlfriend</button><button class="chip" data-k="who" data-v="him" aria-pressed="false">Husband or boyfriend</button><button class="chip" data-k="who" data-v="kids" aria-pressed="false">Kids</button></div></div>
+<div class="step"><b>Your budget</b><div class="chips" style="margin:0">
+<button class="chip" data-k="max" data-v="" aria-pressed="true">Any</button><button class="chip" data-k="max" data-v="25" aria-pressed="false">Under $25</button><button class="chip" data-k="max" data-v="50" aria-pressed="false">Under $50</button><button class="chip" data-k="max" data-v="100" aria-pressed="false">Under $100</button><button class="chip" data-k="max" data-v="200+" aria-pressed="false">Splurge</button></div></div>
+<a class="btn go" href="her.html">Show me gifts</a>
 </div>
 <div class="proof" id="proof"></div>
 </div>
+<section><div class="sec-head"><div><h2>Rising today</h2><p>The biggest movers in our trend data.</p></div><a href="all.html">See all</a></div><div class="rising" id="rising"></div></section>
 <div class="cats">
-<a class="cat kids" href="kids.html"><h2>Kids</h2><p>Hot toys by age, from toddlers to teens.</p><span class="emo">🧸</span></a>
-<a class="cat her" href="her.html"><h2>For Her</h2><p>Wife, girlfriend, partner. Gifts she'll love.</p><span class="emo">💐</span></a>
-<a class="cat him" href="him.html"><h2>For Him</h2><p>Husband, boyfriend, partner. Gifts he'll use.</p><span class="emo">🎧</span></a>
+<a class="cat" href="her.html"><span class="media" id="cat-her"></span><h2>For Her</h2><p>Wife, girlfriend, partner. Gifts she'll keep forever.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="him.html"><span class="media" id="cat-him"></span><h2>For Him</h2><p>Husband, boyfriend, partner. Gifts he'll actually use.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="kids.html"><span class="media" id="cat-kids"></span><h2>Kids</h2><p>The toys they're asking for, by age.</p><span class="arrow">Explore</span></a>
 </div>
-<section><div class="sec-head"><h2>🔥 Trending right now</h2><a href="all.html">See all →</a></div><div class="grid" id="hot"></div></section>
+<section><div class="sec-head"><div><h2>Trending right now</h2><p>Ranked by daily buzz across the web.</p></div><a href="all.html">See all</a></div><div class="grid" id="hot"></div></section>
 <section><div class="sec-head"><h2>Shop by budget</h2></div>
 <div class="tiers">
-<a class="tier" href="all.html?max=25"><b>Under $25</b><span>Stocking stuffers</span></a>
-<a class="tier" href="all.html?max=50"><b>Under $50</b><span>The sweet spot</span></a>
-<a class="tier" href="all.html?max=100"><b>Under $100</b><span>Big smiles</span></a>
-<a class="tier" href="all.html?max=200%2B"><b>$200+</b><span>Go all out</span></a>
+<a class="tier" href="all.html?max=25"><canvas data-gen="tier25" data-pal="kids"></canvas><b>Under $25</b><span>Stocking stuffers</span></a>
+<a class="tier" href="all.html?max=50"><canvas data-gen="tier50" data-pal="her"></canvas><b>Under $50</b><span>The sweet spot</span></a>
+<a class="tier" href="all.html?max=100"><canvas data-gen="tier100" data-pal="him"></canvas><b>Under $100</b><span>Big smiles</span></a>
+<a class="tier" href="all.html?max=200%2B"><canvas data-gen="tier200" data-pal="all"></canvas><b>Splurge</b><span>Go all out</span></a>
 </div></section>
 <div class="ad-slot" data-slot="home-mid"></div>
-<section><div class="sec-head"><h2>🧸 Top for kids</h2><a href="kids.html">All kids gifts →</a></div><div class="grid" id="top-kids"></div></section>
-<section><div class="sec-head"><h2>💐 Top for her</h2><a href="her.html">All gifts for her →</a></div><div class="grid" id="top-her"></div></section>
-<section><div class="sec-head"><h2>🎧 Top for him</h2><a href="him.html">All gifts for him →</a></div><div class="grid" id="top-him"></div></section>
-<section><div class="sec-head"><h2>💸 Great gifts under $25</h2><a href="all.html?max=25">See all →</a></div><div class="grid" id="under25"></div></section>
+<section><div class="sec-head"><h2>Top for her</h2><a href="her.html">All gifts for her</a></div><div class="grid" id="top-her"></div></section>
+<section><div class="sec-head"><h2>Top for him</h2><a href="him.html">All gifts for him</a></div><div class="grid" id="top-him"></div></section>
+<section><div class="sec-head"><h2>Top for kids</h2><a href="kids.html">All kids gifts</a></div><div class="grid" id="top-kids"></div></section>
+<section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25"></div></section>
 </main>
 <footer><div class="wrap">
 <div class="cols">
@@ -64,6 +66,7 @@
 </div>
 <p class="disclosure">As an Amazon Associate and partner of other retailers, GiftPulse may earn from qualifying purchases at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> GiftPulse.</p>
 </div></footer>
+<script src="assets/gen.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

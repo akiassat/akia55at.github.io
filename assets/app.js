@@ -2,26 +2,23 @@
   "use strict";
   var CFG = window.GIFTPULSE_CONFIG || {};
   var CATS = {
-    kids: { label: "Kids", emoji: "🧸", url: "kids.html" },
-    her: { label: "For Her", emoji: "💐", url: "her.html" },
-    him: { label: "For Him", emoji: "🎧", url: "him.html" }
+    kids: { label: "Kids", url: "kids.html", who: "kids" },
+    her: { label: "For Her", url: "her.html", who: "her" },
+    him: { label: "For Him", url: "him.html", who: "him" }
   };
-  var TAG_EMOJI = {
-    tech: "📱", beauty: "💄", cozy: "🧣", outdoors: "🏕️", games: "🎲", fitness: "🏋️",
-    home: "🏠", fashion: "👜", experience: "🎟️", stem: "🔬", plush: "🧸", building: "🧱",
-    kitchen: "🍳", audio: "🎧", gaming: "🎮", jewelry: "💍", wellness: "🧘", art: "🎨",
-    books: "📚", travel: "✈️", coffee: "☕", tools: "🛠️", grooming: "🪒", music: "🎵",
-    pets: "🐾", collectible: "✨", collectibles: "✨", lego: "🧱", pokemon: "⚡", fragrance: "🌸", sleep: "😴", food: "🍫", sneakers: "👟", photography: "📷", slime: "🟢", puzzle: "🧩", crafts: "✂️", creative: "🖍️", reading: "📖", vehicles: "🚗", "pretend-play": "🎭", sensory: "🌈", entertaining: "🥂", sleepwear: "🩳", trending: "🔥", "stocking-stuffer": "🧦", sentimental: "💌", family: "👨‍👩‍👧", interactive: "🤖", dollhouse: "🏡", playset: "🏰", "room-decor": "🛋️", organization: "🗂️", sports: "⚽", baby: "🍼", ride: "🛴", dolls: "🪆"
-  };
+  var IMAGES = {};
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function fmtDate(iso, opts) {
+    try { return new Date(iso).toLocaleDateString(undefined, opts || { month: "short", day: "numeric", year: "numeric" }); }
+    catch (e) { return iso; }
+  }
 
-  // ---- Retailer-agnostic, affiliate-ready links ----
-  // Each gift carries "offers" (stores that carry it, found by the trend pipeline).
+  // ---------- Retailer-agnostic, affiliate-ready links ----------
   function offerUrl(g, o) {
     var R = (CFG.retailers || {})[o.retailer] || {};
     var q = encodeURIComponent(g.search_query || (g.brand + " " + g.name));
@@ -31,63 +28,104 @@
     return url;
   }
   function offersFor(g) {
-    var list = (g.offers && g.offers.length ? g.offers : [{ retailer: g.retailer || "Amazon" }])
-      .filter(function (o) { var R = (CFG.retailers || {})[o.retailer]; return R && (o.url || R.search); });
-    if (!list.length) list = [{ retailer: "Amazon" }];
     var R = CFG.retailers || {};
+    var list = (g.offers && g.offers.length ? g.offers : [{ retailer: g.retailer || "Amazon" }])
+      .filter(function (o) { var r = R[o.retailer]; return r && (o.url || r.search); });
+    if (!list.length) list = [{ retailer: "Amazon" }];
     function rank(o) {
       var r = R[o.retailer] || {};
-      var live = r.wrap || r.param ? 100 : 0; // stores where we're already approved win
-      return live + (o.verified ? 20 : 0) + (o.seen || 0) * 3 + (r.rate || 0);
+      return (r.wrap || r.param ? 100 : 0) + (o.verified ? 20 : 0) + (o.seen || 0) * 3 + (r.rate || 0);
     }
     return list.slice().sort(function (a, b) { return rank(b) - rank(a); });
   }
-
-  function emojiFor(g) {
-    if (g.emoji) return g.emoji;
-    var tags = g.tags || [];
-    for (var i = 0; i < tags.length; i++) if (TAG_EMOJI[tags[i]]) return TAG_EMOJI[tags[i]];
-    return CATS[g.category] ? CATS[g.category].emoji : "🎁";
+  function storeLink(g, o, cls, label) {
+    return '<a class="' + (cls || "") + '" href="' + esc(offerUrl(g, o)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(o.retailer) + '">' + label + "</a>";
   }
 
+  // ---------- Media: real photo when we have one, generative art otherwise ----------
+  function imageFor(g) {
+    if (g.image) return { src: g.image, credit: g.credit };
+    var m = IMAGES[g.id];
+    if (m && !m.skip && (m.file || m.url)) return { src: m.file || m.url, credit: m.credit ? m.credit + " / " + (m.source || "") : "" };
+    return null;
+  }
+  function media(g, opts) {
+    opts = opts || {};
+    var im = imageFor(g);
+    if (im) return '<img src="' + esc(im.src) + '" alt="' + esc(g.name) + '" loading="' + (opts.eager ? "eager" : "lazy") + '" decoding="async" data-seed="' + esc(g.id) + '" data-pal="' + esc(g.category) + '" onerror="GPfallback(this)">' +
+      (opts.credit && im.credit ? '<span class="credit">Photo: ' + esc(im.credit) + "</span>" : "");
+    return '<canvas data-gen="' + esc(g.id) + '" data-pal="' + esc(g.category) + '" aria-hidden="true"></canvas>';
+  }
+  function hydrate(el) { if (window.GP) window.GP.hydrate(el); }
+  // If a photo fails to load, swap in generative art so nothing ever looks broken.
+  window.GPfallback = function (img) {
+    var c = document.createElement("canvas");
+    c.setAttribute("data-gen", img.getAttribute("data-seed") || img.src);
+    c.setAttribute("data-pal", img.getAttribute("data-pal") || "all");
+    img.replaceWith(c); hydrate(c.parentNode);
+  };
+
+  // ---------- Trend signals ----------
+  function trendScore(g) { return (g.trend && g.trend.score) || 0; }
+  function byTrend(a, b) { return trendScore(b) - trendScore(a) || (a.price || 0) - (b.price || 0); }
+  function history(g) { return (g.trend && g.trend.history) || []; }
+  function delta(g) {
+    var h = history(g); if (h.length < 2) return null;
+    var a = h[h.length - 2], b = h[h.length - 1];
+    return a ? (b - a) / a : null;
+  }
+  function status(g) {
+    var d = delta(g), r = g.trend && g.trend.rank;
+    if (g.trend && g.trend.isNew) return { cls: "breaking", label: "Breaking out" };
+    if (d != null && d > 0.25) return { cls: "breaking", label: "Breaking out" };
+    if (r && r <= 5) return { cls: "hot", label: "Hot" };
+    return { cls: "", label: "Steady" };
+  }
+  function sparkline(g, w, h) {
+    var pts = history(g); w = w || 54; h = h || 16;
+    if (pts.length < 2) return "";
+    var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = mx - mn || 1;
+    var d = pts.map(function (v, i) { return (i ? "L" : "M") + (i / (pts.length - 1) * w).toFixed(1) + " " + (h - 2 - (v - mn) / rg * (h - 4)).toFixed(1); }).join(" ");
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function since(g) {
+    var s = g.trend && (g.trend.since || g.trend.added);
+    return s ? "Trending since " + fmtDate(s, { month: "short", day: "numeric" }) : "";
+  }
+
+  // ---------- Card ----------
   function card(g) {
-    var badge = "";
-    if (g.trend && g.trend.rank && g.trend.rank <= 10) badge = '<span class="badge">🔥 Trending #' + g.trend.rank + "</span>";
-    else if (g.trend && g.trend.isNew) badge = '<span class="badge">New this week</span>';
-    var tags = (g.tags || []).slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
-    if (g.ages) tags = '<span class="tag">Ages ' + esc(g.ages) + "</span>" + tags;
-    var offers = offersFor(g), best = offers[0], more = offers.slice(1, 4);
+    var st = status(g), offers = offersFor(g), best = offers[0], more = offers.slice(1, 3);
+    var r = g.trend && g.trend.rank;
+    var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">Top pick</span>' : "");
+    var tags = (g.ages ? '<span class="tag">Ages ' + esc(g.ages) + "</span>" : "") +
+      (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t.replace(/-/g, " ")) + "</span>"; }).join("");
+    var href = "gift.html?id=" + encodeURIComponent(g.id);
     return (
       '<article class="card">' +
-      '<a class="art ' + esc(g.category) + '" href="gift.html?id=' + encodeURIComponent(g.id) + '" aria-hidden="true" tabindex="-1">' + emojiFor(g) + badge + "</a>" +
+      '<a class="art" href="' + href + '" tabindex="-1" aria-hidden="true">' + media(g) + badge + "</a>" +
       '<div class="body">' +
-      (g.brand ? '<div class="brand">' + esc(g.brand) + "</div>" : "") +
-      '<h3><a href="gift.html?id=' + encodeURIComponent(g.id) + '">' + esc(g.name) + "</a></h3>" +
+      '<div class="meta"><span class="brand">' + esc(g.brand || "Trending") + '</span><span class="status ' + st.cls + '" title="' + esc(since(g)) + '">' + sparkline(g) + esc(st.label) + "</span></div>" +
+      '<h3><a href="' + href + '">' + esc(g.name) + "</a></h3>" +
       '<p class="blurb">' + esc(g.blurb) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
-      '<div class="row"><span class="price">' + (g.price == null ? "See price" : "~$" + Math.round(g.price)) + "</span>" +
-      '<a class="btn" href="' + esc(offerUrl(g, best)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(best.retailer) + '">' +
-      (best.retailer === "Brand site" ? "Shop it" : "See at " + esc(best.retailer)) + " →</a></div>" +
-      (more.length ? '<div class="also">Also at ' + more.map(function (o) {
-        return '<a href="' + esc(offerUrl(g, o)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(o.retailer) + '">' + esc(o.retailer) + "</a>";
-      }).join(" · ") + "</div>" : "") +
+      '<div class="row"><span class="price">' + (g.price == null ? "" : "~$" + Math.round(g.price)) + "</span>" +
+      storeLink(g, best, "btn", "See best price") + "</div>" +
+      (more.length ? '<div class="also">Also at ' + more.map(function (o) { return storeLink(g, o, "", esc(o.retailer)); }).join(", ") + "</div>" : "") +
       "</div></article>"
     );
   }
 
-  function trendScore(g) { return (g.trend && g.trend.score) || 0; }
-  function byTrend(a, b) { return trendScore(b) - trendScore(a) || (a.price || 0) - (b.price || 0); }
-
+  // ---------- Ads / affiliate helpers ----------
   function initAds() {
     var slots = document.querySelectorAll(".ad-slot");
     if (!CFG.adsenseClient || !slots.length) return;
     if (!window.__gpAds) {
-    window.__gpAds = true;
-    var s = document.createElement("script");
-    s.async = true;
-    s.crossOrigin = "anonymous";
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(CFG.adsenseClient);
-    document.head.appendChild(s);
+      window.__gpAds = true;
+      var s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(CFG.adsenseClient);
+      document.head.appendChild(s);
     }
     Array.prototype.forEach.call(slots, function (el) {
       if (el.classList.contains("on")) return;
@@ -98,20 +136,45 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     });
   }
-
-  function fmtDate(iso) {
-    try { return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
-    catch (e) { return iso; }
+  function autoAffiliate() {
+    if (!CFG.autoAffiliateScript) return;
+    var s = document.createElement("script"); s.async = true; s.src = CFG.autoAffiliateScript;
+    document.body.appendChild(s);
   }
-
+  function trackClicks() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-gift]");
+      if (a && window.gtag) window.gtag("event", "outbound_gift_click", { gift_id: a.getAttribute("data-gift"), store: a.getAttribute("data-store") });
+    });
+  }
   function setUpdated(data) {
-    var el = document.getElementById("updated");
-    if (el && data.updated) el.innerHTML = '<span class="dot"></span>Trends refreshed ' + esc(fmtDate(data.updated)) +
-      (data.sources ? " from " + data.sources + " sources" : "");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-updated]"), function (el) {
+      if (data.updated) el.innerHTML = '<span class="dot"></span>Updated ' + esc(fmtDate(data.updated));
+    });
   }
 
+  // ---------- Home ----------
+  function daysToXmas() {
+    var now = new Date(), x = new Date(now.getFullYear(), 11, 25);
+    return now > x ? 0 : Math.ceil((x - now) / 864e5);
+  }
   function renderHome(data) {
     var gifts = data.gifts.slice().sort(byTrend);
+    // Category tiles use the strongest photo we have for that category.
+    ["kids", "her", "him"].forEach(function (c) {
+      var el = document.getElementById("cat-" + c); if (!el) return;
+      var hero = IMAGES["hero-" + c];
+      el.innerHTML = hero && (hero.file || hero.url) ? '<img src="' + esc(hero.file || hero.url) + '" alt="" loading="eager" data-seed="cat-' + c + '" data-pal="' + c + '" onerror="GPfallback(this)">' : '<canvas data-gen="cat-' + c + '" data-pal="' + c + '"></canvas>';
+    });
+    // Rising strip: biggest movers vs yesterday, or newest/hottest until history exists.
+    var movers = gifts.filter(function (g) { return delta(g) != null; }).sort(function (a, b) { return delta(b) - delta(a); });
+    if (movers.length < 5) movers = movers.concat(gifts.filter(function (g) { return movers.indexOf(g) < 0; }));
+    var rs = document.getElementById("rising");
+    if (rs) rs.innerHTML = movers.slice(0, 6).map(function (g) {
+      var d = delta(g);
+      var mv = d == null ? '<span>' + esc(CATS[g.category].label) + "</span>" : '<span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "▲ " : "▼ ") + Math.abs(Math.round(d * 100)) + "%</span>";
+      return '<a class="rise" href="gift.html?id=' + encodeURIComponent(g.id) + '"><span class="th">' + media(g) + '</span><span><span class="t">' + esc(g.name) + '</span><span class="m">' + mv + (g.price ? "<span>~$" + Math.round(g.price) + "</span>" : "") + "</span></span></a>";
+    }).join("");
     var hot = document.getElementById("hot");
     if (hot) hot.innerHTML = gifts.slice(0, 8).map(card).join("");
     ["kids", "her", "him"].forEach(function (c) {
@@ -119,96 +182,13 @@
       if (el) el.innerHTML = gifts.filter(function (g) { return g.category === c; }).slice(0, 4).map(card).join("");
     });
     var under = document.getElementById("under25");
-    if (under) under.innerHTML = gifts.filter(function (g) { return g.price <= 25; }).slice(0, 8).map(card).join("");
-  }
-
-  function renderList(data, cat) {
-    var params = new URLSearchParams(location.search);
-    var state = {
-      max: params.get("max") || "",
-      age: params.get("age") || "",
-      tag: params.get("tag") || "",
-      sort: params.get("sort") || "trending",
-      q: params.get("q") || ""
-    };
-    var pool = data.gifts.filter(function (g) { return !cat || g.category === cat; });
-
-    // Build tag chips from data.
-    var tagCount = {};
-    pool.forEach(function (g) { (g.tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
-    var topTags = Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a]; }).slice(0, 10);
-    var chips = document.getElementById("chips");
-    if (chips) {
-      chips.innerHTML = '<button class="chip" data-tag="">All</button>' + topTags.map(function (t) {
-        return '<button class="chip" data-tag="' + esc(t) + '">' + (TAG_EMOJI[t] || "") + " " + esc(t) + "</button>";
-      }).join("");
-      chips.addEventListener("click", function (e) {
-        var b = e.target.closest(".chip"); if (!b) return;
-        state.tag = b.getAttribute("data-tag"); draw();
-      });
-    }
-    var f = document.getElementById("filters");
-    ["max", "age", "sort", "q"].forEach(function (k) {
-      var el = f && f.querySelector("[name=" + k + "]");
-      if (!el) return;
-      el.value = state[k];
-      el.addEventListener(k === "q" ? "input" : "change", function () { state[k] = el.value; draw(); });
-    });
-
-    function draw() {
-      var max = parseFloat(state.max) || Infinity;
-      var q = state.q.trim().toLowerCase();
-      var list = pool.filter(function (g) {
-        if (state.max && g.price == null) return false;
-        if (g.price > max) return false;
-        if (state.max === "200+" && g.price < 200) return false;
-        if (state.age && g.ages !== state.age) return false;
-        if (state.tag && (g.tags || []).indexOf(state.tag) < 0) return false;
-        if (q && (g.name + " " + g.brand + " " + g.blurb + " " + (g.tags || []).join(" ")).toLowerCase().indexOf(q) < 0) return false;
-        return true;
-      });
-      if (state.sort === "low") list.sort(function (a, b) { return a.price - b.price; });
-      else if (state.sort === "high") list.sort(function (a, b) { return b.price - a.price; });
-      else list.sort(byTrend);
-
-      var grid = document.getElementById("list");
-      var html = list.map(card);
-      if (html.length > 8) html.splice(8, 0, '<div class="ad-slot" data-slot="list-inline" style="grid-column:1/-1"></div>');
-      grid.innerHTML = html.length ? html.join("") : '<div class="empty">No gifts match those filters yet. Try widening the budget.</div>';
-      document.getElementById("count").textContent = list.length + " gift" + (list.length === 1 ? "" : "s");
-      if (chips) Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === state.tag));
-      });
-      var p = new URLSearchParams();
-      Object.keys(state).forEach(function (k) { if (state[k] && !(k === "sort" && state[k] === "trending")) p.set(k, state[k]); });
-      history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
-      initAds();
-    }
-    draw();
-  }
-
-  function trackClicks() {
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[data-gift]");
-      if (a && window.gtag) window.gtag("event", "outbound_gift_click", { gift_id: a.getAttribute("data-gift"), store: a.getAttribute("data-store") });
-    });
-  }
-
-  function autoAffiliate() {
-    if (!CFG.autoAffiliateScript) return;
-    var s = document.createElement("script"); s.async = true; s.src = CFG.autoAffiliateScript;
-    document.body.appendChild(s);
-  }
-
-  // ---------- Home: 2-tap gift picker + honest urgency ----------
-  function daysToXmas() {
-    var now = new Date(), y = now.getFullYear(), x = new Date(y, 11, 25);
-    if (now > x) return 0;
-    return Math.ceil((x - now) / 864e5);
+    if (under) under.innerHTML = gifts.filter(function (g) { return g.price != null && g.price <= 25; }).slice(0, 4).map(card).join("");
+    initPicker(data);
+    hydrate(document);
   }
   function initPicker(data) {
     var el = document.getElementById("picker"); if (!el) return;
-    var choice = { who: "kids", max: "" };
+    var choice = { who: "her", max: "" };
     el.addEventListener("click", function (e) {
       var b = e.target.closest(".chip"); if (!b) return;
       var k = b.getAttribute("data-k"); choice[k] = b.getAttribute("data-v");
@@ -224,109 +204,183 @@
       }).length;
       var go = el.querySelector(".go");
       go.href = CATS[choice.who].url + (choice.max ? "?max=" + encodeURIComponent(choice.max) : "");
-      go.textContent = "Show me " + n + " gift" + (n === 1 ? "" : "s") + " →";
+      go.textContent = "Show me " + n + " gift" + (n === 1 ? "" : "s");
     }
     update();
     var cd = document.getElementById("countdown"), d = daysToXmas();
-    if (cd && d > 0 && d < 60) cd.textContent = "🎄 " + d + " days until Christmas. Popular gifts sell out first.";
+    if (cd && d > 0 && d < 60) cd.innerHTML = '<span class="dot"></span>' + d + " days until Christmas. The best gifts sell out first.";
     else if (cd) cd.remove();
     var pr = document.getElementById("proof");
-    if (pr) pr.innerHTML = "<span><b>" + data.gifts.length + "</b> trending gifts tracked</span><span><b>" + (data.feeds || 10) + "</b> sources scanned daily</span><span>Updated <b>" + esc(fmtDate(data.updated)) + "</b></span><span><b>0</b> sign-ups needed</span>";
+    if (pr) pr.innerHTML = "<span><b>" + data.gifts.length + "</b> trending gifts</span><span><b>" + (data.feeds || 10) + "</b> sources scanned daily</span><span>Updated <b>" + esc(fmtDate(data.updated)) + "</b></span>";
+  }
+
+  // ---------- Listing ----------
+  function renderList(data, cat) {
+    var params = new URLSearchParams(location.search);
+    var state = { max: params.get("max") || "", age: params.get("age") || "", tag: params.get("tag") || "", sort: params.get("sort") || "trending", q: params.get("q") || "" };
+    var pool = data.gifts.filter(function (g) { return !cat || g.category === cat; });
+    var tagCount = {};
+    pool.forEach(function (g) { (g.tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+    var topTags = Object.keys(tagCount).filter(function (t) { return t !== "trending"; }).sort(function (a, b) { return tagCount[b] - tagCount[a]; }).slice(0, 9);
+
+    var bands = document.getElementById("bands");
+    if (bands) bands.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b) return; state.max = b.getAttribute("data-max"); sync(); draw();
+    });
+    var chips = document.getElementById("chips");
+    if (chips) {
+      chips.innerHTML = '<button class="chip" data-tag="">Everything</button>' + topTags.map(function (t) {
+        return '<button class="chip" data-tag="' + esc(t) + '">' + esc(t.replace(/-/g, " ")) + "</button>";
+      }).join("");
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest(".chip"); if (!b) return; state.tag = b.getAttribute("data-tag"); draw();
+      });
+    }
+    var f = document.getElementById("filters");
+    function sync() { ["max", "age", "sort", "q"].forEach(function (k) { var el = f && f.querySelector("[name=" + k + "]"); if (el) el.value = state[k]; }); }
+    ["max", "age", "sort", "q"].forEach(function (k) {
+      var el = f && f.querySelector("[name=" + k + "]"); if (!el) return;
+      el.addEventListener(k === "q" ? "input" : "change", function () { state[k] = el.value; draw(); });
+    });
+    sync();
+
+    function draw() {
+      var max = state.max === "200+" ? Infinity : (parseFloat(state.max) || Infinity);
+      var q = state.q.trim().toLowerCase();
+      var list = pool.filter(function (g) {
+        if (state.max && g.price == null) return false;
+        if (g.price > max) return false;
+        if (state.max === "200+" && g.price < 200) return false;
+        if (state.age && g.ages !== state.age) return false;
+        if (state.tag && (g.tags || []).indexOf(state.tag) < 0) return false;
+        if (q && (g.name + " " + g.brand + " " + g.blurb + " " + (g.tags || []).join(" ")).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      if (state.sort === "low") list.sort(function (a, b) { return (a.price || 0) - (b.price || 0); });
+      else if (state.sort === "high") list.sort(function (a, b) { return (b.price || 0) - (a.price || 0); });
+      else list.sort(byTrend);
+      var grid = document.getElementById("list");
+      var html = list.map(card);
+      if (html.length > 8) html.splice(8, 0, '<div class="ad-slot" data-slot="list-inline" style="grid-column:1/-1"></div>');
+      grid.innerHTML = html.length ? html.join("") : '<div class="empty">Nothing matches those filters yet. Try a wider budget.</div>';
+      document.getElementById("count").textContent = list.length + " gift" + (list.length === 1 ? "" : "s");
+      if (chips) Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === state.tag)); });
+      if (bands) Array.prototype.forEach.call(bands.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-max") === state.max)); });
+      var p = new URLSearchParams();
+      Object.keys(state).forEach(function (k) { if (state[k] && !(k === "sort" && state[k] === "trending")) p.set(k, state[k]); });
+      history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+      hydrate(grid); initAds();
+    }
+    var history = window.history;
+    draw();
   }
 
   // ---------- Product page ----------
   function tierLabel(p) {
-    if (p == null) return "See price";
+    if (p == null) return "Price varies by store";
     if (p <= 25) return "Under $25"; if (p <= 50) return "Under $50"; if (p <= 100) return "Under $100"; if (p <= 200) return "Under $200";
-    return "Splurge";
+    return "A true splurge";
   }
   function renderGift(data) {
     var id = new URLSearchParams(location.search).get("id");
     var g = data.gifts.filter(function (x) { return x.id === id; })[0];
     var root = document.getElementById("pdp");
-    if (!g) { root.innerHTML = '<div class="hero"><h1>That gift moved on. 🎁</h1><p><a href="all.html">See what\'s trending now →</a></p></div>'; return; }
+    if (!g) { root.innerHTML = '<div class="hero"><h1>That gift moved on.</h1><p class="lede"><a href="all.html">See what\'s trending now</a></p></div>'; return; }
     document.title = g.name + " | " + (CFG.siteName || "GiftPulse");
-    var offers = offersFor(g), best = offers[0];
+    var offers = offersFor(g), best = offers[0], st = status(g);
     var who = { kids: "kids" + (g.ages ? " ages " + g.ages : ""), her: "her", him: "him" }[g.category];
-    var catRank = g.trend && g.trend.rank;
-    var price = g.price == null ? "See price" : "~$" + Math.round(g.price);
-    var bestBtn = function (cls) {
-      return '<a class="btn ' + (cls || "") + '" href="' + esc(offerUrl(g, best)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(best.retailer) + '">' +
-        (best.retailer === "Brand site" ? "Check price" : "Check price at " + esc(best.retailer)) + "</a>";
-    };
+    var r = g.trend && g.trend.rank;
+    var price = g.price == null ? "" : "~$" + Math.round(g.price);
+    var bestLabel = best.retailer === "Brand site" ? "See best price" : "See price at " + esc(best.retailer);
     var mentions = g.trend && g.trend.mentions, srcs = g.trend && g.trend.sources;
-    var proofLine = mentions ? "Mentioned " + mentions + " times across " + srcs + " sources in the last few weeks." :
-      "Picked from this season's major gift guides and hot-toy lists.";
+    var proofLine = mentions ? "Mentioned " + mentions + " times across " + srcs + " sources recently." : "Featured in this season's major gift guides and hot-toy lists.";
     var related = data.gifts.filter(function (x) { return x.category === g.category && x.id !== g.id; })
       .sort(function (a, b) {
-        var ta = (a.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length;
-        var tb = (b.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length;
-        return tb - ta || trendScore(b) - trendScore(a);
+        var ov = function (x) { return (x.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length; };
+        return ov(b) - ov(a) || trendScore(b) - trendScore(a);
       }).slice(0, 4);
     var storeNote = function (o, i) {
-      if (i === 0) return "Our top pick to check first" + (o.seen ? ", and it's where the buzz is pointing." : ".");
-      if (o.seen) return "Spotted here in recent coverage.";
-      return "Also likely in stock. Compare price and delivery.";
+      if (i === 0) return o.seen ? "Where the buzz is pointing. Check here first." : "Our pick to check first.";
+      return o.seen ? "Spotted here in recent coverage." : "Compare price and delivery date.";
     };
+    var tagsLine = (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return t.replace(/-/g, " "); });
 
     root.innerHTML =
-      '<div class="buybar" id="buybar"><div class="wrap"><span class="n">' + esc(g.name) + '</span><span class="p">' + price + "</span>" + bestBtn() + "</div></div>" +
-      '<section class="pdp-hero">' +
-      '<div class="eyebrow">' + (catRank && catRank <= 10 ? "🔥 #" + catRank + " trending gift for " + esc(who) : "Trending gift for " + esc(who)) + "</div>" +
+      '<div class="buybar" id="buybar"><div class="wrap"><span class="n">' + esc(g.name) + '</span><span class="p">' + price + "</span>" + storeLink(g, best, "btn", bestLabel) + "</div></div>" +
+      '<section class="pdp-hero"><canvas class="gen" data-aurora="' + esc(g.category) + '" data-seed="' + esc(g.id) + '"></canvas>' +
+      '<div class="eyebrow">' + (r && r <= 10 ? "#" + r + " trending gift for " + esc(who) : "Trending gift for " + esc(who)) + (since(g) ? " · " + esc(since(g)) : "") + "</div>" +
       "<h1>" + esc(g.name) + "</h1>" +
       '<p class="sub">' + esc(g.blurb) + "</p>" +
-      '<div class="ctas">' + bestBtn() + '<a class="link-btn" href="#where">Compare stores ›</a></div>' +
-      '<div class="stage ' + esc(g.category) + '"><span>' + emojiFor(g) + "</span></div>" +
+      '<div class="ctas">' + storeLink(g, best, "btn", bestLabel) + '<a class="link-btn" href="#where">Compare stores</a></div>' +
+      '<div class="stage" id="stage">' + media(g, { eager: true, credit: true }) + "</div>" +
       "</section>" +
       '<section class="highlights">' +
-      '<div class="hl reveal"><div class="k">Price</div><div class="v">' + price + "</div><p>" + tierLabel(g.price) + ". Final price is set at checkout.</p></div>" +
-      '<div class="hl reveal"><div class="k">Perfect for</div><div class="v">' + esc({ kids: "Kids", her: "Her", him: "Him" }[g.category]) + "</div><p>" + (g.ages ? "Best for ages " + esc(g.ages) + "." : (g.category === "her" ? "Wife, girlfriend or partner." : "Husband, boyfriend or partner.")) + "</p></div>" +
-      '<div class="hl reveal"><div class="k">Trend rank</div><div class="v">' + (catRank ? "#" + catRank : "Rising") + "</div><p>" + esc(proofLine) + "</p></div>" +
-      '<div class="hl reveal"><div class="k">Where to get it</div><div class="v">' + offers.length + " store" + (offers.length > 1 ? "s" : "") + "</div><p>" + esc(offers.map(function (o) { return o.retailer; }).join(", ")) + ".</p></div>" +
+      '<div class="hl reveal"><div class="k">Price</div><div class="v">' + (price || "Varies") + "</div><p>" + tierLabel(g.price) + ". The store's price at checkout is final.</p></div>" +
+      '<div class="hl reveal"><div class="k">Perfect for</div><div class="v">' + esc({ kids: "Kids", her: "Her", him: "Him" }[g.category]) + "</div><p>" + (g.ages ? "Best for ages " + esc(g.ages) + "." : (g.category === "her" ? "Wife, girlfriend or partner." : "Husband, boyfriend or partner.")) + (tagsLine.length ? " Ideal if they love " + esc(tagsLine.join(" and ")) + "." : "") + "</p></div>" +
+      '<div class="hl reveal"><div class="k">Trend</div><div class="v">' + (r ? "#" + r : "Rising") + '</div><p><span class="status ' + st.cls + '">' + sparkline(g, 70, 18) + esc(st.label) + "</span> " + esc(proofLine) + "</p></div>" +
+      '<div class="hl reveal"><div class="k">Available at</div><div class="v">' + offers.length + " store" + (offers.length > 1 ? "s" : "") + "</div><p>" + esc(offers.map(function (o) { return o.retailer; }).join(", ")) + ".</p></div>" +
       "</section>" +
-      '<p class="statement reveal">The gift they\'ve been <em>hinting at</em>, without the guesswork. ' + (g.tags && g.tags.length ? "Great if they love " + esc(g.tags.slice(0, 2).join(" and ")) + "." : "") + "</p>" +
-      '<section class="wtb reveal" id="where"><h2>Where to buy.</h2><p class="lead">Same gift, different stores. Check price and delivery date, then grab it before it sells out.</p><div class="stores">' +
+      '<p class="statement reveal">The gift they\'ve been <em>hinting at</em>. Without the guesswork.</p>' +
+      '<section class="wtb reveal" id="where"><h2>Where to buy.</h2><p class="lead">Same gift, different stores. Check price and delivery, then grab it before it sells out.</p><div class="stores">' +
       offers.map(function (o, i) {
-        return '<div class="store' + (i === 0 ? " best" : "") + '">' + (i === 0 ? '<span class="pill">Start here</span>' : "") +
+        return '<div class="store' + (i === 0 ? " best" : "") + '">' + (i === 0 ? '<span class="pill">Start here</span>' : '<span class="pill">Also available</span>') +
           '<span class="nm">' + esc(o.retailer) + "</span>" + (o.price ? "<b>$" + Math.round(o.price) + "</b>" : "") +
-          '<span class="note">' + storeNote(o, i) + "</span>" +
-          '<a class="btn" href="' + esc(offerUrl(g, o)) + '" target="_blank" rel="sponsored noopener" data-gift="' + esc(g.id) + '" data-store="' + esc(o.retailer) + '">Check ' + esc(o.retailer === "Brand site" ? "price" : o.retailer) + " →</a></div>";
-      }).join("") + "</div></section>" +
+          '<span class="note">' + storeNote(o, i) + "</span>" + storeLink(g, o, "btn", "Check " + esc(o.retailer === "Brand site" ? "price" : o.retailer)) + "</div>";
+      }).join("") + '</div><p class="fineprint">We may earn a small commission if you buy through these links. It never costs you more, and it never changes what ranks.</p></section>' +
       '<section class="faq reveal"><h2>Quick answers.</h2><p class="lead">So you can buy with confidence.</p>' +
-      "<details><summary>Will it arrive in time?</summary><p>Each store shows a delivery date before you pay. Popular gifts sell out closer to the holidays, so it's safest to order early and check the date at checkout.</p></details>" +
-      "<details><summary>Is this the best price?</summary><p>Prices change daily. That's why we list several stores. Open two and compare in seconds.</p></details>" +
-      "<details><summary>What if they don't like it?</summary><p>You buy directly from the store, so their return policy applies, and most big retailers extend returns over the holidays. Ask for a gift receipt.</p></details>" +
+      "<details><summary>Will it arrive in time?</summary><p>Every store shows a delivery date before you pay. Popular gifts sell out closer to the holidays, so order early and check the date at checkout.</p></details>" +
+      "<details><summary>Is this the best price?</summary><p>Prices change daily, which is why we list several stores. Open two and compare in seconds.</p></details>" +
+      "<details><summary>What if they don't love it?</summary><p>You buy directly from the store, so its return policy applies. Most big retailers extend returns over the holidays. Ask for a gift receipt.</p></details>" +
       "<details><summary>Why is it trending?</summary><p>" + esc(proofLine) + " We rescan gift guides, news and social feeds every day.</p></details>" +
       "</section>" +
-      '<section class="related reveal"><h2>They might also love.</h2><p class="lead" style="text-align:center;color:var(--muted)">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";
+      '<section class="related reveal"><h2>They might also love.</h2><p class="lead">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";
+    hydrate(root);
 
-    var bar = document.getElementById("buybar"), hero = root.querySelector(".pdp-hero .ctas");
+    var bar = document.getElementById("buybar"), ctas = root.querySelector(".pdp-hero .ctas");
+    var stageMedia = root.querySelector("#stage img, #stage canvas");
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { bar.classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(hero);
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+      new IntersectionObserver(function (es) { bar.classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(ctas);
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
       Array.prototype.forEach.call(root.querySelectorAll(".reveal"), function (el) { io.observe(el); });
     } else Array.prototype.forEach.call(root.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+    // Gentle scroll-linked zoom on the hero image.
+    if (stageMedia && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+          var stage = document.getElementById("stage"); if (!stage) { ticking = false; return; }
+          var rect = stage.getBoundingClientRect(), vh = window.innerHeight;
+          stageMedia = stage.firstElementChild;
+          var p = Math.min(1, Math.max(0, 1 - rect.top / vh));
+          stageMedia.style.transform = "scale(" + (1.12 - p * 0.12).toFixed(4) + ")";
+          ticking = false;
+        });
+      }, { passive: true });
+      stageMedia.style.transform = "scale(1.08)";
+    }
   }
 
   function start() {
     var page = document.body.getAttribute("data-page");
     var yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
-    trackClicks();
-    autoAffiliate();
+    trackClicks(); autoAffiliate(); hydrate(document);
     if (page === "static") { initAds(); return; }
-    fetch("data/gifts.json", { cache: "no-cache" })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        setUpdated(data);
-        if (page === "home") { renderHome(data); initPicker(data); initAds(); }
-        else if (page === "gift") { renderGift(data); initAds(); }
-        else renderList(data, document.body.getAttribute("data-cat") || "");
-      })
-      .catch(function (err) {
-        console.error(err);
-        var el = document.getElementById("list") || document.getElementById("hot");
-        if (el) el.innerHTML = '<div class="empty">Could not load gifts right now. Please refresh.</div>';
-      });
+    Promise.all([
+      fetch("data/gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+      fetch("data/images.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    ]).then(function (res) {
+      var data = res[0]; IMAGES = res[1] || {};
+      setUpdated(data);
+      if (page === "home") renderHome(data);
+      else if (page === "gift") renderGift(data);
+      else renderList(data, document.body.getAttribute("data-cat") || "");
+      initAds();
+    }).catch(function (err) {
+      console.error(err);
+      var el = document.getElementById("list") || document.getElementById("hot") || document.getElementById("pdp");
+      if (el) el.innerHTML = '<div class="empty">Could not load gifts right now. Please refresh.</div>';
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

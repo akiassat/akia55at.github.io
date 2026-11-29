@@ -9,20 +9,20 @@
 <meta property="og:description" content="The toys and gifts kids are begging for this season, filtered by age and budget.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ff4f5e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d9798f'/><stop offset='.5' stop-color='%23c8a26b'/><stop offset='1' stop-color='%235b74c9'/></linearGradient></defs><circle cx='50' cy='50' r='44' fill='url(%23g)'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/config.js"></script>
 <script>if(window.GIFTPULSE_CONFIG&&GIFTPULSE_CONFIG.theme)document.write('<link rel="stylesheet" href="assets/themes/'+GIFTPULSE_CONFIG.theme+'.css">')</script>
 </head>
 <body data-page="list" data-cat="kids">
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html">🎁 Gift<span class="pulse">Pulse</span></a>
-<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="kids.html" aria-current="page">🧸 Kids</a><a href="her.html">💐 For Her</a><a href="him.html">🎧 For Him</a><a href="all.html">All gifts</a></nav>
+<a class="logo" href="index.html"><i></i>GiftPulse</a>
+<nav class="main" aria-label="Main"><a href="kids.html" aria-current="page">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="all.html">All gifts</a><a href="about.html">How we pick</a></nav>
 </div></header>
 <main class="wrap">
-<div class="page-head"><h1>Hot gifts for kids</h1><p>The toys and gifts kids are begging for this season, filtered by age and budget.</p><div class="updated" id="updated"><span class="dot"></span>Live trend tracking</div></div>
+<div class="page-head"><canvas class="gen" data-aurora="kids" data-seed="kids.html"></canvas><h1>Hot gifts for kids</h1><p>The toys and gifts kids are begging for this season, filtered by age and budget.</p><div class="updated" data-updated><span class="dot"></span>Live trend tracking</div></div>
 <form class="filters" id="filters" onsubmit="return false">
 <label>Budget<select name="max"><option value="">Any price</option><option value="10">Under $10</option><option value="25">Under $25</option><option value="50">Under $50</option><option value="100">Under $100</option><option value="200">Under $200</option><option value="200+">$200 and up</option></select></label>
 <label>Age<select name="age"><option value="">All ages</option><option value="0-2">0–2</option><option value="3-5">3–5</option><option value="6-8">6–8</option><option value="9-12">9–12</option><option value="13+">13+</option></select></label>
@@ -30,6 +30,7 @@
 <label>Search<input name="q" type="search" placeholder="e.g. lego, cozy, coffee"></label>
 <span class="count" id="count"></span>
 </form>
+<div class="chips" id="bands"><button class="chip" data-max="">Any budget</button><button class="chip" data-max="25">Under $25</button><button class="chip" data-max="50">Under $50</button><button class="chip" data-max="100">Under $100</button><button class="chip" data-max="200+">Splurge</button></div>
 <div class="chips" id="chips"></div>
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list"><div class="empty">Loading the hottest gifts…</div></div>
@@ -43,6 +44,7 @@
 </div>
 <p class="disclosure">As an Amazon Associate and partner of other retailers, GiftPulse may earn from qualifying purchases at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> GiftPulse.</p>
 </div></footer>
+<script src="assets/gen.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
