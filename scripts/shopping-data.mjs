@@ -73,6 +73,8 @@ for (const { q, category } of CFG.discoveryQueries) {
     const name = clean(r.title), low = name.toLowerCase();
     if (perCat[category] >= CFG.maxNewPerCategory) break;
     if (known.some((k) => k.includes(low) || low.includes(k.trim()))) continue;
+    if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
+    if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
     const g = {
       id: "shop-" + slug(name), category, name, brand: "", price: Math.round(r.extracted_price), ages: null,
       tags: ["trending"], blurb: `A top-rated pick right now: ${r.rating}★ from ${Number(r.reviews).toLocaleString("en-US")} reviews.`,
