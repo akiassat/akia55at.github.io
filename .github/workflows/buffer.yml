@@ -7,6 +7,9 @@ on:
       mode:
         description: "introspect, dry or live"
         default: "introspect"
+      only:
+        description: "optional: only these channels (e.g. instagram)"
+        default: ""
 
 permissions:
   contents: write
@@ -29,6 +32,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode }}
+          BUFFER_ONLY: ${{ inputs.only }}
         run: |
           if [ "$MODE" = "introspect" ]; then node scripts/buffer-post.mjs --introspect; exit 0; fi
           TAG="shorts-$(date -u +%Y-%m-%d)"

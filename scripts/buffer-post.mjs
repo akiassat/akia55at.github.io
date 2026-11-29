@@ -82,6 +82,9 @@ vids.slice(0, 3).forEach((f, i) => {
   const igText = section(txt, "INSTAGRAM CAPTION") || `${section(txt, "YOUTUBE TITLE")}\n\n${section(txt, "YOUTUBE DESCRIPTION").replace(/Prices are approximate[\s\S]*?https:\/\/\S+/, "Full list with prices and stores: link in bio.")}`;
   if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText });
 });
+// BUFFER_ONLY=instagram (comma list) limits a manual run to some channels, e.g. one connected mid-day.
+const only = (process.env.BUFFER_ONLY || "").split(",").map((x) => x.trim()).filter(Boolean);
+if (only.length) plan.splice(0, plan.length, ...plan.filter((p) => only.includes(p.channel.service)));
 for (const p of plan) console.log(`${p.dueAt}  ${p.channel.service}  ${p.title || p.text.split("\n")[0]}  ${p.url}`);
 if (!LIVE) { console.log("Dry run (set BUFFER_LIVE=1 to schedule)."); process.exit(0); }
 
