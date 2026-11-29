@@ -130,7 +130,7 @@ const ADULT_WEAR = /\b(hoodie|sweatshirt|sweatpants|joggers|leggings|t-shirt|jac
 // "Unique gift" searches also return shoes, wine, plain watches and nameless gag items; none of those are novel finds.
 const NOT_NOVEL = /\b(shoes?|sneakers?|boots?|running|slippers?|wine|cabernet|whiske?y|vodka|bourbon|champagne|basket|tower|gift box|sampler|chocolates?|candy|wallet|watch|gag gift|gift for (someone|him|her|men|women))\b/i;
 // Listing titles that are ad copy, not product names ("An Anson gift Box is a great gift idea!").
-const AD_COPY = /!|\bgreat gift\b|\bgift idea\b|\bperfect gift\b/i;
+const AD_COPY = /!|\bgreat gift\b|\bgift ideas?\b|\bperfect gift\b|\bgifts for\b|\bbirthday gifts\b|\bwho has everything\b/i;
 const BIG = /\b(airpods|apple watch|ipad|iphone|kindle|playstation|xbox|nintendo switch|stanley|yeti|lego|barbie|hot wheels)\b/i;
 const perNovel = { kids: 0, her: 0, him: 0 };
 data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includes("unique")) perNovel[g.category]++; });
