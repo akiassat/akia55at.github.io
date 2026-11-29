@@ -1,34 +1,26 @@
 {
- "updated": "2026-11-29T04:02:25.658Z",
+ "updated": "2026-11-29T04:07:31.772Z",
  "candidates": [
   {
-   "phrase": "The Curator",
+   "phrase": "Practical Tech Gifts",
    "sources": 2,
    "mentions": 3,
-   "score": 1.4,
-   "category": "kids",
+   "score": 0.57,
+   "category": "her",
    "seenAt": {
-    "Target": 3
+    "Target": 3,
+    "Best Buy": 3
    }
   },
   {
-   "phrase": "The 101",
-   "sources": 3,
+   "phrase": "Some Are",
+   "sources": 2,
    "mentions": 3,
-   "score": 0.93,
-   "category": "kids",
+   "score": 0.57,
+   "category": "her",
    "seenAt": {
-    "Target": 3
-   }
-  },
-  {
-   "phrase": "Your List",
-   "sources": 3,
-   "mentions": 3,
-   "score": 0.5,
-   "category": "him",
-   "seenAt": {
-    "Target": 3
+    "Target": 3,
+    "Best Buy": 3
    }
   }
  ]
