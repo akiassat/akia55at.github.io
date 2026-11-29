@@ -70,7 +70,9 @@ if (!state.items.some((i) => i.date === today)) {
 } else console.log(`Pins for ${today} already in the feeds`);
 
 const cutoff = new Date(now.getTime() - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
-state.items = state.items.filter((i) => i.date >= cutoff);
+// Pinterest rejects (and may later disconnect) an empty feed, so each board keeps at least its newest item.
+const newest = new Set(Object.keys(BOARD).map((b) => state.items.filter((i) => i.board === b).sort((x, y) => y.date.localeCompare(x.date))[0]).filter(Boolean));
+state.items = state.items.filter((i) => i.date >= cutoff || newest.has(i));
 writeFileSync(STATE, JSON.stringify(state, null, 1));
 
 mkdirSync(join(root, "pins", "feeds"), { recursive: true });
