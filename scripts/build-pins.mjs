@@ -8,7 +8,8 @@ import { pinHTML } from "./pins.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Pin design (one of PIN_VARIANTS in pins.mjs). Ali picks the look.
-const STYLE = process.env.PIN_STYLE || JSON.parse(readFileSync(join(root, "data", "site.json"), "utf8")).pinStyle || "gallery";
+const STYLE = process.env.PIN_STYLE || JSON.parse(readFileSync(join(root, "data", "site.json"), "utf8")).pinStyle;
+if (!STYLE) { console.log("No pin design chosen yet (data/site.json pinStyle); skipping pins."); process.exit(0); }
 
 let chromium;
 try { ({ chromium } = await import("playwright")); } catch { console.warn("Playwright not installed; skipping pins."); process.exit(0); }
