@@ -1,0 +1,32 @@
+name: Refresh trending gifts
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # daily, ~5am US Eastern
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-trends
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull feeds and re-score gifts
+        run: node scripts/refresh-trends.mjs
+      - name: Commit updated data
+        run: |
+          if git diff --quiet -- data/; then echo "No changes"; exit 0; fi
+          git config user.name "giftpulse-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Refresh trending gifts $(date -u +%Y-%m-%d)"
+          git push

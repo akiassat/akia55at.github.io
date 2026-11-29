@@ -1,0 +1,143 @@
+// Generates the static HTML pages from one shared layout.
+// Run: node scripts/build-pages.mjs
+import { writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "GiftPulse";
+const DESC = "The hottest, most-wanted gifts right now for kids, her and him. Trend-tracked daily and sorted by budget.";
+
+const nav = [
+  ["index.html", "Home"], ["kids.html", "🧸 Kids"], ["her.html", "💐 For Her"],
+  ["him.html", "🎧 For Him"], ["all.html", "All gifts"]
+];
+
+function layout({ file, title, desc = DESC, page, cat = "", body }) {
+  const links = nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ""}>${l}</a>`).join("");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff4f5e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="${page}" data-cat="${cat}">
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">🎁 Gift<span class="pulse">Pulse</span></a>
+<nav class="main" aria-label="Main">${links}</nav>
+</div></header>
+<main class="wrap">
+${body}
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
+<div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a></div>
+<div><b>Budget</b><a href="all.html?max=25">Under $25</a><a href="all.html?max=50">Under $50</a><a href="all.html?max=100">Under $100</a></div>
+<div><b>About</b><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></div>
+</div>
+<p class="disclosure">As an Amazon Associate and partner of other retailers, ${SITE} may earn from qualifying purchases at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
+`;
+}
+
+const filters = (kids) => `
+<form class="filters" id="filters" onsubmit="return false">
+<label>Budget<select name="max"><option value="">Any price</option><option value="10">Under $10</option><option value="25">Under $25</option><option value="50">Under $50</option><option value="100">Under $100</option><option value="200">Under $200</option><option value="200+">$200 and up</option></select></label>
+${kids ? `<label>Age<select name="age"><option value="">All ages</option><option value="0-2">0–2</option><option value="3-5">3–5</option><option value="6-8">6–8</option><option value="9-12">9–12</option><option value="13+">13+</option></select></label>` : ""}
+<label>Sort<select name="sort"><option value="trending">Most trending</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+<label>Search<input name="q" type="search" placeholder="e.g. lego, cozy, coffee"></label>
+<span class="count" id="count"></span>
+</form>
+<div class="chips" id="chips"></div>
+<div class="ad-slot" data-slot="list-top"></div>
+<div class="grid" id="list"><div class="empty">Loading the hottest gifts…</div></div>`;
+
+const listPage = (file, cat, h1, sub, kids = false) => layout({
+  file, page: "list", cat,
+  title: `${h1} | ${SITE}`,
+  desc: sub,
+  body: `<div class="page-head"><h1>${h1}</h1><p>${sub}</p><div class="updated" id="updated"><span class="dot"></span>Live trend tracking</div></div>${filters(kids)}`
+});
+
+const pages = {
+  "index.html": layout({
+    file: "index.html", page: "home",
+    title: `${SITE} | The hottest gifts for kids, her and him right now`,
+    body: `
+<div class="hero">
+<h1>The gifts everyone <em>actually</em> wants right now.</h1>
+<p>We track what's trending across gift guides, bestseller lists and social buzz, then sort it by who it's for and what you want to spend.</p>
+<div class="updated" id="updated"><span class="dot"></span>Live trend tracking</div>
+</div>
+<div class="cats">
+<a class="cat kids" href="kids.html"><h2>Kids</h2><p>Hot toys by age, from toddlers to teens.</p><span class="emo">🧸</span></a>
+<a class="cat her" href="her.html"><h2>For Her</h2><p>Wife, girlfriend, partner. Gifts she'll love.</p><span class="emo">💐</span></a>
+<a class="cat him" href="him.html"><h2>For Him</h2><p>Husband, boyfriend, partner. Gifts he'll use.</p><span class="emo">🎧</span></a>
+</div>
+<section><div class="sec-head"><h2>🔥 Trending right now</h2><a href="all.html">See all →</a></div><div class="grid" id="hot"></div></section>
+<section><div class="sec-head"><h2>Shop by budget</h2></div>
+<div class="tiers">
+<a class="tier" href="all.html?max=25"><b>Under $25</b><span>Stocking stuffers</span></a>
+<a class="tier" href="all.html?max=50"><b>Under $50</b><span>The sweet spot</span></a>
+<a class="tier" href="all.html?max=100"><b>Under $100</b><span>Big smiles</span></a>
+<a class="tier" href="all.html?max=200%2B"><b>$200+</b><span>Go all out</span></a>
+</div></section>
+<div class="ad-slot" data-slot="home-mid"></div>
+<section><div class="sec-head"><h2>🧸 Top for kids</h2><a href="kids.html">All kids gifts →</a></div><div class="grid" id="top-kids"></div></section>
+<section><div class="sec-head"><h2>💐 Top for her</h2><a href="her.html">All gifts for her →</a></div><div class="grid" id="top-her"></div></section>
+<section><div class="sec-head"><h2>🎧 Top for him</h2><a href="him.html">All gifts for him →</a></div><div class="grid" id="top-him"></div></section>
+<section><div class="sec-head"><h2>💸 Great gifts under $25</h2><a href="all.html?max=25">See all →</a></div><div class="grid" id="under25"></div></section>`
+  }),
+  "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true),
+  "her.html": listPage("her.html", "her", "Hot gifts for her", "Trending gifts for your wife, girlfriend or partner, from cozy splurges to beauty must-haves."),
+  "him.html": listPage("him.html", "him", "Hot gifts for him", "Trending gifts for your husband, boyfriend or partner: gear, gadgets and things he'll actually use."),
+  "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest."),
+  "about.html": layout({
+    file: "about.html", page: "static", title: `How we pick | ${SITE}`,
+    body: `<div class="page-head prose"><h1>How we pick</h1></div>
+<div class="prose">
+<p>${SITE} is a gift finder, not a store. Every day an automated job reads public gift guides, bestseller lists and trend feeds, counts how often each product is being talked about, and ranks our picks by that buzz. New products that keep showing up get flagged for the list.</p>
+<h2>What "trending" means</h2>
+<p>Each gift gets a trend score built from recent mentions across sources, weighted toward the last few days. The top ten in each list get a 🔥 badge.</p>
+<h2>Prices</h2>
+<p>Prices shown are approximate and change often, especially around the holidays. The retailer's price at checkout is the final word.</p>
+<h2>How we make money</h2>
+<p>When you buy through our links we may earn a small commission, at no extra cost to you. That never changes what ranks; the trend data does. See our <a href="disclosure.html">affiliate disclosure</a>.</p>
+</div>`
+  }),
+  "disclosure.html": layout({
+    file: "disclosure.html", page: "static", title: `Affiliate disclosure | ${SITE}`,
+    body: `<div class="page-head prose"><h1>Affiliate disclosure</h1></div><div class="prose">
+<p>${SITE} participates in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. We may also participate in affiliate programs from other retailers.</p>
+<p>As an Amazon Associate we earn from qualifying purchases. If you click a link and make a purchase, we may receive a commission at no additional cost to you. This site may also show advertising.</p></div>`
+  }),
+  "privacy.html": layout({
+    file: "privacy.html", page: "static", title: `Privacy | ${SITE}`,
+    body: `<div class="page-head prose"><h1>Privacy policy</h1></div><div class="prose">
+<p>We don't ask you to create an account and we don't collect personal information directly. Like most websites, we and our partners may use cookies and similar technologies for analytics, to measure affiliate referrals, and to show advertising.</p>
+<p>Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this or other websites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads">Google Ads Settings</a>.</p>
+<p>When you click a product link you leave ${SITE}, and the retailer's own privacy policy applies.</p></div>`
+  }),
+  "404.html": layout({
+    file: "404.html", page: "static", title: `Not found | ${SITE}`,
+    body: `<div class="hero"><h1>That gift wandered off. 🎁</h1><p><a href="index.html">Back to the hottest gifts →</a></p></div>`
+  })
+};
+
+for (const [name, html] of Object.entries(pages)) writeFileSync(join(root, name), html);
+console.log("Wrote", Object.keys(pages).length, "pages");

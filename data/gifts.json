@@ -1,0 +1,2764 @@
+{
+ "updated": "2026-11-29T03:10:33.522841Z",
+ "sources": null,
+ "gifts": [
+  {
+   "id": "tickle-me-elmo-giggle-max-18-inch-interactive-plush",
+   "category": "kids",
+   "name": "Tickle Me Elmo Giggle Max 18-Inch Interactive Plush",
+   "brand": "Sesame Street",
+   "price": 40,
+   "ages": "0-2",
+   "tags": [
+    "plush",
+    "interactive"
+   ],
+   "blurb": "A supersized, belly-laughing Elmo that brings back a nostalgic classic and keeps toddlers giggling along.",
+   "retailer": "Amazon",
+   "search_query": "Tickle Me Elmo Giggle Max 18 inch",
+   "source": "seed",
+   "trend": {
+    "score": 6.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 1,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "bluey-light-and-surprise-heeler-house",
+   "category": "kids",
+   "name": "Bluey Light and Surprise Heeler House",
+   "brand": "Bluey",
+   "price": 136,
+   "ages": "3-5",
+   "tags": [
+    "pretend-play",
+    "playset"
+   ],
+   "blurb": "The Heeler family home lights up with sounds and surprises, letting Bluey fans act out their favorite episodes.",
+   "retailer": "Amazon",
+   "search_query": "Bluey Light and Surprise Heeler House",
+   "source": "seed",
+   "trend": {
+    "score": 5.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 2,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "furreal-gabby-the-grow-roar-tiger",
+   "category": "kids",
+   "name": "furReal Gabby the Grow & Roar Tiger",
+   "brand": "furReal",
+   "price": 80,
+   "ages": "3-5",
+   "tags": [
+    "plush",
+    "interactive"
+   ],
+   "blurb": "An interactive tiger cub that reacts, roars and grows with play, making it a top pick on 2026 hot-toy lists.",
+   "retailer": "Amazon",
+   "search_query": "furReal Gabby the Grow and Roar Tiger",
+   "source": "seed",
+   "trend": {
+    "score": 5.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 3,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "play-doh-super-sizzlin-kitchen-playset",
+   "category": "kids",
+   "name": "Play-Doh Super Sizzlin' Kitchen Playset",
+   "brand": "Play-Doh",
+   "price": 45,
+   "ages": "3-5",
+   "tags": [
+    "creative",
+    "pretend-play"
+   ],
+   "blurb": "A pretend kitchen with a pasta maker and sizzling stovetop that turns dough play into a full cooking show.",
+   "retailer": "Walmart",
+   "search_query": "Play-Doh Super Sizzlin Kitchen Playset",
+   "source": "seed",
+   "trend": {
+    "score": 5.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 4,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "paw-patrol-the-dino-movie-megasaurus-dino-vehicle",
+   "category": "kids",
+   "name": "PAW Patrol: The Dino Movie Megasaurus Dino Vehicle",
+   "brand": "Spin Master",
+   "price": 55,
+   "ages": "3-5",
+   "tags": [
+    "vehicles",
+    "playset"
+   ],
+   "blurb": "The giant dino rescue rig from the new PAW Patrol movie, complete with an inflatable for big imaginative missions.",
+   "retailer": "Amazon",
+   "search_query": "PAW Patrol Dino Movie Megasaurus Dino Vehicle",
+   "source": "seed",
+   "trend": {
+    "score": 5.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 5,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "magna-tiles-undersea-adventure-58-piece-set",
+   "category": "kids",
+   "name": "MAGNA-TILES Undersea Adventure 58-Piece Set",
+   "brand": "MAGNA-TILES",
+   "price": 90,
+   "ages": "3-5",
+   "tags": [
+    "stem",
+    "building"
+   ],
+   "blurb": "Ocean-themed magnetic tiles that click together into reefs and submarines, a perennial favorite with a fresh theme.",
+   "retailer": "Amazon",
+   "search_query": "MAGNA-TILES Undersea Adventure 58 piece",
+   "source": "seed",
+   "trend": {
+    "score": 5.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 6,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "cheery-lane-modular-play-house-figures",
+   "category": "kids",
+   "name": "Cheery Lane Modular Play House & Figures",
+   "brand": "Melissa & Doug",
+   "price": 35,
+   "ages": "3-5",
+   "tags": [
+    "pretend-play",
+    "dollhouse"
+   ],
+   "blurb": "A rearrangeable dollhouse with figures and a car, built to grow with kids as they invent new layouts.",
+   "retailer": "Walmart",
+   "search_query": "Melissa & Doug Cheery Lane Modular Play House",
+   "source": "seed",
+   "trend": {
+    "score": 4.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 7,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "tonies-cuddle-minnie-mouse-audio-plush",
+   "category": "kids",
+   "name": "Tonies Cuddle Minnie Mouse Audio Plush",
+   "brand": "Tonies",
+   "price": 30,
+   "ages": "3-5",
+   "tags": [
+    "plush",
+    "audio",
+    "screen-free"
+   ],
+   "blurb": "A soft Minnie that plays stories and songs on a Toniebox, offering screen-free listening kids control themselves.",
+   "retailer": "Amazon",
+   "search_query": "Tonies Cuddle Minnie Mouse",
+   "source": "seed",
+   "trend": {
+    "score": 4.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 8,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "pokemon-pikachu-puppetronic-interactive-plush",
+   "category": "kids",
+   "name": "Pokemon Pikachu Puppetronic Interactive Plush",
+   "brand": "RealFX",
+   "price": 79,
+   "ages": "6-8",
+   "tags": [
+    "plush",
+    "interactive",
+    "pokemon"
+   ],
+   "blurb": "An animatronic Pikachu with expressive moves and sounds, riding the Pokemon 30th-anniversary wave.",
+   "retailer": "Amazon",
+   "search_query": "Pokemon Pikachu Puppetronic RealFX",
+   "source": "seed",
+   "trend": {
+    "score": 4.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 9,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "kpop-demon-hunters-huntr-x-zoey-singing-doll",
+   "category": "kids",
+   "name": "KPop Demon Hunters HUNTR/X Zoey Singing Doll",
+   "brand": "Mattel",
+   "price": 32,
+   "ages": "6-8",
+   "tags": [
+    "dolls",
+    "music"
+   ],
+   "blurb": "A singing doll from the breakout animated hit, letting fans belt out HUNTR/X songs at home.",
+   "retailer": "Walmart",
+   "search_query": "KPop Demon Hunters Zoey singing doll Mattel",
+   "source": "seed",
+   "trend": {
+    "score": 4.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 10,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "furby-kpop-demon-hunters-derpy-tiger-interactive-plush",
+   "category": "kids",
+   "name": "Furby KPop Demon Hunters Derpy Tiger Interactive Plush",
+   "brand": "Furby",
+   "price": 15,
+   "ages": "6-8",
+   "tags": [
+    "plush",
+    "interactive",
+    "stocking-stuffer"
+   ],
+   "blurb": "A pocket-size Furby take on the beloved Derpy Tiger, mixing two viral fandoms for under twenty dollars.",
+   "retailer": "Amazon",
+   "search_query": "Furby KPop Demon Hunters Derpy Tiger",
+   "source": "seed",
+   "trend": {
+    "score": 4.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 11,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "gui-gui-mega-slime-haul",
+   "category": "kids",
+   "name": "GUI GUI Mega Slime Haul",
+   "brand": "GUI GUI",
+   "price": 30,
+   "ages": "6-8",
+   "tags": [
+    "creative",
+    "sensory",
+    "slime"
+   ],
+   "blurb": "Five scented slimes plus dozens of mix-ins from a TikTok-famous slime maker kids already follow online.",
+   "retailer": "Amazon",
+   "search_query": "GUI GUI Mega Slime Haul",
+   "source": "seed",
+   "trend": {
+    "score": 3.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 12,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "primal-hatch-megalodon-hatching-shark-egg",
+   "category": "kids",
+   "name": "Primal Hatch Megalodon Hatching Shark Egg",
+   "brand": "Primal Hatch",
+   "price": 50,
+   "ages": "6-8",
+   "tags": [
+    "interactive",
+    "surprise"
+   ],
+   "blurb": "Kids crack open a giant egg to reveal an interactive megalodon, an unboxing moment made for holiday morning.",
+   "retailer": "Walmart",
+   "search_query": "Primal Hatch Megalodon Hatching Shark Egg",
+   "source": "seed",
+   "trend": {
+    "score": 3.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 13,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "lego-city-lava-land-roller-coaster-park-60501",
+   "category": "kids",
+   "name": "LEGO City Lava Land Roller Coaster Park 60501",
+   "brand": "LEGO",
+   "price": 100,
+   "ages": "6-8",
+   "tags": [
+    "building",
+    "lego"
+   ],
+   "blurb": "A buildable amusement park with a working coaster, a standout on Amazon and Macy's 2026 toy lists.",
+   "retailer": "Amazon",
+   "search_query": "LEGO City Lava Land Roller Coaster Park 60501",
+   "source": "seed",
+   "trend": {
+    "score": 3.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 14,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "pokemon-tcg-30th-celebration-elite-trainer-box",
+   "category": "kids",
+   "name": "Pokemon TCG: 30th Celebration Elite Trainer Box",
+   "brand": "Pokemon",
+   "price": 90,
+   "ages": "9-12",
+   "tags": [
+    "games",
+    "collectibles",
+    "pokemon"
+   ],
+   "blurb": "The anniversary card box collectors are hunting for, packed with booster packs and celebration extras.",
+   "retailer": "Target",
+   "search_query": "Pokemon TCG 30th Celebration Elite Trainer Box",
+   "source": "seed",
+   "trend": {
+    "score": 3.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 15,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "lego-star-wars-smart-play-throne-room-duel-a-wing",
+   "category": "kids",
+   "name": "LEGO Star Wars SMART Play: Throne Room Duel & A-Wing",
+   "brand": "LEGO",
+   "price": 160,
+   "ages": "9-12",
+   "tags": [
+    "building",
+    "lego",
+    "tech"
+   ],
+   "blurb": "LEGO's new SMART Play system adds lights and sounds to an iconic Star Wars duel and starfighter.",
+   "retailer": "Amazon",
+   "search_query": "LEGO Star Wars SMART Play Throne Room Duel A-Wing",
+   "source": "seed",
+   "trend": {
+    "score": 3.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 16,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "disney-lorcana-tcg-collection-starter-set-rapunzel-edition",
+   "category": "kids",
+   "name": "Disney Lorcana TCG Collection Starter Set - Rapunzel Edition",
+   "brand": "Ravensburger",
+   "price": 52,
+   "ages": "9-12",
+   "tags": [
+    "games",
+    "collectibles"
+   ],
+   "blurb": "An easy on-ramp into Disney's hit trading card game, with ready-to-play decks and Rapunzel collectibles.",
+   "retailer": "Amazon",
+   "search_query": "Disney Lorcana Collection Starter Set Rapunzel",
+   "source": "seed",
+   "trend": {
+    "score": 2.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 17,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "chompsaw-with-inventor-s-workbook",
+   "category": "kids",
+   "name": "ChompSaw with Inventor's Workbook",
+   "brand": "ChompSaw",
+   "price": 280,
+   "ages": "9-12",
+   "tags": [
+    "stem",
+    "crafts",
+    "building"
+   ],
+   "blurb": "A kid-safe power saw for cardboard that turns boxes into real projects without sharp blades.",
+   "retailer": "Amazon",
+   "search_query": "ChompSaw kid safe cardboard saw",
+   "source": "seed",
+   "trend": {
+    "score": 2.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 18,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "the-crunchinator-by-mark-rober",
+   "category": "kids",
+   "name": "The Crunchinator by Mark Rober",
+   "brand": "CrunchLabs",
+   "price": 35,
+   "ages": "9-12",
+   "tags": [
+    "stem",
+    "building"
+   ],
+   "blurb": "A buildable gadget from YouTube engineer Mark Rober that teaches real physics through hands-on tinkering.",
+   "retailer": "Amazon",
+   "search_query": "CrunchLabs Crunchinator Mark Rober",
+   "source": "seed",
+   "trend": {
+    "score": 2.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 19,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "camp-snap-201-screen-free-digital-camera",
+   "category": "kids",
+   "name": "Camp Snap 201 Screen-Free Digital Camera",
+   "brand": "Camp Snap",
+   "price": 70,
+   "ages": "9-12",
+   "tags": [
+    "tech",
+    "screen-free",
+    "photography"
+   ],
+   "blurb": "A simple point-and-shoot with no screen, giving kids film-camera fun without the phone distraction.",
+   "retailer": "Amazon",
+   "search_query": "Camp Snap 201 screen free camera",
+   "source": "seed",
+   "trend": {
+    "score": 2.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 20,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "mrbeast-the-ultimate-game",
+   "category": "kids",
+   "name": "MrBeast The Ultimate Game",
+   "brand": "MrBeast",
+   "price": 25,
+   "ages": "9-12",
+   "tags": [
+    "games",
+    "family"
+   ],
+   "blurb": "A family party game inspired by MrBeast's viral challenges, a hit with tweens who watch his channel.",
+   "retailer": "Amazon",
+   "search_query": "MrBeast The Ultimate Game board game",
+   "source": "seed",
+   "trend": {
+    "score": 2.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 21,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "kanoodle-fan-edition-20th-anniversary",
+   "category": "kids",
+   "name": "Kanoodle Fan Edition 20th Anniversary",
+   "brand": "Educational Insights",
+   "price": 15,
+   "ages": "9-12",
+   "tags": [
+    "games",
+    "puzzle",
+    "stocking-stuffer"
+   ],
+   "blurb": "The pocket brain-teaser marks two decades with fan-designed puzzles, a cheap stocking stuffer that lasts.",
+   "retailer": "Amazon",
+   "search_query": "Kanoodle Fan Edition 20th Anniversary",
+   "source": "seed",
+   "trend": {
+    "score": 1.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 22,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "board-24-inch-tabletop-game-console",
+   "category": "kids",
+   "name": "Board 24-Inch Tabletop Game Console",
+   "brand": "Board",
+   "price": 399,
+   "ages": "13+",
+   "tags": [
+    "tech",
+    "games",
+    "family"
+   ],
+   "blurb": "A giant touchscreen table that blends digital games with physical pieces for screen-shared family game night.",
+   "retailer": "Brand site",
+   "search_query": "Board tabletop game console 24 inch",
+   "source": "seed",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 23,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "nba-wall-game",
+   "category": "kids",
+   "name": "NBA Wall Game",
+   "brand": "PB Teen",
+   "price": 199,
+   "ages": "13+",
+   "tags": [
+    "games",
+    "sports",
+    "room-decor"
+   ],
+   "blurb": "A wall-mounted basketball arcade for teen bedrooms that doubles as decor and endless free throws.",
+   "retailer": "PB Teen",
+   "search_query": "NBA wall basketball game",
+   "source": "seed",
+   "trend": {
+    "score": 1.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 24,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "apple-watch-series-12",
+   "category": "her",
+   "name": "Apple Watch Series 12",
+   "brand": "Apple",
+   "price": 399,
+   "ages": null,
+   "tags": [
+    "tech",
+    "fitness"
+   ],
+   "blurb": "Apple's latest smartwatch with health tracking she will wear every day, topping nearly every 2026 gift guide.",
+   "retailer": "Amazon",
+   "search_query": "Apple Watch Series 12",
+   "source": "seed",
+   "trend": {
+    "score": 6.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 1,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "dreammodal-reverie-long-long-pajama-set",
+   "category": "her",
+   "name": "DreamModal Reverie Long-Long Pajama Set",
+   "brand": "Lake Pajamas",
+   "price": 144,
+   "ages": null,
+   "tags": [
+    "cozy",
+    "fashion",
+    "sleepwear"
+   ],
+   "blurb": "Buttery modal pajamas from a cult sleepwear brand, the kind of luxury few people buy for themselves.",
+   "retailer": "Brand site",
+   "search_query": "Lake Pajamas DreamModal long long set",
+   "source": "seed",
+   "trend": {
+    "score": 5.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 2,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "bistro-electric-tea-kettle",
+   "category": "her",
+   "name": "Bistro Electric Tea Kettle",
+   "brand": "Bodum",
+   "price": 46,
+   "ages": null,
+   "tags": [
+    "home",
+    "kitchen"
+   ],
+   "blurb": "A pretty, fast-boiling kettle that upgrades the daily tea or pour-over ritual for little money.",
+   "retailer": "Amazon",
+   "search_query": "Bodum Bistro electric water kettle",
+   "source": "seed",
+   "trend": {
+    "score": 5.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 3,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "skylight-calendar-2",
+   "category": "her",
+   "name": "Skylight Calendar 2",
+   "brand": "Skylight",
+   "price": 300,
+   "ages": null,
+   "tags": [
+    "tech",
+    "home",
+    "organization"
+   ],
+   "blurb": "A touchscreen family calendar that syncs everyone's schedules, a favorite of busy households.",
+   "retailer": "Amazon",
+   "search_query": "Skylight Calendar 2",
+   "source": "seed",
+   "trend": {
+    "score": 5.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 4,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "dreamer-blanket",
+   "category": "her",
+   "name": "Dreamer Blanket",
+   "brand": "Comfrt",
+   "price": 99,
+   "ages": null,
+   "tags": [
+    "cozy",
+    "home"
+   ],
+   "blurb": "An oversized, ultra-plush blanket from a brand that went viral for its weighted-feel hoodies.",
+   "retailer": "Brand site",
+   "search_query": "Comfrt Dreamer Blanket",
+   "source": "seed",
+   "trend": {
+    "score": 5.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 5,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "women-s-scuffette-ii-slipper",
+   "category": "her",
+   "name": "Women's Scuffette II Slipper",
+   "brand": "UGG",
+   "price": 95,
+   "ages": null,
+   "tags": [
+    "cozy",
+    "fashion"
+   ],
+   "blurb": "Classic sheepskin slip-ons that stay perpetually popular as a practical luxury.",
+   "retailer": "Amazon",
+   "search_query": "UGG Women's Scuffette II slipper",
+   "source": "seed",
+   "trend": {
+    "score": 5.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 6,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "lego-botanicals-orchid",
+   "category": "her",
+   "name": "LEGO Botanicals Orchid",
+   "brand": "LEGO",
+   "price": 40,
+   "ages": null,
+   "tags": [
+    "home",
+    "creative",
+    "building"
+   ],
+   "blurb": "A relaxing adult build that turns into a forever-blooming orchid, perfect for plant lovers.",
+   "retailer": "Amazon",
+   "search_query": "LEGO Botanicals Orchid",
+   "source": "seed",
+   "trend": {
+    "score": 4.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 7,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "lip-sleeping-mask-gift-set",
+   "category": "her",
+   "name": "Lip Sleeping Mask Gift Set",
+   "brand": "Laneige",
+   "price": 24,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "stocking-stuffer"
+   ],
+   "blurb": "The TikTok-famous overnight lip mask in a gift-ready set, an easy win under $25.",
+   "retailer": "Amazon",
+   "search_query": "Laneige Lip Sleeping Mask gift set",
+   "source": "seed",
+   "trend": {
+    "score": 4.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 8,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "women-s-gripper-house-socks",
+   "category": "her",
+   "name": "Women's Gripper House Socks",
+   "brand": "Bombas",
+   "price": 33,
+   "ages": null,
+   "tags": [
+    "cozy",
+    "stocking-stuffer"
+   ],
+   "blurb": "Thick, cushy socks with grippy soles, a small comfort upgrade that gets worn constantly.",
+   "retailer": "Brand site",
+   "search_query": "Bombas women's gripper slipper socks",
+   "source": "seed",
+   "trend": {
+    "score": 4.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 9,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "ember-mug-3",
+   "category": "her",
+   "name": "Ember Mug 3",
+   "brand": "Ember",
+   "price": 150,
+   "ages": null,
+   "tags": [
+    "tech",
+    "home"
+   ],
+   "blurb": "A temperature-controlled smart mug that keeps coffee hot through every interruption.",
+   "retailer": "Brand site",
+   "search_query": "Ember Mug temperature control smart mug",
+   "source": "seed",
+   "trend": {
+    "score": 4.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 10,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "kindle-6-inch",
+   "category": "her",
+   "name": "Kindle 6-Inch",
+   "brand": "Amazon",
+   "price": 110,
+   "ages": null,
+   "tags": [
+    "tech",
+    "reading"
+   ],
+   "blurb": "A light, glare-free e-reader for book lovers who want their whole library in a purse.",
+   "retailer": "Amazon",
+   "search_query": "Amazon Kindle 6 inch",
+   "source": "seed",
+   "trend": {
+    "score": 4.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 11,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "portable-humidifier-2-0",
+   "category": "her",
+   "name": "Portable Humidifier 2.0",
+   "brand": "Canopy",
+   "price": 79,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "home",
+    "wellness"
+   ],
+   "blurb": "A sleek, easy-clean humidifier that skincare fans swear by for dewy winter skin.",
+   "retailer": "Brand site",
+   "search_query": "Canopy portable humidifier",
+   "source": "seed",
+   "trend": {
+    "score": 3.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 12,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "loop-quiet-2-ear-plugs",
+   "category": "her",
+   "name": "Loop Quiet 2 Ear Plugs",
+   "brand": "Loop",
+   "price": 22,
+   "ages": null,
+   "tags": [
+    "wellness",
+    "sleep",
+    "stocking-stuffer"
+   ],
+   "blurb": "Comfortable reusable earplugs for better sleep or quieter commutes, a viral pick on social feeds.",
+   "retailer": "Amazon",
+   "search_query": "Loop Quiet 2 ear plugs",
+   "source": "seed",
+   "trend": {
+    "score": 3.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 13,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "hatch-restore-3-sunrise-alarm",
+   "category": "her",
+   "name": "Hatch Restore 3 Sunrise Alarm",
+   "brand": "Hatch",
+   "price": 170,
+   "ages": null,
+   "tags": [
+    "wellness",
+    "sleep",
+    "tech"
+   ],
+   "blurb": "A sunrise alarm and sound machine that builds a calming bedtime routine and gentler wake-ups.",
+   "retailer": "Amazon",
+   "search_query": "Hatch Restore 3",
+   "source": "seed",
+   "trend": {
+    "score": 3.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 14,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "jet-set-kit",
+   "category": "her",
+   "name": "Jet Set Kit",
+   "brand": "Sol de Janeiro",
+   "price": 35,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "fragrance"
+   ],
+   "blurb": "Travel-size body cream and mists in the brand's crowd-pleasing scents, ideal for trying favorites.",
+   "retailer": "Amazon",
+   "search_query": "Sol de Janeiro Jet Set",
+   "source": "seed",
+   "trend": {
+    "score": 3.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 15,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "bio-collagen-real-deep-mask",
+   "category": "her",
+   "name": "Bio-Collagen Real Deep Mask",
+   "brand": "Biodance",
+   "price": 14,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "stocking-stuffer"
+   ],
+   "blurb": "The viral overnight hydrogel mask that leaves skin glassy, beloved across K-beauty TikTok.",
+   "retailer": "Amazon",
+   "search_query": "Biodance Bio-Collagen Real Deep Mask",
+   "source": "seed",
+   "trend": {
+    "score": 3.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 16,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "quencher-h2-0-flowstate-tumbler-40-oz",
+   "category": "her",
+   "name": "Quencher H2.0 FlowState Tumbler 40 oz",
+   "brand": "Stanley",
+   "price": 45,
+   "ages": null,
+   "tags": [
+    "home",
+    "fitness"
+   ],
+   "blurb": "The tumbler that sparked a craze, still a go-to gift in new seasonal colors.",
+   "retailer": "Amazon",
+   "search_query": "Stanley Quencher H2.0 FlowState Tumbler 40 oz",
+   "source": "seed",
+   "trend": {
+    "score": 2.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 17,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "signature-round-dutch-oven-3-5-qt",
+   "category": "her",
+   "name": "Signature Round Dutch Oven 3.5 Qt",
+   "brand": "Le Creuset",
+   "price": 300,
+   "ages": null,
+   "tags": [
+    "kitchen",
+    "home"
+   ],
+   "blurb": "An heirloom-quality pot in iconic colors that makes cozy winter cooking feel special.",
+   "retailer": "Amazon",
+   "search_query": "Le Creuset Signature Round Dutch Oven 3.5 qt",
+   "source": "seed",
+   "trend": {
+    "score": 2.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 18,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "flexstyle-air-styling-drying-system",
+   "category": "her",
+   "name": "FlexStyle Air Styling & Drying System",
+   "brand": "Shark",
+   "price": 199,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "tech"
+   ],
+   "blurb": "A multi-styler that dries, curls and smooths, delivering salon results for less than the pricier rivals.",
+   "retailer": "Amazon",
+   "search_query": "Shark FlexStyle Air Styling Drying System",
+   "source": "seed",
+   "trend": {
+    "score": 2.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 19,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "sparkling-tennis-bracelet",
+   "category": "her",
+   "name": "Sparkling Tennis Bracelet",
+   "brand": "Pandora",
+   "price": 133,
+   "ages": null,
+   "tags": [
+    "jewelry",
+    "fashion"
+   ],
+   "blurb": "A dainty sparkling bracelet that stacks with everything and feels like a true treat.",
+   "retailer": "Brand site",
+   "search_query": "Pandora Sparkling Tennis Bracelet",
+   "source": "seed",
+   "trend": {
+    "score": 2.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 20,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "carver-mat-digital-picture-frame",
+   "category": "her",
+   "name": "Carver Mat Digital Picture Frame",
+   "brand": "Aura",
+   "price": 150,
+   "ages": null,
+   "tags": [
+    "tech",
+    "home",
+    "sentimental"
+   ],
+   "blurb": "A Wi-Fi photo frame family can load remotely, turning shared memories into an ever-changing display.",
+   "retailer": "Amazon",
+   "search_query": "Aura Carver Mat digital picture frame",
+   "source": "seed",
+   "trend": {
+    "score": 2.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 21,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "filtered-showerhead",
+   "category": "her",
+   "name": "Filtered Showerhead",
+   "brand": "Jolie",
+   "price": 150,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "home",
+    "wellness"
+   ],
+   "blurb": "A filtering showerhead praised for softer hair and skin, a viral bathroom upgrade.",
+   "retailer": "Amazon",
+   "search_query": "Jolie filtered showerhead",
+   "source": "seed",
+   "trend": {
+    "score": 1.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 22,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "goddess-eau-de-parfum",
+   "category": "her",
+   "name": "Goddess Eau de Parfum",
+   "brand": "Burberry",
+   "price": 154,
+   "ages": null,
+   "tags": [
+    "beauty",
+    "fragrance"
+   ],
+   "blurb": "A warm vanilla-lavender fragrance that has become a bestseller and a signature-scent favorite.",
+   "retailer": "Brand site",
+   "search_query": "Burberry Goddess Eau de Parfum",
+   "source": "seed",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 23,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "women-s-bamboo-stretch-knit-long-sleeve-pajama-set",
+   "category": "her",
+   "name": "Women's Bamboo Stretch-Knit Long Sleeve Pajama Set",
+   "brand": "Cozy Earth",
+   "price": 131,
+   "ages": null,
+   "tags": [
+    "cozy",
+    "sleepwear",
+    "fashion"
+   ],
+   "blurb": "Silky, temperature-regulating pajamas from a brand Oprah has repeatedly named a favorite.",
+   "retailer": "Brand site",
+   "search_query": "Cozy Earth women's stretch knit bamboo pajama set",
+   "source": "seed",
+   "trend": {
+    "score": 1.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 24,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "ora-recovery-slide-3",
+   "category": "him",
+   "name": "Ora Recovery Slide 3",
+   "brand": "Hoka",
+   "price": 60,
+   "ages": null,
+   "tags": [
+    "fitness",
+    "cozy"
+   ],
+   "blurb": "Ultra-cushioned recovery slides that feel great after workouts or long days on his feet.",
+   "retailer": "Amazon",
+   "search_query": "Hoka Ora Recovery Slide 3",
+   "source": "seed",
+   "trend": {
+    "score": 6.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 1,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "airtag-4-pack",
+   "category": "him",
+   "name": "AirTag 4-Pack",
+   "brand": "Apple",
+   "price": 80,
+   "ages": null,
+   "tags": [
+    "tech",
+    "travel"
+   ],
+   "blurb": "Clip one on keys, wallet and luggage so he never loses track of the essentials again.",
+   "retailer": "Amazon",
+   "search_query": "Apple AirTag 4 pack",
+   "source": "seed",
+   "trend": {
+    "score": 5.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 2,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "santal-33-eau-de-parfum",
+   "category": "him",
+   "name": "Santal 33 Eau de Parfum",
+   "brand": "Le Labo",
+   "price": 220,
+   "ages": null,
+   "tags": [
+    "fragrance",
+    "grooming"
+   ],
+   "blurb": "The cult woody fragrance that remains one of the most-recognized signature scents around.",
+   "retailer": "Brand site",
+   "search_query": "Le Labo Santal 33",
+   "source": "seed",
+   "trend": {
+    "score": 5.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 3,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "quietcomfort-headphones",
+   "category": "him",
+   "name": "QuietComfort Headphones",
+   "brand": "Bose",
+   "price": 199,
+   "ages": null,
+   "tags": [
+    "tech",
+    "audio"
+   ],
+   "blurb": "Top-tier noise cancelling and all-day comfort for commuting, flying or focusing.",
+   "retailer": "Amazon",
+   "search_query": "Bose QuietComfort headphones",
+   "source": "seed",
+   "trend": {
+    "score": 5.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 4,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "nano-power-bank",
+   "category": "him",
+   "name": "Nano Power Bank",
+   "brand": "Anker",
+   "price": 27,
+   "ages": null,
+   "tags": [
+    "tech",
+    "stocking-stuffer"
+   ],
+   "blurb": "A tiny charger with a built-in connector that rescues a dying phone anywhere.",
+   "retailer": "Amazon",
+   "search_query": "Anker Nano power bank",
+   "source": "seed",
+   "trend": {
+    "score": 5.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 5,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "nebula-capsule-3-portable-projector",
+   "category": "him",
+   "name": "Nebula Capsule 3 Portable Projector",
+   "brand": "Nebula by Anker",
+   "price": 400,
+   "ages": null,
+   "tags": [
+    "tech",
+    "home",
+    "entertainment"
+   ],
+   "blurb": "A soda-can-sized projector for backyard movie nights and instant big-screen sports.",
+   "retailer": "Amazon",
+   "search_query": "Nebula Capsule 3 projector",
+   "source": "seed",
+   "trend": {
+    "score": 5.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 6,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "freesip-32-oz-insulated-water-bottle",
+   "category": "him",
+   "name": "FreeSip 32 oz Insulated Water Bottle",
+   "brand": "Owala",
+   "price": 35,
+   "ages": null,
+   "tags": [
+    "fitness",
+    "outdoors"
+   ],
+   "blurb": "The leak-proof bottle with a sip-or-swig spout that took over gyms and offices.",
+   "retailer": "Amazon",
+   "search_query": "Owala FreeSip 32 oz",
+   "source": "seed",
+   "trend": {
+    "score": 4.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 7,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "slushi-frozen-drink-maker",
+   "category": "him",
+   "name": "Slushi Frozen Drink Maker",
+   "brand": "Ninja",
+   "price": 249,
+   "ages": null,
+   "tags": [
+    "kitchen",
+    "home",
+    "entertaining"
+   ],
+   "blurb": "A viral countertop machine that turns any drink into a slushie or frozen cocktail.",
+   "retailer": "Amazon",
+   "search_query": "Ninja Slushi frozen drink maker",
+   "source": "seed",
+   "trend": {
+    "score": 4.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 8,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "rambler-french-press",
+   "category": "him",
+   "name": "Rambler French Press",
+   "brand": "YETI",
+   "price": 110,
+   "ages": null,
+   "tags": [
+    "outdoors",
+    "kitchen"
+   ],
+   "blurb": "A rugged insulated press that brews great coffee at camp or keeps it hot at home.",
+   "retailer": "Amazon",
+   "search_query": "YETI Rambler French Press",
+   "source": "seed",
+   "trend": {
+    "score": 4.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 9,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "theragun-mini-3rd-gen",
+   "category": "him",
+   "name": "Theragun Mini (3rd Gen)",
+   "brand": "Therabody",
+   "price": 220,
+   "ages": null,
+   "tags": [
+    "fitness",
+    "wellness"
+   ],
+   "blurb": "A compact massage gun that delivers serious muscle relief in a gym-bag size.",
+   "retailer": "Amazon",
+   "search_query": "Theragun Mini 3rd generation",
+   "source": "seed",
+   "trend": {
+    "score": 4.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 10,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "forerunner-165-gps-running-smartwatch",
+   "category": "him",
+   "name": "Forerunner 165 GPS Running Smartwatch",
+   "brand": "Garmin",
+   "price": 192,
+   "ages": null,
+   "tags": [
+    "fitness",
+    "tech",
+    "outdoors"
+   ],
+   "blurb": "A bright AMOLED running watch with training guidance at a price that undercuts pricier models.",
+   "retailer": "Amazon",
+   "search_query": "Garmin Forerunner 165",
+   "source": "seed",
+   "trend": {
+    "score": 4.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 11,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "oura-ring-4",
+   "category": "him",
+   "name": "Oura Ring 4",
+   "brand": "Oura",
+   "price": 349,
+   "ages": null,
+   "tags": [
+    "fitness",
+    "tech",
+    "wellness"
+   ],
+   "blurb": "A discreet smart ring that tracks sleep and recovery without a bulky watch.",
+   "retailer": "Amazon",
+   "search_query": "Oura Ring 4",
+   "source": "seed",
+   "trend": {
+    "score": 3.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 12,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "steady-state-crew-sweatshirt",
+   "category": "him",
+   "name": "Steady State Crew Sweatshirt",
+   "brand": "lululemon",
+   "price": 98,
+   "ages": null,
+   "tags": [
+    "fashion",
+    "cozy"
+   ],
+   "blurb": "A soft, structured crew that works for the gym, the couch or a casual dinner.",
+   "retailer": "Brand site",
+   "search_query": "lululemon Steady State crew",
+   "source": "seed",
+   "trend": {
+    "score": 3.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 13,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "classic-laptop-backpack",
+   "category": "him",
+   "name": "Classic Laptop Backpack",
+   "brand": "Carhartt",
+   "price": 65,
+   "ages": null,
+   "tags": [
+    "fashion",
+    "travel"
+   ],
+   "blurb": "A tough, no-nonsense daily pack from a workwear brand with real street cred.",
+   "retailer": "Brand site",
+   "search_query": "Carhartt classic laptop backpack",
+   "source": "seed",
+   "trend": {
+    "score": 3.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 14,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "gazelle-indoor-shoes",
+   "category": "him",
+   "name": "Gazelle Indoor Shoes",
+   "brand": "adidas",
+   "price": 120,
+   "ages": null,
+   "tags": [
+    "fashion",
+    "sneakers"
+   ],
+   "blurb": "The retro terrace sneaker that remains one of the most-wanted shoes in menswear.",
+   "retailer": "Brand site",
+   "search_query": "adidas Gazelle Indoor shoes",
+   "source": "seed",
+   "trend": {
+    "score": 3.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 15,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "cs-8-digital-video-camera",
+   "category": "him",
+   "name": "CS-8 Digital Video Camera",
+   "brand": "Camp Snap",
+   "price": 199,
+   "ages": null,
+   "tags": [
+    "tech",
+    "photography"
+   ],
+   "blurb": "A screen-free video camera that captures lo-fi, nostalgic clips, part of the retro-tech trend.",
+   "retailer": "Brand site",
+   "search_query": "Camp Snap CS-8 video camera",
+   "source": "seed",
+   "trend": {
+    "score": 3.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 16,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "nintendo-switch-2",
+   "category": "him",
+   "name": "Nintendo Switch 2",
+   "brand": "Nintendo",
+   "price": 450,
+   "ages": null,
+   "tags": [
+    "tech",
+    "games"
+   ],
+   "blurb": "Nintendo's newest console with a bigger screen and a growing lineup of must-play games.",
+   "retailer": "Target",
+   "search_query": "Nintendo Switch 2 console",
+   "source": "seed",
+   "trend": {
+    "score": 2.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 17,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "meta-quest-3-512gb",
+   "category": "him",
+   "name": "Meta Quest 3 512GB",
+   "brand": "Meta",
+   "price": 499,
+   "ages": null,
+   "tags": [
+    "tech",
+    "games",
+    "fitness"
+   ],
+   "blurb": "A mixed-reality headset for immersive gaming, fitness and movies in one device.",
+   "retailer": "Amazon",
+   "search_query": "Meta Quest 3 512GB",
+   "source": "seed",
+   "trend": {
+    "score": 2.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 18,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "vibe-beam-2-noise-cancelling-earbuds",
+   "category": "him",
+   "name": "Vibe Beam 2 Noise Cancelling Earbuds",
+   "brand": "JBL",
+   "price": 40,
+   "ages": null,
+   "tags": [
+    "tech",
+    "audio"
+   ],
+   "blurb": "Budget earbuds with real noise cancelling, an easy under-$50 tech gift.",
+   "retailer": "Amazon",
+   "search_query": "JBL Vibe Beam 2",
+   "source": "seed",
+   "trend": {
+    "score": 2.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 19,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "koda-12-gas-pizza-oven",
+   "category": "him",
+   "name": "Koda 12 Gas Pizza Oven",
+   "brand": "Ooni",
+   "price": 299,
+   "ages": null,
+   "tags": [
+    "outdoors",
+    "kitchen",
+    "entertaining"
+   ],
+   "blurb": "Restaurant-style pizza in 60 seconds in the backyard, a grill-dad upgrade.",
+   "retailer": "Amazon",
+   "search_query": "Ooni Koda 12 gas pizza oven",
+   "source": "seed",
+   "trend": {
+    "score": 2.2,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 20,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "ray-ban-meta-wayfarer-gen-2-smart-glasses",
+   "category": "him",
+   "name": "Ray-Ban Meta Wayfarer (Gen 2) Smart Glasses",
+   "brand": "Ray-Ban Meta",
+   "price": 379,
+   "ages": null,
+   "tags": [
+    "tech",
+    "fashion"
+   ],
+   "blurb": "Classic sunglasses with a camera, open-ear audio and AI assistant built right in.",
+   "retailer": "Amazon",
+   "search_query": "Ray-Ban Meta Wayfarer Gen 2 smart glasses",
+   "source": "seed",
+   "trend": {
+    "score": 2.0,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 21,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "custom-box-subscription",
+   "category": "him",
+   "name": "Custom Box Subscription",
+   "brand": "ButcherBox",
+   "price": 99,
+   "ages": null,
+   "tags": [
+    "food",
+    "experience"
+   ],
+   "blurb": "Premium grass-fed and heritage meats delivered to the door, a gift that keeps showing up.",
+   "retailer": "Brand site",
+   "search_query": "ButcherBox gift",
+   "source": "seed",
+   "trend": {
+    "score": 1.8,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 22,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "the-original-cashmere-crewneck-sweater",
+   "category": "him",
+   "name": "The Original Cashmere Crewneck Sweater",
+   "brand": "NAADAM",
+   "price": 98,
+   "ages": null,
+   "tags": [
+    "fashion",
+    "cozy"
+   ],
+   "blurb": "A genuinely affordable cashmere sweater that elevates any winter wardrobe.",
+   "retailer": "Amazon",
+   "search_query": "NAADAM men's cashmere crewneck sweater",
+   "source": "seed",
+   "trend": {
+    "score": 1.6,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 23,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
+    }
+   ]
+  },
+  {
+   "id": "rambler-20-oz-tumbler",
+   "category": "him",
+   "name": "Rambler 20 oz Tumbler",
+   "brand": "YETI",
+   "price": 35,
+   "ages": null,
+   "tags": [
+    "outdoors",
+    "stocking-stuffer"
+   ],
+   "blurb": "A near-indestructible tumbler that keeps drinks hot or cold from commute to tailgate.",
+   "retailer": "Amazon",
+   "search_query": "YETI Rambler 20 oz tumbler",
+   "source": "seed",
+   "trend": {
+    "score": 1.4,
+    "mentions": 0,
+    "sources": 0,
+    "rank": 24,
+    "lastSeen": null
+   },
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ]
+  }
+ ]
+}
