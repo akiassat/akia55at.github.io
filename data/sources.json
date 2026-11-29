@@ -2,17 +2,73 @@
  "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products.",
  "windowDays": 21,
  "halfLifeDays": 4,
- "discover": { "minSources": 2, "minMentions": 3, "autoAddMinSources": 3, "maxAutoPerCategory": 6, "expireDays": 14 },
+ "discover": {
+  "minSources": 2,
+  "minMentions": 3,
+  "autoAddMinSources": 3,
+  "maxAutoPerCategory": 6,
+  "expireDays": 14
+ },
  "feeds": [
-  { "id": "gnews-hot-toys", "category": "kids", "url": "https://news.google.com/rss/search?q=%22hottest+toys%22+OR+%22top+toys%22+when:14d&hl=en-US&gl=US&ceid=US:en" },
-  { "id": "gnews-kids-gifts", "category": "kids", "url": "https://news.google.com/rss/search?q=%22gifts+for+kids%22+trending+when:14d&hl=en-US&gl=US&ceid=US:en" },
-  { "id": "gnews-gifts-her", "category": "her", "url": "https://news.google.com/rss/search?q=%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+when:14d&hl=en-US&gl=US&ceid=US:en" },
-  { "id": "gnews-gifts-him", "category": "him", "url": "https://news.google.com/rss/search?q=%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+when:14d&hl=en-US&gl=US&ceid=US:en" },
-  { "id": "gnews-viral-gifts", "category": null, "url": "https://news.google.com/rss/search?q=%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out%22+gift+when:14d&hl=en-US&gl=US&ceid=US:en" },
-  { "id": "toy-insider", "category": "kids", "url": "https://www.thetoyinsider.com/feed/" },
-  { "id": "reddit-gifts", "category": null, "url": "https://www.reddit.com/r/gifts/top/.rss?t=week" },
-  { "id": "reddit-giftideas", "category": null, "url": "https://www.reddit.com/r/GiftIdeas/top/.rss?t=week" },
-  { "id": "reddit-toys", "category": "kids", "url": "https://www.reddit.com/r/toys/top/.rss?t=week" },
-  { "id": "google-trends-us", "category": null, "url": "https://trends.google.com/trending/rss?geo=US" }
+  {
+   "id": "gnews-hot-toys",
+   "category": "kids",
+   "url": "https://news.google.com/rss/search?q=%22hottest+toys%22+OR+%22top+toys%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-kids-gifts",
+   "category": "kids",
+   "url": "https://news.google.com/rss/search?q=%22gifts+for+kids%22+trending+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-gifts-her",
+   "category": "her",
+   "url": "https://news.google.com/rss/search?q=%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-gifts-him",
+   "category": "him",
+   "url": "https://news.google.com/rss/search?q=%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-viral-gifts",
+   "category": null,
+   "url": "https://news.google.com/rss/search?q=%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out%22+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "toy-insider",
+   "category": "kids",
+   "url": "https://www.thetoyinsider.com/feed/"
+  },
+  {
+   "id": "google-trends-us",
+   "category": null,
+   "url": "https://trends.google.com/trending/rss?geo=US"
+  },
+  {
+   "id": "gnews-bestsellers",
+   "category": null,
+   "url": "https://news.google.com/rss/search?q=%22best-selling%22+gift+OR+%22bestseller%22+gift+holiday+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-amazon-top",
+   "category": null,
+   "url": "https://news.google.com/rss/search?q=%22most+wished+for%22+OR+%22movers+and+shakers%22+amazon+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-tech-gifts",
+   "category": "him",
+   "url": "https://news.google.com/rss/search?q=%22tech+gifts%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-beauty-gifts",
+   "category": "her",
+   "url": "https://news.google.com/rss/search?q=%22beauty+gifts%22+OR+%22gift+sets%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-ca-gifts",
+   "category": null,
+   "url": "https://news.google.com/rss/search?q=%22gift+guide%22+canada+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
+  }
  ]
 }

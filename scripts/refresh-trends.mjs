@@ -50,13 +50,19 @@ function tag(block, name) {
   return m ? m[1] : "";
 }
 
+const PUBLISHERS = new Set();
 function parseFeed(xml) {
   const items = [];
   const re = /<(item|entry)\b[\s\S]*?<\/\1>/gi;
   let m;
   while ((m = re.exec(xml))) {
     const b = m[0];
-    const title = decode(tag(b, "title"));
+    let title = decode(tag(b, "title"));
+    const publisher = decode(tag(b, "source"));
+    // Google News titles end in " - Publisher"; drop it so publishers aren't mistaken for products.
+    if (publisher && title.endsWith(" - " + publisher)) title = title.slice(0, -(publisher.length + 3));
+    else title = title.replace(/\s+[-–|]\s+[^-–|]{2,40}$/, "");
+    if (publisher) PUBLISHERS.add(norm(publisher).trim());
     const body = decode(tag(b, "description") || tag(b, "content:encoded") || tag(b, "content") || tag(b, "summary"));
     const date = Date.parse(decode(tag(b, "pubDate") || tag(b, "updated") || tag(b, "published") || tag(b, "dc:date"))) || NOW;
     if (title) items.push({ title, body, date });
@@ -86,7 +92,7 @@ function matcher(g) {
 
 // ---------- discovery of new products ----------
 // Candidate = a capitalized phrase (2-5 words) that appears in several different articles.
-const BAD = /\b(black friday|cyber monday|gift guide|best gifts|deals?|sale|amazon|walmart|target|christmas|holiday|people|shop|review|news|story|how|why|what|where|when|top|best|our|we|you|i|editors?|reddit|google|today|week|year|stocking stuffers?|subscribe|newsletter|tiktok shop|daily|price|prices|free shipping)\b/i;
+const BAD = /\b(magazine|lifestyle|insider|design|health|news|times|post|journal|daily|weekly|today|living|housekeeping|vogue|gq|esquire|wired|verge|cnet|forbes|yahoo|msn|cnn|nbc|abc|cbs|fox|usa|canada|york|life|world|guide|guides|editor|editors|select|strategist|wirecutter|black friday|cyber monday|gift guide|best gifts|deals?|sale|amazon|walmart|target|christmas|holiday|people|shop|review|news|story|how|why|what|where|when|top|best|our|we|you|i|editors?|reddit|google|today|week|year|stocking stuffers?|subscribe|newsletter|tiktok shop|daily|price|prices|free shipping)\b/i;
 function candidatesFrom(text) {
   const out = new Set();
   const re = /\b((?:[A-Z][A-Za-z0-9'’+-]*|[0-9]+)(?:\s+(?:[A-Z][A-Za-z0-9'’+-]*|[0-9]+|&|of|the|by)){1,4})/g;
@@ -200,6 +206,7 @@ for (const d of docs) {
   for (const p of candidatesFrom(d.raw)) {
     const k = norm(p);
     if (known.some((kn) => kn.includes(k) || k.includes(kn.trim()))) continue;
+    if (PUBLISHERS.has(k.trim()) || [...PUBLISHERS].some((pb) => pb && (k.includes(" " + pb + " ") || pb.includes(k.trim())))) continue;
     const c = cand.get(k) || { phrase: p, sources: new Set(), docs: 0, cats: {}, score: 0, seenAt: {} };
     for (const [name, re] of RETAILER_RE) if (re.test(d.raw)) c.seenAt[name] = (c.seenAt[name] || 0) + 1;
     c.sources.add(d.sourceId); c.docs++; c.score += decay(d.date);
@@ -230,7 +237,7 @@ for (const c of candidates) {
   });
   perCat[c.category]++;
 }
-data.gifts = gifts.filter((g) => g.source !== "auto" || (g.trend.lastSeen && NOW - Date.parse(g.trend.lastSeen) < SOURCES.discover.expireDays * DAY));
+data.gifts = gifts.filter((g) => !(g.source === "auto" && (BAD.test(g.name) || PUBLISHERS.has(norm(g.name).trim())))).filter((g) => g.source !== "auto" || (g.trend.lastSeen && NOW - Date.parse(g.trend.lastSeen) < SOURCES.discover.expireDays * DAY));
 for (const g of data.gifts) if (g.source === "auto" && g.trend.added && NOW - Date.parse(g.trend.added) > 7 * DAY) g.trend.isNew = false;
 
 // Attach the stores that carry each item, then verify through APIs where we can.
