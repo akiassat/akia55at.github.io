@@ -57,8 +57,11 @@ if (!state.items.some((i) => i.date === today)) {
     if (!pick) continue;
     const names = pick.ids.map((id) => gifts.get(id)).filter(Boolean).slice(0, 3).map((g) => short(g.name));
     const v = dayNum + added;
+    // Rotate designs (Tailwind: a new image to an already-pinned URL keeps ~64% of reach, the same image ~11%).
+    const VARIANTS = ["budget", "hero", "spotlight", "gallery", "ranked"];
+    const variant = VARIANTS[(dayNum + added * 2) % VARIANTS.length];
     state.items.push({
-      guid: `${pick.slug}-${today}`, date: today, board, slug: pick.slug,
+      guid: `${pick.slug}-${today}`, date: today, board, slug: pick.slug, variant, rank: 1 + ((dayNum + added) % 3),
       title: TITLES[v % TITLES.length](pick).slice(0, 100),
       desc: (DESCS[v % DESCS.length](pick, names.join(", ")) + " We may earn a commission from links on our site.").slice(0, 500)
     });
@@ -79,8 +82,9 @@ mkdirSync(join(root, "pins", "feeds"), { recursive: true });
 for (const board of Object.keys(BOARD)) {
   const items = state.items.filter((i) => i.board === board).sort((a, b) => b.date.localeCompare(a.date));
   const xml = items.map((i) => {
-    const img = `${ORIGIN}/pins/${i.slug}.jpg?d=${i.date.replace(/-/g, "")}`;
-    const file = join(root, "pins", `${i.slug}.jpg`);
+    const own = join(root, "pins", "v", `${i.guid}.jpg`);
+    const file = existsSync(own) ? own : join(root, "pins", `${i.slug}.jpg`);
+    const img = existsSync(own) ? `${ORIGIN}/pins/v/${i.guid}.jpg` : `${ORIGIN}/pins/${i.slug}.jpg?d=${i.date.replace(/-/g, "")}`;
     const len = existsSync(file) ? statSync(file).size : 0;
     const link = `${ORIGIN}/guides/${i.slug}/?utm_source=pinterest&utm_medium=social&utm_campaign=autopin`;
     return `<item><title>${esc(i.title)}</title><link>${esc(link)}</link><guid isPermaLink="false">${esc(i.guid)}</guid>` +

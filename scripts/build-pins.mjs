@@ -1,7 +1,7 @@
 // Renders one Pinterest-ready image (1000x1500 JPEG) per gift guide into /pins/<slug>.jpg.
 // Reads data/guides.json, which build-pages.mjs writes. Needs Playwright with Chromium
 // (installed in the GitHub Action); without it this script logs and exits so the daily run continues.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pinHTML } from "./pins.mjs";
@@ -35,5 +35,33 @@ for (const gd of guides) {
   writeFileSync(join(root, "pins", `${gd.slug}.jpg`), await page.screenshot({ type: "jpeg", quality: 86 }));
   n++;
 }
+// Today's Pinterest auto-publish items (scripts/pinterest-feed.mjs picks them) each get their own image in a
+// rotating design, so no two pins for the same guide look alike: pins/v/<guid>.jpg.
+const FEED = join(root, "data", "pin-feed.json");
+let v = 0;
+if (existsSync(FEED)) {
+  const feed = JSON.parse(readFileSync(FEED, "utf8"));
+  mkdirSync(join(root, "pins", "v"), { recursive: true });
+  for (const it of feed.items.filter((i) => i.variant)) {
+    const out = join(root, "pins", "v", `${it.guid}.jpg`);
+    if (existsSync(out)) continue;
+    const gd = guides.find((x) => x.slug === it.slug);
+    if (!gd) continue;
+    let items = gd.ids.map((id) => byId.get(id)).filter((g) => g && g.image && /^https:/.test(g.image));
+    if (items.length < 5) continue;
+    const rank = it.rank || 1;
+    if (it.variant === "hero") items = [items[Math.min(rank, items.length) - 1]];
+    const badge = (gd.h1.match(/under \$\d+/i) || [""])[0].replace(/^u/, "U") || "Top 6";
+    await page.setContent(pinHTML(it.variant, { title: gd.pinTitle || gd.h1, sub: `${gd.ids.length} trending picks for ${YEAR}, ranked daily`, items, badge, rank }), { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
+    await page.evaluate(() => document.fonts.ready);
+    const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).length);
+    if (broken) { console.warn(`feed pin ${it.guid}: photo failed, skipped`); continue; }
+    writeFileSync(out, await page.screenshot({ type: "jpeg", quality: 86 }));
+    v++;
+  }
+  // Drop images for items that have left the feeds.
+  const keep = new Set(feed.items.map((i) => `${i.guid}.jpg`));
+  for (const f of readdirSync(join(root, "pins", "v"))) if (!keep.has(f)) unlinkSync(join(root, "pins", "v", f));
+}
 await browser.close();
-console.log(`Wrote ${n} pins (${STYLE})`);
+console.log(`Wrote ${n} pins (${STYLE}) and ${v} feed pin images`);

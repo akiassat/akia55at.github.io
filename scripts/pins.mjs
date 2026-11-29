@@ -57,7 +57,39 @@ li .ph{height:150px;border-radius:20px;background:#f3eee6}
 .f{display:flex;justify-content:space-between;font-size:24px;color:#7a6f64;margin-top:18px}.f b{color:#211b16}</style>
 <div class="k">This week's top 5</div><h1>${esc(title)}</h1><div class="s">${esc(sub)}</div>
 <ol>${items.slice(0, 5).map((g, i) => `<li><div class="n">${i + 1}</div><div class="ph"><img src="${esc(g.image)}"></div><div><div class="nm">${esc(g.name)}</div><div class="p">${price(g.price) ? "About " + price(g.price) : ""}</div></div></li>`).join("")}</ol>
-<div class="f"><b>hotgiftlist.com</b><span>Ranked daily by real buzz</span></div>`
+<div class="f"><b>hotgiftlist.com</b><span>Ranked daily by real buzz</span></div>`,
+
+  // D: Budget. Big price badge (from the guide title, e.g. "Under $25") over a six-photo grid.
+  budget: ({ title, sub, items, badge }) => `<style>${BASE}
+body{background:#efe6d8;color:#211b16;padding:70px 64px 58px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:30px}
+.b{flex:none;width:250px;height:250px;border-radius:50%;background:#211b16;color:#f3dfb8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:"Inter Tight";font-weight:700;line-height:1}
+.b small{font-size:30px;letter-spacing:.12em;text-transform:uppercase;font-family:Inter;font-weight:600;margin-bottom:6px}.b b{font-size:${(badge || "").length > 6 ? 64 : 92}px}
+h1{font-size:72px}
+.s{font-size:27px;color:#6f6458;margin:26px 0 30px}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:1fr;gap:16px;flex:1}
+.t{position:relative;border-radius:22px}
+.t span{position:absolute;right:12px;bottom:12px;background:#fffaf2;color:#211b16;font-weight:700;font-size:22px;padding:6px 13px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.f{margin-top:30px;display:flex;justify-content:space-between;font-size:24px;color:#6f6458}.f b{color:#211b16}</style>
+<div class="top"><div class="b"><small>${esc((badge || "").startsWith("$") || /^under/i.test(badge || "") ? "Gifts" : "Top")}</small><b>${esc(badge || "Picks")}</b></div><h1>${esc(title)}</h1></div>
+<div class="s">${esc(sub)}</div>
+<div class="g">${items.slice(0, 6).map((g) => `<div class="t ph"><img src="${esc(g.image)}">${g.price != null ? `<span>${price(g.price)}</span>` : ""}</div>`).join("")}</div>
+<div class="f"><b>hotgiftlist.com</b><span>Prices checked every morning</span></div>`,
+
+  // E: Hero. One featured product filling the pin, with its rank and price; the featured pick rotates.
+  hero: ({ title, items, rank = 1 }) => `<style>${BASE}
+body{background:#fbf8f3;color:#211b16;display:flex;flex-direction:column}
+.img{height:980px;margin:0;border-radius:0 0 46px 46px;box-shadow:0 24px 60px rgba(60,40,20,.10)}
+.img img{max-width:78%;max-height:78%}
+.c{padding:50px 70px 56px;display:flex;flex-direction:column;flex:1}
+.k{font-size:21px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:600}
+h1{font-size:64px;margin:18px 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m{font-size:30px;color:#6f6458}.m b{color:#211b16}
+.f{margin-top:auto;display:flex;justify-content:space-between;font-size:24px;color:#6f6458}.f b{color:#211b16}</style>
+<div class="img ph"><img src="${esc(items[0].image)}"></div>
+<div class="c"><div class="k">No. ${rank} in ${esc(title.toLowerCase())}</div><h1>${esc(items[0].name)}</h1>
+<div class="m">${items[0].price != null ? `About <b>${price(items[0].price)}</b> today` : "Trending now"}</div>
+<div class="f"><b>hotgiftlist.com</b><span>See the full list</span></div></div>`
 };
 
 export const PIN_VARIANTS = Object.keys(VARIANTS);

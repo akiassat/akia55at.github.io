@@ -41,7 +41,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.49.1
           npx playwright install --with-deps chromium
-          node scripts/build-pins.mjs
+          node scripts/pinterest-feed.mjs   # picks today's feed pins (and their designs)
+          node scripts/build-pins.mjs       # guide pins + an image per new feed pin
           node scripts/build-pages.mjs
       - name: Pinterest auto-publish feeds (a few new pins a day, one RSS feed per board)
         continue-on-error: true
