@@ -32,7 +32,8 @@ const usd = (p) => (p != null ? `$${Math.round(p)}` : "");
 // Short display name: drop the brand prefix and anything after a comma or dash.
 const shortName = (g) => {
   let n = String(g.name || "");
-  if (g.brand && n.toLowerCase().startsWith(g.brand.toLowerCase() + " ")) n = n.slice(g.brand.length + 1);
+  // Drop a leading brand only when the rest still names the product on its own ("Ring 4" needs "Oura").
+  if (g.brand && n.toLowerCase().startsWith(g.brand.toLowerCase() + " ") && n.slice(g.brand.length + 1).split(" ").length > 2) n = n.slice(g.brand.length + 1);
   n = n.split(/\s[-–|]\s|,\s/)[0];
   return n.length > 42 ? n.slice(0, 40).replace(/\s\S*$/, "") + "…" : n;
 };
@@ -177,16 +178,42 @@ function guess(gd) {
 }
 
 const BUILD = { ranked, kinetic, guess };
-const caption = (gd, style) => {
+// Captions vary by day and slot so no two posts read alike (YouTube "repetitive/templated" and
+// X "duplicative / copypasta" rules). At most 3 hashtags, all relevant. Writes a YouTube title,
+// a YouTube description and a separate X post.
+const pickOf = (arr, seed) => arr[Math.abs(seed) % arr.length];
+const seedOf = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
+const caption = (gd, style, slot) => {
   const top = style === "guess" ? gd.items.filter((g) => g.price != null).slice(0, 4) : gd.items.slice(0, 5);
-  const tags = ["giftideas", "christmasgifts", "giftguide", `giftideas${YEAR}`, "shorts"]
-    .concat(/kids|toddler|toys/.test(gd.slug) ? ["giftsforkids"] : /her|mom/.test(gd.slug) ? ["giftsforher"] : /him|dad/.test(gd.slug) ? ["giftsforhim"] : []);
-  const title = style === "guess" ? `Guess the price: ${gd.h1.toLowerCase()}` : `${gd.h1}: top 5 trending right now`;
-  return `${title}
-${style === "guess" ? "Comment how many you got right.\n" : ""}${top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(g.price)})` : ""}`).join("\n")}
-Full list with prices: hotgiftlist.com/guides/${gd.slug}/
-${tags.map((t) => "#" + t).join(" ")}
-`;
+  const seed = seedOf(gd.slug) + day * 7 + slot;
+  const topic = gd.h1.replace(/^Best /, "").replace(/^./, (c) => c.toLowerCase());
+  const who = /kids|toddler|toys/.test(gd.slug) ? "giftsforkids" : /her|mom/.test(gd.slug) ? "giftsforher" : /him|dad/.test(gd.slug) ? "giftsforhim" : "giftguide";
+  const tags = ["giftideas", pickOf(["christmasgifts", "holidaygifts", "christmasshopping"], seed), who].slice(0, 3);
+  const lead = top[0];
+  const fact = lead && lead.trend && lead.trend.sources > 1 ? `${shortName(lead)} showed up in ${lead.trend.sources} different gift guides and trend sources this week.` : "";
+  const title = style === "guess"
+    ? pickOf([`Guess the price: ${topic}`, `Can you guess these prices? ${gd.h1}`, `${gd.h1}: guess what they cost`, `How well do you know prices? ${topic}`], seed)
+    : pickOf([`${gd.h1}: top 5 trending right now`, `Top 5 ${topic} people are buying this week`, `${gd.h1}, ranked by this week's trend data`, `The 5 most wanted ${topic} right now`], seed);
+  const ask = style === "guess" ? pickOf(["How many did you get right?", "Which price surprised you most?", "Drop your score below.", "Which one would you actually gift?"], seed + 1)
+    : pickOf(["Which one would you pick?", "Did your favorite make the list?", "Agree with #1?", "Which one is going on your list?"], seed + 1);
+  const list = top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(g.price)})` : ""}`).join("\n");
+  const url = `https://hotgiftlist.com/guides/${gd.slug}/`;
+  const yt = `${ask}${fact ? " " + fact : ""}
+
+${list}
+
+Prices are approximate and change often. Full list with stores, updated every morning:
+${url}
+
+${tags.map((t) => "#" + t).join(" ")}`;
+  const x = `${title}
+
+${ask}${fact ? "\n" + fact : ""}
+
+${pickOf(["Full list with prices:", "All the picks, with prices and stores:", "The whole list, updated daily:"], seed + 2)} ${url}?utm_source=x&utm_medium=social
+
+${tags.slice(0, 2).map((t) => "#" + t).join(" ")}`;
+  return `YOUTUBE TITLE:\n${title.slice(0, 100)}\n\nYOUTUBE DESCRIPTION:\n${yt}\n\nX POST:\n${x}\n`;
 };
 
 const FPS = 30;
@@ -220,7 +247,7 @@ for (const [gd, style] of jobs) {
   }
   ff.stdin.end();
   await done;
-  writeFileSync(join(outDir, `${file}.txt`), caption(gd, style));
+  writeFileSync(join(outDir, `${file}.txt`), caption(gd, style, jobs.findIndex((j) => j[0] === gd && j[1] === style)));
   console.log(`short ${file}: ${total.toFixed(1)}s, ${frames} frames -> videos/${file}.mp4`);
 }
 await browser.close();
