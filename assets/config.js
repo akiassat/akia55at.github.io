@@ -2,7 +2,7 @@
 // Drop monetization IDs in here as you get approved; everything else picks them up.
 window.GIFTPULSE_CONFIG = {
   siteName: "GiftPulse",
-  // Visual theme: "" (Warm Coral), "midnight", "holiday", "mono" or "pastel".
+  // Visual theme: "champagne", "midnight", "sage", or "" for the neutral base. Preview any page with ?theme=name.
   theme: "",
 
   // Retailers we can send a gift to. For each one:

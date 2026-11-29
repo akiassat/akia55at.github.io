@@ -1,0 +1,9 @@
+/* Champagne: warm ivory, espresso ink, a single gold accent. */
+:root,:root[data-theme]{
+  --bg:#f7f3ec;--surface:#fffdf9;--surface-2:#efe8dc;--ink:#211b16;--muted:#7a6f64;--line:rgba(33,27,22,.10);
+  --brand:#211b16;--brand-ink:#fbf6ee;--accent:#b08a4e;--her:#b08a4e;--him:#8a7560;--kids:#a8916f;
+  --gen-1:#e9d6b3;--gen-2:#d9bf94;--gen-3:#f3e7d3;--gen-4:#c9a877;--gen-5:#efe2cc;--gen-base:#f3ece1;
+  --gen-her:#e7c9a6;--gen-him:#cdbba3;--gen-kids:#ecd9ae;--gen-all:#e9d6b3;
+}
+.hero h1 em,.statement em{background:linear-gradient(100deg,#8c6a35,#c9a35f 50%,#8c6a35);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+.logo i{background:radial-gradient(circle at 35% 30%,#f3e2bf,#b08a4e 60%,#7d5f30);box-shadow:0 0 14px rgba(176,138,78,.45)}

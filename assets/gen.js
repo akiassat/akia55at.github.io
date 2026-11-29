@@ -11,6 +11,14 @@
     night:["#5b3df5", "#e04a8b", "#1fb5a8", "#3a6cf0", "#a43cf0"]
   };
 
+  // Themes can supply their own palette via CSS custom properties --gen-1 … --gen-5.
+  function themed(name) {
+    var cs = getComputedStyle(document.documentElement), out = [];
+    for (var i = 1; i <= 5; i++) { var v = cs.getPropertyValue("--gen-" + i).trim(); if (v) out.push(v); }
+    if (out.length < 3) return null;
+    var cat = cs.getPropertyValue("--gen-" + name).trim();
+    return cat ? [cat].concat(out) : out;
+  }
   function rng(seed) {
     var h = 1779033703 ^ String(seed).length;
     for (var i = 0; i < String(seed).length; i++) { h = Math.imul(h ^ String(seed).charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
@@ -38,8 +46,8 @@
   // Living aurora: soft blobs drifting on Lissajous paths, plus a whisper of grain.
   function aurora(c, opts) {
     opts = opts || {};
-    var pal = PALETTES[opts.palette] || PALETTES.all, rand = rng(opts.seed || "gp");
-    if (dark()) pal = PALETTES.night;
+    var pal = themed(opts.palette) || PALETTES[opts.palette] || PALETTES.all, rand = rng(opts.seed || "gp");
+    if (dark() && !themed(opts.palette)) pal = PALETTES.night;
     var ctx = c.getContext("2d"), S, blobs = [], t0 = performance.now(), visible = true, raf;
     for (var i = 0; i < 6; i++) blobs.push({ c: pal[i % pal.length], ax: .25 + rand() * .35, ay: .2 + rand() * .3, fx: .00004 + rand() * .00006, fy: .00003 + rand() * .00006, p: rand() * 6.28, r: .28 + rand() * .22 });
     function resize() { S = size(c, .5); }
@@ -65,9 +73,10 @@
 
   // Deterministic artwork: mesh gradient + flowing contour lines, seeded by product id.
   function art(c, seed, palette) {
-    var pal = PALETTES[palette] || PALETTES.all, r = rng(seed), S = size(c, 1), w = S.w, h = S.h;
+    var pal = themed(palette) || PALETTES[palette] || PALETTES.all, r = rng(seed), S = size(c, 1), w = S.w, h = S.h;
     var ctx = c.getContext("2d"), dk = dark();
-    ctx.fillStyle = dk ? "#141418" : "#f4f1ec"; ctx.fillRect(0, 0, w, h);
+    var base = getComputedStyle(document.documentElement).getPropertyValue("--gen-base").trim();
+    ctx.fillStyle = base || (dk ? "#141418" : "#f4f1ec"); ctx.fillRect(0, 0, w, h);
     for (var i = 0; i < 5; i++) {
       var x = r() * w, y = r() * h, rad = (.35 + r() * .45) * Math.max(w, h), col = pal[Math.floor(r() * pal.length)];
       var g = ctx.createRadialGradient(x, y, 0, x, y, rad);

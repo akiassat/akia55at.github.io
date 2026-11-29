@@ -1,0 +1,9 @@
+/* Sage & Stone: muted greens and warm stone, terracotta accent. */
+:root,:root[data-theme]{
+  --bg:#f2f1ec;--surface:#fbfaf7;--surface-2:#e7e6df;--ink:#1e2420;--muted:#6c736c;--line:rgba(30,36,32,.10);
+  --brand:#2f3d34;--brand-ink:#f4f3ee;--accent:#b5653f;--her:#b5653f;--him:#4f6a5a;--kids:#8a9a6b;
+  --gen-1:#c9d2c0;--gen-2:#a9b8a3;--gen-3:#e4ddd0;--gen-4:#d8b9a0;--gen-5:#bfc9c4;--gen-base:#ecebe4;
+  --gen-her:#dcbba3;--gen-him:#aebfb3;--gen-kids:#c9d1a9;--gen-all:#c9d2c0;
+}
+.hero h1 em,.statement em{background:linear-gradient(100deg,#9c4f2c,#c9805a 50%,#9c4f2c);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+.logo i{background:radial-gradient(circle at 35% 30%,#e8c3a8,#b5653f 60%,#6e3a22);box-shadow:0 0 14px rgba(181,101,63,.4)}

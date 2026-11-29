@@ -1,6 +1,10 @@
-:root{--bg:#0e0b1a;--surface:#1a1530;--ink:#f4f0ff;--muted:#a79fc4;--line:#2d2650;--brand:#c86bff;--accent:#3ee0d0;--kids:#3ee0d0;--her:#ff5fa2;--him:#6b8bff;--shadow:0 0 0 1px rgba(200,107,255,.08),0 10px 30px rgba(0,0,0,.35)}
-.hero h1 em{background:linear-gradient(90deg,#c86bff,#3ee0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{background:linear-gradient(90deg,#c86bff,#7a5cff)}
-.badge{background:linear-gradient(90deg,#ff5fa2,#c86bff)}
-.cat{box-shadow:0 10px 40px rgba(200,107,255,.18)}
-.logo .pulse{color:var(--accent)}
+/* Midnight: near-black, warm gold glow. */
+:root,:root[data-theme]{
+  --bg:#0c0c0e;--surface:#151517;--surface-2:#1d1d20;--ink:#f3efe8;--muted:#9d978d;--line:rgba(255,255,255,.08);
+  --brand:#e2c17f;--brand-ink:#16120a;--accent:#e2c17f;--her:#e2c17f;--him:#c49a5a;--kids:#d8b46e;--up:#5fd39a;--down:#ff7a66;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px rgba(0,0,0,.5);
+  --gen-1:#6b4e1f;--gen-2:#3a2a12;--gen-3:#8a6a2c;--gen-4:#2a2440;--gen-5:#4a3418;--gen-base:#141210;
+  --gen-her:#7a5526;--gen-him:#3d3352;--gen-kids:#6b5a24;--gen-all:#6b4e1f;
+}
+.hero h1 em,.statement em{background:linear-gradient(100deg,#b8893f,#f1d79c 50%,#b8893f);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+.logo i{background:radial-gradient(circle at 35% 30%,#fbe7b8,#c9a35f 60%,#6b4e1f);box-shadow:0 0 16px rgba(226,193,127,.5)}
