@@ -181,6 +181,46 @@
    "url": "https://www.pinterest.com/refinery29/feed.rss",
    "discover": false,
    "enabled": false
+  },
+  {
+   "id": "gnews-unique-her",
+   "category": "her",
+   "url": "https://news.google.com/rss/search?q=%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-unique-him",
+   "category": "him",
+   "url": "https://news.google.com/rss/search?q=%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "gnews-unique-kids",
+   "category": "kids",
+   "url": "https://news.google.com/rss/search?q=%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "id": "coolmaterial",
+   "url": "https://www.coolmaterial.com/feed/",
+   "discover": false
+  },
+  {
+   "id": "gearpatrol",
+   "url": "https://www.gearpatrol.com/feed/",
+   "discover": false
+  },
+  {
+   "id": "theawesomer",
+   "url": "https://www.theawesomer.com/feed/",
+   "discover": false
+  },
+  {
+   "id": "gadgetflow",
+   "url": "https://thegadgetflow.com/feed/",
+   "discover": false
+  },
+  {
+   "id": "yankodesign",
+   "url": "https://www.yankodesign.com/feed/",
+   "discover": false
   }
  ]
 }

@@ -221,7 +221,9 @@ const TAG_RULES = [
   ["fashion", /ugg|sneaker|boot|tasman|hoodie|jacket/i],
   ["fitness", /hume|fitness|whoop|gym|yoga|dumbbell|massage gun/i],
   ["wellness", /hume|massage|sleep|meditat/i],
-  ["sensory", /teeter|popper|fidget|sensory/i]
+  ["sensory", /teeter|popper|fidget|sensory/i],
+  // Less-expected finds for the Unique gifts guide: clever or unusual products, not the usual bestsellers.
+  ["unique", /camp snap|cs-8|screen-free|chompsaw|slushi|hume band|bitzee|digital pet|teeter popper|fort builder|ember mug|carver mat|skylight|loop quiet|nebula capsule|sunrise alarm|digital picture frame/i]
 ];
 for (const g of data.gifts) {
   const t = new Set(g.tags || []);
@@ -251,6 +253,8 @@ const GUIDES = [
     intro: "The skincare, makeup and fragrance sets everyone is talking about right now, ranked by how fast they are trending." },
   { slug: "stocking-stuffers", h1: "Best stocking stuffers", tag: "stocking-stuffer",
     intro: "Small, fun and genuinely wanted. The trending stocking stuffers for kids and adults this season." },
+  { slug: "unique-gifts", h1: "Unique gifts", tags: ["unique", "novelty", "quirky", "gadget"],
+    intro: "Gifts they haven't already seen everywhere: clever gadgets, unusual finds and well-reviewed surprises, refreshed as new ones start trending. Good for the person who has everything." },
   { slug: "cozy-gifts", h1: "Cozy gifts", tag: "cozy",
     intro: "Soft, warm and made for staying in. The coziest gifts trending right now, from loungewear to blankets." },
   { slug: "fitness-gifts", h1: "Fitness and wellness gifts", tag: "fitness",

@@ -43,6 +43,38 @@
   {
    "q": "best gifts for husband 2026",
    "category": "him"
+  },
+  {
+   "q": "unique gifts for her 2026",
+   "category": "her",
+   "novel": true
+  },
+  {
+   "q": "unusual gifts for women who have everything",
+   "category": "her",
+   "novel": true
+  },
+  {
+   "q": "cool gadgets for men 2026",
+   "category": "him",
+   "novel": true
+  },
+  {
+   "q": "unique gifts for men who have everything",
+   "category": "him",
+   "novel": true
+  },
+  {
+   "q": "unique toys for kids 2026",
+   "category": "kids",
+   "novel": true
+  },
+  {
+   "q": "creative gifts for kids ages 8-12",
+   "category": "kids",
+   "novel": true
   }
- ]
+ ],
+ "novelMinReviews": 80,
+ "novelExtraPerCategory": 4
 }
