@@ -12,7 +12,8 @@ const STYLE = process.env.PIN_STYLE || JSON.parse(readFileSync(join(root, "data"
 if (!STYLE) { console.log("No pin design chosen yet (data/site.json pinStyle); skipping pins."); process.exit(0); }
 
 let chromium;
-try { ({ chromium } = await import("playwright")); } catch { console.warn("Playwright not installed; skipping pins."); process.exit(0); }
+const { createRequire } = await import("node:module");
+try { ({ chromium } = await import("playwright").catch(() => createRequire(import.meta.url)("playwright"))); } catch { console.warn("Playwright not installed; skipping pins."); process.exit(0); }
 
 const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
 const guides = JSON.parse(readFileSync(join(root, "data", "guides.json"), "utf8"));
