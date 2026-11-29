@@ -5715,57 +5715,6 @@
    "shoppingChecked": "2026-11-29T11:01:31.465Z"
   },
   {
-   "id": "huion-note-e-digital-notebook",
-   "category": "him",
-   "name": "Huion Note E Digital Notebook",
-   "brand": "Huion",
-   "price": null,
-   "ages": null,
-   "tags": [
-    "trending",
-    "tech",
-    "unique"
-   ],
-   "blurb": "An A5 paper-feel notebook that saves handwriting digitally and syncs it with recorded audio.",
-   "retailer": "Brand site",
-   "search_query": "Huion Note E",
-   "source": "seed",
-   "curated": "novel",
-   "trend": {
-    "score": 3.04,
-    "mentions": 0,
-    "sources": 0,
-    "pins": 0,
-    "lastSeen": null,
-    "rank": 33,
-    "search": {
-     "term": "huion note",
-     "level": 0.01,
-     "momentum": 1.71,
-     "checked": "2026-11-29T11:03:19.724Z"
-    }
-   },
-   "offers": [
-    {
-     "retailer": "Best Buy",
-     "seen": 0
-    },
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    },
-    {
-     "retailer": "Target",
-     "seen": 0
-    }
-   ],
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
-  },
-  {
    "id": "xiaomi-ultrathin-magnetic-power-bank",
    "category": "him",
    "name": "Xiaomi UltraThin Magnetic Power Bank",
@@ -5819,48 +5768,10 @@
    "shoppingChecked": "2026-11-29T11:01:31.465Z"
   },
   {
-   "id": "shop-harry-david-deluxe-tower-of-chocolates-gift",
-   "category": "her",
-   "name": "Harry & David Deluxe Tower Of Chocolates Gift",
-   "brand": "Harry",
-   "price": 125,
-   "basePrice": 125,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 245 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Harry & David Deluxe Tower Of Chocolates Gift",
-   "source": "shopping",
-   "trend": {
-    "score": 10.69,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T11:01:31.465Z",
-    "since": "2026-11-29T11:01:31.465Z",
-    "lastSeen": "2026-11-29T11:01:31.465Z",
-    "history": [],
-    "search": {
-     "term": "harry & david",
-     "level": 0.27,
-     "momentum": 2.46,
-     "checked": "2026-11-29T11:03:19.724Z"
-    },
-    "rank": 6
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTx8Kjz81P59zE1a2Rw2aI-Tc8dt70nstCJNxNjRAldy3w_pvVoGzVJrB4i8SDKzk2ugdcM1t090_L08KKZqZ9pHy4_LuydmaAEz2mXVbaSbiO1-V0GRog",
-   "credit": "Harry & David",
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
-  },
-  {
    "id": "shop-tea-fort-select-tea-chest-in-gift-box",
    "category": "her",
-   "name": "Tea Forté SELECT Tea Chest in Gift Box",
-   "brand": "Tea",
+   "name": "Tea Forté Select Tea Chest",
+   "brand": "Tea Forté",
    "price": 55,
    "basePrice": 55,
    "ages": null,
@@ -5868,7 +5779,7 @@
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 5★ across 476 reviews.",
+   "blurb": "A wooden chest of pyramid tea infusers in a dozen flavors, a polished gift for the tea drinker.",
    "retailer": "Amazon",
    "search_query": "Tea Forté SELECT Tea Chest in Gift Box",
    "source": "shopping",
@@ -5892,82 +5803,6 @@
    "offers": [],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ0lEgiQMHhVJLkhylgx3JC4jGXzngJvrWiQ9VvR3gg-TER2I9p2oh98BVT32LCmHeCiqOLbUvHFm3MkjSjrAOb9hXdCkKOjD4_qrGWoYbco_lSQgJbpKgjUg",
    "credit": "Tea Forte",
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
-  },
-  {
-   "id": "shop-chocolate-indulgence-deluxe-gift-tower",
-   "category": "her",
-   "name": "Chocolate Indulgence Deluxe Gift Tower",
-   "brand": "Chocolate",
-   "price": 55,
-   "basePrice": 55,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 4.9★ across 176 reviews.",
-   "retailer": "Amazon",
-   "search_query": "Chocolate Indulgence Deluxe Gift Tower",
-   "source": "shopping",
-   "trend": {
-    "score": 6.25,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T11:01:31.465Z",
-    "since": "2026-11-29T11:01:31.465Z",
-    "lastSeen": "2026-11-29T11:01:31.465Z",
-    "history": [],
-    "search": {
-     "term": "chocolate indulgence deluxe",
-     "level": 0,
-     "momentum": 1,
-     "checked": "2026-11-29T11:03:19.724Z"
-    },
-    "rank": 23
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSKoZmWh9ehIu1Tkr3-btTym8viMdz2S3JsH_-5n1yg47XW6X8BvVvJfwRBrAkBiOq3Q6aJyW4rPwYaU0LOyAVo04uaBXVwkzVgIS-xnfzSjyMv7leLDDly",
-   "credit": "Sam's Club",
-   "shoppingChecked": "2026-11-29T11:01:31.465Z"
-  },
-  {
-   "id": "shop-an-anson-gift-box-is-a-great-gift-idea",
-   "category": "him",
-   "name": "An Anson gift Box is a great gift idea!",
-   "brand": "",
-   "price": 100,
-   "basePrice": 100,
-   "ages": null,
-   "tags": [
-    "trending",
-    "unique"
-   ],
-   "blurb": "A less-expected find that shoppers rate 4.9★ across 17,000 reviews.",
-   "retailer": "Amazon",
-   "search_query": "An Anson gift Box is a great gift idea!",
-   "source": "shopping",
-   "trend": {
-    "score": 8.23,
-    "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-29T11:01:31.465Z",
-    "since": "2026-11-29T11:01:31.465Z",
-    "lastSeen": "2026-11-29T11:01:31.465Z",
-    "history": [],
-    "search": {
-     "term": "an anson gift",
-     "level": 0,
-     "momentum": 1,
-     "checked": "2026-11-29T11:03:19.724Z"
-    },
-    "rank": 10
-   },
-   "offers": [],
-   "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRRpDf8UP6NFZF81ZgFkV9-1PxYWsSxx5CaFaFWiN677WhEaSNs7AqIbYn0ozbK8CBTzc294gUwzPrRvSyt8XDVFeo5HRUyKA0jnd2ZPfsjhxGCSKZv_WwspQ",
-   "credit": "Anson Belt & Buckle",
    "shoppingChecked": "2026-11-29T11:01:31.465Z"
   },
   {
@@ -6011,8 +5846,8 @@
   {
    "id": "shop-gentleman-jon-deluxe-wet-shave-kit-includes-8-items-safety-r",
    "category": "him",
-   "name": "Gentleman Jon Deluxe Wet Shave Kit Includes 8 Items Safety Razor",
-   "brand": "Gentleman",
+   "name": "Gentleman Jon Deluxe Wet Shave Kit",
+   "brand": "Gentleman Jon",
    "price": 75,
    "basePrice": 75,
    "ages": null,
@@ -6020,7 +5855,7 @@
     "trending",
     "unique"
    ],
-   "blurb": "A less-expected find that shoppers rate 4.8★ across 197 reviews.",
+   "blurb": "A safety razor, brush, soap and stand in one boxed kit, for the guy curious about a classic shave.",
    "retailer": "Amazon",
    "search_query": "Gentleman Jon Deluxe Wet Shave Kit Includes 8 Items Safety Razor",
    "source": "shopping",
