@@ -47,12 +47,17 @@ const STOP = new Set(["the", "and", "for", "with", "set", "pack", "new", "editio
 const tokens = (t) => (t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 const ACCESSORY = /\b(case|cover|band|strap|screen protector|charger|cable|replacement|skin|stand|holder|refill|accessor(y|ies)|compatible|for apple|for kindle)\b/i;
 function relevant(g, r) {
-  const want = tokens(`${g.brand || ""} ${g.name}`), have = new Set(tokens(r.title));
+  const want = [...new Set(tokens(`${g.brand || ""} ${g.name}`))], have = new Set(tokens(r.title));
   if (!want.length) return true;
+  // Also accept a match on the search phrase (curated names can be more descriptive than store titles),
+  // and a looser match when the brand itself is in the title.
+  const q = [...new Set(tokens(g.search_query || ""))];
+  const share = (ws) => (ws.length ? ws.filter((w) => have.has(w)).length / ws.length : 0);
+  const brandHit = !!g.brand && tokens(g.brand).every((w) => have.has(w));
   const nums = (`${g.name}`.match(/\b\d+\b/g) || []), haveNums = new Set((r.title || "").match(/\b\d+\b/g) || []);
   if (nums.some((n) => !haveNums.has(n))) return false; // "Series 12" must not match "Series 10"
-  const hit = want.filter((w) => have.has(w)).length / want.length;
-  return hit >= 0.6 && !(ACCESSORY.test(r.title || "") && !ACCESSORY.test(g.name));
+  const hit = Math.max(share(want), share(q));
+  return (hit >= 0.6 || (brandHit && hit >= 0.5)) && !(ACCESSORY.test(r.title || "") && !ACCESSORY.test(g.name));
 }
 
 // Keep the store, but forget a price and link that are far off the product's usual price (falls back to a store search).
@@ -64,7 +69,9 @@ function dropOddOffers(g) {
 function applyResults(g, results) {
   const offers = new Map((g.offers || []).map((o) => [o.retailer, o]));
   const prices = [], storePrices = []; // storePrices: big retailers only, not resellers marking up sold-out toys
+  const total = results.length;
   if (g.source !== "shopping") results = results.filter((r) => relevant(g, r));
+  if (!results.length) console.log(`No matching listing for ${g.id} (${total} results; first: ${(arguments[1] || [])[0]?.title || "-"})`);
   for (const r of results.slice(0, 12)) {
     const store = storeOf(r.source);
     if (r.extracted_price) prices.push(r.extracted_price);
