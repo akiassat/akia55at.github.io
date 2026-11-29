@@ -8,7 +8,7 @@ on:
         default: "gifts-for-her-under-50"
       styles:
         description: "Styles (ranked,kinetic,guess)"
-        default: "ranked,kinetic,guess"
+        default: "guess,ranked"
 
 permissions:
   contents: write
@@ -26,6 +26,19 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.49.1
           npx playwright install --with-deps chromium
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - uses: actions/cache@v4
+        with:
+          path: ~/voices
+          key: piper-en_US-lessac-high
+      - name: Voice for Shorts (Piper TTS, free)
+        continue-on-error: true
+        run: |
+          pip install -q piper-tts==1.8.0
+          mkdir -p ~/voices && cd ~/voices
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/high
+          [ -s en_US-lessac-high.onnx ] || curl -sSLf -o en_US-lessac-high.onnx $B/en_US-lessac-high.onnx
+          [ -s en_US-lessac-high.onnx.json ] || curl -sSLf -o en_US-lessac-high.onnx.json $B/en_US-lessac-high.onnx.json
+          echo "PIPER_MODEL=$HOME/voices/en_US-lessac-high.onnx" >> "$GITHUB_ENV"
       - name: Render
         run: node scripts/build-shorts.mjs --style=${{ inputs.styles }} ${{ inputs.guides }}
       - uses: actions/upload-artifact@v4

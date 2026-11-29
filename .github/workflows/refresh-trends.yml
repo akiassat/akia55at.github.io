@@ -47,6 +47,19 @@ jobs:
       - name: Pinterest auto-publish feeds (a few new pins a day, one RSS feed per board)
         continue-on-error: true
         run: node scripts/pinterest-feed.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/voices
+          key: piper-en_US-lessac-high
+      - name: Voice for Shorts (Piper TTS, free)
+        continue-on-error: true
+        run: |
+          pip install -q piper-tts==1.8.0
+          mkdir -p ~/voices && cd ~/voices
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/high
+          [ -s en_US-lessac-high.onnx ] || curl -sSLf -o en_US-lessac-high.onnx $B/en_US-lessac-high.onnx
+          [ -s en_US-lessac-high.onnx.json ] || curl -sSLf -o en_US-lessac-high.onnx.json $B/en_US-lessac-high.onnx.json
+          echo "PIPER_MODEL=$HOME/voices/en_US-lessac-high.onnx" >> "$GITHUB_ENV"
       - name: Daily Short (YouTube Shorts / X / Instagram), 1 per day
         id: shorts
         continue-on-error: true

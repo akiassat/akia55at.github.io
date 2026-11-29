@@ -1,11 +1,11 @@
-// Animated vertical Shorts (1080x1920, 30fps, silent so each platform can add trending audio).
+// Animated vertical Shorts (1080x1920, 30fps), voiced with Piper TTS when PIPER_MODEL is set (silent otherwise).
 // Each style is one HTML page whose CSS animations are stepped frame by frame in Chromium,
 // then piped into ffmpeg. Hook in the first second, fast cuts, progress bar, on-screen prices.
 // Usage: node scripts/build-shorts.mjs [--style=ranked|kinetic|guess] [--n=3] [guide-slug ...]
 //   default: data/site.json shortStyle (or all three styles for previews), today's guides in rotation.
 // Env VIDEO_FAKE_IMAGE=path stands in a local image for product photos (offline tests).
 // Needs Playwright (Chromium) and ffmpeg; without them it logs and exits so the daily run continues.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawn } from "node:child_process";
@@ -67,8 +67,9 @@ const scene = (at, dur, inner, extra = "") => `<div class="sc" style="animation-
 const page = (css, body, total) => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}${css}</style></head><body>${body}<div class="prog" style="animation-duration:${total}s"></div></body></html>`;
 
 // ---------- style 1: Ranked (matches the Ranked pins: champagne, countdown) ----------
-function ranked(gd) {
-  const top = gd.items.slice(0, 5), HOOK = 2.0, EACH = 2.3, END = 2.4;
+function ranked(gd, T = {}) {
+  const top = gd.items.slice(0, 5), HOOK = Math.max(2.0, T.hook || 0), END = Math.max(2.4, T.end || 0);
+  const cueAt = { hook: 0.2 };
   const css = `body{background:#fffdf9;color:#211b16}.prog{background:#c9a35f}
 .k{font-size:32px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:700}
 .ph{background:#fff;border-radius:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 80px rgba(60,40,20,.12);overflow:hidden}
@@ -83,7 +84,8 @@ function ranked(gd) {
 <div class="brand"><b>hotgiftlist.com</b><span>${YEAR}</span></div>`);
   t += HOOK;
   top.slice().reverse().forEach((g, i) => {
-    const rank = 5 - i, s = t;
+    const rank = top.length - i, s = t, EACH = Math.max(2.3, (T.each || [])[i] || 0);
+    cueAt["i" + i] = s + 0.15;
     body += scene(s, EACH, `<div style="padding:150px 90px">
 <div style="display:flex;align-items:baseline;gap:30px"><div class="t a" style="font-size:240px;font-weight:900;color:#c9a35f;line-height:1;${a("inL", 0, .45)}">#${rank}</div>
 <div class="k a" style="${a("up", .15, .4)}">${esc(gd.h1)}</div></div>
@@ -99,7 +101,8 @@ ${g.price != null ? `<div class="a" style="display:inline-block;margin-top:26px;
 <div class="t a" style="font-size:84px;font-weight:900;${a("pop", t + .5, .5)}">hotgiftlist.com</div></div>
 <div class="brand"><span>Link in bio</span><span>Prices and stores</span></div>`);
   t += END;
-  return { html: page(css, body, t), total: t };
+  cueAt.end = t - END + 0.2;
+  return { html: page(css, body, t), total: t, cueAt };
 }
 
 // ---------- style 2: Kinetic (dark, big words that slam in, fast cuts) ----------
@@ -141,8 +144,9 @@ ${g.price != null ? `<div class="cap t a" style="top:1640px;font-size:84px;font-
 }
 
 // ---------- style 3: Guess the price (interactive, drives comments) ----------
-function guess(gd) {
-  const top = gd.items.filter((g) => g.price != null).slice(0, 4), HOOK = 1.8, EACH = 3.0, END = 2.2;
+function guess(gd, T = {}) {
+  const top = gd.items.filter((g) => g.price != null).slice(0, 4), HOOK = Math.max(1.8, T.hook || 0), END = Math.max(2.2, T.end || 0);
+  const cueAt = { hook: 0.15 };
   const css = `body{background:#f4efe6;color:#211b16}.prog{background:#211b16}
 .cap{position:absolute;left:80px;right:80px;text-align:center}
 .card{position:absolute;left:90px;right:90px;top:300px;height:1000px;border-radius:56px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 90px rgba(60,40,20,.14);overflow:hidden}
@@ -158,12 +162,14 @@ function guess(gd) {
 <div class="url">HOTGIFTLIST.COM</div>`);
   t += HOOK;
   top.forEach((g, i) => {
-    const s = t, reveal = s + 1.5;
+    const R = Math.max(1.5, (T.reveal || [])[i] || 0), EACH = Math.max(3.0, (T.each || [])[i] || 0);
+    const s = t, reveal = s + R;
+    cueAt["n" + i] = s + 0.1; cueAt["p" + i] = reveal + 0.05;
     const deal = g.basePrice && g.price <= g.basePrice * 0.9;
     body += scene(s, EACH, `<div class="cap t a" style="top:130px;font-size:60px;font-weight:800;${a("up", s, .3)}">${i + 1} of ${top.length}</div>
 <div class="card a" style="${a("pop", s, .4)}"><img class="a" style="${a("drift", s, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
 <svg class="ring a" viewBox="0 0 190 190" style="${a("fadeout", reveal, .2)}"><circle cx="95" cy="95" r="86" fill="#fff" stroke="#e7dfd2" stroke-width="14"/>
-<circle cx="95" cy="95" r="86" fill="none" stroke="#211b16" stroke-width="14" stroke-dasharray="540" transform="rotate(-90 95 95)" class="a" style="${a("ring", s, 1.5)};animation-timing-function:linear"/></svg>
+<circle cx="95" cy="95" r="86" fill="none" stroke="#211b16" stroke-width="14" stroke-dasharray="540" transform="rotate(-90 95 95)" class="a" style="${a("ring", s, R)};animation-timing-function:linear"/></svg>
 <div class="cap t a" style="top:1350px;font-size:70px;font-weight:800;line-height:1.08;${a("up", s + .2, .35)}">${esc(shortName(g))}</div>
 <div class="cap a" style="top:1560px;${a("flip", reveal, .35)}">${deal ? `<span class="was">${usd(g.basePrice)}</span>` : ""}<span class="price t">${usd(g.price)}</span></div>
 <div class="url">HOTGIFTLIST.COM</div>`);
@@ -173,7 +179,8 @@ function guess(gd) {
 <div class="cap a" style="top:930px;font-size:58px;font-weight:600;color:#5d544b;${a("up", t + .5, .4)}">${gd.ids.length} more trending gifts, with prices and stores, at</div>
 <div class="cap t a" style="top:1150px;font-size:96px;font-weight:900;${a("pop", t + .8, .35)}">hotgiftlist.com</div>`);
   t += END;
-  return { html: page(css, body, t), total: t };
+  cueAt.end = t - END + 0.2;
+  return { html: page(css, body, t), total: t, cueAt };
 }
 
 const BUILD = { ranked, kinetic, guess };
@@ -225,6 +232,43 @@ ${tags.map((t) => "#" + t).join(" ")}`;
   return `YOUTUBE TITLE:\n${title.slice(0, 100)}\n\nYOUTUBE DESCRIPTION:\n${yt}\n\nX POST:\n${x}\n\nINSTAGRAM CAPTION:\n${ig}\n`;
 };
 
+// ---------- voiceover (Piper TTS, free; growth plan 2026-11-29: voiced Shorts instead of silent ones) ----------
+// PIPER_MODEL=path/to/voice.onnx turns it on; without it (or if Piper fails) the Short stays silent.
+const VOICE = process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
+const sayUsd = (p) => `${Math.round(p)} dollars`;
+const sayName = (g) => shortName(g).replace(/…$/, "").replace(/&/g, "and").replace(/\boz\b/gi, "ounce").replace(/\bpk\b/gi, "pack");
+function narration(gd, style) {
+  if (style === "guess") {
+    const top = gd.items.filter((g) => g.price != null).slice(0, 4);
+    return [{ id: "hook", text: `Guess the price! ${gd.h1}.` },
+      ...top.flatMap((g, i) => {
+        const deal = g.basePrice && g.price <= g.basePrice * 0.9;
+        return [{ id: "n" + i, text: `Number ${i + 1}. ${sayName(g)}.` },
+          { id: "p" + i, text: deal ? `Usually ${sayUsd(g.basePrice)}. Now about ${sayUsd(g.price)}.` : `About ${sayUsd(g.price)}.` }];
+      }),
+      { id: "end", text: `How many did you get right? ${gd.ids.length} more picks, with prices, at hot gift list dot com.` }];
+  }
+  const top = gd.items.slice(0, 5);
+  return [{ id: "hook", text: `${gd.h1}. The top ${top.length} this week, counted down.` },
+    ...top.slice().reverse().map((g, i) => ({ id: "i" + i, text: `Number ${top.length - i}. ${sayName(g)}${g.price != null ? `, about ${sayUsd(g.price)}` : ""}.` })),
+    { id: "end", text: `All ${gd.ids.length} picks are updated every morning at hot gift list dot com.` }];
+}
+function voiceTimings(style, d) {
+  if (style === "guess") {
+    const n = Object.keys(d).filter((k) => /^n\d+$/.test(k)).length;
+    const reveal = Array.from({ length: n }, (_, i) => d["n" + i] + 0.35);
+    return { hook: d.hook + 0.5, reveal, each: reveal.map((r, i) => r + d["p" + i] + 0.6), end: d.end + 0.6 };
+  }
+  const n = Object.keys(d).filter((k) => /^i\d+$/.test(k)).length;
+  return { hook: d.hook + 0.5, each: Array.from({ length: n }, (_, i) => d["i" + i] + 0.5), end: d.end + 0.6 };
+}
+function speak(cues, dir) {
+  try {
+    const out = execFileSync("python3", [join(root, "scripts", "tts.py")], { input: JSON.stringify({ model: VOICE, out: dir, cues }), maxBuffer: 1 << 20 });
+    return JSON.parse(String(out).trim().split("\n").pop());
+  } catch (e) { console.warn("Voiceover failed, keeping the Short silent:", String(e.message || e).slice(0, 200)); return null; }
+}
+
 const FPS = 30;
 const outDir = join(root, "videos");
 mkdirSync(outDir, { recursive: true });
@@ -238,7 +282,10 @@ if (process.env.VIDEO_FAKE_IMAGE) {
 const jobs = STYLES[0] === "mix" ? pick.map((gd, i) => [gd, (day * N + i) % 3 === 2 ? "ranked" : "guess"])
   : pick.flatMap((gd) => STYLES.map((st) => [gd, st]));
 for (const [gd, style] of jobs) {
-  const { html, total } = BUILD[style](gd);
+  const cues = VOICE ? narration(gd, style) : [];
+  const vdir = join(outDir, ".voice", `${gd.slug}-${style}`);
+  const durs = cues.length ? speak(cues, vdir) : null;
+  const { html, total, cueAt } = BUILD[style](gd, durs ? voiceTimings(style, durs) : {});
   await tab.setContent(html, { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
   await tab.evaluate(() => document.fonts.ready);
   const broken = await tab.evaluate(() => [...document.images].filter((im) => !im.complete || !im.naturalWidth).length);
@@ -256,7 +303,21 @@ for (const [gd, style] of jobs) {
   }
   ff.stdin.end();
   await done;
+  if (durs) {
+    // Lay each spoken line at its scene's start and mux it under the video.
+    const ids = cues.map((c) => c.id).filter((id) => cueAt[id] != null && existsSync(join(vdir, id + ".wav")));
+    const ins = ids.flatMap((id) => ["-i", join(vdir, id + ".wav")]);
+    const fc = ids.map((id, k) => `[${k + 1}:a]adelay=${Math.round(cueAt[id] * 1000)}:all=1[a${k}]`).join(";") +
+      `;${ids.map((_, k) => `[a${k}]`).join("")}amix=inputs=${ids.length}:normalize=0,apad[aout]`;
+    const vid = join(outDir, `${file}.mp4`), tmp = join(outDir, `${file}.voiced.mp4`);
+    try {
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", vid, ...ins, "-filter_complex", fc, "-map", "0:v", "-map", "[aout]",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", tmp]);
+      renameSync(tmp, vid);
+    } catch (e) { console.warn("Voice mix failed, keeping silent video:", String(e.message || e).slice(0, 200)); }
+  }
   writeFileSync(join(outDir, `${file}.txt`), caption(gd, style, jobs.findIndex((j) => j[0] === gd && j[1] === style)));
   console.log(`short ${file}: ${total.toFixed(1)}s, ${frames} frames -> videos/${file}.mp4`);
 }
 await browser.close();
+rmSync(join(outDir, ".voice"), { recursive: true, force: true });
