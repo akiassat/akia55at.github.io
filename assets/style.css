@@ -290,3 +290,17 @@ nav.main a{padding:6px 8px;font-size:.82rem}
 .save-inline svg path{stroke:var(--ink)}
 .save-inline[aria-pressed="true"] svg{color:var(--accent)}
 .save-inline[aria-pressed="true"] svg path{stroke:var(--accent)}
+/* Gift list planner */
+.planner{width:100%;border-collapse:collapse;margin:10px 0}
+.planner th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.planner td{padding:4px 4px;border-bottom:1px solid var(--line)}
+.planner input:not([type=checkbox]){width:100%;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 4px;border-radius:8px}
+.planner input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.planner .num{width:80px}.planner .chk{width:56px;text-align:center}.planner .del{width:34px}
+.planner input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.planner .del button{border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.planner-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pl-total{color:var(--muted);font-variant-numeric:tabular-nums;flex:1}
+.link-btn#pl-add{background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);font-weight:600;padding:0}
+@media (max-width:640px){.planner .num{width:64px}.planner .chk{width:44px}}
+@media print{header.top,footer,.aff-note,.promo,.planner-bar,.planner-wrap h2,.planner-wrap h2+p,.mylist-pill,#welcome,.planner .del{display:none!important}body{background:#fff;color:#000}.planner input{color:#000}}

@@ -81,7 +81,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a></div>
 <div><b>Budget</b><a href="all.html?max=25">Under $25</a><a href="all.html?max=50">Under $50</a><a href="all.html?max=100">Under $100</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -228,6 +228,21 @@ ${SHIP.map((x) => `<tr${x.d < NOW_ET ? ' class="past"' : ""}><td>${shipDay(x.d)}
 <h2>Still shopping?</h2>
 <p>Start with <a href="guides/stocking-stuffers/">stocking stuffers</a>, <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> or the <a href="all.html">full list</a>, re-ranked every morning.</p>
 <p class="note">Sources: published 2026 holiday schedules from USPS, UPS and FedEx. Last checked ${UPDATED}.</p></div>`
+  }),
+  "christmas-gift-list.html": layout({
+    file: "christmas-gift-list.html", page: "static", title: `Printable Christmas gift list 2026 (free planner) | ${SITE}`,
+    desc: "A free Christmas gift list planner: names, gift ideas, budget and a bought checkbox, with a running total. Saves in your browser and prints on one page.",
+    body: `<div class="page-head prose"><h1>Christmas gift list planner</h1><p>Write down who you're buying for, the idea, and the budget. Tick it off when it's bought. The running total keeps you on budget. Your list saves in this browser, and it prints cleanly on one page.</p>
+<p class="answer" id="welcome" hidden>You're subscribed. We'll email you when a trending gift really drops in price, at most twice a week. Meanwhile, here's your gift list planner.</p></div>
+<div class="prose planner-wrap">
+<table class="planner"><thead><tr><th>Who</th><th>Gift idea</th><th class="num">Budget</th><th class="chk">Bought</th><th class="del"></th></tr></thead><tbody id="planner"></tbody></table>
+<p class="planner-bar"><button type="button" class="link-btn" id="pl-add">+ Add a person</button> <span id="pl-total" class="pl-total"></span> <button type="button" class="btn" id="pl-print">Print list</button></p>
+<h2>Stuck on an idea?</h2>
+<p>Every list below is re-ranked each morning from what people are searching for and buying: <a href="guides/gifts-for-mom/">gifts for mom</a>, <a href="guides/gifts-for-dad/">gifts for dad</a>, <a href="guides/hottest-toys-2026/">hottest toys of 2026</a>, <a href="guides/stocking-stuffers/">stocking stuffers</a>, <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> and <a href="guides/gifts-for-coworkers/">gifts for coworkers</a>. Save ideas with the heart and they collect in <a href="list.html">your gift list</a>.</p>
+<h2>How to plan Christmas gifts without overspending</h2>
+<p>Set one total budget first, then split it by person before you shop. Put the people you always overspend on at the top so you see them first. Buy the hard-to-find items early, because hot toys sell out in December. Check the <a href="christmas-shipping-deadlines.html">shipping deadlines</a> before ordering online.</p>
+</div>
+<script src="assets/planner.js?v=${ver("planner.js")}" defer></script>`
   }),
   "list.html": layout({
     file: "list.html", page: "mylist", robots: "noindex,follow", title: `Your gift list | ${SITE}`,
@@ -662,7 +677,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
