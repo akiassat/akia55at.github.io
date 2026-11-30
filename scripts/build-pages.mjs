@@ -3,6 +3,7 @@
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "HotGiftList";
@@ -34,6 +35,9 @@ const nav = [
   ["him.html", "For Him"], ["all.html", "All gifts"], ["about.html", "How we pick"]
 ];
 
+// Cache-busting: asset URLs carry a short hash of the file, so a deploy reaches returning visitors at once.
+const ver = (f) => createHash("md5").update(readFileSync(join(root, "assets", f))).digest("hex").slice(0, 8);
+const V = { css: ver("style.css"), js: ver("app.js"), cfg: ver("config.js") };
 function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "", attrs = "", robots = "" }) {
   const canon = ORIGIN + (path ?? (file === "index.html" ? "/" : "/" + file));
   const links = nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ""}>${l}</a>`).join("");
@@ -59,8 +63,8 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=${V.css}">
+<script src="assets/config.js?v=${V.cfg}"></script>
 <link rel="stylesheet" id="theme-css" href="assets/themes/${THEME}.css">
 <script>(function(){var t=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1];if(t)document.getElementById("theme-css").href="assets/themes/"+t+".css"})()</script>
 </head>
@@ -82,7 +86,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
 <script src="assets/gen.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=${V.js}"></script>
 <script async src="https://s.skimresources.com/js/313858X1802618.skimlinks.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "127c8d9bb86a45178ebc5e3b1299d1d2"}'></script>
 </body>
