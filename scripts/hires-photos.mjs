@@ -60,7 +60,10 @@ const VARIANT = new Set(["max", "pro", "plus", "mini", "ultra", "lite", "origin"
 const head = (t) => String(t || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).slice(0, 8);
 function otherVersion(g, title, slug) {
   const mine = new Set(`${g.brand || ""} ${g.name} ${g.search_query || ""}`.toLowerCase().split(/[^a-z0-9]+/));
-  return [...head(title), ...head(slug)].some((w) => VARIANT.has(w) && !mine.has(w));
+  if ([...head(title), ...head(slug)].some((w) => VARIANT.has(w) && !mine.has(w))) return true;
+  // A gift set needs a set photo: "Lip Sleeping Mask Gift Set" must not show the single jar.
+  const KIT = /\b(set|kit|pack|bundle|collection|duo|trio)\b/i, kit = (g.name.match(KIT) || [])[0];
+  return !!kit && !KIT.test(`${title} ${slug}`);
 }
 // Never a used, refurbished or bundle listing (their photos can show wear or extra items).
 const NOT_NEW = /\b(restored|refurbished|renewed|pre-?owned|used|open box)\b/i;
