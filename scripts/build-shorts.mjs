@@ -355,11 +355,13 @@ for (const [gd, style] of jobs) {
     const m = ids.length + 1;   // input index of the music bed
     const parts = ids.map((id, k) => `[${k + 1}:a]adelay=${Math.round(cueAt[id] * 1000)}:all=1[a${k}]`);
     if (ids.length) parts.push(`${ids.map((_, k) => `[a${k}]`).join("")}amix=inputs=${ids.length}:normalize=0,apad,asplit=2[vo][sc]`);
-    if (music && ids.length) parts.push(`[${m}:a]volume=0.32[bg]`, `[bg][sc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=400[duck]`, `[vo][duck]amix=inputs=2:normalize=0[aout]`);
+    if (music && ids.length) parts.push(`[${m}:a]volume=0.25[bg]`, `[bg][sc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=400[duck]`, `[vo][duck]amix=inputs=2:normalize=0[aout]`);
     else if (music) parts.push(`[${m}:a]volume=0.45[aout]`);
     else parts[parts.length - 1] = parts[parts.length - 1].replace(",asplit=2[vo][sc]", "[aout]");
+    // Social apps play around -14 LUFS; normalize so the Short isn't quieter than the ones around it.
+    const graph = parts.map((x) => x.replace("[aout]", "[pre]")).concat("[pre]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]").join(";");
     try {
-      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", vid, ...ins, "-filter_complex", parts.join(";"), "-map", "0:v", "-map", "[aout]",
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", vid, ...ins, "-filter_complex", graph, "-map", "0:v", "-map", "[aout]",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", tmp]);
       renameSync(tmp, vid);
     } catch (e) { console.warn("Audio mix failed, keeping the video as rendered:", String(e.message || e).slice(0, 300)); }
