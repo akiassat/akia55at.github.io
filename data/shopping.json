@@ -158,6 +158,58 @@
    "q": "stocking stuffers for kids under 10",
    "category": "kids",
    "budget": true
+  },
+  {
+   "q": "valentines day gifts for her",
+   "category": "her",
+   "lane": "valentine",
+   "tags": [
+    "romantic"
+   ]
+  },
+  {
+   "q": "jewelry gifts for her",
+   "category": "her",
+   "lane": "valentine",
+   "tags": [
+    "romantic",
+    "jewelry"
+   ]
+  },
+  {
+   "q": "perfume gift set for women",
+   "category": "her",
+   "lane": "valentine",
+   "tags": [
+    "romantic",
+    "fragrance"
+   ]
+  },
+  {
+   "q": "valentines day gifts for him",
+   "category": "him",
+   "lane": "valentine",
+   "tags": [
+    "romantic"
+   ]
+  },
+  {
+   "q": "cologne gift set for men",
+   "category": "him",
+   "lane": "valentine",
+   "tags": [
+    "romantic",
+    "fragrance"
+   ]
+  },
+  {
+   "q": "personalized gifts for boyfriend",
+   "category": "him",
+   "lane": "valentine",
+   "tags": [
+    "romantic",
+    "sentimental"
+   ]
   }
  ],
  "novelMinReviews": 80,
@@ -166,5 +218,11 @@
  "reserveForTrends": 40,
  "reservePerDay": 8,
  "budgetExtraPerCategory": 6,
- "budgetMaxPrice": 25
+ "budgetMaxPrice": 25,
+ "laneCaps": {
+  "valentine": 6
+ },
+ "laneUntil": {
+  "valentine": "2027-02-15"
+ }
 }

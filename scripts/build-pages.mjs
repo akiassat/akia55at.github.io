@@ -449,6 +449,16 @@ const GUIDES = [
     intro: "Building sets, engineering kits and hands-on STEM toys that keep kids busy and learning." },
   { slug: "hottest-toys-2026", h1: "Hottest toys of 2026", cat: "kids", limit: 25, stock: true,
     intro: "The toys kids are asking for most this Christmas, ranked every morning from Google searches, news and gift-guide mentions. The table shows the store prices we confirmed today, so you can grab the hot ones before they sell out." },
+  // Valentine's 2027: live early so Google and Pinterest can pick them up before the February peak.
+  { slug: "valentines-day-gifts-for-her", h1: "Valentine's Day gifts for her", cat: "her", year: 2027,
+    tags: ["romantic", "jewelry", "fragrance", "beauty", "sentimental", "sleepwear", "cozy"],
+    intro: "Valentine's gifts she'll actually use: jewelry, fragrance, beauty favorites and cozy upgrades that people are buying right now. Ranked every morning from searches and gift-guide mentions, with today's prices." },
+  { slug: "valentines-day-gifts-for-him", h1: "Valentine's Day gifts for him", cat: "him", year: 2027,
+    tags: ["romantic", "fragrance", "grooming", "sentimental", "cozy", "audio", "experience", "food"],
+    intro: "Valentine's gifts for your husband or boyfriend that go beyond a card: cologne, grooming upgrades, cozy pieces and things he'll use every day. Ranked every morning from what people are searching for and buying." },
+  { slug: "galentines-day-gifts", h1: "Galentine's Day gifts", cat: "her", max: "30", year: 2027,
+    tags: ["beauty", "cozy", "wellness", "stocking-stuffer", "self-care", "fragrance"],
+    intro: "Little luxuries for your best friends, all under $30: beauty minis, cozy treats and self-care picks that make Galentine's feel special without breaking the budget." },
   { slug: "interactive-toys", h1: "Best interactive toys", cat: "kids", tags: ["interactive", "plush"],
     intro: "Toys that talk, giggle, hatch and react: the interactive toys kids are most excited about this year." },
   { slug: "white-elephant-gifts", h1: "White elephant gift ideas", cats: ["her", "him"], max: "40",
@@ -524,7 +534,7 @@ const pinUrl = (slug) => existsSync(join(root, "pins", `${slug}.jpg`)) ? `${ORIG
 for (const gd of liveGuides) {
   const n = gd.items.length;
   const pin = pinUrl(gd.slug);
-  const title = `${gd.h1} (${YEAR}): ${n} trending picks | ${SITE}`;
+  const title = `${gd.h1} (${gd.year || YEAR}): ${n} trending picks | ${SITE}`;
   const desc = escH(`${gd.intro.split(". ")[0].replace(/\.$/, "")}. ${n} picks, updated daily.`.slice(0, 300));
   const others = liveGuides.filter((o) => o.slug !== gd.slug)
     .sort((a, b) => ((b.cat || "") === (gd.cat || "") ? 1 : 0) - ((a.cat || "") === (gd.cat || "") ? 1 : 0)).slice(0, 10);
@@ -549,7 +559,7 @@ for (const gd of liveGuides) {
   const html = layout({
     file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin, robots: thin(gd) ? "noindex,follow" : "",
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
-    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => b.deal.pct - a.deal.pct).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.deal.now)}${g.deal.store ? ` at ${escH(g.deal.store)}` : ""}, ${g.deal.basis === "store" ? "marked down from" : "usually about"} ${usd(g.deal.was)}, ${g.deal.pct}% off)`).join("; ")}.</p>` : ""}${emptyNote}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => b.deal.pct - a.deal.pct).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.deal.now)}${g.deal.store ? ` at ${escH(g.deal.store)}` : ""}, ${g.deal.basis === "store" ? "marked down from" : "usually about"} ${usd(g.deal.was)}, ${g.deal.pct}% off)`).join("; ")}.</p>` : ""}${emptyNote}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${gd.year || YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 ${gd.stock ? stockTable(gd.items) : ""}<div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
