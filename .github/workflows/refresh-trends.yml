@@ -3,7 +3,12 @@ name: Refresh trending gifts
 on:
   schedule:
     - cron: "17 10 * * *"   # daily, ~5am US Eastern
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      data_only:
+        description: "Refresh data and pages only (no new Short)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -52,6 +57,7 @@ jobs:
           path: ~/voices
           key: piper-en_US-lessac-high
       - name: Voice for Shorts (Piper TTS, free)
+        if: ${{ !inputs.data_only }}
         continue-on-error: true
         run: |
           pip install -q piper-tts==1.8.0
@@ -61,6 +67,7 @@ jobs:
           [ -s en_US-lessac-high.onnx.json ] || curl -sSLf -o en_US-lessac-high.onnx.json $B/en_US-lessac-high.onnx.json
           echo "PIPER_MODEL=$HOME/voices/en_US-lessac-high.onnx" >> "$GITHUB_ENV"
       - name: Daily Short (YouTube Shorts / X / Instagram), 1 per day
+        if: ${{ !inputs.data_only }}
         id: shorts
         continue-on-error: true
         run: |
