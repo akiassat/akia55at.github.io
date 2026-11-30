@@ -210,6 +210,87 @@
     "romantic",
     "sentimental"
    ]
+  },
+  {
+   "q": "christmas gifts for teachers",
+   "category": "her",
+   "lane": "teacher",
+   "tags": [
+    "teacher"
+   ]
+  },
+  {
+   "q": "teacher gifts under 25",
+   "category": "her",
+   "lane": "teacher",
+   "tags": [
+    "teacher"
+   ]
+  },
+  {
+   "q": "gifts for male teachers",
+   "category": "him",
+   "lane": "teacher",
+   "tags": [
+    "teacher"
+   ]
+  },
+  {
+   "q": "christmas gifts for grandma",
+   "category": "her",
+   "lane": "grandparent",
+   "tags": [
+    "grandparent",
+    "sentimental"
+   ]
+  },
+  {
+   "q": "gifts for grandma who has everything",
+   "category": "her",
+   "lane": "grandparent",
+   "tags": [
+    "grandparent"
+   ]
+  },
+  {
+   "q": "christmas gifts for grandpa",
+   "category": "him",
+   "lane": "grandparent",
+   "tags": [
+    "grandparent"
+   ]
+  },
+  {
+   "q": "gifts for grandpa who has everything",
+   "category": "him",
+   "lane": "grandparent",
+   "tags": [
+    "grandparent"
+   ]
+  },
+  {
+   "q": "trending gifts for teen girls 2026",
+   "category": "kids",
+   "lane": "teen",
+   "tags": [
+    "teen"
+   ]
+  },
+  {
+   "q": "trending gifts for teen boys 2026",
+   "category": "kids",
+   "lane": "teen",
+   "tags": [
+    "teen"
+   ]
+  },
+  {
+   "q": "cool gifts for teenagers",
+   "category": "kids",
+   "lane": "teen",
+   "tags": [
+    "teen"
+   ]
   }
  ],
  "novelMinReviews": 80,
@@ -220,9 +301,15 @@
  "budgetExtraPerCategory": 6,
  "budgetMaxPrice": 25,
  "laneCaps": {
-  "valentine": 6
+  "valentine": 6,
+  "teacher": 6,
+  "grandparent": 6,
+  "teen": 8
  },
  "laneUntil": {
-  "valentine": "2027-02-15"
+  "valentine": "2027-02-15",
+  "teacher": "2026-12-26",
+  "grandparent": "2026-12-26",
+  "teen": "2026-12-26"
  }
 }

@@ -806,7 +806,22 @@ const GUIDES = [
   { slug: "gifts-for-mom", h1: "Gifts for mom", cat: "her", tags: ["cozy", "home", "wellness", "sentimental", "kitchen", "sleep"],
     intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
   { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
-    intro: "Trending gifts for dad: grilling and kitchen gear, fitness upgrades and everyday carry he will use for years." }
+    intro: "Trending gifts for dad: grilling and kitchen gear, fitness upgrades and everyday carry he will use for years." },
+  // Holiday-season audiences fed by the teacher / grandparent / teen discovery lanes in data/shopping.json.
+  // A guide only appears once it has 4+ gifts, so these stay hidden until the lanes find enough real products.
+  { slug: "gifts-for-teachers", h1: "Gifts for teachers", cats: ["her", "him"], tag: "teacher", max: "40",
+    desc: "Teacher gifts they'll actually use: {n} well-reviewed picks under $40, updated daily, plus how much to spend and what to write in the card.",
+    intro: "Thoughtful, useful teacher gifts from a parent or a student, all under $40 and rated well by thousands of shoppers. Pair one with a short handwritten note: teachers say that's the part they keep.",
+    faq: () => [["How much should I spend on a teacher gift?", "Most parents spend $10 to $25, and a class gift where several families chip in can go to $50 or more. Some schools cap what teachers may accept, so check the policy if you're planning something bigger."],
+      ["What do teachers actually want for Christmas?", "Things they use every day (a good tumbler, cozy socks, a gift card for coffee or classroom supplies) and a personal note from the student. Skip mugs and apple-themed decor: most teachers already have plenty."],
+      ["What should I write in a teacher's Christmas card?", "Thank them for something specific from this year. See our Christmas card messages for teachers for ready-to-copy ideas."]],
+    more: () => `<h2>Add a note</h2><p>A few honest lines from your child means more than the gift. Copy one of our <a href="christmas-card-messages.html#teachers">Christmas card messages for teachers</a>.</p>` },
+  { slug: "gifts-for-grandma", h1: "Gifts for grandma", cat: "her", tag: "grandparent",
+    intro: "Trending gifts for grandma: cozy comforts, keepsakes and easy tech that keeps the family close, ranked by this week's buzz and well-reviewed by real buyers." },
+  { slug: "gifts-for-grandpa", h1: "Gifts for grandpa", cat: "him", tag: "grandparent",
+    intro: "Trending gifts for grandpa: comfort upgrades, hobby gear and simple gadgets he'll use every day, ranked by this week's buzz and well-reviewed by real buyers." },
+  { slug: "gifts-for-teens", h1: "Gifts for teens", cat: "kids", tag: "teen",
+    intro: "What teenagers actually want this year: trending tech, room upgrades and the viral picks teens are asking for, ranked daily from searches and gift-guide mentions." }
 ];
 const byScore = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0);
 const guideMatch = (gd) => data.gifts.filter((g) => {
