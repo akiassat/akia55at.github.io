@@ -275,3 +275,18 @@ header.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;r
 nav.main{margin-left:0;width:100%;justify-content:space-between;overflow:visible}
 nav.main a{padding:6px 8px;font-size:.82rem}
 }
+/* Saved gift list */
+.card{position:relative}
+.save{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:rgba(12,12,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:transparent;transition:transform .25s var(--ease),color .25s}
+.save svg path{stroke:#fff}
+.save:hover{transform:scale(1.08)}
+.save[aria-pressed="true"]{color:var(--accent)}
+.save[aria-pressed="true"] svg path{stroke:var(--accent)}
+.mylist-pill{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:600;font-size:.9rem;box-shadow:var(--shadow)}
+.mylist-pill svg{color:var(--accent)}
+.share-msg{margin-left:10px;color:var(--muted);font-size:.9rem;word-break:break-all}
+.save-inline{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);padding:0}
+.save-inline svg{color:transparent}
+.save-inline svg path{stroke:var(--ink)}
+.save-inline[aria-pressed="true"] svg{color:var(--accent)}
+.save-inline[aria-pressed="true"] svg path{stroke:var(--accent)}

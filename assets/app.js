@@ -98,6 +98,68 @@
     return s ? "Trending since " + fmtDate(s, { month: "short", day: "numeric" }) : "";
   }
 
+  // ---------- Saved list (per browser; shareable as a link) ----------
+  var LIST_KEY = "hgl-list";
+  function getList() { try { return JSON.parse(localStorage.getItem(LIST_KEY) || "[]").filter(function (x) { return typeof x === "string"; }); } catch (e) { return []; } }
+  function setList(ids) { try { localStorage.setItem(LIST_KEY, JSON.stringify(ids.slice(0, 60))); } catch (e) {} updateSaved(); }
+  var HEART = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  function saveBtn(id) {
+    var on = getList().indexOf(id) >= 0;
+    return '<button type="button" class="save" data-save="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove from" : "Save to") + ' your gift list">' + HEART + "</button>";
+  }
+  function updateSaved() {
+    var ids = getList();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-save]"), function (b) {
+      var on = ids.indexOf(b.getAttribute("data-save")) >= 0;
+      b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Remove from" : "Save to") + " your gift list");
+    });
+    var pill = document.getElementById("mylist-pill");
+    if (!pill && ids.length && document.body.getAttribute("data-page") !== "mylist") {
+      pill = document.createElement("a"); pill.id = "mylist-pill"; pill.className = "mylist-pill"; pill.href = "list.html"; document.body.appendChild(pill);
+    }
+    if (pill) { pill.style.display = ids.length ? "" : "none"; pill.innerHTML = HEART + "<span>Your list (" + ids.length + ")</span>"; }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-save]"); if (!b) return;
+    e.preventDefault();
+    var id = b.getAttribute("data-save"), ids = getList(), i = ids.indexOf(id);
+    if (i >= 0) ids.splice(i, 1); else ids.unshift(id);
+    setList(ids);
+  });
+  function renderMyList(data) {
+    var params = new URLSearchParams(location.search);
+    var shared = (params.get("ids") || "").split(",").filter(Boolean);
+    var byId = {}; data.gifts.forEach(function (g) { byId[g.id] = g; });
+    var el = document.getElementById("list"), head = document.getElementById("mylist-head");
+    function draw() {
+      var ids = shared.length ? shared : getList();
+      var gifts = ids.map(function (id) { return byId[id]; }).filter(Boolean);
+      var total = gifts.reduce(function (t, g) { return t + (g.price || 0); }, 0);
+      var link = location.origin + "/list.html?ids=" + gifts.map(function (g) { return encodeURIComponent(g.id); }).join(",");
+      head.innerHTML = shared.length
+        ? "<h1>A gift list for you</h1><p>Someone shared " + gifts.length + " gift idea" + (gifts.length === 1 ? "" : "s") + " with you" + (total ? ", about $" + Math.round(total) + " in all" : "") + '. Prices are checked every morning.</p><p><button type="button" class="btn" id="keep">Save these to my list</button></p>'
+        : "<h1>Your gift list</h1>" + (gifts.length
+          ? "<p>" + gifts.length + " gift" + (gifts.length === 1 ? "" : "s") + (total ? ", about $" + Math.round(total) + " in all" : "") + '. Saved in this browser only. Send the link to share it or to open it on your phone.</p><p><button type="button" class="btn" id="share">Share this list</button> <span class="share-msg" id="share-msg" role="status"></span></p>'
+          : '<p>Tap the heart on any gift to save it here. Then share the list with your partner, family or Secret Santa group.</p><p><a class="btn" href="all.html">Browse all gifts</a></p>');
+      el.innerHTML = gifts.map(card).join("");
+      hydrate(el);
+      var share = document.getElementById("share");
+      if (share) share.onclick = function () {
+        var msg = document.getElementById("share-msg");
+        if (navigator.share) navigator.share({ title: "My gift list", url: link }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { msg.textContent = "Link copied."; }, function () { msg.textContent = link; });
+        else msg.textContent = link;
+      };
+      var keep = document.getElementById("keep");
+      if (keep) keep.onclick = function () {
+        var mine = getList(); gifts.forEach(function (g) { if (mine.indexOf(g.id) < 0) mine.push(g.id); });
+        setList(mine); shared = []; window.history.replaceState(null, "", "list.html"); draw();
+      };
+    }
+    draw();
+    document.addEventListener("click", function (e) { if (!shared.length && e.target.closest && e.target.closest("[data-save]")) setTimeout(draw, 0); });
+  }
+
   // ---------- Card ----------
   function card(g) {
     var st = status(g), offers = offersFor(g), best = offers[0], more = offers.slice(1, 3);
@@ -107,7 +169,7 @@
       (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t.replace(/-/g, " ")) + "</span>"; }).join("");
     var href = "gift/" + encodeURIComponent(g.id) + "/";
     return (
-      '<article class="card">' +
+      '<article class="card">' + saveBtn(g.id) +
       '<a class="art" href="' + href + '" tabindex="-1" aria-hidden="true">' + media(g) + badge + "</a>" +
       '<div class="body">' +
       '<div class="meta"><span class="brand">' + esc(g.brand || "Trending") + '</span><span class="status ' + st.cls + '" title="' + esc(since(g)) + '">' + sparkline(g) + esc(st.label) + "</span></div>" +
@@ -358,7 +420,7 @@
       '<div class="eyebrow">' + (r && r <= 10 ? "#" + r + " trending gift for " + esc(who) : "Trending gift for " + esc(who)) + (since(g) ? " · " + esc(since(g)) : "") + "</div>" +
       "<h1>" + esc(g.name) + "</h1>" +
       '<p class="sub">' + esc(g.blurb) + "</p>" +
-      '<div class="ctas">' + storeLink(g, best, "btn", bestLabel) + '<a class="link-btn" href="' + location.pathname + location.search + '#where">Compare stores</a></div>' +
+      '<div class="ctas">' + storeLink(g, best, "btn", bestLabel) + '<a class="link-btn" href="' + location.pathname + location.search + '#where">Compare stores</a>' + '<button type="button" class="link-btn save-inline" data-save="' + esc(g.id) + '" aria-pressed="false">' + HEART + "<span>Save to my list</span></button></div>" +
       '<div class="stage" id="stage">' + media(g, { eager: true, credit: true }) + "</div>" +
       "</section>" +
       '<section class="highlights">' +
@@ -417,9 +479,10 @@
       var data = res[0]; IMAGES = res[1] || {};
       setUpdated(data);
       if (page === "home") renderHome(data);
+      else if (page === "mylist") renderMyList(data);
       else if (page === "gift") renderGift(data);
       else renderList(data, document.body.getAttribute("data-cat") || "");
-      initAds();
+      initAds(); updateSaved();
     }).catch(function (err) {
       console.error(err);
       var el = document.getElementById("list") || document.getElementById("hot") || document.getElementById("pdp");
