@@ -348,3 +348,30 @@ nav.main a{padding:6px 8px;font-size:.82rem}
 .we-now .ss-bar input{flex:1;min-width:180px}
 .we-gifts ul{padding-left:1.1em;margin:8px 0}
 .we-gifts li{margin:.35em 0}
+/* Review fixes (2026-11-30) */
+/* Store photos are product-on-white thumbnails: show the whole product on white instead of cropping it. */
+.card .art:has(img.prod),.rise .th:has(img.prod){background:#fff}
+.card .art img.prod{object-fit:contain;padding:7%}
+.rise .th img.prod{object-fit:contain;padding:4px}
+/* Brand and trend label stay on one line each; the label drops below the brand when the card is narrow. */
+.card .meta{flex-wrap:wrap;row-gap:2px}
+.card .brand{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .status{white-space:nowrap}
+/* Budget tiles: keep the art faint in dark mode so the labels stay readable. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tier canvas{opacity:.14}}
+:root[data-theme="dark"] .tier canvas{opacity:.14}
+/* Keyboard focus is always visible. */
+a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.signup .em-f:focus-within{border-color:var(--accent)}
+@media (max-width:640px){
+  /* Phones: the sticky buy bar sits at the bottom (thumb reach) instead of covering the two-row header. */
+  .buybar{top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--line);transform:translateY(110%);padding-bottom:env(safe-area-inset-bottom)}
+  .buybar.show{transform:none}
+  body:has(.buybar.show) .mylist-pill{bottom:76px}
+  /* "How we pick" stays in the line under the header and in the footer; the nav keeps the five shopping links. */
+  nav.main a[href="about.html"]{display:none}
+  footer a{padding:4px 0}
+}
+@media (max-width:359px){nav.main a{padding:6px 5px;font-size:.78rem}}
+a.chip{display:inline-flex;align-items:center;padding:9px 16px;text-decoration:none;font-size:.9rem}
+@media (max-width:640px){.tier{padding:20px 16px;min-height:104px}.tier b{font-size:1.3rem;white-space:nowrap}}
