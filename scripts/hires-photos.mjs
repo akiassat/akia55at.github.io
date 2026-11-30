@@ -3,6 +3,8 @@
 // Walmart's catalog images can be requested at any size, so for each gift we look it up with SerpApi's
 // Walmart engine and, when a listing clearly is this product, use its photo at 1000px on white.
 // Same matching rules as shopping-data.mjs (title must name the product, no accessories, sane price).
+// When Walmart has no clear match, Google's product page for the matching Shopping listing usually has the maker's
+// photo at 500-900px (vs ~350px in the list), so that is the second source, under the same matching rules.
 //
 //   SERPAPI_KEY=... node scripts/hires-photos.mjs [--dry] [--limit=60] [--ids=a,b]
 // --dry prints what it would change and writes nothing.
@@ -83,6 +85,54 @@ async function walmart(q) {
   return j.organic_results || [];
 }
 
+async function serp(params) {
+  const u = new URL("https://serpapi.com/search.json");
+  u.search = new URLSearchParams({ ...params, api_key: KEY }).toString();
+  const r = await fetch(u);
+  if (!r.ok) { console.warn("SerpApi", params.engine, r.status); return null; }
+  return r.json();
+}
+// Width x height of a JPEG, PNG or WebP, read from its header.
+async function dims(url) {
+  try {
+    const r = await fetch(url); if (!r.ok) return null;
+    const b = Buffer.from(await r.arrayBuffer());
+    if (b[0] === 0x89) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    if (b.slice(8, 12).toString() === "WEBP") {
+      const k = b.slice(12, 16).toString();
+      if (k === "VP8X") return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+      if (k === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      if (k === "VP8L") { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 }; }
+      return null;
+    }
+    for (let i = 2; i < b.length - 9;) { if (b[i] !== 0xff) break; const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xc3) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) }; i += 2 + b.readUInt16BE(i + 2); }
+  } catch {}
+  return null;
+}
+const RESALE = /^(Etsy|eBay|Mercari|TikTok Shop|Temu|AliExpress|Poshmark|Depop|Whatnot)\b/i;
+// Second source: the first Google Shopping listing that clearly is this product, then its product page's main photo.
+async function googlePhoto(g, q, ref) {
+  const s = await serp({ engine: "google_shopping", q, gl: "us", hl: "en" }); calls++;
+  const r = (s?.shopping_results || []).slice(0, 10).find((x) => {
+    const title = decode(x.title), p = x.extracted_price;
+    if (!x.immersive_product_page_token || (RESALE.test(x.source || "") && !/Etsy|eBay/i.test(g.retailer || ""))) return false;
+    if (NOT_NEW.test(title) || (/\bbundle\b/i.test(title) && !/\bbundle\b/i.test(g.name))) return false;
+    if (ref && p && (p < ref * 0.5 || p > ref * 2)) return false;
+    return relevant(g, title, !!(ref && p && p >= ref * 0.7 && p <= ref * 1.5)) && photoFit(g, title, "") && !otherVersion(g, title, "");
+  });
+  if (!r) return null;
+  const pp = await serp({ engine: "google_immersive_product", page_token: r.immersive_product_page_token }); calls++;
+  const pr = pp?.product_results;
+  const img = pr?.thumbnails?.[0];
+  if (!img || !/^https:\/\/encrypted-tbn\d\.gstatic\.com\//.test(img)) return null;
+  const ptitle = decode(pr.title || r.title);
+  if (!photoFit(g, ptitle, "") || otherVersion(g, ptitle, "")) return null;
+  const d = await dims(img);
+  if (!d || Math.max(d.w, d.h) < 500) return null; // not sharper than what we have
+  return { image: img, credit: r.source || "", title: ptitle, size: `${d.w}x${d.h}` };
+}
+
 const decode = (t) => String(t || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const due = (g) => !g.imageHi || !g.imageHiChecked || (Date.now() - Date.parse(g.imageHiChecked)) / 864e5 > RECHECK_DAYS;
 const queue = data.gifts
@@ -90,7 +140,7 @@ const queue = data.gifts
   .sort((a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0))
   .slice(0, LIMIT);
 
-let calls = 0, upgraded = 0, misses = 0, firstShape = true;
+let calls = 0, upgraded = 0, viaGoogle = 0, misses = 0, firstShape = true;
 for (const g of queue) {
   const q = g.search_query || `${g.brand || ""} ${g.name}`.trim();
   const results = await walmart(q); calls++;
@@ -110,8 +160,17 @@ for (const g of queue) {
   const big = pick && bigWalmart(pick.thumbnail);
   if (!DRY) g.imageHiChecked = NOW;
   if (!big) {
-    misses++;
-    console.log(`- ${g.id}: no clear Walmart match (first: "${String(results[0]?.title || "-").slice(0, 70)}")`);
+    const alt = await googlePhoto(g, q, ref).catch((e) => (console.warn("google photo", g.id, e.message), null));
+    if (!alt) {
+      misses++;
+      console.log(`- ${g.id}: no clear match (Walmart first: "${String(results[0]?.title || "-").slice(0, 60)}")`);
+      continue;
+    }
+    upgraded++; viaGoogle++;
+    console.log(`+ ${g.id} [google ${alt.size}]: "${alt.title.slice(0, 80)}" (${alt.credit})`);
+    if (DRY) continue;
+    if (!g.imageLow && g.image) g.imageLow = g.image;
+    Object.assign(g, { image: alt.image, credit: alt.credit, imageTitle: alt.title.slice(0, 140), imageChecked: NOW, imageHi: "google" });
     continue;
   }
   upgraded++;
@@ -121,5 +180,5 @@ for (const g of queue) {
   Object.assign(g, { image: big, credit: "Walmart", imageTitle: decode(pick.title).slice(0, 140), imageChecked: NOW, imageHi: "walmart" });
 }
 
-console.log(`Sharper photos: ${upgraded} upgraded, ${misses} without a clear match, ${calls} Walmart searches${DRY ? " (dry run, nothing written)" : ""}.`);
+console.log(`Sharper photos: ${upgraded} upgraded (${viaGoogle} from Google product pages), ${misses} without a clear match, ${calls} SerpApi searches${DRY ? " (dry run, nothing written)" : ""}.`);
 if (!DRY) writeFileSync(DATA, JSON.stringify(data, null, 1));
