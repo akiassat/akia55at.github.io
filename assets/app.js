@@ -3,8 +3,8 @@
   var CFG = window.GIFTPULSE_CONFIG || {};
   var CATS = {
     kids: { label: "Kids", url: "kids.html", who: "kids" },
-    her: { label: "For Her", url: "her.html", who: "her" },
-    him: { label: "For Him", url: "him.html", who: "him" }
+    her: { label: "Women", url: "her.html", who: "her" },
+    him: { label: "Men", url: "him.html", who: "him" }
   };
   var IMAGES = {};
 
@@ -164,7 +164,7 @@
   function card(g) {
     var st = status(g), offers = offersFor(g), best = offers[0], more = offers.slice(1, 3);
     var r = g.trend && g.trend.rank;
-    var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">No. ' + r + " " + ({ kids: "for kids", her: "for her", him: "for him" }[g.category] || "") + "</span>" : "");
+    var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">No. ' + r + " " + ({ kids: "for kids", her: "for women", him: "for men" }[g.category] || "") + "</span>" : "");
     var tags = (g.ages ? '<span class="tag">Ages ' + esc(g.ages) + "</span>" : "") +
       (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t.replace(/-/g, " ")) + "</span>"; }).join("");
     var href = "gift/" + encodeURIComponent(g.id) + "/";
