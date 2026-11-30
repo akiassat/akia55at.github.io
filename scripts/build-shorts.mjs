@@ -159,6 +159,7 @@ function guess(gd, T = {}) {
   body += scene(t, HOOK, `<div class="cap t a" style="top:470px;font-size:150px;font-weight:900;line-height:1;${a("slam", 0, .3)}">Guess<br>the price.</div>
 <div class="cap t a" style="top:860px;font-size:68px;font-weight:800;color:#8a6a33;${a("up", .45, .4)}">${esc(gd.h1)}</div>
 <div class="cap a" style="top:1050px;font-size:54px;font-weight:600;color:#5d544b;${a("up", .8, .4)}">How many can you get right?</div>
+<div style="position:absolute;left:90px;right:90px;top:1230px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">${top.slice(0, 3).map((g, i) => `<div class="a" style="height:330px;border-radius:40px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 30px 60px rgba(60,40,20,.12);${a("pop", .6 + i * .1, .4)}"><img src="${esc(g.image)}" style="width:84%;height:84%;object-fit:contain"></div>`).join("")}</div>
 <div class="url">HOTGIFTLIST.COM</div>`);
   t += HOOK;
   top.forEach((g, i) => {
@@ -234,25 +235,39 @@ ${tags.map((t) => "#" + t).join(" ")}`;
   return `YOUTUBE TITLE:\n${title.slice(0, 100)}\n\nYOUTUBE DESCRIPTION:\n${yt}\n\nX POST:\n${x}\n\nINSTAGRAM CAPTION:\n${ig}\n`;
 };
 
-// ---------- voiceover (Piper TTS, free; growth plan 2026-11-29: voiced Shorts instead of silent ones) ----------
-// PIPER_MODEL=path/to/voice.onnx turns it on; without it (or if Piper fails) the Short stays silent.
-const VOICE = process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
+// ---------- voiceover ----------
+// Kokoro (KOKORO_MODEL + KOKORO_VOICES, natural voice; Ali 2026-11-30: "way more human") or Piper (PIPER_MODEL, older fallback).
+// Without either (or if TTS fails) the Short stays silent apart from the music bed.
+const KOKORO = process.env.KOKORO_MODEL && existsSync(process.env.KOKORO_MODEL) && process.env.KOKORO_VOICES && existsSync(process.env.KOKORO_VOICES);
+const VOICE = KOKORO ? process.env.KOKORO_MODEL : process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
+// Kokoro voice per day so the channel doesn't sound like one synthetic narrator on repeat (all warm American voices).
+const VOICES = (process.env.KOKORO_VOICE || "af_heart,af_heart,af_bella,am_michael,af_heart,am_puck,af_nicole").split(",");
 const sayUsd = (p) => `${Math.round(p)} dollars`;
-const sayName = (g) => shortName(g).replace(/…$/, "").replace(/&/g, "and").replace(/\boz\b/gi, "ounce").replace(/\bpk\b/gi, "pack");
+const sayName = (g) => shortName(g).replace(/…$/, "").replace(/&/g, "and").replace(/\boz\b/gi, "ounce").replace(/\bpk\b/gi, "pack").replace(/\s*\(.*?\)/g, "");
+const sayTopic = (gd) => gd.h1.replace(/^Best /, "").replace(/^Gifts for your /, "gifts for your ").replace(/^./, (c) => c.toLowerCase());
+// Lines are written the way a person talks: contractions, varied openers, no "Number 1. Number 2." drone.
 function narration(gd, style) {
+  const v = day + gd.slug.length;
   if (style === "guess") {
     const top = gd.items.filter((g) => g.price != null).slice(0, 4);
-    return [{ id: "hook", text: `Guess the price! ${gd.h1}.` },
+    const lead = ["First up", "Next", "Okay, this one", "And last"];
+    const hook = pickOf([`Okay, guess the price. ${sayTopic(gd)}, let's go.`, `Bet you can't guess what these cost. ${sayTopic(gd)}.`,
+      `Quick game: guess the price. These are ${sayTopic(gd)}.`], v);
+    return [{ id: "hook", text: hook },
       ...top.flatMap((g, i) => {
         const deal = g.deal && g.deal.pct >= 10 ? g.deal : null;
-        return [{ id: "n" + i, text: `Number ${i + 1}. ${sayName(g)}.` },
-          { id: "p" + i, text: deal ? `Marked down from ${sayUsd(deal.was)}. About ${sayUsd(g.price)}.` : `About ${sayUsd(g.price)}.` }];
+        return [{ id: "n" + i, text: `${lead[i] || "Next"}, the ${sayName(g)}.` },
+          { id: "p" + i, text: deal ? `It was ${sayUsd(deal.was)}, now it's about ${sayUsd(g.price)}.` : pickOf([`It's about ${sayUsd(g.price)}.`, `About ${sayUsd(g.price)}.`, `Around ${sayUsd(g.price)}.`], v + i) }];
       }),
-      { id: "end", text: `How many did you get right? ${gd.ids.length} more picks, with prices, at hot gift list dot com.` }];
+      { id: "end", text: pickOf([`How'd you do? There are ${gd.ids.length} more, with today's prices, at hot gift list dot com.`,
+        `How many did you get? See all ${gd.ids.length}, with prices, at hot gift list dot com.`], v) }];
   }
   const top = gd.items.slice(0, gd.count || 5);
-  return [{ id: "hook", text: `${gd.h1}. The top ${top.length} this week, counted down.` },
-    ...top.slice().reverse().map((g, i) => ({ id: "i" + i, text: `Number ${top.length - i}. ${sayName(g)}${g.price != null ? `, about ${sayUsd(g.price)}` : ""}.` })),
+  return [{ id: "hook", text: pickOf([`Here are this week's top ${top.length} ${sayTopic(gd)}, counted down.`, `The ${top.length} ${sayTopic(gd)} everyone's buying this week. Let's count down.`], v) },
+    ...top.slice().reverse().map((g, i) => {
+      const rank = top.length - i, price = g.price != null ? `, about ${sayUsd(g.price)}` : "";
+      return { id: "i" + i, text: rank === 1 ? `And number one: the ${sayName(g)}${price}.` : `${pickOf(["At number", "Number"], v + i)} ${rank}, the ${sayName(g)}${price}.` };
+    }),
     { id: "end", text: `All ${gd.total || gd.ids.length} picks are updated every morning at hot gift list dot com.` }];
 }
 function voiceTimings(style, d) {
@@ -266,7 +281,8 @@ function voiceTimings(style, d) {
 }
 function speak(cues, dir) {
   try {
-    const out = execFileSync("python3", [join(root, "scripts", "tts.py")], { input: JSON.stringify({ model: VOICE, out: dir, cues }), maxBuffer: 1 << 20 });
+    const req = KOKORO ? { model: VOICE, voices: process.env.KOKORO_VOICES, voice: pickOf(VOICES, day), out: dir, cues } : { model: VOICE, out: dir, cues };
+    const out = execFileSync("python3", [join(root, "scripts", "tts.py")], { input: JSON.stringify(req), maxBuffer: 1 << 20 });
     return JSON.parse(String(out).trim().split("\n").pop());
   } catch (e) { console.warn("Voiceover failed, keeping the Short silent:", String(e.message || e).slice(0, 200)); return null; }
 }
@@ -308,25 +324,40 @@ for (const [gd, style] of jobs) {
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", join(outDir, `${file}.mp4`)], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((res, rej) => ff.on("close", (c) => (c ? rej(new Error(`ffmpeg exited ${c}`)) : res())));
   const frames = Math.round(total * FPS);
+  // Cover frame: the opening hook is shown fully built from frame 0 (Instagram and others use the first frame as the
+  // thumbnail, which used to be a blank cream page). It holds until the build-in would have finished, then plays on.
+  const COVER_MS = 1400;
   for (let f = 0; f < frames; f++) {
-    await tab.evaluate((ms) => document.getAnimations().forEach((x) => { x.currentTime = ms; }), (f * 1000) / FPS);
+    await tab.evaluate(([ms, cover]) => document.getAnimations().forEach((x) => {
+      const bar = x.effect && x.effect.target && x.effect.target.classList.contains("prog");
+      x.currentTime = bar ? ms : Math.max(ms, cover);
+    }), [(f * 1000) / FPS, COVER_MS]);
     const buf = await tab.screenshot({ type: "jpeg", quality: 90 });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
   }
   ff.stdin.end();
   await done;
-  if (durs) {
-    // Lay each spoken line at its scene's start and mux it under the video.
-    const ids = cues.map((c) => c.id).filter((id) => cueAt[id] != null && existsSync(join(vdir, id + ".wav")));
-    const ins = ids.flatMap((id) => ["-i", join(vdir, id + ".wav")]);
-    const fc = ids.map((id, k) => `[${k + 1}:a]adelay=${Math.round(cueAt[id] * 1000)}:all=1[a${k}]`).join(";") +
-      `;${ids.map((_, k) => `[a${k}]`).join("")}amix=inputs=${ids.length}:normalize=0,apad[aout]`;
-    const vid = join(outDir, `${file}.mp4`), tmp = join(outDir, `${file}.voiced.mp4`);
+  // Audio: each spoken line laid at its scene's start, over a quiet synthesized music bed (scripts/music.py,
+  // a new key/tempo each day) that ducks under the voice. Either part can be missing; the video is never lost.
+  const vid = join(outDir, `${file}.mp4`), tmp = join(outDir, `${file}.mixed.mp4`), bed = join(outDir, `${file}.music.wav`);
+  let music = false;
+  try { execFileSync("python3", [join(root, "scripts", "music.py"), bed, String(total.toFixed(2)), String(day * 7 + gd.slug.length)]); music = existsSync(bed); }
+  catch (e) { console.warn("Music bed failed, continuing without it:", String(e.message || e).slice(0, 200)); }
+  const ids = durs ? cues.map((c) => c.id).filter((id) => cueAt[id] != null && existsSync(join(vdir, id + ".wav"))) : [];
+  if (ids.length || music) {
+    const ins = [...ids.flatMap((id) => ["-i", join(vdir, id + ".wav")]), ...(music ? ["-i", bed] : [])];
+    const m = ids.length + 1;   // input index of the music bed
+    const parts = ids.map((id, k) => `[${k + 1}:a]adelay=${Math.round(cueAt[id] * 1000)}:all=1[a${k}]`);
+    if (ids.length) parts.push(`${ids.map((_, k) => `[a${k}]`).join("")}amix=inputs=${ids.length}:normalize=0,apad,asplit=2[vo][sc]`);
+    if (music && ids.length) parts.push(`[${m}:a]volume=0.32[bg]`, `[bg][sc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=400[duck]`, `[vo][duck]amix=inputs=2:normalize=0[aout]`);
+    else if (music) parts.push(`[${m}:a]volume=0.45[aout]`);
+    else parts[parts.length - 1] = parts[parts.length - 1].replace(",asplit=2[vo][sc]", "[aout]");
     try {
-      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", vid, ...ins, "-filter_complex", fc, "-map", "0:v", "-map", "[aout]",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", tmp]);
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", vid, ...ins, "-filter_complex", parts.join(";"), "-map", "0:v", "-map", "[aout]",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", tmp]);
       renameSync(tmp, vid);
-    } catch (e) { console.warn("Voice mix failed, keeping silent video:", String(e.message || e).slice(0, 200)); }
+    } catch (e) { console.warn("Audio mix failed, keeping the video as rendered:", String(e.message || e).slice(0, 300)); }
+    rmSync(bed, { force: true });
   }
   writeFileSync(join(outDir, `${file}.txt`), caption(gd, style, jobs.findIndex((j) => j[0] === gd && j[1] === style)));
   console.log(`short ${file}: ${total.toFixed(1)}s, ${frames} frames -> videos/${file}.mp4`);
