@@ -109,7 +109,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
 <div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a><a href="white-elephant-game.html">White elephant game</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a><a href="secret-santa-wish-list.html">Secret Santa wish list</a><a href="white-elephant-game.html">White elephant game</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -213,7 +213,7 @@ const pages = {
 <a class="tier" href="guides/gifts-under-100/"><canvas data-gen="tier100" data-pal="him"></canvas><b>Under $100</b><span>Big smiles</span></a>
 <a class="tier" href="all.html?max=200%2B"><canvas data-gen="tier200" data-pal="all"></canvas><b>Splurge</b><span>Go all out</span></a>
 </div></section>
-<section class="home-guides"><div class="sec-head"><h2>Popular gift guides</h2><a href="guides/">All gift guides</a></div><div class="chips"><a class="chip" href="guides/gifts-for-wife/">Gifts for your wife</a><a class="chip" href="guides/gifts-for-husband/">Gifts for your husband</a><a class="chip" href="guides/hottest-toys-2026/">Hottest toys of 2026</a><a class="chip" href="guides/stocking-stuffers/">Stocking stuffers</a><a class="chip" href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a><a class="chip" href="secret-santa-generator.html">Secret Santa generator</a><a class="chip" href="white-elephant-game.html">White elephant rules</a><a class="chip" href="guides/last-minute-gifts/">Last-minute gifts</a><a class="chip" href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a><a class="chip" href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a></div></section>
+<section class="home-guides"><div class="sec-head"><h2>Popular gift guides</h2><a href="guides/">All gift guides</a></div><div class="chips"><a class="chip" href="guides/gifts-for-wife/">Gifts for your wife</a><a class="chip" href="guides/gifts-for-husband/">Gifts for your husband</a><a class="chip" href="guides/hottest-toys-2026/">Hottest toys of 2026</a><a class="chip" href="guides/stocking-stuffers/">Stocking stuffers</a><a class="chip" href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a><a class="chip" href="secret-santa-generator.html">Secret Santa generator</a><a class="chip" href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a class="chip" href="white-elephant-game.html">White elephant rules</a><a class="chip" href="guides/last-minute-gifts/">Last-minute gifts</a><a class="chip" href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a><a class="chip" href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a></div></section>
 <div class="ad-slot" data-slot="home-mid"></div>
 <section><div class="sec-head"><h2>Top for her</h2><a href="her.html">All gifts for her</a></div><div class="grid" id="top-her"></div></section>
 <section><div class="sec-head"><h2>Top for him</h2><a href="him.html">All gifts for him</a></div><div class="grid" id="top-him"></div></section>
@@ -417,8 +417,66 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 <div class="prose ss-faq"><h2>Quick answers</h2>
 ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 <h2>How to run a Secret Santa</h2>
-<p>Agree on a budget and an exchange date first. Draw names here and send each person their link by text, email or your group chat. Ask everyone to add a few gift hints to the group, and remind people a week before the exchange. On the day, open gifts one at a time and let everyone guess who their Santa was.</p></div>
+<p>Agree on a budget and an exchange date first. Draw names here and send each person their link by text, email or your group chat. Ask everyone to fill in a <a href="secret-santa-wish-list.html">Secret Santa wish list</a> and share the link with the group, and remind people a week before the exchange. On the day, open gifts one at a time and let everyone guess who their Santa was.</p></div>
 <script src="assets/santa.js?v=${ver("santa.js")}" defer></script>`
+    });
+  })(),
+  "secret-santa-wish-list.html": (() => {
+    const QS = [
+      "What are your favorite colors?", "What do you do to relax?", "What hobby could you talk about for hours?", "What's your go-to snack or sweet treat?",
+      "Coffee, tea, hot chocolate or something else?", "Which scents do you love (candles, lotion, perfume)?", "Which stores or brands do you shop at most?",
+      "What's your top size (S, M, L, XL)?", "What's your sock or shoe size?", "Any allergies, or foods you avoid?", "Anything you really don't want (clutter, mugs, smells)?",
+      "What's something small you keep meaning to buy for yourself?", "What's your favorite book, show or movie genre?", "Do you prefer useful gifts or fun ones?",
+      "Are you more of a homebody or always on the go?", "What's your favorite season or holiday tradition?", "Do you have a pet? What's their name?",
+      "What's your favorite way to stay warm in winter?", "Do you like gadgets and tech accessories?", "Is there a sports team or band you love?",
+      "What's on your desk or nightstand right now?", "Do you like experiences, like a class or tickets, more than things?", "What's a gift you loved getting in the past?",
+      "Gift card: yes or no? If yes, from where?", "Anything else your Santa should know?"
+    ];
+    const faq = [
+      ["What should I put on a Secret Santa wish list?", "A few likes (colors, hobbies, snacks, drinks, scents), your sizes, anything you can't have, and two or three specific ideas at different prices. That gives your Santa direction without spoiling the surprise."],
+      ["How do I send my Secret Santa questionnaire?", "Fill in the form, tap Create my link and paste the link into your group chat or send it to the organizer. Your Santa opens it and sees your answers plus trending gift ideas under your budget."],
+      ["Does this reveal who my Secret Santa is?", "No. You share your list with the whole group or the organizer, and only your Santa knows it's meant for them. Pair it with our Secret Santa generator, which gives each person a private link with their match."],
+      ["Do you save my answers?", "No. Your answers are stored inside the link itself and in this browser so you can come back and edit them. Nothing is sent to us."],
+    ];
+    const desc = "Free Secret Santa questionnaire: fill in your likes, sizes and no-gos, then send one link to your Santa. Includes 25 questions to ask and gift ideas under budget.";
+    const sel = `<option value="">No limit</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="25" selected>$25</option><option value="30">$30</option><option value="50">$50</option><option value="75">$75</option><option value="100">$100</option>`;
+    const f = (k, label, ph, max = 90) => `<label>${label}<input id="wl-${k}" maxlength="${max}" placeholder="${ph}"></label>`;
+    return layout({
+      file: "secret-santa-wish-list.html", page: "static", title: `Secret Santa questionnaire: free wish list to send your Santa (${Y0}) | ${SITE}`, desc,
+      ld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "HotGiftList Secret Santa wish list", url: `${ORIGIN}/secret-santa-wish-list.html`,
+        applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", description: desc,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${ORIGIN}/#org` } },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        crumbs([["Secret Santa wish list", "/secret-santa-wish-list.html"]])],
+      body: `<div class="page-head prose"><h1>Secret Santa questionnaire</h1><p>Tell your Secret Santa what you like, your sizes and what to skip. Fill it in once, then send one link to your group chat. Free, no sign-up, and your answers never leave your device.</p></div>
+<div class="ss" id="wl-tool">
+<section class="ss-card ss-reveal wl-view" id="wl-view" hidden></section>
+<section class="ss-card" id="wl-form">
+<div class="ss-grid">${f("n", "Your name", "e.g. Sam", 40)}<label>Budget<select id="wl-b">${sel}</select></label></div>
+${f("e", "Group or event (optional)", "e.g. Office Secret Santa", 60)}
+<p class="ss-label">Things I love</p>
+<div class="wl-grid">${f("c", "Favorite colors", "e.g. green, navy, anything neutral")}${f("h", "Hobbies and interests", "e.g. hiking, baking, crosswords")}
+${f("s", "Favorite snacks or treats", "e.g. dark chocolate, salty chips")}${f("d", "Coffee, tea or something else?", "e.g. oat latte, green tea, red wine")}
+${f("sc", "Favorite scents", "e.g. vanilla, cedar, citrus")}${f("st", "Favorite stores or brands", "e.g. Target, Sephora, REI")}</div>
+<p class="ss-label">Sizes</p>
+<div class="wl-grid">${f("sz", "Top size", "e.g. M", 20)}${f("sh", "Sock or shoe size", "e.g. women's 8", 20)}</div>
+<p class="ss-label">Please no</p>
+${f("no", "Allergies or things I don't want", "e.g. nuts, mugs, strong perfume")}
+<p class="ss-label">Gift ideas I'd love</p>
+<label>Two or three ideas at different prices<textarea id="wl-i" rows="3" maxlength="240" placeholder="e.g. a cozy throw blanket, a book by Emily Henry, fancy hot sauce"></textarea></label>
+<p class="ss-bar"><button type="button" class="btn" id="wl-make">Create my link</button> <button type="button" class="link-btn ss-copy" id="wl-print">Print</button> <button type="button" class="link-btn ss-copy" id="wl-clear">Start over</button> <span class="ss-err" id="wl-err" role="alert"></span></p>
+</section>
+<section class="ss-card" id="wl-out" hidden></section>
+<section class="ss-card" id="wl-ideas" hidden></section>
+<p class="wl-own"><a href="secret-santa-wish-list.html">Make your own wish list →</a> · <a href="secret-santa-generator.html">Draw names for a group</a></p>
+</div>
+<div class="prose ss-faq"><h2>25 Secret Santa questions to ask</h2>
+<p>Running the exchange? Send these to everyone, or just share this page. Each person can answer them in the form above and send back one link.</p>
+<ol class="wl-qs">${QS.map((q) => `<li>${escH(q)}</li>`).join("")}</ol>
+<h2>Quick answers</h2>
+${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+<h2>Still drawing names?</h2><p>Use the free <a href="secret-santa-generator.html">Secret Santa generator</a> to draw names with private links, then find gifts in <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> and <a href="guides/white-elephant-gifts/">white elephant gifts</a>.</p></div>
+<script src="assets/wish.js?v=${ver("wish.js")}" defer></script>`
     });
   })(),
   "list.html": layout({
@@ -652,7 +710,7 @@ const GUIDES = [
     intro: "Drew a name and have a $25 limit? These are the trending gifts that land well with almost anyone, all under $25: small luxuries, clever gadgets and treats people actually use. Ranked daily by what's getting the most buzz.",
     faq: () => [["What is a good Secret Santa gift for someone you don't know well?", "Pick something useful and neutral: a cozy item, a good mug or tumbler, a game, or a treat. Skip anything personal like fragrance or clothing sizes. Every pick here is trending with a broad crowd."],
       ["What if our limit is lower than $25?", "See our trending gifts under $25 sorted by price, or try stocking stuffers for adults, which are mostly under $20."]],
-    more: () => `<h2>Still need to draw names?</h2><p>Use our free <a href="secret-santa-generator.html">Secret Santa generator</a>: everyone gets a private link showing who they're buying for, with gift ideas under your budget. No sign-up or emails.</p>` },
+    more: () => `<h2>Still need to draw names?</h2><p>Use our free <a href="secret-santa-generator.html">Secret Santa generator</a>: everyone gets a private link showing who they're buying for, with gift ideas under your budget. No sign-up or emails. Then have everyone fill in a <a href="secret-santa-wish-list.html">Secret Santa wish list</a> so their Santa knows what they like.</p>` },
   { slug: "gifts-for-coworkers", h1: "Gifts for coworkers", cats: ["her", "him"], max: "35",
     intro: "Office-friendly gifts that feel thoughtful without being personal, all under $35. Good for teammates, your boss, the office gift exchange and anyone you only know from meetings." },
   { slug: "stocking-stuffers-for-adults", h1: "Stocking stuffers for adults", cats: ["her", "him"], max: "30",
@@ -962,7 +1020,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/white-elephant-game.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/secret-santa-wish-list.html", "/white-elephant-game.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));

@@ -89,7 +89,7 @@
     if (b.classList.contains("ss-copy")) { copy(b.getAttribute("data-url"), "Copied " + b.getAttribute("data-name") + "’s link."); b.textContent = "Copied"; }
     if (b.id === "ss-copyall") {
       var lines = Array.prototype.map.call(out.querySelectorAll(".ss-copy"), function (x) { return x.getAttribute("data-name") + ": " + x.getAttribute("data-url"); });
-      copy("Secret Santa! Open only your own link to see who you're buying for.\n\n" + lines.join("\n"), "All links copied. Paste them into your group chat or send them one by one.");
+      copy("Secret Santa! Open only your own link to see who you're buying for.\n\n" + lines.join("\n") + "\n\nHelp your Santa: fill in your wish list and share the link here: " + location.origin + "/secret-santa-wish-list.html", "All links copied. Paste them into your group chat or send them one by one.");
     }
   });
 
@@ -146,7 +146,7 @@
     rv.hidden = false;
     rv.innerHTML = '<p class="kicker">' + esc(p.e || "Secret Santa") + '</p><h2>Hi ' + esc(p.g) + ', you’re a Secret Santa.</h2>' +
       '<p>Tap to see who you’re buying for. Keep it secret!</p><button type="button" class="btn" id="ss-show">Reveal my person</button>' +
-      '<p class="ss-who" id="ss-who" hidden>You’re buying for <b>' + esc(p.r) + "</b>" + (p.b ? ". Budget: <b>$" + esc(p.b) + "</b>" : "") + ".</p>";
+      '<p class="ss-who" id="ss-who" hidden>You’re buying for <b>' + esc(p.r) + "</b>" + (p.b ? ". Budget: <b>$" + esc(p.b) + "</b>" : "") + '.<br><span class="ss-b">Not sure what they like? Ask the group to share their <a href="secret-santa-wish-list.html">Secret Santa wish lists</a>.</span></p>';
     document.getElementById("ss-show").onclick = function () {
       this.style.display = "none"; document.getElementById("ss-who").hidden = false;
       ev("secret_santa_reveal", {});

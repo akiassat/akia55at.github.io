@@ -375,3 +375,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
 @media (max-width:359px){nav.main a{padding:6px 5px;font-size:.78rem}}
 a.chip{display:inline-flex;align-items:center;padding:9px 16px;text-decoration:none;font-size:.9rem}
 @media (max-width:640px){.tier{padding:20px 16px;min-height:104px}.tier b{font-size:1.3rem;white-space:nowrap}}
+/* Secret Santa wish list */
+.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ss #wl-form>label{margin-top:12px}
+.wl-own{display:none;margin:0}
+.wl-view-mode #wl-form,.wl-view-mode #wl-out{display:none}
+.wl-view-mode .wl-own{display:block}
+.wl-view{text-align:left}
+.wl-view h2{margin:0 0 6px}
+.wl-budget{margin:0 0 12px;color:var(--muted)}
+.wl-list{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:10px 18px;margin:12px 0 0}
+.wl-list dt{color:var(--muted);font-size:.88rem;font-weight:600}
+.wl-list dd{margin:0}
+.wl-qs{columns:2;column-gap:32px;padding-left:1.4em}.wl-qs li{margin:.35em 0;break-inside:avoid}
+@media (max-width:640px){.wl-grid,.wl-list{grid-template-columns:1fr}.wl-list dt{margin-top:6px}.wl-qs{columns:1}}
+@media print{body:has(#wl-tool) :is(.page-head p,#wl-out,#wl-ideas,.wl-own,.ss-faq,.ss-bar,.aff-note){display:none!important}
+  #wl-form{border:0;padding:0}#wl-tool :is(input,select,textarea){border:0;border-bottom:1px solid #999;border-radius:0;background:#fff;color:#000}}
+.wl-view-mode .page-head{display:none}
