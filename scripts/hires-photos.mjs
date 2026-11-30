@@ -28,7 +28,9 @@ const NOW = new Date().toISOString();
 const STOP = new Set(["the", "and", "for", "with", "set", "pack", "new", "edition", "women's", "men's", "kids"]);
 const tokens = (t) => (t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 const ACCESSORY = /\b(case|cover|band|strap|screen protector|charger|cable|replacement|skin|stand|holder|refill|accessor(y|ies)|compatible|for apple|for kindle)\b/i;
-function relevant(g, title) {
+// accessoryOk: a title like "Apple Watch Series 12 ... Aluminum Case with Sport Band" is the watch itself, not an
+// accessory, when its price is close to the product's usual price.
+function relevant(g, title, accessoryOk = false) {
   const want = [...new Set(tokens(`${g.brand || ""} ${g.name}`))], have = new Set(tokens(title));
   if (!want.length) return false;
   const q = [...new Set(tokens(g.search_query || ""))];
@@ -37,7 +39,7 @@ function relevant(g, title) {
   const nums = (`${g.name}`.match(/\b\d+\b/g) || []), haveNums = new Set((title || "").match(/\b\d+\b/g) || []);
   if (nums.some((n) => !haveNums.has(n))) return false;
   const hit = Math.max(share(want), share(q));
-  return (hit >= 0.6 || (brandHit && hit >= 0.5)) && !(ACCESSORY.test(title || "") && !ACCESSORY.test(g.name));
+  return (hit >= 0.6 || (brandHit && hit >= 0.5)) && (accessoryOk || !(ACCESSORY.test(title || "") && !ACCESSORY.test(g.name)));
 }
 function photoFit(g, title) {
   const brandW = new Set(tokens(g.brand || ""));
@@ -65,6 +67,7 @@ async function walmart(q) {
   return j.organic_results || [];
 }
 
+const decode = (t) => String(t || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const due = (g) => !g.imageHi || !g.imageHiChecked || (Date.now() - Date.parse(g.imageHiChecked)) / 864e5 > RECHECK_DAYS;
 const queue = data.gifts
   .filter((g) => (ONLY ? ONLY.has(g.id) : due(g)) && g.category !== "experience")
@@ -81,8 +84,9 @@ for (const g of queue) {
   const price = (r) => r.primary_offer?.offer_price ?? r.primary_offer?.min_price ?? r.price ?? null;
   const pick = results.slice(0, 10).find((r) => {
     if (!r.thumbnail || !r.title) return false;
-    if (!relevant(g, r.title) || !photoFit(g, r.title)) return false;
-    const p = price(r);
+    const p = price(r), near = !!(ref && p && p >= ref * 0.7 && p <= ref * 1.5);
+    const title = decode(r.title);
+    if (!relevant(g, title, near) || !photoFit(g, title)) return false;
     return !(ref && p && (p < ref * 0.5 || p > ref * 2));
   });
   const big = pick && bigWalmart(pick.thumbnail);
@@ -93,10 +97,10 @@ for (const g of queue) {
     continue;
   }
   upgraded++;
-  console.log(`+ ${g.id}: "${String(pick.title).slice(0, 80)}" -> ${big}`);
+  console.log(`+ ${g.id}: "${decode(pick.title).slice(0, 80)}" -> ${big}`);
   if (DRY) continue;
   if (!g.imageLow && g.image && !/walmartimages/.test(g.image)) g.imageLow = g.image; // keep the old one for audit/rollback
-  Object.assign(g, { image: big, credit: "Walmart", imageTitle: String(pick.title).slice(0, 140), imageChecked: NOW, imageHi: "walmart" });
+  Object.assign(g, { image: big, credit: "Walmart", imageTitle: decode(pick.title).slice(0, 140), imageChecked: NOW, imageHi: "walmart" });
 }
 
 console.log(`Sharper photos: ${upgraded} upgraded, ${misses} without a clear match, ${calls} Walmart searches${DRY ? " (dry run, nothing written)" : ""}.`);
