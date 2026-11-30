@@ -327,6 +327,8 @@ for (const [gd, style] of jobs) {
   // Cover frame: the opening hook is shown fully built from frame 0 (Instagram and others use the first frame as the
   // thumbnail, which used to be a blank cream page). It holds until the build-in would have finished, then plays on.
   const COVER_MS = 1400;
+  await tab.evaluate((ms) => document.getAnimations().forEach((x) => { x.currentTime = ms; }), COVER_MS);
+  writeFileSync(join(outDir, `${file}-cover.jpg`), await tab.screenshot({ type: "jpeg", quality: 90 }));   // explicit Reel cover for Buffer
   for (let f = 0; f < frames; f++) {
     await tab.evaluate(([ms, cover]) => document.getAnimations().forEach((x) => {
       const bar = x.effect && x.effect.target && x.effect.target.classList.contains("prog");

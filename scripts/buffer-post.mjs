@@ -81,7 +81,8 @@ vids.slice(0, SLOTS.length).forEach((f, i) => {
   if (x) plan.push({ channel: x, dueAt: SLOTS[i], url, text: section(txt, "X POST") });
   // Older caption files have no Instagram section: reuse the YouTube description without its link.
   const igText = section(txt, "INSTAGRAM CAPTION") || `${section(txt, "YOUTUBE TITLE")}\n\n${section(txt, "YOUTUBE DESCRIPTION").replace(/Prices are approximate[\s\S]*?https:\/\/\S+/, "Full list with prices and stores at hotgiftlist.com")}`;
-  if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText });
+  // Explicit Reel cover (the Short's finished hook frame, written by build-shorts.mjs) so the grid never shows a blank tile.
+  if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText, cover: urls[f.replace(/\.mp4$/, "-cover.jpg")] || "" });
 });
 // BUFFER_ONLY=instagram (comma list) limits a manual run to some channels, e.g. one connected mid-day.
 const only = (process.env.BUFFER_ONLY || "").split(",").map((x) => x.trim()).filter(Boolean);
@@ -94,7 +95,7 @@ const CREATE = `mutation($input: CreatePostInput!) { createPost(input: $input) {
   ... on MutationError { message } } }`;
 let ok = 0;
 for (const p of plan) {
-  const input = { text: p.text, channelId: p.channel.id, schedulingType: "automatic", mode: "customScheduled", needsApproval: false, dueAt: p.dueAt, assets: [{ video: { url: p.url } }] };
+  const input = { text: p.text, channelId: p.channel.id, schedulingType: "automatic", mode: "customScheduled", needsApproval: false, dueAt: p.dueAt, assets: [{ video: p.cover ? { url: p.url, thumbnailUrl: p.cover } : { url: p.url } }] };
   // X shows posts with outside links to fewer people, so the link goes in a reply under the video post.
   if (p.channel.service === "twitter") {
     const linkLine = p.text.split("\n").find((l) => /https?:\/\//.test(l));
@@ -112,6 +113,12 @@ for (const p of plan) {
       // Thread refused: fall back to a single post with the link in it.
       console.warn("X thread refused, posting without the reply:", res.message);
       delete input.metadata; input.text = p.text;
+      ({ createPost: res } = await gql(CREATE, { input }));
+    }
+    if (!res.post && p.cover) {
+      // Cover image refused: post without it (the video's first frame is already the finished hook).
+      console.warn("Cover refused, posting without it:", res.message);
+      input.assets = [{ video: { url: p.url } }];
       ({ createPost: res } = await gql(CREATE, { input }));
     }
     if (res.post) { ok++; console.log("Scheduled", p.channel.service, res.post.id, res.post.dueAt); } else console.warn("Buffer refused", p.channel.service, res.message);
