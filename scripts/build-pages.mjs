@@ -107,7 +107,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <footer><div class="wrap">
 <div class="cols">
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
-<div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
+<div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a><a href="christmas-card-messages.html">Christmas card messages</a></div>
 <div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a></div>
 <div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a><a href="secret-santa-wish-list.html">Secret Santa wish list</a><a href="white-elephant-game.html">White elephant game</a></div>
 </div>
@@ -213,7 +213,7 @@ const pages = {
 <a class="tier" href="guides/gifts-under-100/"><canvas data-gen="tier100" data-pal="him"></canvas><b>Under $100</b><span>Big smiles</span></a>
 <a class="tier" href="all.html?max=200%2B"><canvas data-gen="tier200" data-pal="all"></canvas><b>Splurge</b><span>Go all out</span></a>
 </div></section>
-<section class="home-guides"><div class="sec-head"><h2>Popular gift guides</h2><a href="guides/">All gift guides</a></div><div class="chips"><a class="chip" href="guides/gifts-for-wife/">Gifts for your wife</a><a class="chip" href="guides/gifts-for-husband/">Gifts for your husband</a><a class="chip" href="guides/hottest-toys-2026/">Hottest toys of 2026</a><a class="chip" href="guides/stocking-stuffers/">Stocking stuffers</a><a class="chip" href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a><a class="chip" href="secret-santa-generator.html">Secret Santa generator</a><a class="chip" href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a class="chip" href="white-elephant-game.html">White elephant rules</a><a class="chip" href="guides/last-minute-gifts/">Last-minute gifts</a><a class="chip" href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a><a class="chip" href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a></div></section>
+<section class="home-guides"><div class="sec-head"><h2>Popular gift guides</h2><a href="guides/">All gift guides</a></div><div class="chips"><a class="chip" href="guides/gifts-for-wife/">Gifts for your wife</a><a class="chip" href="guides/gifts-for-husband/">Gifts for your husband</a><a class="chip" href="guides/hottest-toys-2026/">Hottest toys of 2026</a><a class="chip" href="guides/stocking-stuffers/">Stocking stuffers</a><a class="chip" href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a><a class="chip" href="secret-santa-generator.html">Secret Santa generator</a><a class="chip" href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a class="chip" href="christmas-card-messages.html">Christmas card messages</a><a class="chip" href="white-elephant-game.html">White elephant rules</a><a class="chip" href="guides/last-minute-gifts/">Last-minute gifts</a><a class="chip" href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a><a class="chip" href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a></div></section>
 <div class="ad-slot" data-slot="home-mid"></div>
 <section><div class="sec-head"><h2>Top for her</h2><a href="her.html">All gifts for her</a></div><div class="grid" id="top-her"></div></section>
 <section><div class="sec-head"><h2>Top for him</h2><a href="him.html">All gifts for him</a></div><div class="grid" id="top-him"></div></section>
@@ -477,6 +477,39 @@ ${f("no", "Allergies or things I don't want", "e.g. nuts, mugs, strong perfume")
 ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 <h2>Still drawing names?</h2><p>Use the free <a href="secret-santa-generator.html">Secret Santa generator</a> to draw names with private links, then find gifts in <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> and <a href="guides/white-elephant-gifts/">white elephant gifts</a>.</p></div>
 <script src="assets/wish.js?v=${ver("wish.js")}" defer></script>`
+    });
+  })(),
+  "christmas-card-messages.html": (() => {
+    const CM = JSON.parse(readFileSync(join(root, "data", "card-messages.json"), "utf8"));
+    const count = CM.sections.filter((s) => s.id !== "signoffs").reduce((t, s) => t + s.items.length, 0);
+    const fc = shipOf("USPS", /First-Class/) || shipOf("USPS", /Ground Advantage/);
+    const faq = [
+      ["What do you write in a Christmas card?", "Start with their name, add one personal line (a shared memory, a thank-you or a wish for next year), then close with a warm sign-off and your name. Two or three sentences is plenty."],
+      ["What should I write in a Christmas card for a coworker?", "Keep it warm and professional: thank them for something specific, wish them a restful break and sign with your name. Save inside jokes for people you're close to."],
+      ["How do you sign a Christmas card from the whole family?", "List everyone in the same order each year, usually adults, then kids, then pets: \"Love, Sam, Alex, Mia and Biscuit.\" Or simply sign it \"The Rivera family.\""],
+      ["What can I write instead of Merry Christmas?", "\"Happy holidays,\" \"Season's greetings,\" \"Warm wishes for the season\" and \"Wishing you peace and joy\" all work for anyone, whatever they celebrate."],
+      ["When should I mail Christmas cards?", fc ? `Mail cards by ${longDay(fc.d)} so they arrive before Christmas within the contiguous US (USPS ${fc.svc}). Earlier is safer for rural addresses. See our Christmas shipping deadlines for every carrier.` : "Mail cards by mid-December so they arrive before Christmas, and earlier for rural or overseas addresses."],
+    ];
+    const desc = `What to write in a Christmas card: ${count} messages to copy for family, friends, your partner, coworkers and teachers, plus funny lines, gift tags and sign-offs.`;
+    const jump = CM.sections.map((s) => `<a class="chip" href="christmas-card-messages.html#${s.id}">${escH(s.h.replace(/^Christmas messages for /, "").replace(/ Christmas (card )?messages$/, "").replace(/^Ways to sign a Christmas card$/, "Sign-offs").replace(/^someone having /, "").replace(/^./, (c) => c.toUpperCase()))}</a>`).join("");
+    const sec = (s) => `<section class="cm-sec" id="${s.id}"><h2>${escH(s.h)}</h2><p>${escH(s.intro)}</p><ul class="cm-list">${s.items.map((m) => `<li><span>${escH(m)}</span><button type="button" class="cm-copy" aria-label="Copy this message">Copy</button></li>`).join("")}</ul></section>`;
+    const gifts = `<aside class="ss-card cm-gift"><h2>Still need the gift?</h2><p>These ship fast or arrive by email: <a href="guides/last-minute-gifts/">last-minute gifts</a> · <a href="digital-gifts.html">digital gifts you can send today</a> · <a href="guides/stocking-stuffers/">stocking stuffers</a> · <a href="guides/gifts-under-25/">gifts under $25</a> · <a href="guides/gifts-for-coworkers/">gifts for coworkers</a>.</p></aside>`;
+    return layout({
+      file: "christmas-card-messages.html", page: "static", title: `What to write in a Christmas card: ${count} messages to copy (${Y0}) | ${SITE}`, desc,
+      ld: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        crumbs([["Christmas card messages", "/christmas-card-messages.html"]])],
+      body: `<div class="page-head prose"><h1>What to write in a Christmas card</h1><p>${count} Christmas card messages you can copy, sorted by who they're for, plus gift tag lines and ways to sign off. Tap Copy, paste it in, add a name.</p>
+<p class="answer">The short answer: start with their name, add one personal line (a memory, a thank-you or a wish for the new year), then a warm sign-off. For example: "Merry Christmas, Jo. Thank you for every Sunday coffee this year. Here's to many more. Love, Sam."</p></div>
+<nav class="chips cm-jump" aria-label="Jump to">${jump}</nav>
+<div class="cm" id="cm-tool">
+${CM.sections.slice(0, 4).map(sec).join("\n")}
+${gifts}
+${CM.sections.slice(4).map(sec).join("\n")}
+</div>
+<div class="prose"><h2>Quick answers</h2>
+${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+<p>Sending cards by mail? Check the <a href="christmas-shipping-deadlines.html">Christmas shipping deadlines</a>. Doing a gift exchange? Try the free <a href="secret-santa-generator.html">Secret Santa generator</a>.</p></div>
+<script src="assets/cards.js?v=${ver("cards.js")}" defer></script>`
     });
   })(),
   "list.html": layout({
@@ -1020,7 +1053,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/secret-santa-wish-list.html", "/white-elephant-game.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/secret-santa-wish-list.html", "/christmas-card-messages.html", "/white-elephant-game.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));

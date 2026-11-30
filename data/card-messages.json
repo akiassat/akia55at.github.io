@@ -1,0 +1,201 @@
+{
+  "updated": "2026-11-30",
+  "sections": [
+    {
+      "id": "short",
+      "h": "Short and simple Christmas messages",
+      "intro": "When the card is small or the list is long. Add a name and sign it.",
+      "items": [
+        "Merry Christmas and a happy, healthy New Year.",
+        "Wishing you a cozy Christmas and a bright year ahead.",
+        "Warm wishes for the season and all of next year.",
+        "Hope your holidays are full of good food and better company.",
+        "Thinking of you this Christmas. Enjoy every minute.",
+        "Peace, joy and plenty of rest this holiday season.",
+        "Have a wonderful Christmas. You deserve a slow, happy one.",
+        "Sending love and cheer your way this Christmas.",
+        "May your days be merry and your coffee stay hot.",
+        "Here's to a calm Christmas and a great new year."
+      ]
+    },
+    {
+      "id": "family",
+      "h": "Christmas messages for family",
+      "intro": "For parents, siblings, grandparents and the cousins you only see in December.",
+      "items": [
+        "Christmas always feels like home because of you. Love you all.",
+        "Thank you for every tradition, every meal and every laugh this year. Merry Christmas.",
+        "No matter how far apart we live, you're the first people I think of at Christmas.",
+        "Mom and Dad, thank you for making the holidays magic, then and now.",
+        "To the best siblings anyone could ask for: Merry Christmas. I'll forgive you for hogging the remote.",
+        "Grandma and Grandpa, your stories are my favorite part of Christmas. Can't wait to hear more.",
+        "So grateful to share another Christmas with this family. Here's to many more.",
+        "Wishing our whole crew a Christmas full of noise, food and the good kind of chaos.",
+        "Missing you this year, but you're in every carol and every cookie. Merry Christmas.",
+        "Our family is my favorite gift. Merry Christmas, with all my love."
+      ]
+    },
+    {
+      "id": "friends",
+      "h": "Christmas messages for friends",
+      "intro": "For close friends, old friends and the friends who feel like family.",
+      "items": [
+        "Merry Christmas to the friend who makes every year better.",
+        "Thank you for the long talks, the inside jokes and showing up when it counted. Merry Christmas.",
+        "You're the family I got to choose. Have the best Christmas.",
+        "Cheers to another year of friendship. Let's do brunch in January.",
+        "However busy the year got, I'm so glad you were in it. Merry Christmas.",
+        "Wishing you a Christmas as fun and generous as you are.",
+        "Can't wait to celebrate with you. Save me a seat by the snacks.",
+        "Even miles apart, you're one of my favorite people. Happy holidays.",
+        "Here's to more adventures, more laughs and fewer group-chat typos next year.",
+        "Merry Christmas, friend. Thanks for making this year feel lighter."
+      ]
+    },
+    {
+      "id": "partner",
+      "h": "Christmas messages for your partner",
+      "intro": "For a wife, husband, girlfriend or boyfriend. Romantic, sweet or a little cheesy.",
+      "items": [
+        "Every Christmas with you is my favorite one yet.",
+        "You're the best present I'll ever get. Merry Christmas, my love.",
+        "Thank you for this year, for every small kindness and every big laugh. I love you.",
+        "Home is wherever you are, especially at Christmas.",
+        "I'd pick you over every gift under the tree. Every single year.",
+        "Here's to quiet mornings, matching pajamas and a lifetime of Christmases together.",
+        "You make the ordinary days feel like holidays. Merry Christmas.",
+        "All I want for Christmas is more time with you (and maybe the last cookie).",
+        "Our first Christmas together. I hope it's the first of many.",
+        "Merry Christmas to my favorite person and my best friend."
+      ]
+    },
+    {
+      "id": "work",
+      "h": "Christmas messages for coworkers and your boss",
+      "intro": "Warm, professional and safe for any office card or team message.",
+      "items": [
+        "Wishing you a restful holiday season and a great start to the new year.",
+        "Thanks for being such a great teammate this year. Enjoy the break.",
+        "Happy holidays. It's been a pleasure working with you.",
+        "Thank you for your support and leadership this year. Wishing you and your family a wonderful holiday.",
+        "Hope you get to fully unplug and enjoy the season.",
+        "Cheers to a successful year together, and to an even better one ahead.",
+        "Wishing you peace, rest and time with the people you love this Christmas.",
+        "Thanks for all the help, patience and coffee runs. Happy holidays.",
+        "Season's greetings from the whole team. We appreciate you.",
+        "Merry Christmas. Here's to fewer meetings and more wins in the new year."
+      ]
+    },
+    {
+      "id": "teachers",
+      "h": "Christmas messages for teachers",
+      "intro": "From a parent or a student. Pair it with a small gift or a gift card.",
+      "items": [
+        "Thank you for everything you do for our kids. Have a restful Christmas.",
+        "You make learning fun, and it shows every day. Merry Christmas.",
+        "Thank you for your patience, kindness and hard work this year. Enjoy the break.",
+        "Wishing our favorite teacher a cozy holiday and a well-earned rest.",
+        "Thank you for helping [name] grow so much this year. Happy holidays.",
+        "You're the reason [name] loves going to school. Merry Christmas.",
+        "Wishing you a holiday full of peace and zero grading.",
+        "Thank you for all the extra time and care you give your class. Happy holidays."
+      ]
+    },
+    {
+      "id": "neighbors",
+      "h": "Christmas messages for neighbors",
+      "intro": "For the card on the doorstep or a tin of cookies.",
+      "items": [
+        "Merry Christmas from next door. We're lucky to have neighbors like you.",
+        "Thanks for being such good neighbors this year. Enjoy the holidays.",
+        "Wishing you a merry Christmas and a happy New Year from all of us next door.",
+        "Thanks for the waves, the borrowed sugar and the shoveled walks. Happy holidays.",
+        "Hope your Christmas is warm, bright and full of good company.",
+        "Season's greetings from the neighbors. Let us know if you ever need anything."
+      ]
+    },
+    {
+      "id": "funny",
+      "h": "Funny Christmas card messages",
+      "intro": "Light and harmless. Best for friends, siblings and coworkers who know you well.",
+      "items": [
+        "Merry Christmas. I'd like to thank the cookies for their sacrifice.",
+        "Hope Santa brings you everything on your list, and nothing from my search history.",
+        "May your Christmas be merry and your batteries be included.",
+        "Eat, drink and be merry, then nap like nobody's watching.",
+        "Warning: holiday calories don't count if you eat them in pajamas.",
+        "I tried to be good this year. I got about halfway. Merry Christmas.",
+        "Wishing you a Christmas with no assembly required.",
+        "Santa says you're on the nice list. I asked him to double-check.",
+        "Merry Christmas from the person who still hasn't returned your casserole dish.",
+        "Here's to a holiday full of good food, bad sweaters and great company."
+      ]
+    },
+    {
+      "id": "faith",
+      "h": "Religious Christmas messages",
+      "intro": "For cards that celebrate the meaning of the season.",
+      "items": [
+        "May the peace and joy of Christ's birth fill your home this Christmas.",
+        "Wishing you the hope, love and joy of this holy season.",
+        "Praying that God blesses you and your family this Christmas and all year long.",
+        "May the light of the Christ child shine on you and those you love.",
+        "Rejoicing with you in the gift of Jesus. Merry Christmas.",
+        "May your heart be filled with the wonder of the first Christmas.",
+        "Wishing you a blessed Christmas and a new year full of grace.",
+        "Glory to God in the highest, and peace to you and yours this Christmas."
+      ]
+    },
+    {
+      "id": "hard-year",
+      "h": "Christmas messages for someone having a hard year",
+      "intro": "For someone grieving, ill or going through a tough stretch. Keep it gentle and honest.",
+      "items": [
+        "Thinking of you this Christmas and sending all my love.",
+        "I know this season isn't easy this year. I'm here for you, always.",
+        "Holding you close in my thoughts this holiday. No need to reply, just know I care.",
+        "Remembering [name] with you this Christmas. Their light is still with us.",
+        "Wishing you moments of peace and comfort this season, however small.",
+        "However you spend the holidays this year, you don't have to do it alone. Call me anytime."
+      ]
+    },
+    {
+      "id": "gift-tags",
+      "h": "Gift tag messages",
+      "intro": "A few words for the tag or the sticky note on the box.",
+      "items": [
+        "Merry Christmas! Open me first.",
+        "Saw this and thought of you.",
+        "For someone who deserves something nice.",
+        "Something small for someone great.",
+        "Do not shake. (We know you will.)",
+        "From Santa's favorite helper.",
+        "Because you were (mostly) good this year.",
+        "To make your new year a little brighter.",
+        "Hope this makes you smile.",
+        "To my favorite person, with love.",
+        "Keep calm and unwrap.",
+        "A little cozy for your Christmas."
+      ]
+    },
+    {
+      "id": "signoffs",
+      "h": "Ways to sign a Christmas card",
+      "intro": "Swap the usual \"Love,\" for one of these.",
+      "items": [
+        "With love and holiday cheer,",
+        "Warmest wishes,",
+        "Merry everything,",
+        "Season's greetings,",
+        "Joy and peace,",
+        "Cheers to the new year,",
+        "Love and hugs,",
+        "Wishing you all the best,",
+        "Fondly,",
+        "Happy holidays from all of us,",
+        "Peace on earth,",
+        "With gratitude,"
+      ]
+    }
+  ]
+}

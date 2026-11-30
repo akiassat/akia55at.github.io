@@ -392,3 +392,15 @@ a.chip{display:inline-flex;align-items:center;padding:9px 16px;text-decoration:n
 @media print{body:has(#wl-tool) :is(.page-head p,#wl-out,#wl-ideas,.wl-own,.ss-faq,.ss-bar,.aff-note){display:none!important}
   #wl-form{border:0;padding:0}#wl-tool :is(input,select,textarea){border:0;border-bottom:1px solid #999;border-radius:0;background:#fff;color:#000}}
 .wl-view-mode .page-head{display:none}
+/* Christmas card messages */
+.cm-jump{margin:4px 0 8px}
+.cm{max-width:760px}
+.cm-sec{margin:36px 0 0}
+.cm-sec h2{margin:0 0 4px}
+.cm-sec>p{color:var(--muted);margin:0 0 10px}
+.cm-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cm-list li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cm-copy{flex-shrink:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:36px}
+.cm-copy.on{background:var(--accent);border-color:var(--accent);color:#241b12}
+.cm-gift{margin:36px 0 0}
+.cm-sec{scroll-margin-top:96px}
