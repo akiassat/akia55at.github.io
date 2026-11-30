@@ -165,13 +165,13 @@ function guess(gd, T = {}) {
     const R = Math.max(1.5, (T.reveal || [])[i] || 0), EACH = Math.max(3.0, (T.each || [])[i] || 0);
     const s = t, reveal = s + R;
     cueAt["n" + i] = s + 0.1; cueAt["p" + i] = reveal + 0.05;
-    const deal = g.basePrice && g.price <= g.basePrice * 0.9;
+    const deal = g.deal && g.deal.pct >= 10 ? g.deal : null;
     body += scene(s, EACH, `<div class="cap t a" style="top:130px;font-size:60px;font-weight:800;${a("up", s, .3)}">${i + 1} of ${top.length}</div>
 <div class="card a" style="${a("pop", s, .4)}"><img class="a" style="${a("drift", s, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
 <svg class="ring a" viewBox="0 0 190 190" style="${a("fadeout", reveal, .2)}"><circle cx="95" cy="95" r="86" fill="#fff" stroke="#e7dfd2" stroke-width="14"/>
 <circle cx="95" cy="95" r="86" fill="none" stroke="#211b16" stroke-width="14" stroke-dasharray="540" transform="rotate(-90 95 95)" class="a" style="${a("ring", s, R)};animation-timing-function:linear"/></svg>
 <div class="cap t a" style="top:1350px;font-size:70px;font-weight:800;line-height:1.08;${a("up", s + .2, .35)}">${esc(shortName(g))}</div>
-<div class="cap a" style="top:1560px;${a("flip", reveal, .35)}">${deal ? `<span class="was">${usd(g.basePrice)}</span>` : ""}<span class="price t">${usd(g.price)}</span></div>
+<div class="cap a" style="top:1560px;${a("flip", reveal, .35)}">${deal ? `<span class="was">${usd(deal.was)}</span>` : ""}<span class="price t">${usd(g.price)}</span></div>
 <div class="url">HOTGIFTLIST.COM</div>`);
     t += EACH;
   });
@@ -242,9 +242,9 @@ function narration(gd, style) {
     const top = gd.items.filter((g) => g.price != null).slice(0, 4);
     return [{ id: "hook", text: `Guess the price! ${gd.h1}.` },
       ...top.flatMap((g, i) => {
-        const deal = g.basePrice && g.price <= g.basePrice * 0.9;
+        const deal = g.deal && g.deal.pct >= 10 ? g.deal : null;
         return [{ id: "n" + i, text: `Number ${i + 1}. ${sayName(g)}.` },
-          { id: "p" + i, text: deal ? `Usually ${sayUsd(g.basePrice)}. Now about ${sayUsd(g.price)}.` : `About ${sayUsd(g.price)}.` }];
+          { id: "p" + i, text: deal ? `Marked down from ${sayUsd(deal.was)}. About ${sayUsd(g.price)}.` : `About ${sayUsd(g.price)}.` }];
       }),
       { id: "end", text: `How many did you get right? ${gd.ids.length} more picks, with prices, at hot gift list dot com.` }];
   }

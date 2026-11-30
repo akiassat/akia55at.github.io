@@ -25,19 +25,12 @@ const ORIGIN = "https://hotgiftlist.com";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// "Usual price" = median of our own daily price checks over the last 30 days once we have 14+ days
-// (data/price-history.json), otherwise the list price. A drop must be at least 10% under it.
-const HIST = existsSync(join(root, "data", "price-history.json")) ? JSON.parse(readFileSync(join(root, "data", "price-history.json"), "utf8")).items || {} : {};
-const usual = (g) => {
-  const h = (HIST[g.id] || []).slice(-30).map((r) => r[1]);
-  if (h.length < 14) return g.basePrice;
-  const s = h.slice().sort((a, b) => a - b);
-  return s[Math.floor(s.length / 2)];
-};
-for (const g of data.gifts) g.usualPrice = usual(g);
-const off = (g) => Math.round((1 - g.price / g.usualPrice) * 100);
+// Only verified drops (g.deal, set by price-history.mjs): 30-day median of our own checks, or a big
+// store's own marked-down price. Never the first price we happened to see.
+for (const g of data.gifts) if (g.deal) g.usualPrice = g.deal.was;
+const off = (g) => g.deal.pct;
 
-const drops = data.gifts.filter((g) => g.trend && g.price != null && g.usualPrice && g.price <= g.usualPrice * 0.9);
+const drops = data.gifts.filter((g) => g.trend && g.price != null && g.deal && g.deal.pct >= 10);
 const isNew = (g) => { const a = state.alerted[g.id]; return !a || now - Date.parse(a.at) > 30 * DAY || g.price <= a.price * 0.95; };
 const fresh = drops.filter(PREVIEW ? () => true : isNew).sort((a, b) => off(b) - off(a) || (b.trend.score || 0) - (a.trend.score || 0)).slice(0, 5);
 const recent = state.sent.filter((t) => now - Date.parse(t) < 7 * DAY).length;

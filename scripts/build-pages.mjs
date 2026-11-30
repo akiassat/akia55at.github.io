@@ -110,10 +110,37 @@ const listPage = (file, cat, h1, sub, kids = false) => layout({
   body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for her", him: "for him" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}`
 });
 
-// Cyber Monday promo bar: shows through Dec 2 (Eastern) while the deals guide has picks.
-const DEALS = DATA0.gifts.filter((g) => g.price != null && g.basePrice && g.price <= g.basePrice * 0.9).length;
-const PROMO = Date.now() < Date.parse("2026-12-03T05:00:00Z") && DEALS >= 4
-  ? `<a class="promo" href="guides/cyber-monday-gift-deals/"><b>Cyber Monday</b><span>${DEALS} trending gifts at least 10% below their usual price</span><i>See the deals →</i></a>` : "";
+// Seasonal promo bar, rebuilt every morning: Cyber Monday deals through Dec 2 (only with 4+ verified deals),
+// then the next carrier ship-by date for Christmas, then last-minute gifts through Dec 24.
+const DEALS = DATA0.gifts.filter((g) => g.deal).length;
+// 2026 carrier ship-by dates for delivery by Christmas (USPS) / Dec 24 (UPS, FedEx), contiguous US.
+// Sources: USPS and FedEx holiday schedules via valueaddedresource.net (Sep 24) and UPS via Shippo/Stacker (Nov 24, 2026).
+const SHIP = [
+  { d: "2026-12-15", carrier: "FedEx", svc: "Ground Economy" },
+  { d: "2026-12-17", carrier: "USPS", svc: "Ground Advantage and First-Class Mail" },
+  { d: "2026-12-17", carrier: "FedEx", svc: "Ground / Home Delivery (5-day transit)" },
+  { d: "2026-12-18", carrier: "USPS", svc: "Priority Mail" },
+  { d: "2026-12-18", carrier: "FedEx", svc: "Ground / Home Delivery (4-day transit)" },
+  { d: "2026-12-19", carrier: "USPS", svc: "Priority Mail Express" },
+  { d: "2026-12-21", carrier: "UPS", svc: "3 Day Select" },
+  { d: "2026-12-21", carrier: "FedEx", svc: "Express Saver" },
+  { d: "2026-12-21", carrier: "FedEx", svc: "Ground / Home Delivery (3-day transit)" },
+  { d: "2026-12-22", carrier: "UPS", svc: "2nd Day Air" },
+  { d: "2026-12-22", carrier: "FedEx", svc: "2Day" },
+  { d: "2026-12-22", carrier: "FedEx", svc: "Ground / Home Delivery (2-day transit)" },
+  { d: "2026-12-23", carrier: "UPS", svc: "Next Day Air" },
+  { d: "2026-12-23", carrier: "FedEx", svc: "Overnight" },
+];
+const shipDay = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+const NOW_ET = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);   // today's date in US Eastern (standard time)
+const nextShip = SHIP.find((x) => x.d >= NOW_ET && x.carrier === "USPS" && /Ground/.test(x.svc)) || SHIP.find((x) => x.d >= NOW_ET && x.carrier === "USPS");
+const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(NOW_ET)) / 864e5);
+const PROMO = NOW_ET <= "2026-12-02" && DEALS >= 4
+  ? `<a class="promo" href="guides/cyber-monday-gift-deals/"><b>Cyber Monday</b><span>${DEALS} trending gifts with verified price drops</span><i>See the deals →</i></a>`
+  : NOW_ET <= "2026-12-19" && nextShip
+  ? `<a class="promo" href="christmas-shipping-deadlines.html"><b>Christmas shipping</b><span>${daysTo(nextShip.d) === 0 ? "Today" : daysTo(nextShip.d) === 1 ? "Tomorrow" : `${shipDay(nextShip.d)}`} is the last day for USPS ${nextShip.svc.split(" and ")[0]}</span><i>All deadlines →</i></a>`
+  : NOW_ET >= "2026-12-20" && NOW_ET <= "2026-12-24"
+  ? `<a class="promo" href="guides/last-minute-gifts/"><b>Out of time?</b><span>Gifts you can still get before Christmas</span><i>Last-minute ideas →</i></a>` : "";
 const pages = {
   "index.html": layout({
     file: "index.html", page: "home",
@@ -180,6 +207,23 @@ const pages = {
 <h2>Data you can use</h2>
 <p>Our daily rankings are published as the <a href="trend-index/">HotGiftList Trend Index</a>, with a downloadable CSV. Questions or corrections: <a href="contact.html">contact us</a>.</p>
 </div>`
+  }),
+  "christmas-shipping-deadlines.html": layout({
+    file: "christmas-shipping-deadlines.html", page: "static", title: `Christmas shipping deadlines 2026: USPS, UPS and FedEx | ${SITE}`,
+    desc: `The last days to ship for Christmas 2026 with USPS, UPS and FedEx, in one table. Plus what to do if you miss them.`,
+    head: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
+      { "@type": "Question", name: `What is the last day to ship for Christmas 2026?`, acceptedAnswer: { "@type": "Answer", text: "USPS Ground Advantage: Thursday, December 17. USPS Priority Mail: Friday, December 18. Priority Mail Express: Saturday, December 19. UPS Next Day Air and FedEx overnight: Wednesday, December 23." } },
+      { "@type": "Question", name: "Do these dates apply to online orders?", acceptedAnswer: { "@type": "Answer", text: "They are the dates a package has to be handed to the carrier. Stores usually need one to three days to pack an order, so order a few days before the date shown." } }] }).replace(/</g, "\\u003c")}</script>`,
+    body: `<div class="page-head prose"><h1>Christmas shipping deadlines 2026</h1><p>The last day each carrier can take a package and still deliver it in time for Christmas, contiguous US. Stores need time to pack orders too, so order two or three days before the date in the table.</p></div><div class="prose">
+<table class="ship"><thead><tr><th>Ship by</th><th>Carrier</th><th>Service</th></tr></thead><tbody>
+${SHIP.map((x) => `<tr${x.d < NOW_ET ? ' class="past"' : ""}><td>${shipDay(x.d)}</td><td>${x.carrier}</td><td>${escH(x.svc)}</td></tr>`).join("\n")}
+</tbody></table>
+<p>USPS dates are for delivery by December 25. UPS and FedEx dates are for delivery by December 24. Alaska, Hawaii and US territories need about a day earlier with USPS. Carriers don't guarantee these dates, and all three are closed on Christmas Day. UPS Ground depends on the route; check the UPS time-in-transit tool.</p>
+<h2>Missed the deadline?</h2>
+<p>Pick something you can get locally or send digitally. Our <a href="guides/last-minute-gifts/">last-minute gifts</a> guide lists trending picks that big stores usually stock for same-day pickup, and an experience or subscription can be printed on the day.</p>
+<h2>Still shopping?</h2>
+<p>Start with <a href="guides/stocking-stuffers/">stocking stuffers</a>, <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> or the <a href="all.html">full list</a>, re-ranked every morning.</p>
+<p class="note">Sources: published 2026 holiday schedules from USPS, UPS and FedEx. Last checked ${UPDATED}.</p></div>`
   }),
   "contact.html": layout({
     file: "contact.html", page: "static", title: `Contact | ${SITE}`,
@@ -341,8 +385,10 @@ const GUIDES = [
     intro: "Toys that talk, giggle, hatch and react: the interactive toys kids are most excited about this year." },
   { slug: "white-elephant-gifts", h1: "White elephant gift ideas", cats: ["her", "him"], max: "40",
     intro: "Crowd-pleasing white elephant and Secret Santa gifts everyone will fight over, all under $40." },
-  { slug: "cyber-monday-gift-deals", h1: "Cyber Monday gift deals", deal: true,
-    intro: "Trending gifts that are selling below their usual price right now. We compare each gift's current price with its typical price and list the ones at least 10% lower, ranked by how much buzz they have this week. Prices move fast during Cyber Monday week, so check the store before you buy." },
+  { slug: "cyber-monday-gift-deals", h1: "Cyber Monday gift deals", deal: true, keep: true, until: "2026-12-07", moved: "gift-deals",
+    intro: "Trending gifts with a verified price drop right now. A drop counts only when the price is at least 10% under its own 30-day typical price from our daily checks, or a major store has marked it down from its own regular price. Ranked by how much buzz each gift has this week. Prices move fast during Cyber Monday week, so check the store before you buy." },
+  { slug: "gift-deals", h1: "Trending gifts on sale", deal: true, keep: true,
+    intro: "Trending gifts with a verified price drop right now. A drop counts only when the price is at least 10% under its own 30-day typical price from our daily checks, or a major store has marked it down from its own regular price. We never compare against an inflated list price. Ranked by buzz, checked every morning." },
   // December searches (peak Dec 1-24): Secret Santa, coworkers, stocking stuffers by who, last-minute.
   { slug: "secret-santa-gifts-under-25", h1: "Secret Santa gifts under $25", cats: ["her", "him"], max: "25",
     intro: "Drew a name and have a $25 limit? These are the trending gifts that land well with almost anyone, all under $25: small luxuries, clever gadgets and treats people actually use. Ranked daily by what's getting the most buzz." },
@@ -376,7 +422,7 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
     if (!tagHit && !kwHit) return false;
   }
   if (gd.bigbox && !(g.offers || []).some((o) => /^(Amazon|Target|Walmart|Best Buy)$/.test(o.retailer)) && !/^(Amazon|Target|Walmart|Best Buy)$/.test(g.retailer || "")) return false;
-  if (gd.deal && !(g.price != null && g.basePrice && g.price <= g.basePrice * 0.9)) return false;
+  if (gd.deal && !g.deal) return false;
   if (gd.max) {
     if (g.price == null) return false;
     if (gd.max === "200+") { if (g.price < 200) return false; }
@@ -384,9 +430,16 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
   }
   return true;
 }).sort(byScore);
-const liveGuides = GUIDES.map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4);
+// A seasonal guide past its "until" date becomes a redirect to its evergreen replacement.
+for (const gd of GUIDES.filter((x) => x.until && NOW_ET > x.until && x.moved)) {
+  mkdirSync(join(root, "guides", gd.slug), { recursive: true });
+  writeFileSync(join(root, "guides", gd.slug, "index.html"), `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${ORIGIN}/guides/${gd.moved}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=/guides/${gd.moved}/"><p><a href="/guides/${gd.moved}/">This guide has moved.</a></p>`);
+}
+const liveGuides = GUIDES.filter((gd) => !(gd.until && NOW_ET > gd.until))
+  .map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4 || gd.keep);
+const thin = (gd) => gd.items.length < 4;
 // build-pins.mjs renders a Pinterest image per guide from this list.
-writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
+writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
 const pinUrl = (slug) => existsSync(join(root, "pins", `${slug}.jpg`)) ? `${ORIGIN}/pins/${slug}.jpg` : "";
 for (const gd of liveGuides) {
   const n = gd.items.length;
@@ -399,9 +452,10 @@ for (const gd of liveGuides) {
   const prices = gd.items.map((g) => g.price).filter((x) => x != null).sort((a, b) => a - b);
   const mid = prices.length ? Math.round(prices[Math.floor(prices.length / 2)]) : null;
   const top = gd.items[0], second = gd.items[1];
+  const emptyNote = thin(gd) ? `<p class="answer">${gd.items.length ? `Only ${gd.items.length} trending ${gd.items.length === 1 ? "gift has" : "gifts have"} a verified drop today.` : "No trending gift has a verified price drop today."} We would rather show nothing than a fake discount. We check again every morning. Meanwhile, see <a href="guides/gifts-under-25/">gifts under $25</a> or <a href="guides/gifts-under-50/">under $50</a>.</p>` : "";
   const lower = gd.h1.replace(/^Best /, "").replace(/^./, (c) => c.toLowerCase());
   const faq = [
-    [`What is the most popular pick in ${lower} right now?`,
+    top && [`What is the most popular pick in ${lower} right now?`,
       `${top.name} is number one in our trend data today${top.price != null ? ` (about $${Math.round(top.price)})` : ""}. ${top.blurb || ""}${second ? ` ${second.name} is close behind.` : ""}`.trim()],
     prices.length ? [`How much do ${lower} usually cost?`,
       `The picks in this guide range from about $${Math.round(prices[0])} to $${Math.round(prices[prices.length - 1])}, with a typical price around $${mid}. Prices change often during the holidays, so check the store before you buy.`] : null,
@@ -413,9 +467,9 @@ for (const gd of liveGuides) {
     itemListElement: gd.items.slice(0, 30).map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/gift/${g.id}/`, name: g.name }))
   };
   const html = layout({
-    file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin,
+    file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin, robots: thin(gd) ? "noindex,follow" : "",
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
-    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => a.price / a.basePrice - b.price / b.basePrice).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.price)}, usually about ${usd(g.basePrice)}, ${Math.round((1 - g.price / g.basePrice) * 100)}% off)`).join("; ")}.</p>` : ""}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
+    body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => b.deal.pct - a.deal.pct).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.deal.now)}${g.deal.store ? ` at ${escH(g.deal.store)}` : ""}, ${g.deal.basis === "store" ? "marked down from" : "usually about"} ${usd(g.deal.was)}, ${g.deal.pct}% off)`).join("; ")}.</p>` : ""}${emptyNote}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
@@ -584,9 +638,9 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
-  .concat([{ u: "/guides/", p: "0.8" }], liveGuides.map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
+  .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

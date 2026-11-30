@@ -95,6 +95,9 @@ function applyResults(g, results) {
     if (ref && r.extracted_price && (r.extracted_price < ref * 0.5 || r.extracted_price > ref * 2)) continue;
     if (r.extracted_price) storePrices.push(r.extracted_price);
     const o = offers.get(store) || { retailer: store, seen: 0 };
+    // The store's own pre-sale price ("was $X"), when it shows one: the only basis we use for a % off claim
+    // until we have two weeks of our own price history.
+    if (r.extracted_old_price && r.extracted_price && r.extracted_old_price > r.extracted_price) o.was = r.extracted_old_price; else delete o.was;
     Object.assign(o, { price: r.extracted_price || o.price, url: r.product_link && /^https?:/.test(r.product_link) && !/google\./.test(r.product_link) ? r.product_link : o.url, verified: true, checked: NOW });
     offers.set(store, o);
   }
@@ -111,8 +114,13 @@ function applyResults(g, results) {
   const nameW = [...new Set(tokens(g.name))].filter((w) => !brandW.has(w));
   const photoFit = (r) => { const have = new Set(tokens(r.title)); return !nameW.length || nameW.filter((w) => have.has(w)).length / nameW.length >= 0.5; };
   const fits = results.filter((r) => r.thumbnail && relevant(g, r) && photoFit(r));
-  const pic = fits.find((r) => storeOf(r.source)) || fits[0];
-  if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; }
+  // Never take the photo from a resale marketplace listing (Etsy/eBay knock-offs, printables, used lots) unless the
+  // gift itself is sold there. Every photo records the listing title it came from, so it can be audited.
+  const resale = (src) => /^(Etsy|eBay|Mercari|TikTok Shop|Temu|AliExpress|Poshmark|Depop|Whatnot)\b/i.test(src || "") && !/Etsy|eBay/i.test(g.retailer || "");
+  const okFits = fits.filter((r) => !resale(r.source));
+  const pic = okFits.find((r) => storeOf(r.source)) || okFits[0];
+  if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; g.imageTitle = String(pic.title || "").slice(0, 140); g.imageChecked = NOW; }
+  else if (!g.imageChecked) { delete g.image; delete g.credit; delete g.imageTitle; }   // unverified old photo: better no photo than a wrong one
   g.shoppingChecked = NOW;
 }
 
@@ -184,7 +192,8 @@ for (const { q, category, novel } of CFG.discoveryQueries) {
 
 // 2) Enrichment: refresh the gifts checked longest ago (or never), within budget.
 // Every gift, oldest check first, so prices (and price-drop alerts) stay as fresh as the budget allows.
-const queue = data.gifts.slice().sort((a, b) => (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
+// Gifts whose photo was never checked against its listing title go first, then the oldest check.
+const queue = data.gifts.slice().sort((a, b) => (a.imageChecked ? 1 : 0) - (b.imageChecked ? 1 : 0) || (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
 for (const g of queue) {
   if (calls >= CFG.maxCallsPerRun) break;
   const res = await shopping(g.search_query || g.brand + " " + g.name);

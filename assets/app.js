@@ -78,7 +78,12 @@
     var d = delta(g), r = g.trend && g.trend.rank;
     if (g.trend && g.trend.isNew) return { cls: "breaking", label: "Breaking out" };
     if (d != null && d > 0.25) return { cls: "breaking", label: "Breaking out" };
+    // Google search momentum (last 7 days vs the 2 weeks before), from search-interest.mjs.
+    var m = g.trend && g.trend.search && g.trend.search.momentum;
+    if (m != null && m >= 3) return { cls: "breaking", label: "Searches surging" };
     if (r && r <= 5) return { cls: "hot", label: "Hot" };
+    if (m != null && m >= 1.5) return { cls: "hot", label: "Searches rising" };
+    if (m != null && m < 0.85) return { cls: "", label: "Cooling off" };
     return { cls: "", label: "Steady" };
   }
   function sparkline(g, w, h) {
@@ -97,7 +102,7 @@
   function card(g) {
     var st = status(g), offers = offersFor(g), best = offers[0], more = offers.slice(1, 3);
     var r = g.trend && g.trend.rank;
-    var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">Top pick</span>' : "");
+    var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">No. ' + r + " " + ({ kids: "for kids", her: "for her", him: "for him" }[g.category] || "") + "</span>" : "");
     var tags = (g.ages ? '<span class="tag">Ages ' + esc(g.ages) + "</span>" : "") +
       (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t.replace(/-/g, " ")) + "</span>"; }).join("");
     var href = "gift/" + encodeURIComponent(g.id) + "/";
@@ -159,15 +164,15 @@
     return now > x ? 0 : Math.ceil((x - now) / 864e5);
   }
   // ---------- Price-drop email sign-up ----------
-  // Rows are real: trending gifts whose current price is at least 10% under their usual price.
+  // Rows are real: verified drops only (g.deal: 30-day median or a big store's own marked-down price).
   function signupBand(data, g) {
     var preview = /[?&]preview=signup\b/.test(location.search);
     if (!CFG.newsletterForm && !preview) return "";
-    var drops = data.gifts.filter(function (x) { return x.price && x.basePrice && x.price <= x.basePrice * 0.9; })
-      .sort(function (a, b) { return a.price / a.basePrice - b.price / b.basePrice; });
+    var drops = data.gifts.filter(function (x) { return x.deal && x.deal.pct >= 10; })
+      .sort(function (a, b) { return b.deal.pct - a.deal.pct; });
     if (g) drops = drops.filter(function (x) { return x.id === g.id; }).concat(drops.filter(function (x) { return x.id !== g.id && x.category === g.category; })).slice(0, 3);
     var rows = drops.slice(0, 3).map(function (x) {
-      return '<a class="row" href="gift/' + encodeURIComponent(x.id) + '/"><span class="n">' + esc(x.name) + '</span><span class="pr"><s>$' + Math.round(x.basePrice) + "</s><b>$" + Math.round(x.price) + "</b><i>-" + Math.round((1 - x.price / x.basePrice) * 100) + "%</i></span></a>";
+      return '<a class="row" href="gift/' + encodeURIComponent(x.id) + '/"><span class="n">' + esc(x.name) + '</span><span class="pr"><s>$' + Math.round(x.deal.was) + "</s><b>$" + Math.round(x.deal.now) + "</b><i>-" + Math.round(x.deal.pct) + "%</i></span></a>";
     }).join("");
     var h = g ? "Want to know when " + esc(g.name) + " drops in price?" : "Know the moment a trending gift drops in price.";
     return '<section class="signup' + (rows ? "" : " solo") + '"><div class="in"><div><h3>' + h + "</h3>" +

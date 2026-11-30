@@ -264,3 +264,14 @@ footer a:hover{color:var(--ink)}
 .aff-note{margin:14px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted)}
 .aff-note a{color:inherit}
 .pricechart{display:block;max-width:420px;color:var(--up);margin:6px 0 4px}
+table.ship{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0 18px}
+table.ship th,table.ship td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.ship th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}
+table.ship td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ship tr.past td{color:var(--muted);text-decoration:line-through}
+/* Phone header: logo on its own row, every nav link visible on a second row (no hidden scroll). */
+@media (max-width:640px){
+header.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;row-gap:4px}
+nav.main{margin-left:0;width:100%;justify-content:space-between;overflow:visible}
+nav.main a{padding:6px 8px;font-size:.82rem}
+}
