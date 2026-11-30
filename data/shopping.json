@@ -302,15 +302,6 @@
    ]
   },
   {
-   "q": "k beauty gift set best sellers",
-   "category": "her",
-   "lane": "kbeauty",
-   "tags": [
-    "beauty",
-    "kbeauty"
-   ]
-  },
-  {
    "q": "korean lip mask gift set",
    "category": "her",
    "lane": "kbeauty",
@@ -345,6 +336,33 @@
    "tags": [
     "grooming",
     "kbeauty"
+   ]
+  },
+  {
+   "q": "beauty of joseon gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "cosrx skincare gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "glow recipe gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
    ]
   }
  ],

@@ -832,7 +832,7 @@ const GUIDES = [
     intro: "Trending gifts for dad: grilling and kitchen gear, fitness upgrades and everyday carry he will use for years." },
   // Beauty focus (Ali, 2026-11-30): K-beauty and clean beauty, fed by the kbeauty lane in data/shopping.json.
   { slug: "korean-skincare-gifts", h1: "Korean skincare gifts", cats: ["her", "him"], tags: ["kbeauty"],
-    desc: "The K-beauty gift sets people are buying right now, from lip masks to glass-skin routines. {n} picks with today's prices, updated daily.",
+    desc: "Korean skincare gifts people are buying right now: Laneige, COSRX, Beauty of Joseon and more. {n} picks with today's prices, updated daily.",
     intro: "K-beauty gifts that feel like a treat: lip masks, sheet masks, serums and full routine sets from the Korean brands people are searching for right now. Ranked every morning from searches and gift-guide mentions, with today's prices.",
     faq: (gd) => [["What is a good Korean skincare gift?", `A gift set lets her try a full routine without guessing skin type. Right now the most popular pick is ${gd.items[0] ? gd.items[0].name : "a lip sleeping mask set"}.`],
       ["Is Korean skincare good for sensitive skin?", "Many K-beauty lines focus on gentle, hydrating formulas, but ingredients vary by product. If you're unsure, pick a hydrating mask or lip care set, which suit most skin types, and keep the gift receipt."]],
