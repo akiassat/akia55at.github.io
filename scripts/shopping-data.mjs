@@ -120,7 +120,10 @@ function applyResults(g, results) {
   const okFits = fits.filter((r) => !resale(r.source));
   const pic = okFits.find((r) => storeOf(r.source)) || okFits[0];
   if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; g.imageTitle = String(pic.title || "").slice(0, 140); g.imageChecked = NOW; }
-  else if (!g.imageChecked) { delete g.image; delete g.credit; delete g.imageTitle; }   // unverified old photo: better no photo than a wrong one
+  else if (!g.imageChecked) {
+    // Keep the older photo (it passed the looser match) but log why no listing passed the strict one, so it can be checked.
+    console.log(`No strict photo match for ${g.id}: ${results.slice(0, 3).map((r) => `"${String(r.title || "").slice(0, 60)}" (${r.source || "?"}${r.thumbnail ? "" : ", no thumb"})`).join("; ")}`);
+  }
   g.shoppingChecked = NOW;
 }
 
