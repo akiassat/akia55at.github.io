@@ -291,6 +291,61 @@
    "tags": [
     "teen"
    ]
+  },
+  {
+   "q": "korean skincare gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "k beauty gift set best sellers",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "korean lip mask gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty",
+    "stocking-stuffer"
+   ]
+  },
+  {
+   "q": "clean beauty gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "clean skincare gift set sephora",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "korean skincare set for men",
+   "category": "him",
+   "lane": "kbeauty",
+   "tags": [
+    "grooming",
+    "kbeauty"
+   ]
   }
  ],
  "novelMinReviews": 80,
@@ -304,12 +359,14 @@
   "valentine": 6,
   "teacher": 6,
   "grandparent": 6,
-  "teen": 8
+  "teen": 8,
+  "kbeauty": 12
  },
  "laneUntil": {
   "valentine": "2027-02-15",
   "teacher": "2026-12-26",
   "grandparent": "2026-12-26",
-  "teen": "2026-12-26"
+  "teen": "2026-12-26",
+  "kbeauty": "2027-12-31"
  }
 }

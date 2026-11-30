@@ -42,6 +42,10 @@ const usable = guides.map((gd) => ({ ...gd, items: gd.ids.map((id) => byId.get(i
 const day = Math.floor(Date.now() / 86400000);
 const pick = slugs.length ? usable.filter((gd) => slugs.includes(gd.slug))
   : Array.from({ length: Math.min(N, usable.length) }, (_, i) => usable[(day * N + i) % usable.length]);
+// Focus topics (data/site.json focusGuides; Ali 2026-11-30: K-beauty / clean beauty): every other day the first
+// Short comes from a focus guide that has enough gifts, rotating through them.
+const focus = usable.filter((gd) => (site.focusGuides || []).includes(gd.slug));
+if (!slugs.length && focus.length && pick.length && day % 2 === 0) pick[0] = focus[Math.floor(day / 2) % focus.length];
 
 // ---------- shared page frame ----------
 const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">`;
