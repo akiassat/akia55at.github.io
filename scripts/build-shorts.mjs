@@ -68,7 +68,7 @@ const page = (css, body, total) => `<!doctype html><html><head><meta charset="ut
 
 // ---------- style 1: Ranked (matches the Ranked pins: champagne, countdown) ----------
 function ranked(gd, T = {}) {
-  const top = gd.items.slice(0, 5), HOOK = Math.max(2.0, T.hook || 0), END = Math.max(2.4, T.end || 0);
+  const top = gd.items.slice(0, gd.count || 5), HOOK = Math.max(2.0, T.hook || 0), END = Math.max(2.4, T.end || 0);
   const cueAt = { hook: 0.2 };
   const css = `body{background:#fffdf9;color:#211b16}.prog{background:#c9a35f}
 .k{font-size:32px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:700}
@@ -79,7 +79,7 @@ function ranked(gd, T = {}) {
   body += scene(t, HOOK, `<div style="padding:170px 90px">
 <div class="k a" style="${a("up", 0.05, .4)}">Trending this week</div>
 <h1 class="t a" style="font-size:132px;font-weight:900;line-height:.98;margin:50px 0 0;${a("up", 0.15, .5)}">${esc(gd.h1)}</h1>
-<div class="t a" style="font-size:64px;font-weight:800;color:#c9a35f;margin-top:40px;${a("up", 0.45, .5)}">Top 5, counted down</div>
+<div class="t a" style="font-size:64px;font-weight:800;color:#c9a35f;margin-top:40px;${a("up", 0.45, .5)}">Top ${top.length}, counted down</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:80px;height:640px">${top.slice(0, 4).map((g, i) => `<div class="ph a" style="${a("pop", 0.5 + i * 0.12, .5)}"><img src="${esc(g.image)}"></div>`).join("")}</div></div>
 <div class="brand"><b>hotgiftlist.com</b><span>${YEAR}</span></div>`);
   t += HOOK;
@@ -92,12 +92,12 @@ function ranked(gd, T = {}) {
 <div class="ph a" style="height:900px;margin-top:30px;${a("pop", .1, .5)}"><img class="a" style="${a("drift", 0, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
 <div class="t a" style="font-size:72px;font-weight:800;line-height:1.05;margin-top:56px;${a("up", .3, .45)}">${esc(shortName(g))}</div>
 ${g.price != null ? `<div class="a" style="display:inline-block;margin-top:26px;background:#211b16;color:#fffdf9;font-size:50px;font-weight:700;padding:14px 34px;border-radius:999px;${a("pop", .55, .4)}">about ${usd(g.price)}</div>` : ""}
-</div><div class="brand"><b>hotgiftlist.com</b><span>Top 5 this week</span></div>`.replace(/animation-delay:([\d.]+)s/g, (m, d) => `animation-delay:${(s + Number(d)).toFixed(2)}s`));
+</div><div class="brand"><b>hotgiftlist.com</b><span>Top ${top.length} this week</span></div>`.replace(/animation-delay:([\d.]+)s/g, (m, d) => `animation-delay:${(s + Number(d)).toFixed(2)}s`));
     t += EACH;
   });
   body += scene(t, END, `<div style="padding:260px 90px">
 <div class="k a" style="${a("up", t + .05, .4)}">Want the full list?</div>
-<h1 class="t a" style="font-size:118px;font-weight:900;line-height:1.02;margin:60px 0 50px;${a("up", t + .15, .5)}">${gd.ids.length} trending picks, updated every morning.</h1>
+<h1 class="t a" style="font-size:118px;font-weight:900;line-height:1.02;margin:60px 0 50px;${a("up", t + .15, .5)}">${gd.total || gd.ids.length} trending picks, updated every morning.</h1>
 <div class="t a" style="font-size:84px;font-weight:900;${a("pop", t + .5, .5)}">hotgiftlist.com</div></div>
 <div class="brand"><span>Link in bio</span><span>Prices and stores</span></div>`);
   t += END;
@@ -190,7 +190,8 @@ const BUILD = { ranked, kinetic, guess };
 const pickOf = (arr, seed) => arr[Math.abs(seed) % arr.length];
 const seedOf = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
 const caption = (gd, style, slot) => {
-  const top = style === "guess" ? gd.items.filter((g) => g.price != null).slice(0, 4) : gd.items.slice(0, 5);
+  const top = style === "guess" ? gd.items.filter((g) => g.price != null).slice(0, 4) : gd.items.slice(0, gd.count || 5);
+  const n = top.length;
   const seed = seedOf(gd.slug) + day * 7 + slot;
   const topic = gd.h1.replace(/^Best /, "").replace(/^./, (c) => c.toLowerCase());
   const who = /kids|toddler|toys/.test(gd.slug) ? "giftsforkids" : /her|mom/.test(gd.slug) ? "giftsforher" : /him|dad/.test(gd.slug) ? "giftsforhim" : "giftguide";
@@ -199,11 +200,12 @@ const caption = (gd, style, slot) => {
   const fact = lead && lead.trend && lead.trend.sources > 1 ? `${shortName(lead)} showed up in ${lead.trend.sources} different gift guides and trend sources this week.` : "";
   const title = style === "guess"
     ? pickOf([`Guess the price: ${topic}`, `Can you guess these prices? ${gd.h1}`, `${gd.h1}: guess what they cost`, `How well do you know prices? ${topic}`], seed)
-    : pickOf([`${gd.h1}: top 5 trending right now`, `Top 5 ${topic} people are buying this week`, `${gd.h1}, ranked by this week's trend data`, `The 5 most wanted ${topic} right now`], seed);
+    : gd.weekly ? pickOf([`Top ${n} gifts everyone wants this week`, `This week's ${n} most wanted gifts, ranked`, `The ${n} hottest gifts right now, counted down`, `Top ${n} trending gifts this week (${YEAR})`], seed)
+    : pickOf([`${gd.h1}: top ${n} trending right now`, `Top ${n} ${topic} people are buying this week`, `${gd.h1}, ranked by this week's trend data`, `The ${n} most wanted ${topic} right now`], seed);
   const ask = style === "guess" ? pickOf(["How many did you get right?", "Which price surprised you most?", "Drop your score below.", "Which one would you actually gift?"], seed + 1)
     : pickOf(["Which one would you pick?", "Did your favorite make the list?", "Agree with No. 1?", "Which one is going on your list?"], seed + 1);
   const list = top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(g.price)})` : ""}`).join("\n");
-  const url = `https://hotgiftlist.com/guides/${gd.slug}/`;
+  const url = gd.url || `https://hotgiftlist.com/guides/${gd.slug}/`;
   const yt = `${ask}${fact ? " " + fact : ""}
 
 ${list}
@@ -248,10 +250,10 @@ function narration(gd, style) {
       }),
       { id: "end", text: `How many did you get right? ${gd.ids.length} more picks, with prices, at hot gift list dot com.` }];
   }
-  const top = gd.items.slice(0, 5);
+  const top = gd.items.slice(0, gd.count || 5);
   return [{ id: "hook", text: `${gd.h1}. The top ${top.length} this week, counted down.` },
     ...top.slice().reverse().map((g, i) => ({ id: "i" + i, text: `Number ${top.length - i}. ${sayName(g)}${g.price != null ? `, about ${sayUsd(g.price)}` : ""}.` })),
-    { id: "end", text: `All ${gd.ids.length} picks are updated every morning at hot gift list dot com.` }];
+    { id: "end", text: `All ${gd.total || gd.ids.length} picks are updated every morning at hot gift list dot com.` }];
 }
 function voiceTimings(style, d) {
   if (style === "guess") {
@@ -279,8 +281,18 @@ if (process.env.VIDEO_FAKE_IMAGE) {
   await tab.route(/gstatic\.com|googleusercontent\.com/, (r) => r.fulfill({ status: 200, contentType: "image/png", body: img }));
 }
 // "mix" (Ali's pick, 2026-11-29): Guess the price, with every third Short a Ranked countdown.
-const jobs = STYLES[0] === "mix" ? pick.map((gd, i) => [gd, (day * N + i) % 3 === 2 ? "ranked" : "guess"])
+let jobs = STYLES[0] === "mix" ? pick.map((gd, i) => [gd, (day * N + i) % 3 === 2 ? "ranked" : "guess"])
   : pick.flatMap((gd) => STYLES.map((st) => [gd, st]));
+// Sundays (US Eastern): the day's Short is a longer Top 10 across every category, built from the same ranking.
+const etDay = new Date(Date.now() - 5 * 36e5).getUTCDay();
+if ((etDay === 0 && !slugs.length && !opt.style) || opt.weekly) {
+  const score = (g) => (g.trend && g.trend.score) || 0;
+  const items = data.gifts.filter((g) => g.image && /^https:/.test(g.image)).sort((x, y) => score(y) - score(x));
+  const mixCats = [];   // keep it varied: no more than 4 from one category
+  for (const g of items) { if (mixCats.filter((x) => x.category === g.category).length < 4) mixCats.push(g); if (mixCats.length === 10) break; }
+  const weekly = { slug: "top-10-gifts-this-week", h1: "Top 10 gifts this week", items: mixCats, ids: mixCats.map((g) => g.id), count: 10, total: data.gifts.length, weekly: true, url: "https://hotgiftlist.com/all.html" };
+  jobs = [[weekly, "ranked"], ...(opt.weekly ? jobs : [])].slice(0, Math.max(1, opt.weekly ? jobs.length + 1 : N));
+}
 for (const [gd, style] of jobs) {
   const cues = VOICE ? narration(gd, style) : [];
   const vdir = join(outDir, ".voice", `${gd.slug}-${style}`);
