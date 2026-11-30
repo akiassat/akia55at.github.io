@@ -369,7 +369,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible{o
   .buybar.show{transform:none}
   body:has(.buybar.show) .mylist-pill{bottom:76px}
   /* "How we pick" stays in the line under the header and in the footer; the nav keeps the five shopping links. */
-  nav.main a[href="about.html"]{display:none}
+  nav.main a[href="all.html"]{display:none}
   footer a{padding:4px 0}
 }
 @media (max-width:359px){nav.main a{padding:6px 5px;font-size:.78rem}}

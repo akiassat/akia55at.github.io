@@ -41,11 +41,12 @@ const collection = (name, path, desc) => ({ "@context": "https://schema.org", "@
 const lowerTopic = (h1) => { const t = h1.replace(/^Best /, ""); return /^(Valentine|Galentine|Secret Santa|STEM|Christmas)/.test(t) ? t : t.replace(/^./, (c) => c.toLowerCase()); };
 // Seasonal word for titles: "Christmas" from November through Dec 25, nothing after.
 const SEASON_WORD = (() => { const md = new Date(Date.now() - 5 * 36e5).toISOString().slice(5, 10); return md >= "11-01" && md <= "12-25" ? "Christmas " : ""; })();
-const DESC = "The hottest, most-wanted gifts right now for kids, her and him. Trend-tracked daily and sorted by budget.";
+const DESC = "The hottest, most-wanted gifts right now for everyone on your list: women, men, kids and teens. Trend-tracked daily and sorted by budget.";
 
 const nav = [
-  ["kids.html", "Kids"], ["her.html", "For Her"],
-  ["him.html", "For Him"], ["all.html", "All gifts"], ["guides/", "Guides"], ["about.html", "How we pick"]
+  // Searchers say "women"/"men" ~5x more than "her"/"him" (Bing, Nov 2026). Secret Santa tools are the biggest search targets.
+  ["her.html", "Women"], ["him.html", "Men"], ["kids.html", "Kids"],
+  ["guides/", "Guides"], ["secret-santa-generator.html", "Secret Santa"], ["all.html", "All gifts"]
 ];
 
 // Cache-busting: asset URLs carry a short hash of the file, so a deploy reaches returning visitors at once.
@@ -107,9 +108,10 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <footer><div class="wrap">
 <div class="cols">
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
-<div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a><a href="christmas-card-messages.html">Christmas card messages</a></div>
+<div><b>Shop</b><a href="her.html">Women</a><a href="him.html">Men</a><a href="kids.html">Kids</a><a href="guides/gifts-for-teens/">Teens</a><a href="all.html">All gifts</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
 <div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a><a href="secret-santa-wish-list.html">Secret Santa wish list</a><a href="white-elephant-game.html">White elephant game</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a></div>
+<div><b>Christmas tools</b><a href="secret-santa-generator.html">Secret Santa generator</a><a href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a href="white-elephant-game.html">White elephant game</a><a href="christmas-card-messages.html">Christmas card messages</a><a href="christmas-gift-list.html">Gift list planner</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -140,7 +142,7 @@ const listPage = (file, cat, h1, sub, kids = false, seoTitle = "") => layout({
   title: `${seoTitle ? seoTitle.replace("{n}", DATA0.gifts.filter((g) => !cat || g.category === cat).length) : h1} | ${SITE}`,
   desc: sub,
   ld: [crumbs([[h1, "/" + file]]), collection(h1, "/" + file, sub)],
-  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for her", him: "for him" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}`
+  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for women", him: "for men" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}`
 });
 
 // Seasonal promo bar, rebuilt every morning: Cyber Monday deals through Dec 2 (only with 4+ verified deals),
@@ -178,13 +180,26 @@ const PROMO = NOW_ET <= "2026-12-02" && DEALS >= 4
   ? `<a class="promo" href="christmas-shipping-deadlines.html"><b>Christmas shipping</b><span>${daysTo(nextShip.d) === 0 ? "Today" : daysTo(nextShip.d) === 1 ? "Tomorrow" : `${shipDay(nextShip.d)}`} is the last day for USPS ${nextShip.svc.split(" and ")[0]}</span><i>All deadlines →</i></a>`
   : NOW_ET >= "2026-12-20" && NOW_ET <= "2026-12-24"
   ? `<a class="promo" href="digital-gifts.html"><b>Out of time?</b><span>E-gifts you can send today, even on Christmas Eve</span><i>Digital gifts →</i></a>` : "";
+// Home "Shop by person" tiles. Guides with fewer than 4 gifts are not published, so tiles are filled in
+// after the guides are built (see the <!--PERSONS--> replacement below the guide loop).
+const PERSONS = [
+  ["gifts-for-mom", "Mom", "her", "Cozy, thoughtful, kept for years"], ["gifts-for-dad", "Dad", "him", "Gear he'll use every day"],
+  ["gifts-for-wife", "Wife", "her", "Little luxuries she'd never buy"], ["gifts-for-husband", "Husband", "him", "Upgrades he'll actually use"],
+  ["gifts-for-girlfriend", "Girlfriend", "her", "Beauty, fragrance, cozy"], ["gifts-for-boyfriend", "Boyfriend", "him", "Tech, gaming, fragrance"],
+  ["gifts-for-sister", "Sister", "her", "Self-care and fun finds"], ["gifts-for-brother", "Brother", "him", "Gadgets, games, gear"],
+  ["gifts-for-teens", "Teens", "kids", "What they're asking for"], ["gifts-for-teachers", "Teachers", "all", "Thank-yous under $40"],
+  ["gifts-for-coworkers", "Coworkers", "all", "Office-friendly, under $35"], ["gifts-for-toddlers", "Toddlers", "kids", "First toys they will love"],
+  ["gifts-for-grandma", "Grandma", "her", "Comfort and keepsakes"], ["gifts-for-grandpa", "Grandpa", "him", "Comfort and hobby gear"]
+];
+const shopByPerson = (live) => `<section class="persons"><div class="sec-head"><div><h2>Shop by person</h2><p>Trending picks for everyone on your list.</p></div><a href="guides/">All gift guides</a></div>
+<div class="tiers">${PERSONS.filter(([slug]) => live.has(slug)).map(([slug, label, pal, sub]) => `<a class="tier" href="guides/${slug}/"><canvas data-gen="p-${slug}" data-pal="${pal}"></canvas><b>${label}</b><span>${sub}</span></a>`).join("")}</div></section>`;
 const pages = {
   "index.html": layout({
     file: "index.html", page: "home",
-    ld: [{ "@context": "https://schema.org", "@graph": [{ ...ORG, description: "A daily-updated directory of the most-wanted gifts for kids, her and him, ranked from gift guides, shopping data and search trends." },
+    ld: [{ "@context": "https://schema.org", "@graph": [{ ...ORG, description: "A daily-updated directory of the most-wanted gifts for women, men, kids and teens, ranked from gift guides, shopping data and search trends." },
       { "@type": "WebSite", "@id": `${ORIGIN}/#site`, name: SITE, url: `${ORIGIN}/`, publisher: { "@id": `${ORIGIN}/#org` }, inLanguage: "en-US" }] }],
     // In season, lead with the biggest head term (Bing: "christmas gift ideas" ~26K a quarter vs "gifts for her" ~3K).
-    title: SEASON_WORD ? `Christmas gift ideas ${Y0}: the hottest gifts for kids, her and him | ${SITE}` : `${SITE} | The hottest gifts for kids, her and him right now`,
+    title: SEASON_WORD ? `Christmas gift ideas ${Y0}: the hottest gifts for everyone on your list` : `${SITE} | The hottest gifts for everyone on your list, ranked daily`,
     body: `${PROMO}
 <div class="hero">
 <canvas class="gen" data-aurora="all" data-seed="home"></canvas>
@@ -193,7 +208,7 @@ const pages = {
 <p class="lede">We scan gift guides, news and social feeds every day, so you only see what people really want right now.</p>
 <div class="picker" id="picker">
 <div class="step"><b>Who's it for?</b><div class="chips" style="margin:0">
-<button class="chip" data-k="who" data-v="her" aria-pressed="true">Wife or girlfriend</button><button class="chip" data-k="who" data-v="him" aria-pressed="false">Husband or boyfriend</button><button class="chip" data-k="who" data-v="kids" aria-pressed="false">Kids</button></div></div>
+<button class="chip" data-k="who" data-v="her" aria-pressed="true">A woman</button><button class="chip" data-k="who" data-v="him" aria-pressed="false">A man</button><button class="chip" data-k="who" data-v="kids" aria-pressed="false">A kid or teen</button></div></div>
 <div class="step"><b>Your budget</b><div class="chips" style="margin:0">
 <button class="chip" data-k="max" data-v="" aria-pressed="true">Any</button><button class="chip" data-k="max" data-v="25" aria-pressed="false">Under $25</button><button class="chip" data-k="max" data-v="50" aria-pressed="false">Under $50</button><button class="chip" data-k="max" data-v="100" aria-pressed="false">Under $100</button><button class="chip" data-k="max" data-v="200+" aria-pressed="false">Splurge</button></div></div>
 <a class="btn go" href="her.html">Show me gifts</a>
@@ -202,11 +217,12 @@ const pages = {
 </div>
 <section><div class="sec-head"><div><h2>Rising today</h2><p>The biggest movers in our trend data.</p></div><a href="all.html">See all</a></div><div class="rising" id="rising"></div></section>
 <div class="cats">
-<a class="cat" href="her.html"><span class="media" id="cat-her"></span><h2>For Her</h2><p>Wife, girlfriend, partner. Gifts she'll keep forever.</p><span class="arrow">Explore</span></a>
-<a class="cat" href="him.html"><span class="media" id="cat-him"></span><h2>For Him</h2><p>Husband, boyfriend, partner. Gifts he'll actually use.</p><span class="arrow">Explore</span></a>
-<a class="cat" href="kids.html"><span class="media" id="cat-kids"></span><h2>Kids</h2><p>The toys they're asking for, by age.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="her.html"><span class="media" id="cat-her"></span><h2>Women</h2><p>Wife, mom, sister, best friend. Gifts she'll keep forever.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="him.html"><span class="media" id="cat-him"></span><h2>Men</h2><p>Husband, dad, brother, boyfriend. Gifts he'll actually use.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="kids.html"><span class="media" id="cat-kids"></span><h2>Kids and teens</h2><p>The toys and tech they're asking for, by age.</p><span class="arrow">Explore</span></a>
 </div>
 <section><div class="sec-head"><div><h2>Trending right now</h2><p>Ranked by daily buzz across the web.</p></div><a href="all.html">See all</a></div><div class="grid" id="hot">${staticList(DATA0.gifts, 10)}</div></section>
+<!--PERSONS-->
 <section><div class="sec-head"><h2>Shop by budget</h2></div>
 <div class="tiers">
 <a class="tier" href="guides/gifts-under-25/"><canvas data-gen="tier25" data-pal="kids"></canvas><b>Under $25</b><span>Stocking stuffers</span></a>
@@ -216,14 +232,14 @@ const pages = {
 </div></section>
 <section class="home-guides"><div class="sec-head"><h2>Popular gift guides</h2><a href="guides/">All gift guides</a></div><div class="chips"><a class="chip" href="guides/gifts-for-wife/">Gifts for your wife</a><a class="chip" href="guides/gifts-for-husband/">Gifts for your husband</a><a class="chip" href="guides/hottest-toys-2026/">Hottest toys of 2026</a><a class="chip" href="guides/stocking-stuffers/">Stocking stuffers</a><a class="chip" href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a><a class="chip" href="secret-santa-generator.html">Secret Santa generator</a><a class="chip" href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a class="chip" href="christmas-card-messages.html">Christmas card messages</a><a class="chip" href="white-elephant-game.html">White elephant rules</a><a class="chip" href="guides/last-minute-gifts/">Last-minute gifts</a><a class="chip" href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a><a class="chip" href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a></div></section>
 <div class="ad-slot" data-slot="home-mid"></div>
-<section><div class="sec-head"><h2>Top for her</h2><a href="her.html">All gifts for her</a></div><div class="grid" id="top-her"></div></section>
-<section><div class="sec-head"><h2>Top for him</h2><a href="him.html">All gifts for him</a></div><div class="grid" id="top-him"></div></section>
-<section><div class="sec-head"><h2>Top for kids</h2><a href="kids.html">All kids gifts</a></div><div class="grid" id="top-kids"></div></section>
+<section><div class="sec-head"><h2>Top gifts for women</h2><a href="her.html">All gifts for women</a></div><div class="grid" id="top-her"></div></section>
+<section><div class="sec-head"><h2>Top gifts for men</h2><a href="him.html">All gifts for men</a></div><div class="grid" id="top-him"></div></section>
+<section><div class="sec-head"><h2>Top gifts for kids</h2><a href="kids.html">All kids gifts</a></div><div class="grid" id="top-kids"></div></section>
 <section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25"></div></section>`
   }),
   "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true, `Hottest gifts for kids (${Y0}): {n} trending toys by age and budget`),
-  "her.html": listPage("her.html", "her", "Hot gifts for her", "Trending gifts for your wife, girlfriend or partner, from cozy splurges to beauty must-haves.", false, `Best gifts for her (${Y0}): {n} ideas for your wife or girlfriend`),
-  "him.html": listPage("him.html", "him", "Hot gifts for him", "Trending gifts for your husband, boyfriend or partner: gear, gadgets and things he'll actually use.", false, `Best gifts for him (${Y0}): {n} ideas for your husband or boyfriend`),
+  "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, beauty must-haves and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
+  "him.html": listPage("him.html", "him", "Hot gifts for men", "Trending gifts for the men on your list, whether he's your husband, dad, brother or boyfriend: gear, gadgets and things he'll actually use.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for men (${Y0}): {n} trending ideas for him`),
   "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest.", false, `All trending gifts (${Y0}): the {n} most-wanted gifts, ranked daily`),
   "gift.html": layout({
     file: "gift.html", page: "gift", title: `Gift | ${SITE}`, robots: "noindex,follow",
@@ -584,7 +600,7 @@ function priceHistory(g) {
 <svg class="pricechart" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Daily price over the last ${ps.length} days"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts}"/></svg>
 <p>${escH(lines.join(" "))}</p>`;
 }
-const WHO = { kids: ["Kids", "kids.html", "kids"], her: ["For Her", "her.html", "her"], him: ["For Him", "him.html", "him"] };
+const WHO = { kids: ["Kids", "kids.html", "kids"], her: ["Women", "her.html", "her"], him: ["Men", "him.html", "him"] };
 const YEAR = new Date().getUTCFullYear();
 
 // Shopping-discovered gifts arrive with only a "trending" tag; infer interest tags from the name
@@ -811,6 +827,31 @@ const GUIDES = [
     intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
   { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
     intro: "Trending gifts for dad: grilling and kitchen gear, fitness upgrades and everyday carry he will use for years." },
+  // Recipient guides from Bing keyword research (Nov 30): boyfriend 1.5K, girlfriend 886, sister 650, brother 405 a quarter.
+  { slug: "gifts-for-boyfriend", h1: "Gifts for your boyfriend", cat: "him", seasonal: true, limit: 20,
+    tags: ["tech", "audio", "games", "fragrance", "fashion", "fitness", "romantic", "grooming", "outdoors"],
+    intro: "Trending gifts for your boyfriend that he'll actually use: tech and audio upgrades, gaming, fragrance and gear for whatever he's into. Ranked every morning from what people are searching for and buying.",
+    faq: (gd) => [["What do you get a boyfriend who has everything?", `Pick a better version of something he uses every day, or an experience you share. Right now the most popular pick is ${gd.items[0] ? gd.items[0].name : "a tech upgrade"}. For less-expected ideas, see gifts for him who has everything.`],
+      ["How much should I spend on a gift for my boyfriend?", budgetAnswer(gd.items)]],
+    more: () => `<h2>More ideas for him</h2><p>Browse every <a href="him.html">trending gift for men</a>, or narrow it down: <a href="guides/gifts-for-him-under-50/">under $50</a>, <a href="guides/tech-gifts-for-him/">tech gifts</a>, <a href="guides/gifts-for-gamers/">gifts for gamers</a>. Planning ahead? See <a href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a>.</p>` },
+  { slug: "gifts-for-girlfriend", h1: "Gifts for your girlfriend", cat: "her", seasonal: true, limit: 20,
+    tags: ["romantic", "jewelry", "beauty", "fragrance", "fashion", "cozy", "tech", "wellness", "sleepwear"],
+    intro: "Trending gifts for your girlfriend: beauty favorites, fragrance, cozy upgrades and the little luxuries she'd love but wouldn't buy herself. Ranked every morning from searches and gift-guide mentions.",
+    faq: (gd) => [["What is a good gift for a girlfriend?", `Something personal she'll use often, in a nicer version than she'd buy herself. Right now the most popular pick is ${gd.items[0] ? gd.items[0].name : "a beauty favorite"}.`],
+      ["How much should I spend on a gift for my girlfriend?", budgetAnswer(gd.items)]],
+    more: () => `<h2>More ideas for her</h2><p>Browse every <a href="her.html">trending gift for women</a>, or narrow it down: <a href="guides/gifts-for-her-under-50/">under $50</a>, <a href="guides/beauty-gifts-for-her/">beauty gifts</a>, <a href="guides/luxury-gifts-for-her/">luxury splurges</a>. Planning ahead? See <a href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a>.</p>` },
+  { slug: "gifts-for-sister", h1: "Gifts for your sister", cat: "her", limit: 20,
+    tags: ["beauty", "cozy", "fashion", "wellness", "fragrance", "tech", "home", "creative", "stocking-stuffer"],
+    intro: "Trending gifts for your sister, whether she's into beauty, cozy nights in or the latest gadget. Ranked every morning from what people are searching for and buying, with today's prices.",
+    faq: (gd) => [["What is a good gift for a sister?", `Something she'd enjoy but wouldn't splurge on herself. The most popular pick in our data right now is ${gd.items[0] ? gd.items[0].name : "a beauty favorite"}.`],
+      ["How much should I spend on a gift for my sister?", budgetAnswer(gd.items)]],
+    more: () => `<h2>More ideas for her</h2><p>See <a href="guides/gifts-for-her-under-50/">gifts for her under $50</a>, <a href="guides/self-care-gifts/">self-care gifts</a> and <a href="guides/stocking-stuffers-for-adults/">stocking stuffers for adults</a>.</p>` },
+  { slug: "gifts-for-brother", h1: "Gifts for your brother", cat: "him", limit: 20,
+    tags: ["tech", "games", "audio", "fitness", "outdoors", "fashion", "grooming", "stocking-stuffer"],
+    intro: "Trending gifts for your brother: gadgets, gaming, fitness and outdoor gear he'll actually use. Ranked every morning from what people are searching for and buying, with today's prices.",
+    faq: (gd) => [["What is a good gift for a brother?", `Something tied to what he already does a lot: games, sport, music or tech. The most popular pick in our data right now is ${gd.items[0] ? gd.items[0].name : "a tech upgrade"}.`],
+      ["How much should I spend on a gift for my brother?", budgetAnswer(gd.items)]],
+    more: () => `<h2>More ideas for him</h2><p>See <a href="guides/gifts-for-him-under-50/">gifts for him under $50</a>, <a href="guides/gifts-for-gamers/">gifts for gamers</a> and <a href="guides/stocking-stuffers-for-adults/">stocking stuffers for adults</a>.</p>` },
   // Holiday-season audiences fed by the teacher / grandparent / teen discovery lanes in data/shopping.json.
   // A guide only appears once it has 4+ gifts, so these stay hidden until the lanes find enough real products.
   { slug: "gifts-for-teachers", h1: "Gifts for teachers", cats: ["her", "him"], tag: "teacher", max: "40",
@@ -868,6 +909,7 @@ for (const gd of GUIDES.filter((x) => x.until && NOW_ET > x.until && x.moved)) {
 const liveGuides = GUIDES.filter((gd) => !(gd.until && NOW_ET > gd.until))
   .map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4 || gd.keep);
 const thin = (gd) => gd.items.length < 4;
+writeFileSync(join(root, "index.html"), pages["index.html"].replace("<!--PERSONS-->", shopByPerson(new Set(liveGuides.filter((gd) => !thin(gd)).map((gd) => gd.slug)))));
 // build-pins.mjs renders a Pinterest image per guide from this list.
 writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
 const pinUrl = (slug) => existsSync(join(root, "pins", `${slug}.jpg`)) ? `${ORIGIN}/pins/${slug}.jpg` : "";
@@ -946,7 +988,7 @@ function giftWriteup(g, label) {
   const catRank = [g, ...sameCat].sort(byScore).findIndex((x) => x.id === g.id) + 1;
   const t = g.trend || {};
   const why = [];
-  why.push(`${g.name} is number ${catRank} of ${sameCat.length + 1} in our ${{ kids: "gifts for kids", her: "gifts for her", him: "gifts for him" }[g.category] || "gift"} rankings today.`);
+  why.push(`${g.name} is number ${catRank} of ${sameCat.length + 1} in our ${{ kids: "gifts for kids", her: "gifts for women", him: "gifts for men" }[g.category] || "gift"} rankings today.`);
   if (t.mentions === 1) why.push(`It turned up again in our latest scan of gift guides, retail bestseller coverage and search trends.`);
   else if (t.mentions) why.push(`It was mentioned ${t.mentions} time${t.mentions > 1 ? "s" : ""} across ${t.sources} source${t.sources > 1 ? "s" : ""} in our latest scan of gift guides, retail bestseller coverage and search trends.`);
   else if (g.source === "shopping") why.push(`It surfaced through shopping trend data, where it is one of the best-reviewed options people are buying right now.`);
@@ -1028,7 +1070,7 @@ ${giftWriteup(g, label)}`
 mkdirSync(join(root, "guides"), { recursive: true });
 writeFileSync(join(root, "guides", "index.html"), layout({
   file: "", page: "static", path: "/guides/", title: `Gift guides (${YEAR}): trending gifts by budget, person and age | ${SITE}`,
-  desc: "Every HotGiftList gift guide in one place: by budget, for her, for him, for kids by age, and by interest. Updated daily from live trend data.",
+  desc: "Every HotGiftList gift guide in one place: by budget, by person (women, men, mom, dad, teens), for kids by age, and by interest. Updated daily from live trend data.",
   body: `<div class="page-head prose"><h1>Gift guides</h1><p>Every guide is rebuilt daily from live trend data, so the rankings always reflect what people want right now.</p></div>
 <div class="prose"><ul>
 ${liveGuides.map((gd) => `<li><a href="guides/${gd.slug}/">${escH(gd.h1)}</a> (${gd.items.length} picks)</li>`).join("\n")}
