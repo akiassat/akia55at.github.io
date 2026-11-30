@@ -1072,11 +1072,26 @@ const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
+// Honest <lastmod>: Google only trusts lastmod when it is accurate, so a page's date moves only when its visible
+// text changes (scripts, styles, asset hashes and numbers such as dates and prices are ignored). data/lastmod.json
+// keeps each page's text hash and the day it last changed.
+const LASTMOD = join(root, "data", "lastmod.json");
+let lastmods = {}; try { lastmods = JSON.parse(readFileSync(LASTMOD, "utf8")); } catch {}
+function lastmodOf(u) {
+  let html = ""; try { html = readFileSync(join(root, u.endsWith("/") ? u.slice(1) + "index.html" : u.slice(1)), "utf8"); } catch { return today; }
+  const main = (html.match(/<main[\s\S]*<\/main>/) || [html])[0];
+  const text = main.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/[0-9]+/g, "").replace(/\s+/g, " ").trim();
+  const h = createHash("md5").update(text).digest("hex");
+  const prev = lastmods[u];
+  if (!prev || prev.h !== h) lastmods[u] = { h, d: today };
+  return lastmods[u].d;
+}
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(({ u, p }) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${p}</priority></url>`).join("\n")}
+${urls.map(({ u, p }) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${lastmodOf(u)}</lastmod><changefreq>daily</changefreq><priority>${p}</priority></url>`).join("\n")}
 </urlset>
 `);
+writeFileSync(LASTMOD, JSON.stringify(lastmods, null, 1) + "\n");
 const AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "meta-externalagent", "MistralAI-User"];
 writeFileSync(join(root, "robots.txt"), `# Search engines and AI assistants are welcome to read and cite HotGiftList.\nUser-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log("Wrote", data.gifts.length, "gift pages (" + data.gifts.filter(qualifies).length + " indexable) + sitemap.xml");
