@@ -238,7 +238,7 @@
     }).join("");
     var h = g ? "Want to know when " + esc(g.name) + " drops in price?" : "Know the moment a trending gift drops in price.";
     return '<section class="signup' + (rows ? "" : " solo") + '"><div class="in"><div><h3>' + h + "</h3>" +
-      "<p>We check prices every morning. When something on the list falls, you hear first.</p>" +
+      "<p>We check prices every morning. When something on the list really falls, you hear first. Confirm your email and you also get our free Christmas gift list planner.</p>" +
       '<form class="em-f" method="post" target="signup-frame" action="' + esc(CFG.newsletterForm || "about:blank") + '">' +
       '<input type="email" name="email_address" required placeholder="you@email.com" aria-label="Email address" autocomplete="email">' +
       '<button class="btn" type="submit">Get price alerts</button></form>' +

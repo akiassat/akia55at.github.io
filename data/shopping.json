@@ -128,11 +128,43 @@
   {
    "q": "gifts for coworkers under 30",
    "category": "him"
+  },
+  {
+   "q": "stocking stuffers for women under 20",
+   "category": "her",
+   "budget": true
+  },
+  {
+   "q": "secret santa gifts for women under 15",
+   "category": "her",
+   "budget": true
+  },
+  {
+   "q": "stocking stuffers for men under 20",
+   "category": "him",
+   "budget": true
+  },
+  {
+   "q": "secret santa gifts for men under 15",
+   "category": "him",
+   "budget": true
+  },
+  {
+   "q": "white elephant gift under 20",
+   "category": "him",
+   "budget": true
+  },
+  {
+   "q": "stocking stuffers for kids under 10",
+   "category": "kids",
+   "budget": true
   }
  ],
  "novelMinReviews": 80,
  "novelExtraPerCategory": 4,
  "maxCallsCap": 140,
  "reserveForTrends": 40,
- "reservePerDay": 8
+ "reservePerDay": 8,
+ "budgetExtraPerCategory": 6,
+ "budgetMaxPrice": 25
 }

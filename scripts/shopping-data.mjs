@@ -165,27 +165,32 @@ const AD_COPY = /!|\bgreat gift\b|\bgift ideas?\b|\bperfect gift\b|\bgifts for\b
 const BIG = /\b(airpods|apple watch|ipad|iphone|kindle|playstation|xbox|nintendo switch|stanley|yeti|lego|barbie|hot wheels)\b/i;
 const perNovel = { kids: 0, her: 0, him: 0 };
 data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includes("unique")) perNovel[g.category]++; });
-for (const { q, category, novel } of CFG.discoveryQueries) {
+// Budget lane: cheap gifts (stocking stuffers, Secret Santa limits) get their own allowance, because the main lane
+// fills up with pricier hits and the site had almost nothing for adults under $20.
+const perBudget = { kids: 0, her: 0, him: 0 };
+data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includes("budget")) perBudget[g.category]++; });
+for (const { q, category, novel, budget } of CFG.discoveryQueries) {
   const res = await shopping(q);
   const minRev = novel ? (CFG.novelMinReviews || 80) : CFG.minReviews;
   const ranked = res.filter((r) => r.title && r.extracted_price && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !PARTS.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)))
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
     const name = clean(r.title), low = name.toLowerCase();
-    if (novel ? perNovel[category] >= (CFG.novelExtraPerCategory || 4) : perCat[category] >= CFG.maxNewPerCategory) break;
+    if (budget ? perBudget[category] >= (CFG.budgetExtraPerCategory || 6) || r.extracted_price > (CFG.budgetMaxPrice || 25)
+      : novel ? perNovel[category] >= (CFG.novelExtraPerCategory || 4) : perCat[category] >= CFG.maxNewPerCategory) continue;
     if (known.some((k) => k.includes(low) || low.includes(k.trim()) || sameProduct(k, low))) continue;
     if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
     if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
     const g = {
       id: "shop-" + slug(name), category, name, brand: brandOf(name), price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
-      tags: novel ? ["trending", "unique"] : ["trending"],
+      tags: novel ? ["trending", "unique"] : budget ? ["trending", "budget", "stocking-stuffer"] : ["trending"],
       blurb: novel ? `A less-expected find that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `A top-rated pick right now: ${r.rating}★ from ${Number(r.reviews).toLocaleString("en-US")} reviews.`,
       retailer: storeOf(r.source) || "Amazon", search_query: name, source: "shopping",
       trend: { score: 4 + Math.log10(r.reviews + 1), mentions: 0, sources: 1, isNew: true, added: NOW, since: NOW, lastSeen: NOW, history: [] }
     };
     applyResults(g, [r]);
     if (data.gifts.some((x) => x.id === g.id)) continue;
-    data.gifts.push(g); known.push(low); if (novel) perNovel[category]++; else perCat[category]++;
+    data.gifts.push(g); known.push(low); if (budget) perBudget[category]++; else if (novel) perNovel[category]++; else perCat[category]++;
     console.log("+ discovered", category, name);
   }
 }
