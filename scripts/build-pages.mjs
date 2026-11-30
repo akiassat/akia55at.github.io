@@ -385,6 +385,8 @@ const GUIDES = [
     intro: "Pajamas, sunrise alarms and cozy upgrades for the person who needs more rest." },
   { slug: "stem-toys", h1: "Best STEM and building toys", cat: "kids", tags: ["stem", "building", "lego"],
     intro: "Building sets, engineering kits and hands-on STEM toys that keep kids busy and learning." },
+  { slug: "hottest-toys-2026", h1: "Hottest toys of 2026", cat: "kids", limit: 25, stock: true,
+    intro: "The toys kids are asking for most this Christmas, ranked every morning from Google searches, news and gift-guide mentions. The table shows the store prices we confirmed today, so you can grab the hot ones before they sell out." },
   { slug: "interactive-toys", h1: "Best interactive toys", cat: "kids", tags: ["interactive", "plush"],
     intro: "Toys that talk, giggle, hatch and react: the interactive toys kids are most excited about this year." },
   { slug: "white-elephant-gifts", h1: "White elephant gift ideas", cats: ["her", "him"], max: "40",
@@ -434,6 +436,18 @@ const guideMatch = (gd) => data.gifts.filter((g) => {
   }
   return true;
 }).sort(byScore);
+// Price table for hot toys: store prices we confirmed in Google Shopping in the last 2 days. Our searches return only
+// a few listings, so a missing store does NOT mean sold out: the copy never claims stock levels.
+const stockTable = (items) => {
+  const fresh = (o) => o.verified && o.price && o.checked && Date.now() - Date.parse(o.checked) < 2 * 864e5;
+  const rows = items.map((g, i) => {
+    const os = (g.offers || []).filter(fresh).sort((a, b) => a.price - b.price);
+    return `<tr><td>${i + 1}</td><td><a href="gift/${g.id}/">${escH(g.name)}</a></td><td>${os.length ? os.map((o) => `${escH(o.retailer)} ${usd(o.price)}`).join(", ") : `<a href="gift/${g.id}/">Compare stores</a>`}</td><td>${os.length ? usd(os[0].price) : g.price != null ? `about ${usd(g.price)}` : "-"}</td></tr>`;
+  }).join("\n");
+  return `<section class="prose stock"><h2>Prices we confirmed today</h2><div class="trend-table"><table><thead><tr><th>#</th><th>Toy</th><th>Store prices seen</th><th>Lowest</th></tr></thead><tbody>
+${rows}
+</tbody></table></div><p class="note">Checked ${UPDATED} from Google Shopping listings. Hot toys sell out fast and prices change during the day, so check the store before you go.</p></section>`;
+};
 // A seasonal guide past its "until" date becomes a redirect to its evergreen replacement.
 for (const gd of GUIDES.filter((x) => x.until && NOW_ET > x.until && x.moved)) {
   mkdirSync(join(root, "guides", gd.slug), { recursive: true });
@@ -474,7 +488,7 @@ for (const gd of liveGuides) {
     file: "", page: "list", cat: gd.cat || "", path: `/guides/${gd.slug}/`, attrs, title, desc, image: pin, robots: thin(gd) ? "noindex,follow" : "",
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
     body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => b.deal.pct - a.deal.pct).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.deal.now)}${g.deal.store ? ` at ${escH(g.deal.store)}` : ""}, ${g.deal.basis === "store" ? "marked down from" : "usually about"} ${usd(g.deal.was)}, ${g.deal.pct}% off)`).join("; ")}.</p>` : ""}${emptyNote}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
-<div class="ad-slot" data-slot="list-top"></div>
+${gd.stock ? stockTable(gd.items) : ""}<div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
 ${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
 </ol></div>
