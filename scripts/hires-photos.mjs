@@ -52,6 +52,14 @@ function photoFit(g, title, slug) {
   const longest = nameW.slice().sort((x, y) => y.length - x.length)[0];
   return have.has(longest) && nameW.filter((w) => have.has(w)).length / nameW.length >= 0.75;
 }
+// A model word near the start of the listing's name (or its image slug) that the gift doesn't have means another
+// version of the product: Nori Cloud vs Cloud Max, Airwrap i.d. vs Airwrap Origin, a Volume 2 book.
+const VARIANT = new Set(["max", "pro", "plus", "mini", "ultra", "lite", "origin", "slider", "ii", "iii", "iv", "volume", "vol", "jr", "junior", "xl", "xxl"]);
+const head = (t) => String(t || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).slice(0, 8);
+function otherVersion(g, title, slug) {
+  const mine = new Set(`${g.brand || ""} ${g.name} ${g.search_query || ""}`.toLowerCase().split(/[^a-z0-9]+/));
+  return [...head(title), ...head(slug)].some((w) => VARIANT.has(w) && !mine.has(w));
+}
 // Never a used, refurbished or bundle listing (their photos can show wear or extra items).
 const NOT_NEW = /\b(restored|refurbished|renewed|pre-?owned|used|open box)\b/i;
 const slugOf = (u) => { const m = String(u || "").match(/\/seo\/([^_/?]+)/); return m ? m[1].replace(/-/g, " ") : ""; };
@@ -95,7 +103,8 @@ for (const g of queue) {
     const p = price(r), near = !!(ref && p && p >= ref * 0.7 && p <= ref * 1.5);
     const title = decode(r.title);
     if (NOT_NEW.test(title) || (/\bbundle\b/i.test(title) && !/\bbundle\b/i.test(g.name))) return false;
-    if (!relevant(g, title, near) || !photoFit(g, title, slugOf(r.thumbnail))) return false;
+    const slug = slugOf(r.thumbnail);
+    if (!relevant(g, title, near) || !photoFit(g, title, slug) || otherVersion(g, title, slug)) return false;
     return !(ref && p && (p < ref * 0.5 || p > ref * 2));
   });
   const big = pick && bigWalmart(pick.thumbnail);
