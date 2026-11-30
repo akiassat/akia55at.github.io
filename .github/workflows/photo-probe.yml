@@ -1,0 +1,26 @@
+name: Sharper photos probe
+
+# Manual, read-only check of scripts/hires-photos.mjs: prints which gifts would get a sharper photo. Writes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many gifts to check (each is one SerpApi search)"
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dry run
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          LIMIT: ${{ inputs.limit }}
+        run: node scripts/hires-photos.mjs --dry --limit="${LIMIT//[^0-9]/}"

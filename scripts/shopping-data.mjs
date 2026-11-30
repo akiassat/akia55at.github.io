@@ -119,7 +119,8 @@ function applyResults(g, results) {
   const resale = (src) => /^(Etsy|eBay|Mercari|TikTok Shop|Temu|AliExpress|Poshmark|Depop|Whatnot)\b/i.test(src || "") && !/Etsy|eBay/i.test(g.retailer || "");
   const okFits = fits.filter((r) => !resale(r.source));
   const pic = okFits.find((r) => storeOf(r.source)) || okFits[0];
-  if (pic && CFG.useProductPhotos) { g.image = pic.thumbnail; g.credit = pic.source || ""; g.imageTitle = String(pic.title || "").slice(0, 140); g.imageChecked = NOW; }
+  // A sharper store photo from hires-photos.mjs (imageHi) wins over the small Google Shopping thumbnail.
+  if (pic && CFG.useProductPhotos && !g.imageHi) { g.image = pic.thumbnail; g.credit = pic.source || ""; g.imageTitle = String(pic.title || "").slice(0, 140); g.imageChecked = NOW; }
   else if (!g.imageChecked) {
     // Keep the older photo (it passed the looser match) but log why no listing passed the strict one, so it can be checked.
     console.log(`No strict photo match for ${g.id}: ${results.slice(0, 3).map((r) => `"${String(r.title || "").slice(0, 60)}" (${r.source || "?"}${r.thumbnail ? "" : ", no thumb"})`).join("; ")}`);

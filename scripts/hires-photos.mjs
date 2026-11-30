@@ -1,0 +1,103 @@
+// Sharper product photos (runs after shopping-data.mjs).
+// Google Shopping only gives ~250-370px thumbnails, which look soft on phones and on the product pages.
+// Walmart's catalog images can be requested at any size, so for each gift we look it up with SerpApi's
+// Walmart engine and, when a listing clearly is this product, use its photo at 1000px on white.
+// Same matching rules as shopping-data.mjs (title must name the product, no accessories, sane price).
+//
+//   SERPAPI_KEY=... node scripts/hires-photos.mjs [--dry] [--limit=60] [--ids=a,b]
+// --dry prints what it would change and writes nothing.
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const KEY = process.env.SERPAPI_KEY;
+if (!KEY) { console.log("SERPAPI_KEY not set; skipping sharper photos."); process.exit(0); }
+const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || "").split("=")[1] || d;
+const DRY = process.argv.includes("--dry");
+const LIMIT = +arg("limit", 60);
+const ONLY = arg("ids", "") ? new Set(arg("ids", "").split(",")) : null;
+const RECHECK_DAYS = 30;
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DATA = join(root, "data", "gifts.json");
+const data = JSON.parse(readFileSync(DATA, "utf8"));
+const NOW = new Date().toISOString();
+
+// --- matching (kept in step with shopping-data.mjs) ---
+const STOP = new Set(["the", "and", "for", "with", "set", "pack", "new", "edition", "women's", "men's", "kids"]);
+const tokens = (t) => (t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+const ACCESSORY = /\b(case|cover|band|strap|screen protector|charger|cable|replacement|skin|stand|holder|refill|accessor(y|ies)|compatible|for apple|for kindle)\b/i;
+function relevant(g, title) {
+  const want = [...new Set(tokens(`${g.brand || ""} ${g.name}`))], have = new Set(tokens(title));
+  if (!want.length) return false;
+  const q = [...new Set(tokens(g.search_query || ""))];
+  const share = (ws) => (ws.length ? ws.filter((w) => have.has(w)).length / ws.length : 0);
+  const brandHit = !!g.brand && tokens(g.brand).every((w) => have.has(w));
+  const nums = (`${g.name}`.match(/\b\d+\b/g) || []), haveNums = new Set((title || "").match(/\b\d+\b/g) || []);
+  if (nums.some((n) => !haveNums.has(n))) return false;
+  const hit = Math.max(share(want), share(q));
+  return (hit >= 0.6 || (brandHit && hit >= 0.5)) && !(ACCESSORY.test(title || "") && !ACCESSORY.test(g.name));
+}
+function photoFit(g, title) {
+  const brandW = new Set(tokens(g.brand || ""));
+  const nameW = [...new Set(tokens(g.name))].filter((w) => !brandW.has(w));
+  const have = new Set(tokens(title));
+  return !nameW.length || nameW.filter((w) => have.has(w)).length / nameW.length >= 0.5;
+}
+
+// Walmart image URLs take their size as query parameters; ask for a large square on white.
+function bigWalmart(u) {
+  try {
+    const url = new URL(u);
+    if (url.hostname !== "i5.walmartimages.com") return null;
+    url.search = "?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF";
+    return url.href;
+  } catch { return null; }
+}
+
+async function walmart(q) {
+  const u = new URL("https://serpapi.com/search.json");
+  u.search = new URLSearchParams({ engine: "walmart", query: q, api_key: KEY }).toString();
+  const r = await fetch(u);
+  if (!r.ok) { console.warn("SerpApi walmart", r.status, q); return null; }
+  const j = await r.json();
+  return j.organic_results || [];
+}
+
+const due = (g) => !g.imageHi || !g.imageHiChecked || (Date.now() - Date.parse(g.imageHiChecked)) / 864e5 > RECHECK_DAYS;
+const queue = data.gifts
+  .filter((g) => (ONLY ? ONLY.has(g.id) : due(g)) && g.category !== "experience")
+  .sort((a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0))
+  .slice(0, LIMIT);
+
+let calls = 0, upgraded = 0, misses = 0, firstShape = true;
+for (const g of queue) {
+  const q = g.search_query || `${g.brand || ""} ${g.name}`.trim();
+  const results = await walmart(q); calls++;
+  if (!results) continue;
+  if (firstShape && results[0]) { console.log("Walmart result keys:", Object.keys(results[0]).join(", "), "| thumbnail:", results[0].thumbnail); firstShape = false; }
+  const ref = g.basePrice || g.price;
+  const price = (r) => r.primary_offer?.offer_price ?? r.primary_offer?.min_price ?? r.price ?? null;
+  const pick = results.slice(0, 10).find((r) => {
+    if (!r.thumbnail || !r.title) return false;
+    if (!relevant(g, r.title) || !photoFit(g, r.title)) return false;
+    const p = price(r);
+    return !(ref && p && (p < ref * 0.5 || p > ref * 2));
+  });
+  const big = pick && bigWalmart(pick.thumbnail);
+  if (!DRY) g.imageHiChecked = NOW;
+  if (!big) {
+    misses++;
+    console.log(`- ${g.id}: no clear Walmart match (first: "${String(results[0]?.title || "-").slice(0, 70)}")`);
+    continue;
+  }
+  upgraded++;
+  console.log(`+ ${g.id}: "${String(pick.title).slice(0, 80)}" -> ${big}`);
+  if (DRY) continue;
+  if (!g.imageLow && g.image && !/walmartimages/.test(g.image)) g.imageLow = g.image; // keep the old one for audit/rollback
+  Object.assign(g, { image: big, credit: "Walmart", imageTitle: String(pick.title).slice(0, 140), imageChecked: NOW, imageHi: "walmart" });
+}
+
+console.log(`Sharper photos: ${upgraded} upgraded, ${misses} without a clear match, ${calls} Walmart searches${DRY ? " (dry run, nothing written)" : ""}.`);
+if (!DRY) writeFileSync(DATA, JSON.stringify(data, null, 1));
