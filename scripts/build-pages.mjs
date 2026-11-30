@@ -183,7 +183,8 @@ const pages = {
     file: "index.html", page: "home",
     ld: [{ "@context": "https://schema.org", "@graph": [{ ...ORG, description: "A daily-updated directory of the most-wanted gifts for kids, her and him, ranked from gift guides, shopping data and search trends." },
       { "@type": "WebSite", "@id": `${ORIGIN}/#site`, name: SITE, url: `${ORIGIN}/`, publisher: { "@id": `${ORIGIN}/#org` }, inLanguage: "en-US" }] }],
-    title: `${SITE} | The hottest gifts for kids, her and him right now`,
+    // In season, lead with the biggest head term (Bing: "christmas gift ideas" ~26K a quarter vs "gifts for her" ~3K).
+    title: SEASON_WORD ? `Christmas gift ideas ${Y0}: the hottest gifts for kids, her and him | ${SITE}` : `${SITE} | The hottest gifts for kids, her and him right now`,
     body: `${PROMO}
 <div class="hero">
 <canvas class="gen" data-aurora="all" data-seed="home"></canvas>
