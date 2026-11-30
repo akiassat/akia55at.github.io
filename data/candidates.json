@@ -1,22 +1,12 @@
 {
- "updated": "2026-11-30T17:27:15.804Z",
+ "updated": "2026-11-30T18:02:59.018Z",
  "candidates": [
   {
    "phrase": "Thought It Through",
    "sources": 2,
-   "mentions": 4,
-   "score": 1.45,
-   "category": "him",
-   "seenAt": {
-    "Target": 4
-   }
-  },
-  {
-   "phrase": "Expert-Approved Gifts",
-   "sources": 3,
    "mentions": 3,
-   "score": 0.59,
-   "category": "kids",
+   "score": 1.08,
+   "category": "him",
    "seenAt": {
     "Target": 3
    }

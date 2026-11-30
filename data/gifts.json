@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T17:27:15.804Z",
+ "updated": "2026-11-30T18:02:59.018Z",
  "sources": 18,
  "gifts": [
   {
@@ -18,17 +18,17 @@
    "search_query": "Tickle Me Elmo Giggle Max 18 inch",
    "source": "seed",
    "trend": {
-    "score": 8.93,
+    "score": 9.59,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 15,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 11,
     "search": {
      "term": "giggle max elmo",
      "level": 0.02,
      "momentum": 2.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -45,7 +45,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 40,
    "image": "https://i5.walmartimages.com/seo/Sesame-Street-Tickle-Me-Elmo-Giggle-Max-18-Inch-Interactive-Plush-Toy-Biggest-Tickliest-Elmo-Ever-Ages-18-Months_6e26b834-a27a-42f0-8488-c305f8dc5dbb.4180dc1a3361ef5c843676b7652c6599.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -71,17 +71,17 @@
    "search_query": "Bluey Light and Surprise Heeler House",
    "source": "seed",
    "trend": {
-    "score": 8.35,
+    "score": 8.26,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T11:13:10.081Z",
-    "rank": 20,
+    "rank": 19,
     "search": {
      "term": "bluey heeler house",
      "level": 0.06,
      "momentum": 5.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -104,7 +104,7 @@
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 136,
    "image": "https://i5.walmartimages.com/seo/Bluey-s-Light-and-Surprise-Heeler-House-Biggest-Ever-at-21-Tall-10-Play-Areas-50-Sounds-30-Play-Pieces-Fun-Interactive-Toy-for-Kids-Ages-3_cce2723b-c534-4b79-8653-90d1cbd5bc72.2ea63473534895e0ee889716c3e5a8e0.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -130,17 +130,17 @@
    "search_query": "furReal Gabby the Grow and Roar Tiger",
    "source": "seed",
    "trend": {
-    "score": 8.35,
+    "score": 8.36,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 21,
+    "rank": 15,
     "search": {
      "term": "furreal tiger",
      "level": 0.08,
      "momentum": 6.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -153,7 +153,7 @@
      "seen": 0,
      "price": 59.99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z",
+     "checked": "2026-11-30T18:03:09.543Z",
      "was": 79
     },
     {
@@ -163,7 +163,7 @@
    ],
    "image": "https://i5.walmartimages.com/seo/furReal-Gabby-the-Grow-Roar-Tiger-Interactive-Plush-Tiger-That-Grows-from-Cub-to-Big-Cat-100-Sounds-Reactions-Ages-4-and-Up_26425ac3-c119-442f-aa28-65eedd5ee1e4.6cb83cfbd2e135120817b832d1a68041.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 80,
    "imageTitle": "furReal Gabby the Grow & Roar Tiger, Interactive Plush Tiger That Grows from Cub to Big Cat, 100+ Sounds & Reactions, Ages 4 and Up",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -194,24 +194,24 @@
    "search_query": "Play-Doh Super Sizzlin Kitchen Playset",
    "source": "seed",
    "trend": {
-    "score": 8.27,
+    "score": 8.28,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 24,
+    "rank": 17,
     "search": {
      "term": "play doh kitchen",
      "level": 0.07,
      "momentum": 6.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
     {
      "retailer": "Walmart",
      "seen": 0,
-     "checked": "2026-11-30T17:27:25.281Z",
+     "checked": "2026-11-30T18:03:09.543Z",
      "price": 69.99,
      "verified": true
     },
@@ -227,11 +227,11 @@
    ],
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSCqAkfl5pla1I_wiqqVa1tJcIRgiSioZFl9_MHPVO7zBgoINF5h_mOp2oFXUlr6iH0vEIYH3BAHkmVg4wj_tUm7Pb7HX6Rxs-VOb-xjaEeGz5p7pp8V9XR",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 45,
    "imageTitle": "Play-Doh Super Slice Cake Playset",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "paw-patrol-the-dino-movie-megasaurus-dino-vehicle",
@@ -249,17 +249,17 @@
    "search_query": "PAW Patrol Dino Movie Megasaurus Dino Vehicle",
    "source": "seed",
    "trend": {
-    "score": 4.12,
+    "score": 4.22,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 41,
+    "rank": 40,
     "search": {
      "term": "paw patrol megasaurus",
      "level": 0.01,
      "momentum": 1.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -272,7 +272,7 @@
      "seen": 0,
      "price": 42.97,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
@@ -285,11 +285,11 @@
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ1pUpXTIVj7tLcy0FnBYOp2wqf11Xm8PnTCD-R7qABKqeZelhwSV81rmVKpTvrlpENiU33lzVtIEFgyfuuYQ0KsQ7qb0I-A19DX3WisFwQEqKEIwVtOCb8",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 55,
    "imageTitle": "Paw Patrol The Dino Movie Dino Tow & Dash RC",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 54,
     "now": 44.99,
@@ -314,17 +314,17 @@
    "search_query": "MAGNA-TILES Undersea Adventure 58 piece",
    "source": "seed",
    "trend": {
-    "score": 2.38,
+    "score": 2.41,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 46,
+    "rank": 45,
     "search": {
      "term": "magna tiles undersea",
      "level": 0,
      "momentum": 1.29,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -344,7 +344,7 @@
      "checked": "2026-11-29T06:21:51.645Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 90,
    "image": "https://i5.walmartimages.com/seo/The-Original-MAGNA-TILES-Undersea-Adventure-58-Piece-Magnetic-Construction-Set_8cfa7ddd-9aaf-4d66-875f-0c432e9d1d7e.5452b87cf3949e4ef98ab2992f927ea9.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -370,17 +370,17 @@
    "search_query": "Melissa & Doug Cheery Lane Modular Play House",
    "source": "seed",
    "trend": {
-    "score": 4.19,
+    "score": 4.53,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 40,
+    "rank": 39,
     "search": {
      "term": "cheery lane house",
      "level": 0.01,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -398,13 +398,13 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 35,
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQi0_q3OyUC5BzB_xTGmB_GVjd-utrfJkJstbcAwrlU8--7kq0vV4s1T5SHzTns10ijTEY6EU4mdXEji_AYzBb2EQpZg78dYMiBYU3rVurPo4pdlk8R4L-eqA",
    "credit": "ModeSens",
    "imageTitle": "Melissa & Doug Cheery Lane House Play Set",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "tonies-cuddle-minnie-mouse-audio-plush",
@@ -423,17 +423,17 @@
    "search_query": "Tonies Cuddle Minnie Mouse",
    "source": "seed",
    "trend": {
-    "score": 3.46,
+    "score": 3.04,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 43,
+    "rank": 42,
     "search": {
      "term": "tonies minnie",
      "level": 0.02,
      "momentum": 1.36,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -453,7 +453,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 30,
    "image": "https://i5.walmartimages.com/seo/Tonies-Cuddle-Tonie-Minnie-Mouse-Audio-Toy-Plush-from-Disney-Age-Group-3_c8c64910-b5f3-49f6-8559-90d720eb486a.f3a75dccf21362b55cfdb0868665ae5d.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -480,17 +480,17 @@
    "search_query": "Pokemon Pikachu Puppetronic RealFX",
    "source": "seed",
    "trend": {
-    "score": 8.11,
+    "score": 8.28,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 28,
+    "rank": 18,
     "search": {
      "term": "puppetronic pikachu",
      "level": 0.08,
      "momentum": 3.69,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -513,11 +513,11 @@
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSh0-w7i2_Gx76kjqgJ890gifa7JON487WI0jZsSmRUqmUxyKXK_-0D5gFBWuhEwbaZp1-EG8Sz5sjUa-7zgyxjCG2EdYP5XG_fCDzrvXaykw5s-b7oYm9sJg",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 79,
    "imageTitle": "Pokemon Puppetronic Pikachu 16-in Plush",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 79,
     "now": 47.99,
@@ -542,17 +542,17 @@
    "search_query": "KPop Demon Hunters Zoey singing doll Mattel",
    "source": "seed",
    "trend": {
-    "score": 16.47,
+    "score": 16.4,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
+    "lastSeen": "2026-11-30T18:02:59.018Z",
     "rank": 4,
     "search": {
      "term": "kpop demon hunters doll",
      "level": 0.31,
      "momentum": 9.64,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -573,13 +573,13 @@
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 32,
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRPz5fp4KXkDZyDZPaLARPgSa2BoZMalf_SXBwkKdXOgTaeih9x5rcuVuuMLLetM_Grwr_QuGMvTO3fdOj6b0tGneC3YU95PU8IC68nq57rl8cp1QY_7J0lIg",
    "credit": "Instacart",
    "imageTitle": "KPop Demon Hunters HUNTR/X Zoey Fashion Doll",
    "imageChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "furby-kpop-demon-hunters-derpy-tiger-interactive-plush",
@@ -598,17 +598,17 @@
    "search_query": "Furby KPop Demon Hunters Derpy Tiger",
    "source": "seed",
    "trend": {
-    "score": 8.3,
+    "score": 8.26,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 23,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 20,
     "search": {
      "term": "derpy tiger furby",
      "level": 0,
      "momentum": 1.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -634,11 +634,11 @@
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRQXMMJxPwbFCDpeqt4KupJ16Te0P_0uL_4QmyedFMKtLYZic_BMrYDKRANaVPsuUVm1_7h2OT9GADXpafOUYZmKarrm2s1mx8VmEfaCPCJnJo3J9oaSHpq",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 15,
    "imageTitle": "Furby Furblets KPop Demon Hunters Derpy Tiger",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 13,
     "now": 9.67,
@@ -664,17 +664,17 @@
    "search_query": "GUI GUI Mega Slime Haul",
    "source": "seed",
    "trend": {
-    "score": 10.32,
+    "score": 10.47,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 11,
+    "rank": 8,
     "search": {
      "term": "gui gui slime",
      "level": 0.58,
      "momentum": 2.61,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -687,7 +687,7 @@
      "seen": 0,
      "price": 54.95,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
@@ -699,7 +699,7 @@
    ],
    "image": "https://i5.walmartimages.com/seo/Gui-Gui-Mega-Slime-Haul-50-Pieces-5-Scented-Slimes-Cloud-Clear-Butter-Jelli-Crunch-Premium-Beauty-Tools-Exclusive-Mini-Slime-Ages-6_de88162c-0496-473a-9d3a-8b74410e7bd8.1e7d26c596012016715f455ec01c2deb.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 30,
    "imageTitle": "Gui Gui Mega Slime Haul, 50+ Pieces, 5 Scented Slimes Cloud, Clear, Butter, Jelli & Crunch, Premium Beauty Tools, Exclusive Mini Slime, Ages",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -723,17 +723,17 @@
    "search_query": "Primal Hatch Megalodon Hatching Shark Egg",
    "source": "seed",
    "trend": {
-    "score": 8.93,
+    "score": 8.94,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 16,
+    "rank": 13,
     "search": {
      "term": "primal hatch",
      "level": 0.15,
      "momentum": 6.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -742,7 +742,7 @@
      "seen": 0,
      "price": 49.97,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Amazon",
@@ -755,7 +755,7 @@
    ],
    "image": "https://i5.walmartimages.com/seo/Primal-Hatch-Megalodon-Hatching-Egg-Shark-Toy-for-Kids-5-and-up_60d55ebe-8533-49d5-a870-613109678109.e18e1c3acd0d5563de087c9e10fd56df.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 50,
    "imageTitle": "Primal Hatch Megalodon Hatching Egg Shark Toy for Kids 5 and up",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -784,12 +784,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 12,
+    "rank": 10,
     "search": {
      "term": "lego roller coaster",
      "level": 0.25,
      "momentum": 4.64,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -802,14 +802,14 @@
      "seen": 0,
      "price": 174.9,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 100,
    "image": "https://i5.walmartimages.com/seo/LEGO-City-Lava-Land-Roller-Coaster-Park-Building-Toys-for-Boys-Girls-Functioning-Rides-8-Minifigures-1-165-pieces-Gift-for-Birthdays-60501_b6f16510-867a-42eb-b70c-3c8e9cd23cae.ea711bfdd9f4291564a3d9442bbc44eb.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -836,17 +836,17 @@
    "search_query": "Pokemon TCG 30th Celebration Elite Trainer Box",
    "source": "seed",
    "trend": {
-    "score": 6.6,
+    "score": 6.57,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 34,
+    "rank": 32,
     "search": {
      "term": "pokemon elite trainer box",
      "level": 0.67,
      "momentum": 1.15,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -864,7 +864,7 @@
      "checked": "2026-11-29T06:21:51.645Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 90,
    "image": "https://i5.walmartimages.com/asr/116d57ed-c918-44ba-86c2-c816d3ba1995.9221e464c3d285577bf214b48bab4b7f.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -891,17 +891,17 @@
    "search_query": "LEGO Star Wars SMART Play Throne Room Duel A-Wing",
    "source": "seed",
    "trend": {
-    "score": 24.82,
+    "score": 30.29,
     "mentions": 2,
     "sources": 2,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 3,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 2,
     "search": {
      "term": "lego smart play",
      "level": 0.26,
      "momentum": 3.76,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -918,13 +918,13 @@
      "seen": 0,
      "price": 111.99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z",
+     "checked": "2026-11-30T18:03:09.543Z",
      "was": 160
     }
    ],
    "image": "https://i5.walmartimages.com/seo/LEGO-Star-Wars-SMART-Play-Throne-Room-Duel-A-Wing-Interactive-Building-Toy-All-In-One-Set-Reacts-You-Move-Play-SMART-Brick-Gift-Boys-Girls-Kids-Ages_64e6604b-acdf-4ac3-be00-a0706b8c57e0.32caf0b77b985a8f7a290f4168978178.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 160,
    "imageTitle": "LEGO Star Wars SMART Play: Throne Room Duel & A-Wing Interactive Building Toy - All-In-One Set - Reacts to How You Move and Play with a SMAR",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -955,17 +955,17 @@
    "search_query": "Disney Lorcana Collection Starter Set Rapunzel",
    "source": "seed",
    "trend": {
-    "score": 2.37,
+    "score": 2.41,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 47,
+    "rank": 46,
     "search": {
      "term": "lorcana starter set",
      "level": 0,
      "momentum": 1.29,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -984,8 +984,8 @@
     }
    ],
    "basePrice": 52,
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "chompsaw-with-inventor-s-workbook",
@@ -1004,17 +1004,17 @@
    "search_query": "ChompSaw kid safe cardboard saw",
    "source": "seed",
    "trend": {
-    "score": 9.32,
+    "score": 9.36,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 13,
+    "rank": 12,
     "search": {
      "term": "chompsaw",
      "level": 0.21,
      "momentum": 4.49,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1031,13 +1031,13 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 280,
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT-BfnvObDFFnZD_JxTUOBKajb-nBJxDf8BI-Evo8GK1SQsEPiVJ2kBFUsBtO5xxLPpG2hE5S9saHEhZkhRy9xJ3EI0pJii",
    "credit": "Sunny Sprouts Education",
    "imageTitle": "Chompsaw with The Cardboard Inventor Curriculum",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "the-crunchinator-by-mark-rober",
@@ -1060,12 +1060,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 5,
+    "rank": 6,
     "search": {
      "term": "crunchinator",
      "level": 0.75,
      "momentum": 19.38,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1078,7 +1078,7 @@
      "seen": 0,
      "price": 34.97,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
@@ -1087,7 +1087,7 @@
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRaSazkDBkN4p4tsExNgw--49-rnxXcPz9p5_46A1Kt7Sr-aUPV-yapwkLDqN3nMTPOc_99Wt_AixIDTP4qYA7S1U7pVY-gHBdIjAQzKCWbwG7Zw-u9Hahx",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 35,
    "imageTitle": "CrunchLabs The Crunchinator by Mark Rober",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -1112,17 +1112,17 @@
    "search_query": "Camp Snap 201 screen free camera",
    "source": "seed",
    "trend": {
-    "score": 26.64,
+    "score": 27.67,
     "mentions": 2,
     "sources": 2,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 2,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 3,
     "search": {
      "term": "camp snap camera",
      "level": 0.97,
      "momentum": 2.99,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1135,7 +1135,7 @@
      "seen": 1,
      "price": 59.99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z",
+     "checked": "2026-11-30T18:03:09.543Z",
      "was": 70
     },
     {
@@ -1144,13 +1144,13 @@
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 70,
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQoc5PxtIhlvH3987IZVFHGI3W2LA3YMQd_2dFWrcH1HHQMeiQho5om5B6uzOproNxkvWq9xc78JdWh7TLCO0dS93FKFl8akqkYzolvJ8U9JbHU0CTFEW2D",
    "credit": "Target",
    "imageTitle": "Camp Snap 201 Screen Free Digital Camera",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 70,
     "now": 59.99,
@@ -1175,7 +1175,7 @@
    "search_query": "MrBeast The Ultimate Game board game",
    "source": "seed",
    "trend": {
-    "score": 5.81,
+    "score": 5.19,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1185,7 +1185,7 @@
      "term": "mrbeast game",
      "level": 0.05,
      "momentum": 1.94,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1205,11 +1205,11 @@
      "checked": "2026-11-29T19:30:10.214Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 25,
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRWCGCRkorZHYhgHTI8OaDoNq-aMcbH_SetJbRjgY420iLe8pUUhVqR5nMRH6YU8pksh1cSbT99L6wsdDgQstPjNS48lfREQA0xOCT18OV9dZzIOdh7CwG2qw",
    "credit": "Target",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "kanoodle-fan-edition-20th-anniversary",
@@ -1228,17 +1228,17 @@
    "search_query": "Kanoodle Fan Edition 20th Anniversary",
    "source": "seed",
    "trend": {
-    "score": 7.66,
+    "score": 7.71,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 30,
+    "rank": 27,
     "search": {
      "term": "kanoodle",
      "level": 0.35,
      "momentum": 2.15,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1259,7 +1259,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 15,
    "image": "https://i5.walmartimages.com/seo/Educational-Insights-Kanoodle-Fan-Edition-20th-Anniversary-Cyan-Brain-Teaser-Puzzle-for-Ages-7-and-up_1acfde81-1a39-40b3-b115-b9b33cf7b7bf.f1e81ee85a67d830ed85204a1f7a830a.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -1293,17 +1293,17 @@
    "search_query": "Board tabletop game console 24 inch",
    "source": "seed",
    "trend": {
-    "score": 3.74,
+    "score": 3.79,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 42,
+    "rank": 41,
     "search": {
      "term": "board tabletop game console",
      "level": 0.01,
      "momentum": 1.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1322,11 +1322,11 @@
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRDo_hh5SYfmv1czkvuWwRumfa4EwvIXM_JXpCIu8ZkzJQ9MmNKzot-oTCREjJ8DtAQWWqVNnhQlt9OS9JfIigJMvp7jh343S3eAZnc0mDf",
    "credit": "Walmart - Seller",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 399,
    "imageTitle": "24 Inch Shut the Box Game for 2-4 Players, Extra-Large Pine Wood Board with 2 Dice",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "nba-wall-game",
@@ -1345,17 +1345,17 @@
    "search_query": "NBA wall basketball game",
    "source": "seed",
    "trend": {
-    "score": 2.89,
+    "score": 2.93,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 44,
+    "rank": 43,
     "search": {
      "term": "nba wall game",
      "level": 0.01,
      "momentum": 1.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1378,11 +1378,11 @@
    ],
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcS-V9hPEIpMeCxgEZuA1Z3FUNoVExHOAIddSK5GZdBluQt4vFatOZ8IEgIHxAMNxEIU4I1ZC5xqWMs8Vkr2bGsXa5joOaERMkgqusPbSVeqGrY5SCdxKBj2Sw",
    "credit": "Waltons Games",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 199,
    "imageTitle": "Licensed NBA Game Time Pro Long Basketball Arcade Game by ICE",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "apple-watch-series-12",
@@ -1400,7 +1400,7 @@
    "search_query": "Apple Watch Series 12 GPS 42mm aluminum",
    "source": "seed",
    "trend": {
-    "score": 22.7,
+    "score": 22.67,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1410,7 +1410,7 @@
      "term": "apple watch series 12",
      "level": 4.39,
      "momentum": 3.51,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1432,7 +1432,7 @@
      "checked": "2026-11-29T04:07:36.098Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 399,
    "image": "https://i5.walmartimages.com/seo/Apple-Watch-Series-12-GPS-42mm-Light-Gold-Aluminum-Case-with-Sand-Sport-Band-S-M_5b08d6fd-ff8b-4f54-8000-4dabf3fb61c9.e449d00081146eb8827c8987998e1d82.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -1459,7 +1459,7 @@
    "search_query": "Lake Pajamas DreamModal long long set",
    "source": "seed",
    "trend": {
-    "score": 14.33,
+    "score": 14.29,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1469,7 +1469,7 @@
      "term": "lake pajamas",
      "level": 1.3,
      "momentum": 2.73,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1484,11 +1484,11 @@
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQekwU47pfo7GtJK3clBfkzuhqkB2AWWV4MEhs20hGx7eIO_Mg2LeCTEG1fWD0YdP5qmAazIJG1EiytWqSTJPqwUVUq53NCnqUMQJWtkbL3",
    "credit": "LAKE",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 144,
    "imageTitle": "LAKE DreamModal Reverie Long-Long Set in Burgundy Women's",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "bistro-electric-tea-kettle",
@@ -1506,17 +1506,17 @@
    "search_query": "Bodum Bistro electric water kettle",
    "source": "seed",
    "trend": {
-    "score": 3.55,
+    "score": 3.61,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 49,
+    "rank": 40,
     "search": {
      "term": "bodum kettle",
      "level": 0.04,
      "momentum": 1.57,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1529,7 +1529,7 @@
      "seen": 0,
      "price": 47.99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z",
+     "checked": "2026-11-30T18:03:09.543Z",
      "was": 60
     },
     {
@@ -1544,19 +1544,19 @@
      "seen": 0,
      "price": 49.97,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Nordstrom",
      "seen": 0,
      "price": 39.98,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Bodum-Bistro-Electric-Water-Kettle-17-Ounce-White_5ce29d20-32b2-4560-8f1f-72feea9809f0.cb7581c5a6aacad7249eb27a758b56f3.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 46,
    "imageTitle": "Bodum Bistro Electric Water Kettle, 17 Ounce, White",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -1588,7 +1588,7 @@
    "search_query": "Skylight Calendar 2",
    "source": "seed",
    "trend": {
-    "score": 19.84,
+    "score": 19.85,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1598,7 +1598,7 @@
      "term": "skylight calendar",
      "level": 3.52,
      "momentum": 2.6,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1622,11 +1622,11 @@
      "seen": 0,
      "price": 299.99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z",
+     "checked": "2026-11-30T18:03:09.543Z",
      "was": 340
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 300,
    "image": "https://i5.walmartimages.com/seo/Skylight-Calendar-2-15-Touchscreen-Digital-Calendar-Classic-White_68d088b5-e496-4a90-ac4b-f6bdc28ebc23.bfe76821cc59ec48d1cea57fe4beb007.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -1669,7 +1669,7 @@
      "term": "comfrt blanket",
      "level": 1.82,
      "momentum": 2.25,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1687,7 +1687,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 99,
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT0W_70r7uONQvfgNfHlBD_JmVf5_E6rYtZXIsO5nCsA8xCTr596sJSdoT9Se9MumujJUpNRMUb7P4mFKhyMPoQ4G9d6Fsq1S0wp06KKZUGGRWxGlNHCmVn",
    "credit": "Comfrt",
@@ -1718,12 +1718,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 18,
+    "rank": 16,
     "search": {
      "term": "ugg scuffette",
      "level": 0.15,
      "momentum": 5.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1741,7 +1741,7 @@
    ],
    "image": "https://i5.walmartimages.com/seo/UGG-Women-s-Scuffette-II-Slipper-Chestnut-1106872-CHE_88d3cce4-86bd-4c25-9891-c388ab43d09f.ac99c111ccd3f76bc2e807ec73dd5eba.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 95,
    "imageTitle": "Women's Scuffette II Slipper Chestnut - 1106872-CHE",
    "imageChecked": "2026-11-30T11:29:42.939Z",
@@ -1771,12 +1771,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 42,
+    "rank": 34,
     "search": {
      "term": "lego orchid",
      "level": 0.16,
      "momentum": 1.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1825,17 +1825,17 @@
    "search_query": "Laneige Lip Sleeping Mask gift set",
    "source": "seed",
    "trend": {
-    "score": 8.4,
+    "score": 8.35,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 21,
+    "rank": 17,
     "search": {
      "term": "laneige lip mask",
      "level": 0.53,
      "momentum": 1.98,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1865,7 +1865,7 @@
    "basePrice": 24,
    "imageTitle": "LANEIGE Midnight Minis Hydrating Lip Sleeping Mask Treatment 5 pc. Gift Set",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "women-s-gripper-house-socks",
@@ -1888,12 +1888,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 51,
+    "rank": 50,
     "search": {
      "term": "bombas gripper socks",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1916,7 +1916,7 @@
    "basePrice": 33,
    "imageTitle": "Bombas Women's Grippy House Socks",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "ember-mug-3",
@@ -1934,7 +1934,7 @@
    "search_query": "Ember Mug temperature control smart mug",
    "source": "seed",
    "trend": {
-    "score": 12.04,
+    "score": 12.13,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1944,7 +1944,7 @@
      "term": "ember mug",
      "level": 1,
      "momentum": 2.46,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -1973,7 +1973,7 @@
    "basePrice": 150,
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSvya3GhblUUldELQWMENAkLyt0WNwIiBjGgzZxl5gtyoFq7LqfYvy71v3eVwBit7OvV7ExZgl8hNiJz3WRwByBfYiqwn4ykBvl204ouHiRk5NpoMUZ4zmVIg",
    "credit": "Ember US",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "imageTitle": "Ember 14oz Mug 3 Temperature Control Smart Mug",
    "imageChecked": "2026-11-30T17:27:25.281Z"
   },
@@ -1993,7 +1993,7 @@
    "search_query": "Amazon Kindle 6 inch",
    "source": "seed",
    "trend": {
-    "score": 31.52,
+    "score": 31.43,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2003,7 +2003,7 @@
      "term": "kindle",
      "level": 23.32,
      "momentum": 1.49,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2057,17 +2057,17 @@
    "search_query": "Canopy portable humidifier",
    "source": "seed",
    "trend": {
-    "score": 4.49,
+    "score": 4.53,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 47,
+    "rank": 38,
     "search": {
      "term": "canopy humidifier",
      "level": 0.28,
      "momentum": 1.27,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2098,7 +2098,7 @@
    "basePrice": 79,
    "imageTitle": "Canopy Nursery Humidifier 2.0",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 159,
     "now": 119.25,
@@ -2124,7 +2124,7 @@
    "search_query": "Loop Quiet 2 ear plugs",
    "source": "seed",
    "trend": {
-    "score": 10.06,
+    "score": 10.04,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2134,7 +2134,7 @@
      "term": "loop earplugs",
      "level": 1.12,
      "momentum": 1.59,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2157,7 +2157,7 @@
    "credit": "Tdawi.com",
    "imageTitle": "Loop Quiet 2 Ear Plugs – Ultra-Comfy Reusable Noise-Reducing Earplugs For Sleep, Deep Focus, Travel, Noise Sensitivity | Flexible Hearing Pr",
    "imageChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "hatch-restore-3-sunrise-alarm",
@@ -2181,12 +2181,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 17,
+    "rank": 15,
     "search": {
      "term": "hatch restore 3",
      "level": 0.27,
      "momentum": 12.09,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2233,17 +2233,17 @@
    "search_query": "Sol de Janeiro Jet Set",
    "source": "seed",
    "trend": {
-    "score": 7.83,
+    "score": 7.91,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 26,
+    "rank": 22,
     "search": {
      "term": "sol de janeiro jet set",
      "level": 0.03,
      "momentum": 3.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2272,21 +2272,6 @@
      "price": 34,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Target",
-     "seen": 0,
-     "was": 34,
-     "price": 31.49,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0,
-     "price": 30.99,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
     }
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRht1k24UUox6oVHZgmAokbGXDnbOPyYfthlPS7Nk11VzWxJi0T62vcqTdkBEABYIQf9QxQBHcivZ1anlM1axZep2coG6es5P9ZZ3ewWZ-gd0DcFMcx-D86",
@@ -2295,7 +2280,7 @@
    "basePrice": 35,
    "imageTitle": "Sol de Janeiro Beija Flor Jet Set",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 39,
     "now": 27.3,
@@ -2320,17 +2305,17 @@
    "search_query": "Biodance Bio-Collagen Real Deep Mask",
    "source": "seed",
    "trend": {
-    "score": 7.88,
+    "score": 7.79,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 25,
+    "rank": 23,
     "search": {
      "term": "biodance mask",
      "level": 0.61,
      "momentum": 1.64,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2388,17 +2373,17 @@
    "search_query": "Stanley Quencher H2.0 FlowState Tumbler 40 oz",
    "source": "seed",
    "trend": {
-    "score": 5.22,
+    "score": 5.38,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 43,
+    "rank": 35,
     "search": {
      "term": "stanley quencher",
      "level": 0.2,
      "momentum": 1.75,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2441,7 +2426,7 @@
    "search_query": "Le Creuset Signature Round Dutch Oven 3.5 qt",
    "source": "seed",
    "trend": {
-    "score": 11.32,
+    "score": 11.26,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2451,7 +2436,7 @@
      "term": "le creuset dutch oven",
      "level": 1.15,
      "momentum": 1.94,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2472,7 +2457,7 @@
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTjlAWDQw0pbs3hHn4BWTYHIYgKXOM2_nxyWdXap1q7uQ3fxYm0nBjQGEM3TGBxdps6XjjZbWMskKt4FctamGdgvat6BSUYtkpF3sdaWDiGo253w64lrjL4",
    "credit": "crateandbarrel.com",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "imageTitle": "Le Creuset Signature 3.5-Qt. Chateau Enameled Cast Iron Round Wide Dutch Oven",
    "imageChecked": "2026-11-30T17:27:25.281Z"
   },
@@ -2492,7 +2477,7 @@
    "search_query": "Shark FlexStyle Air Styling Drying System",
    "source": "seed",
    "trend": {
-    "score": 19.21,
+    "score": 19.16,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2502,7 +2487,7 @@
      "term": "shark flexstyle",
      "level": 2.63,
      "momentum": 3.29,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2563,17 +2548,17 @@
    "search_query": "Pandora Sparkling Tennis Bracelet",
    "source": "seed",
    "trend": {
-    "score": 6.42,
+    "score": 6.01,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 38,
+    "rank": 33,
     "search": {
      "term": "pandora tennis bracelet",
      "level": 0.14,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2613,17 +2598,17 @@
    "search_query": "Aura Carver Mat digital picture frame",
    "source": "seed",
    "trend": {
-    "score": 14.69,
+    "score": 15.64,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 6,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 5,
     "search": {
      "term": "aura carver mat",
      "level": 0.05,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2688,7 +2673,7 @@
    "search_query": "Jolie filtered showerhead",
    "source": "seed",
    "trend": {
-    "score": 10.48,
+    "score": 10.39,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2698,7 +2683,7 @@
      "term": "jolie shower head",
      "level": 0.47,
      "momentum": 2.75,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2732,7 +2717,7 @@
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
    "imageTitle": "The Jolie Filtered Handheld",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 150,
     "now": 105,
@@ -2757,7 +2742,7 @@
    "search_query": "Burberry Goddess Eau de Parfum",
    "source": "seed",
    "trend": {
-    "score": 10.6,
+    "score": 10.52,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2767,7 +2752,7 @@
      "term": "burberry goddess",
      "level": 1.06,
      "momentum": 1.82,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2795,13 +2780,6 @@
      "price": 195,
      "verified": true,
      "checked": "2026-11-29T07:30:23.865Z"
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0,
-     "price": 91.99,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
     }
    ],
    "basePrice": 154,
@@ -2831,17 +2809,17 @@
    "search_query": "Cozy Earth women's stretch knit bamboo pajama set",
    "source": "seed",
    "trend": {
-    "score": 9.97,
+    "score": 9.96,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 16,
+    "rank": 14,
     "search": {
      "term": "cozy earth pajamas",
      "level": 0.29,
      "momentum": 3.07,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2885,12 +2863,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 24,
+    "rank": 19,
     "search": {
      "term": "hoka recovery slide",
      "level": 0.1,
      "momentum": 3.6,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2910,7 +2888,7 @@
    "basePrice": 60,
    "image": "https://i5.walmartimages.com/seo/HOKA-ONE-ONE-ORA-Recovery-Slide-3-Mens-Shoes-Size-8-Color-Black-Black_c52f4a1f-7e05-43f5-b252-550dc76e44a1.cbda2200b3849ad598713bb83c86215c.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "ORA Recovery Slide 3 Mens Shoes Size 8, Color: Black/Black",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
@@ -2943,7 +2921,7 @@
      "term": "airtag",
      "level": 4.5,
      "momentum": 1.38,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -2956,7 +2934,7 @@
      "seen": 0,
      "price": 109.99,
      "verified": true,
-     "checked": "2026-11-30T00:49:49.185Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Walmart",
@@ -2968,7 +2946,7 @@
     }
    ],
    "basePrice": 80,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Apple-AirTag-2nd-Generation-4-Pack-Item-Trackers-Precision-Finding-up-to-1-5-Range-Key-Wallet-Luggage-Finder-One-Tap-Setup_6e8bbd4e-2164-46f2-94a4-559559e7d3da.5db112defc481d3c999e30547acc0c7f.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Apple AirTag (2nd Generation)  4 Pack Item Trackers, Precision Finding up to 1.5 Range, Key, Wallet & Luggage Finder, One-Tap Setup",
@@ -2993,17 +2971,17 @@
    "search_query": "Le Labo Santal 33",
    "source": "seed",
    "trend": {
-    "score": 7.97,
+    "score": 7.9,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 28,
+    "rank": 25,
     "search": {
      "term": "santal 33",
      "level": 0.72,
      "momentum": 1.49,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3030,17 +3008,17 @@
    "basePrice": 220,
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR63mC_cjkoB73qThkJWulgQWZJ8xYV6dvaDpYd1J2l8McG-691niZA7jxm96xsKEOrqVRBOdRJ6VS7sINwCUUDMHdg78MiRONF0-c6c_U",
    "credit": "Le Labo",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Le Labo Fragrances Santal 33 Eau de Parfum",
-   "imageChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "quietcomfort-headphones",
    "category": "him",
    "name": "QuietComfort Headphones",
    "brand": "Bose",
-   "price": 212,
+   "price": 349,
    "ages": null,
    "tags": [
     "tech",
@@ -3051,17 +3029,17 @@
    "search_query": "Bose QuietComfort headphones",
    "source": "seed",
    "trend": {
-    "score": 14.87,
+    "score": 14.79,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 7,
+    "rank": 8,
     "search": {
      "term": "bose quietcomfort",
      "level": 2.3,
      "momentum": 1.85,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3091,7 +3069,7 @@
    "basePrice": 199,
    "image": "https://i5.walmartimages.com/seo/Bose-QuietComfort-Wireless-Earbuds-Noise-Cancelling-Bluetooth-Headphones-Black_cce036ec-9156-4762-b491-cbffc90401a2.26b0464c3a4a1e7661e43c86f97a9828.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Bose QuietComfort Earbuds, Wireless Noise Cancelling Earbuds, Black",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
@@ -3103,7 +3081,7 @@
    "category": "him",
    "name": "Nano Power Bank",
    "brand": "Anker",
-   "price": 26,
+   "price": 40,
    "ages": null,
    "tags": [
     "tech",
@@ -3114,17 +3092,17 @@
    "search_query": "Anker Nano power bank",
    "source": "seed",
    "trend": {
-    "score": 14.78,
+    "score": 17.2,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 8,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 6,
     "search": {
      "term": "anker nano power bank",
      "level": 0.09,
      "momentum": 2.38,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3135,36 +3113,50 @@
     {
      "retailer": "Best Buy",
      "seen": 0,
-     "checked": "2026-11-29T06:07:54.593Z"
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 50,
+     "price": 39.99,
+     "verified": true
     },
     {
      "retailer": "Walmart",
-     "seen": 0
+     "seen": 0,
+     "price": 25.88,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
      "seen": 0,
-     "price": 25.99,
+     "price": 43.99,
      "verified": true,
-     "checked": "2026-11-29T19:30:10.214Z"
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 60
     }
    ],
    "basePrice": 27,
    "image": "https://i5.walmartimages.com/seo/Anker-Nano-Power-Bank-10-000mAh-Portable-Charger-Built-in-USB-C-Cable-30W-Recharging-30W-Max-Output-USB-C-A-iPhone-17-16-15-Series-MacBook-Galaxy-Air_ecb4bedd-4aa5-435b-ae86-c3b959697381.e46b2a3b4b503dcaee0762b5fd5ec4da.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Anker Nano Power Bank, 10,000mAh Portable Charger with Built-in USB-C Cable, 30W Recharging, 30W Max Output with USB-C&A, for iPhone 17/16 /",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRO5Pb-FodPHzz_k4fMWTCowJgF8YQJaQqbobbNjv2nB8EjeRLjaHr0zk1Jn2ZAWkP60QEkxQgH_3dhEE3ZTkHAVLWReF6Rd8x94AZRcnk",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 60,
+    "now": 43.99,
+    "basis": "store",
+    "store": "Target",
+    "pct": 27
+   }
   },
   {
    "id": "nebula-capsule-3-portable-projector",
    "category": "him",
    "name": "Nebula Capsule 3 Portable Projector",
    "brand": "Nebula by Anker",
-   "price": 567,
+   "price": 560,
    "ages": null,
    "tags": [
     "tech",
@@ -3176,17 +3168,17 @@
    "search_query": "Nebula Capsule 3 projector",
    "source": "seed",
    "trend": {
-    "score": 7.35,
+    "score": 7.46,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 29,
+    "rank": 26,
     "search": {
      "term": "nebula capsule 3",
      "level": 0.03,
      "momentum": 2.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3197,40 +3189,41 @@
     {
      "retailer": "Best Buy",
      "seen": 0,
-     "price": 559.99,
+     "price": 579.59,
      "verified": true,
-     "checked": "2026-11-29T19:30:10.214Z"
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 630
     },
     {
      "retailer": "Walmart",
      "seen": 0,
-     "was": 600,
-     "price": 559.99,
+     "was": 880,
+     "price": 579.59,
      "verified": true,
-     "checked": "2026-11-30T00:49:49.185Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
      "seen": 0,
-     "price": 378.6,
+     "price": 559.99,
      "verified": true,
-     "checked": "2026-11-30T00:49:49.185Z",
-     "was": 526
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 747
     }
    ],
    "basePrice": 400,
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQKMjUVpfGpheUAXS6bOus0jpQgkHSojRa_SOOOoJ7fUeiBJGFjfKPxtqRJOekToJPScBU_iJaQ13sRVfyrmepoBR0wCVRwCj8eO0YBQd3N",
-   "credit": "Target",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
-   "imageTitle": "NEBULA Capsule 3 projector",
-   "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTi2a6viaDnXl95LjSvSxXDf3zBhNy7K4yYknPk-qrpFejq6Pvvu6TgogL7bPLQc4wyWB_VX7qRhrzfGObOn_RfURpBRnJNO79wBnzFBN5PcctCgFmw6-nT",
+   "credit": "Walmart - AnkerDirect",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "imageTitle": "Nebula Capsule 3 Projector",
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
-    "was": 526,
-    "now": 378.6,
+    "was": 880,
+    "now": 579.59,
     "basis": "store",
-    "store": "Target",
-    "pct": 28
+    "store": "Walmart",
+    "pct": 34
    }
   },
   {
@@ -3238,7 +3231,7 @@
    "category": "him",
    "name": "FreeSip 32 oz Insulated Water Bottle",
    "brand": "Owala",
-   "price": 42,
+   "price": 46,
    "ages": null,
    "tags": [
     "fitness",
@@ -3249,17 +3242,17 @@
    "search_query": "Owala FreeSip 32 oz",
    "source": "seed",
    "trend": {
-    "score": 6.72,
+    "score": 6.68,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 30,
+    "rank": 28,
     "search": {
      "term": "owala freesip",
      "level": 0.56,
      "momentum": 1.38,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3280,19 +3273,19 @@
     }
    ],
    "basePrice": 35,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
-   "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQNgsKlArB_EAVNnQJhzub-uhPYtE9OUs7qw0wEwjMb5TtkRRakBt3Vw04GbUPwas7C6ROCEi2UT4JL35xgrn20HoX596BvHqOze5ED-g",
-   "credit": "DICK'S Sporting Goods",
-   "imageTitle": "Owala Custom 32 oz. FreeSip Stainless Steel Water Bottle, Shy Marshmellow",
-   "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ9_YOjlm4HAsK-a-dEkNB2cY7ESmehAx6Kvd2w9ilxBcNr1MH_2nTI1m-NnFjD8h9PbpP84FYJmWXa7W8VbDttWiVToxXYui779hzitLGH4DytQvQjMIF3",
+   "credit": "glam-moda.com",
+   "imageTitle": "Owala FreeSip Insulated Stainless Steel Water Bottle with Straw for Sports and Travel, BPA-Free Sports Water Bottle, 32 oz",
+   "imageChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "slushi-frozen-drink-maker",
    "category": "him",
    "name": "Slushi Frozen Drink Maker",
    "brand": "Ninja",
-   "price": 230,
+   "price": 180,
    "ages": null,
    "tags": [
     "kitchen",
@@ -3304,7 +3297,7 @@
    "search_query": "Ninja Slushi frozen drink maker",
    "source": "seed",
    "trend": {
-    "score": 13.61,
+    "score": 13.58,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -3314,7 +3307,7 @@
      "term": "ninja slushi",
      "level": 0.94,
      "momentum": 3.65,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3332,20 +3325,35 @@
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 250,
+     "price": 177.79,
      "verified": true,
-     "checked": "2026-11-30T11:24:42.777Z"
+     "checked": "2026-11-30T18:03:09.543Z"
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0,
+     "was": 257,
+     "price": 179.99,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "basePrice": 249,
    "image": "https://i5.walmartimages.com/seo/Ninja-SLUSHi-72-Oz-Frozen-Drink-Machine-with-RapidChill-Technology-3-Presets-Dishwasher-Safe-FS300-Gray_2760c9e2-8c10-4f64-9b2b-165e99c52a7c.54a7e7b7604f782865ae5f33c3ad5d01.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Ninja SLUSHi 72-Oz Frozen Drink Machine with RapidChill Technology, 3 Presets, Dishwasher Safe, FS300 Gray",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR47msivftq6SxKqnN7eehne5XUPOZRnw6ChMrxYMCnuOtnl3_miyuUYqF0cC0vP9RBGacQpsyhBsaIId-Pr1pDI3Slq1Z1bK1KgFL4LgTzvNQUnzxeOlGJ",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 257,
+    "now": 179.99,
+    "basis": "store",
+    "store": "Best Buy",
+    "pct": 30
+   }
   },
   {
    "id": "rambler-french-press",
@@ -3363,17 +3371,17 @@
    "search_query": "YETI Rambler French Press",
    "source": "seed",
    "trend": {
-    "score": 8.2,
+    "score": 8.21,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 26,
+    "rank": 21,
     "search": {
      "term": "yeti french press",
      "level": 0.06,
      "momentum": 3.33,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3391,7 +3399,7 @@
     }
    ],
    "basePrice": 110,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT4H7Fnj34c6PRhz0N9vDD3xvvK2G7-x8J9xHU3wnlvv4PcEJd9G7_UYKQbN-HwREqbjqMbhQHs7Y0pVFA-L4bCGdQZVvQEw7lHenG27Hc_vKKoEObWyFNDjNQ",
    "credit": "YETI",
    "imageTitle": "YETI Rambler French Press",
@@ -3416,17 +3424,17 @@
    "search_query": "Theragun Mini 3rd generation",
    "source": "seed",
    "trend": {
-    "score": 5.1,
+    "score": 5.07,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 39,
+    "rank": 34,
     "search": {
      "term": "theragun mini",
      "level": 0.22,
      "momentum": 1.57,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3450,7 +3458,7 @@
    "basePrice": 220,
    "image": "https://i5.walmartimages.com/seo/Theragun-Therabody-Mini-3rd-Gen-Limited-Edition-Y2K-Blue-Raspberry_7411efc3-2940-4d01-8aab-897e5e72e78c.3d76b3238dc683e30d2e79fb6befe705.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Theragun Therabody Mini 3rd Gen | Limited Edition Y2K | Blue Raspberry",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
@@ -3481,17 +3489,17 @@
    "search_query": "Garmin Forerunner 165",
    "source": "seed",
    "trend": {
-    "score": 5.72,
+    "score": 5.7,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 36,
+    "rank": 29,
     "search": {
      "term": "garmin forerunner 165",
      "level": 0.44,
      "momentum": 1.3,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3516,7 +3524,7 @@
     }
    ],
    "basePrice": 192,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Garmin-Forerunner-165-Running-Smartwatch-Colorful-AMOLED-Display-Training-Metrics-and-Recovery-Insights-Black_d9ffebe6-64c3-4972-b3ce-3364af3dac46.2f2cf2ed725faab572f4c6e76a572c61.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Forerunner 165, Running Smartwatch, Colorful AMOLED Display, Training Metrics and Recovery Insights, Black",
@@ -3530,7 +3538,7 @@
    "category": "him",
    "name": "Oura Ring 4",
    "brand": "Oura",
-   "price": 279,
+   "price": 349,
    "ages": null,
    "tags": [
     "fitness",
@@ -3542,17 +3550,17 @@
    "search_query": "Oura Ring 4",
    "source": "seed",
    "trend": {
-    "score": 47.27,
+    "score": 48.01,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
+    "lastSeen": "2026-11-30T18:02:59.018Z",
     "rank": 1,
     "search": {
      "term": "oura ring",
      "level": 27,
      "momentum": 3.1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3579,7 +3587,7 @@
    "basePrice": 349,
    "image": "https://i5.walmartimages.com/seo/Oura-Ring-4-Gold-Size-4-Smart-Wearable-Sleep-Fitness-Heart-Rate-Tracker-8-Day-Battery-Size-Before-You-Buy_dc6e956c-d725-4c67-95c0-c80167c4688b.cc19bc7911f55daefc5bb5be142b9ca9.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Oura Ring 4, Gold, Size 4, Smart Wearable, Sleep, Fitness & Heart Rate Tracker, 8-Day Battery (Size Before You Buy)",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
@@ -3607,12 +3615,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 49,
+    "rank": 48,
     "search": {
      "term": "lululemon steady state",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3626,17 +3634,17 @@
     }
    ],
    "basePrice": 98,
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQNlnSAbKQxgG3eCBvQT0290FO6sd94CnxcmIgnEnuP_0sjQ56Dd8CXKyM4grGsD8g6C_DZPaMkDF8Vt1lfJsJPTg5JQQ6dSKr9bBdQQSHVpVh1qQJfiSMR",
    "credit": "lululemon",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "classic-laptop-backpack",
    "category": "him",
    "name": "Classic Laptop Backpack",
    "brand": "Carhartt",
-   "price": 50,
+   "price": 100,
    "ages": null,
    "tags": [
     "fashion",
@@ -3647,17 +3655,17 @@
    "search_query": "Carhartt classic laptop backpack",
    "source": "seed",
    "trend": {
-    "score": 2.43,
+    "score": 2.41,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 47,
+    "rank": 46,
     "search": {
      "term": "carhartt backpack",
      "level": 0.05,
      "momentum": 1.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3673,7 +3681,7 @@
    "basePrice": 65,
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRpi0-gBknGUCGwZYJjIuRS7goEJ-LYJcoVEpgC8I3bVVPQVKbMhWwyhIAMjy9nB6oErQSaGnA7FsmOiCSNvbH0AwIB3SBESlUevontAzdrzGazDvgTdLsxDQ",
    "credit": "Ace Hardware",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Carhartt 25L Classic Laptop Backpack",
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
@@ -3685,7 +3693,7 @@
    "category": "him",
    "name": "Gazelle Indoor Shoes",
    "brand": "adidas",
-   "price": 206,
+   "price": 130,
    "ages": null,
    "tags": [
     "fashion",
@@ -3696,17 +3704,17 @@
    "search_query": "adidas Gazelle Indoor shoes",
    "source": "seed",
    "trend": {
-    "score": 8.35,
+    "score": 8.22,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 25,
+    "rank": 20,
     "search": {
      "term": "adidas gazelle",
      "level": 0.84,
      "momentum": 1.39,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3715,7 +3723,7 @@
      "seen": 0,
      "price": 130,
      "verified": true,
-     "checked": "2026-11-30T00:49:49.185Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Amazon",
@@ -3725,7 +3733,7 @@
    "basePrice": 120,
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT-2tNzBwr4nON5ebKJhi-eceJl5kD9fMkP3ApEyLzvt2YknFZ6lDrSBEFjRe1brEI7MINCpmRBnP8RYBQNMCSuJD4pjQ9QdOUzkc4_LH3bgNqcgBgQZFiIsAE",
    "credit": "Editorialist",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "adidas Men's Gazelle Indoor Shoes Halo Green / Core Black / Gum",
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
@@ -3748,17 +3756,17 @@
    "search_query": "Camp Snap CS-8 video camera",
    "source": "seed",
    "trend": {
-    "score": 6.57,
+    "score": 4.48,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:33.578Z",
-    "rank": 31,
+    "rank": 39,
     "search": {
      "term": "camp snap video camera",
      "level": 0.11,
      "momentum": 1.29,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3786,7 +3794,7 @@
    "basePrice": 199,
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTsOQe-l8DPKEHb8br4-2ueo8vATknvNJuRx3amIsCmXXyJMthtfgUaLroCt7mHHbVbGDr7xMYztymIoFkQuxiq9cCzADUZ4COtc9HC643B2C317hdel75wY7g",
    "credit": "Best Buy",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Camp Snap CS-8 Digital Video Camera",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
@@ -3816,7 +3824,7 @@
    "search_query": "Nintendo Switch 2 console",
    "source": "seed",
    "trend": {
-    "score": 31.36,
+    "score": 31.31,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -3826,7 +3834,7 @@
      "term": "nintendo switch 2",
      "level": 22.21,
      "momentum": 1.59,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3857,7 +3865,7 @@
     }
    ],
    "basePrice": 450,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Nintendo-Switch-2-System_e54b513c-cf10-44a5-8a78-14a5f70644a8.dca71e01a5172a18dbc2bc689f959469.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
@@ -3883,7 +3891,7 @@
    "search_query": "Meta Quest 3 512GB",
    "source": "seed",
    "trend": {
-    "score": 21.64,
+    "score": 21.63,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -3893,7 +3901,7 @@
      "term": "meta quest 3",
      "level": 4.52,
      "momentum": 2.6,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3940,7 +3948,7 @@
    "search_query": "JBL Vibe Beam 2",
    "source": "seed",
    "trend": {
-    "score": 3.61,
+    "score": 3.62,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -3950,7 +3958,7 @@
      "term": "jbl vibe beam",
      "level": 0.19,
      "momentum": 1.18,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -3981,7 +3989,7 @@
     }
    ],
    "basePrice": 40,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/JBL-Vibe-Beam-2-Noise-Cancelling-True-Wireless-Headphone-Black_4d09d700-c385-4c24-a370-2be21ccc985b.edb580068e7c6347cc66f486027dfa51.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "JBL Vibe Beam 2 - True Wireless Noise Cancelling Earbuds - Black",
@@ -4007,17 +4015,17 @@
    "search_query": "Ooni Koda 12 gas pizza oven",
    "source": "seed",
    "trend": {
-    "score": 5.38,
+    "score": 5.23,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 37,
+    "rank": 32,
     "search": {
      "term": "ooni koda",
      "level": 0.13,
      "momentum": 1.82,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4063,17 +4071,17 @@
    "search_query": "Ray-Ban Meta Wayfarer Gen 2 smart glasses",
    "source": "seed",
    "trend": {
-    "score": 16.23,
+    "score": 16.29,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 6,
+    "rank": 7,
     "search": {
      "term": "ray ban meta",
      "level": 2.69,
      "momentum": 2.04,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4099,7 +4107,7 @@
     }
    ],
    "basePrice": 379,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Ray-Ban-Meta-Gen-2-Wayfarer-Matte-Black-Clear-Lenses-Smart-AI-Glasses-Camera-Audio-Video_7fb684c8-f5df-4710-8d8a-248b743d5b30.842a4f6ff00ba21d32d47826263227c6.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Ray-Ban Meta (Gen 2), Wayfarer, Matte Black, Clear Lenses | Smart AI Glasses, Camera, Audio, Video",
@@ -4131,17 +4139,17 @@
    "search_query": "ButcherBox gift",
    "source": "seed",
    "trend": {
-    "score": 4.67,
+    "score": 4.65,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 41,
+    "rank": 37,
     "search": {
      "term": "butcherbox",
      "level": 0.37,
      "momentum": 1.1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4159,10 +4167,10 @@
     }
    ],
    "basePrice": 99,
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTGrQTTv65bjLnNGx07L_7t_F53J0DkTk9L40nOXnGMpndigKb_GmIQetQkveQcqq8Q5HzBClW04YKjmClJ41hCBRNkRHost887Tk_Q_UeR56oqUDs9EdbjAw",
    "credit": "Target",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "the-original-cashmere-crewneck-sweater",
@@ -4180,17 +4188,17 @@
    "search_query": "NAADAM men's cashmere crewneck sweater",
    "source": "seed",
    "trend": {
-    "score": 10.29,
+    "score": 9.04,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:33.578Z",
-    "rank": 17,
+    "rank": 15,
     "search": {
      "term": "naadam sweater",
      "level": 0.08,
      "momentum": 4.29,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4218,7 +4226,7 @@
    "category": "him",
    "name": "Rambler 20 oz Tumbler",
    "brand": "YETI",
-   "price": 35,
+   "price": 42,
    "ages": null,
    "tags": [
     "outdoors",
@@ -4234,12 +4242,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 14,
+    "rank": 12,
     "search": {
      "term": "yeti tumbler",
      "level": 1.05,
      "momentum": 1.9,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4257,7 +4265,7 @@
     }
    ],
    "basePrice": 35,
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRlgLi8IJ2s5FEEa-h4FlDwcSnaO6N2P9jHBckGtlpInGNKLClk8ogyqRswfsLWAsxlpL8E7r5h2wngwdMgfqwGr7Wu2k6EuFdHag8yHXcJdhkDWRqWtKiA8Ss",
    "credit": "YETI Custom",
    "imageTitle": "Rambler 20 Tumbler YETI",
@@ -4281,17 +4289,17 @@
    "search_query": "Bitzee Disney Interactive Toy & Digital Pet",
    "source": "shopping",
    "trend": {
-    "score": 6.22,
+    "score": 6.18,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 36,
+    "rank": 35,
     "search": {
      "term": "bitzee",
      "level": 0.42,
      "momentum": 1.99,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4326,7 +4334,7 @@
    "category": "kids",
    "name": "Bartholomew Bear Jellycat",
    "brand": "Jellycat",
-   "price": 50,
+   "price": 60,
    "ages": null,
    "tags": [
     "trending"
@@ -4336,17 +4344,17 @@
    "search_query": "Bartholomew Bear Jellycat",
    "source": "shopping",
    "trend": {
-    "score": 6.64,
+    "score": 7.08,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 33,
+    "rank": 30,
     "search": {
      "term": "jellycat bartholomew bear",
      "level": 0.16,
      "momentum": 2.95,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4363,7 +4371,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 65,
    "image": "https://i5.walmartimages.com/seo/Jellycat-Bartholomew-Bear-Eggplant_88216b9c-9370-4538-a6b7-bbd1417f4d85.1c7d94a74112fb55b09d282190aefa5f.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -4378,7 +4386,7 @@
    "category": "kids",
    "name": "Tapple Game",
    "brand": "Tapple",
-   "price": 13,
+   "price": 23,
    "ages": null,
    "tags": [
     "trending"
@@ -4388,17 +4396,17 @@
    "search_query": "Tapple Game",
    "source": "shopping",
    "trend": {
-    "score": 7.43,
+    "score": 7.24,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 31,
+    "rank": 29,
     "search": {
      "term": "tapple",
      "level": 0.4,
      "momentum": 2.35,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4418,7 +4426,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 20,
    "image": "https://i5.walmartimages.com/seo/Tapple-Word-Game-by-USAopoly-Fast-Paced-Family-Board-Game-2-8-Players-Ages-8-and-up_6d8413f4-f572-4cdc-b796-f4faa1eb923f.7013ed11ca2fa982357b2627cc54648f.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -4443,17 +4451,17 @@
    "search_query": "Lakeshore Ultimate Fort Builder",
    "source": "shopping",
    "trend": {
-    "score": 1.5,
+    "score": 1.44,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 50,
+    "rank": 49,
     "search": {
      "term": "fort builder kit",
      "level": 0.01,
      "momentum": 1.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4509,17 +4517,17 @@
    "search_query": "Melissa & Doug Super Smile Dentist Play Set",
    "source": "shopping",
    "trend": {
-    "score": 5.13,
+    "score": 5.33,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 39,
+    "rank": 36,
     "search": {
      "term": "melissa and doug dentist",
      "level": 0.02,
      "momentum": 2.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4537,13 +4545,6 @@
      "price": 23.99,
      "verified": true,
      "checked": "2026-11-29T19:30:10.214Z"
-    },
-    {
-     "retailer": "Etsy",
-     "seen": 0,
-     "price": 20.51,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Melissa-Doug-Super-Smile-Dentist-Kit-With-Pretend-Play-Set-of-Teeth-And-Dental-Accessories-25-Toy-Pieces_0e39b80e-d833-4949-b886-edb65e0e8cc1.e0ca899bb0627152d691f30b95dfd1c0.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -4571,17 +4572,17 @@
    "search_query": "Fat Brain Teeter Popper",
    "source": "shopping",
    "trend": {
-    "score": 2.22,
+    "score": 2.31,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 48,
+    "rank": 47,
     "search": {
      "term": "teeter popper",
      "level": 0.02,
      "momentum": 1.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4634,17 +4635,17 @@
    "search_query": "Le Creuset Oval Dutch Oven",
    "source": "shopping",
    "trend": {
-    "score": 7.17,
+    "score": 7.16,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 34,
+    "rank": 28,
     "search": {
      "term": "le creuset oval",
      "level": 0.12,
      "momentum": 3.55,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4686,17 +4687,17 @@
    "search_query": "LANEIGE Icons To Go Set",
    "source": "shopping",
    "trend": {
-    "score": 7.39,
+    "score": 7.4,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 30,
+    "rank": 25,
     "search": {
      "term": "laneige set",
      "level": 0.15,
      "momentum": 3.54,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4711,13 +4712,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Sephora",
-     "seen": 0,
-     "price": 27,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
     }
    ],
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
@@ -4745,17 +4739,17 @@
    "search_query": "Christian Dior Sauvage Eau de Toilette",
    "source": "shopping",
    "trend": {
-    "score": 11.9,
+    "score": 11.83,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 12,
+    "rank": 11,
     "search": {
      "term": "dior sauvage",
      "level": 1.81,
      "momentum": 1.85,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4770,13 +4764,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Nordstrom",
-     "seen": 0,
-     "price": 113,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
     }
    ],
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
@@ -4794,7 +4781,7 @@
    "category": "him",
    "name": "UGG Men's Tasman II",
    "brand": "UGG",
-   "price": 131,
+   "price": 69,
    "ages": null,
    "tags": [
     "trending"
@@ -4804,7 +4791,7 @@
    "search_query": "UGG Men's Tasman II",
    "source": "shopping",
    "trend": {
-    "score": 20.67,
+    "score": 20.68,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -4814,7 +4801,7 @@
      "term": "ugg tasman",
      "level": 4.14,
      "momentum": 3.07,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4835,7 +4822,7 @@
      "was": 162
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 130,
    "image": "https://i5.walmartimages.com/seo/UGG-Tasman-II-Slipper-Chestnut-Men-s_f1e90e4e-fed0-405c-b739-30501c1675ce.3134d903da102402048c39f58bcff38b.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -4867,17 +4854,17 @@
    "search_query": "JBL Grip Portable Bluetooth Speaker",
    "source": "shopping",
    "trend": {
-    "score": 6.02,
+    "score": 5.58,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T19:29:53.155Z",
-    "rank": 34,
+    "rank": 31,
     "search": {
      "term": "jbl grip",
      "level": 0.15,
      "momentum": 2.33,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4933,17 +4920,17 @@
    "search_query": "Hume Band 2.0",
    "source": "shopping",
    "trend": {
-    "score": 10.52,
+    "score": 10.55,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T04:07:36.098Z",
-    "rank": 16,
+    "rank": 13,
     "search": {
      "term": "hume band",
      "level": 1.68,
      "momentum": 1.59,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -4988,7 +4975,7 @@
    "search_query": "Logitech MX Keys Mini Wireless Keyboard",
    "source": "shopping",
    "trend": {
-    "score": 3.43,
+    "score": 3.59,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -4998,7 +4985,7 @@
      "term": "mx keys mini",
      "level": 0.07,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5019,14 +5006,6 @@
      "price": 109.99,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Best Buy",
-     "seen": 0,
-     "price": 99.99,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z",
-     "was": 130
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Logitech-MX-Keys-Mini-Wireless-Computer-Keyboard-Backlit-Bluetooth-Pale-Gray_3bb19463-b4b5-47cb-a11c-d038d977df87.bbee930ba2cf4834d9cf97697de5f5c8.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -5037,14 +5016,7 @@
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRn10L8TAMUF2EGPg1vIc-iEW8jtnh7xB_utdLWO8a3VTQk4ZpfbI8Q2GFAAO4sN8hKvyNfs9H52wup2Y_6faGXFDI_sUuxBulIm4xJfnM",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 130,
-    "now": 99.99,
-    "basis": "store",
-    "store": "Best Buy",
-    "pct": 23
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-mega-bloks-first-builders-big-building-bag",
@@ -5062,17 +5034,17 @@
    "search_query": "Mega Bloks First Builders Big Building Bag",
    "source": "shopping",
    "trend": {
-    "score": 7.69,
+    "score": 4.6,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:33.578Z",
-    "rank": 29,
+    "rank": 38,
     "search": {
      "term": "mega bloks",
      "level": 0.23,
      "momentum": 1.36,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5110,7 +5082,7 @@
    "category": "him",
    "name": "Coach 6.7 oz Eau de Toilette Spray for Men",
    "brand": "Coach",
-   "price": 95,
+   "price": 60,
    "basePrice": 65,
    "ages": null,
    "tags": [
@@ -5121,17 +5093,17 @@
    "search_query": "Coach 6.7 oz Eau de Toilette Spray for Men",
    "source": "shopping",
    "trend": {
-    "score": 8.14,
+    "score": 8.03,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T06:07:54.593Z",
-    "rank": 27,
+    "rank": 24,
     "search": {
      "term": "coach cologne",
      "level": 0.66,
      "momentum": 2.13,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5149,16 +5121,31 @@
      "price": 94.93,
      "verified": true,
      "checked": "2026-11-30T11:24:42.777Z"
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0,
+     "was": 80,
+     "price": 60,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Coach-New-York-Eau-De-Toilette-Spray-Cologne-for-Men-6-7-oz_e4b62a9f-a06f-46ad-a60e-40502be7e0b3.bb1d11903c08442ced503400cb5f41ea.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Coach New York Eau De Toilette Spray, Cologne for Men, 6.7 oz",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRkxtn6e1zx_pc_RTuhd8iBAy6r7eb5ySafGmt2dF_Ciu7NCBrYHMDm1E9saTZP33b2jIvjthqHA8q403cIIWWuMMlljCuUDPBOtBqBstM",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 80,
+    "now": 60,
+    "basis": "store",
+    "store": "Ulta",
+    "pct": 25
+   }
   },
   {
    "id": "shop-samsung-galaxy-watch-ultra2",
@@ -5176,17 +5163,17 @@
    "search_query": "Samsung Galaxy Watch Ultra2",
    "source": "shopping",
    "trend": {
-    "score": 4.58,
+    "score": 4.56,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T06:07:54.593Z",
-    "rank": 42,
+    "rank": 38,
     "search": {
      "term": "galaxy watch ultra",
      "level": 0.5,
      "momentum": 1.31,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5217,7 +5204,7 @@
    "category": "her",
    "name": "Blissy Silk Pillowcase",
    "brand": "Blissy",
-   "price": 52,
+   "price": 66,
    "basePrice": 54,
    "ages": null,
    "tags": [
@@ -5228,27 +5215,27 @@
    "search_query": "Blissy Silk Pillowcase",
    "source": "shopping",
    "trend": {
-    "score": 7.34,
+    "score": 6.99,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 31,
+    "rank": 30,
     "search": {
      "term": "blissy pillowcase",
      "level": 0.28,
      "momentum": 2.5,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
     {
      "retailer": "Nordstrom",
      "seen": 0,
-     "price": 52.47,
+     "price": 75.67,
      "verified": true,
-     "checked": "2026-11-30T11:24:42.777Z",
-     "was": 70
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 113
     },
     {
      "retailer": "Amazon",
@@ -5261,9 +5248,17 @@
     {
      "retailer": "Walmart",
      "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0,
+     "was": 83,
+     "price": 66.36,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Blissy-100-Mulberry-Silk-Pillowcase-for-Hair-and-Skin-22-Momme-Grade-6A-Silk-Pillow-Case-with-Hidden-Zipper-Standard-Ash-Blue_93896f6a-8bb4-4a09-b964-734a572460bf.fef4fe7a2df53401f7b21e0bd9da2bd9.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Blissy 100% Mulberry Silk Pillowcase for Hair and Skin, 22 Momme Grade 6A Silk Pillow Case with Hidden Zipper, Standard, Ash Blue",
@@ -5272,11 +5267,11 @@
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQezy_mQRN2t3avXB95fSdEQmsDAas1-NWKxSOUcWuHCAf4EnqSJEnyLLjySmSBp4Y1t5RduKuDOW7BXclB3gw_zMU9cXUSVJfSpNUL-RXX",
    "imageHi": "walmart",
    "deal": {
-    "was": 70,
-    "now": 52.47,
+    "was": 113,
+    "now": 75.67,
     "basis": "store",
     "store": "Nordstrom",
-    "pct": 25
+    "pct": 33
    }
   },
   {
@@ -5295,17 +5290,17 @@
    "search_query": "Summer Fridays Lip Butter Balm",
    "source": "shopping",
    "trend": {
-    "score": 10.06,
-    "mentions": 1,
-    "sources": 1,
+    "score": 8.09,
+    "mentions": 0,
+    "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 14,
+    "rank": 19,
     "search": {
      "term": "summer fridays lip balm",
      "level": 0.54,
      "momentum": 2.04,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5315,14 +5310,14 @@
     },
     {
      "retailer": "Target",
-     "seen": 1
+     "seen": 0
     },
     {
      "retailer": "Walmart",
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Summer-Fridays-Lip-Butter-Balm-for-Hydration-Shine-Color-Poppy-Size-N-A_65d26564-f9eb-4106-b53b-71ee98388855.81749847a3f0fc3dba1315c65faaa829.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Summer Fridays Lip Butter Balm Poppy 0.5 oz",
@@ -5347,17 +5342,17 @@
    "search_query": "Dyson Airwrap i.d. Multi",
    "source": "shopping",
    "trend": {
-    "score": 8.04,
+    "score": 8,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 24,
+    "rank": 20,
     "search": {
      "term": "dyson airwrap id",
      "level": 0.23,
      "momentum": 5.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5375,9 +5370,16 @@
      "price": 329.98,
      "verified": true,
      "checked": "2026-11-29T19:30:10.214Z"
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0,
+     "price": 499,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcReMYc0WG-pvtn0WCrRsgDel3r8IFfQU7vIhXRdeUFI4qXF5PwJlHFtbjZo6ylyL7j4nPvYxppPQkykdfdOXUt3jN5iS8Jj-EAGjXiEWy8ju0yQ1IGdI8l6Bw",
    "credit": "Dyson Official",
    "imageTitle": "Dyson Airwrap Multi-Styler and Dryer",
@@ -5407,12 +5409,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 39,
+    "rank": 32,
     "search": {
      "term": "metro crossbody",
      "level": 0.03,
      "momentum": 3.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5454,17 +5456,17 @@
    "search_query": "Lancôme La Vie Est Belle Eau de Parfum Gift Set",
    "source": "shopping",
    "trend": {
-    "score": 7.34,
+    "score": 7.28,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 32,
+    "rank": 27,
     "search": {
      "term": "la vie est belle",
      "level": 0.65,
      "momentum": 1.91,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5473,7 +5475,7 @@
      "seen": 0,
      "price": 59.97,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Amazon",
@@ -5488,13 +5490,13 @@
      "seen": 0,
      "price": 99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQU5K0ayvakZxeQE5qnHQZVjHbXdTJSnXn06ucB43eM4oQj-9kNl6Y8Mfg7S_axcJHF1GvOih69OTmN802-Gfox-P4cc43vxXox_f3kSULV7MI8oSX48a25",
    "credit": "Nordstrom",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-tissot-men-s-chrono-xl-classic-watch",
@@ -5517,12 +5519,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 48,
+    "rank": 47,
     "search": {
      "term": "tissot chrono xl",
      "level": 0.01,
      "momentum": 1.57,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5565,17 +5567,17 @@
    "search_query": "Garden Tea Tray Gift",
    "source": "shopping",
    "trend": {
-    "score": 3.72,
+    "score": 3.58,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 48,
+    "rank": 42,
     "search": {
      "term": "tea gift set",
      "level": 0.16,
      "momentum": 1.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5593,21 +5595,6 @@
      "price": 59.98,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Best Buy",
-     "seen": 0,
-     "was": 40,
-     "price": 31.8,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Nordstrom",
-     "seen": 0,
-     "price": 32,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
     }
    ],
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQhs3wIAi1zMsbQ5i13Gw7S5up04GtE1-upm1Aw8q_PqCsXJPi5Lhc1KkNB63wKU6ZHxT-MeWDWKoK2Js2g_-U71xWjMj_AWptVhgJ1LYA",
@@ -5615,14 +5602,7 @@
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
    "imageTitle": "Garden Tea Tray Gift",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
-   "deal": {
-    "was": 40,
-    "now": 31.8,
-    "basis": "store",
-    "store": "Best Buy",
-    "pct": 20
-   }
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-djeco-crazy-motors-crazy-truck",
@@ -5641,7 +5621,7 @@
    "search_query": "Djeco Crazy Motors Crazy Truck",
    "source": "shopping",
    "trend": {
-    "score": 0.01,
+    "score": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -5651,7 +5631,7 @@
      "term": "djeco crazy motors",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5668,10 +5648,10 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR54CP2YHmdWJsntP3jKobTgjvMym5FtiN9beVZqGiK9PDHLAGPwWyOmwVZextX23ccQ2yS6mbKzqr2B3SX3fgq1pbwKcpsBbl6eY_CDKnWUo9s7lsyru-n",
    "credit": "Walmart - Seller",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-melissa-doug-vroom-zoom-interactive-dashboard",
@@ -5690,17 +5670,17 @@
    "search_query": "Melissa Doug Vroom Zoom Interactive Dashboard",
    "source": "shopping",
    "trend": {
-    "score": 1.07,
+    "score": 1.29,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 51,
+    "rank": 50,
     "search": {
      "term": "melissa and doug dashboard",
      "level": 0.01,
      "momentum": 1.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5749,7 +5729,7 @@
    "search_query": "Joyfy 236 Pcs Glowing Marble Run with Motorized Elevator Construction ",
    "source": "shopping",
    "trend": {
-    "score": 0.34,
+    "score": 0.4,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -5759,7 +5739,7 @@
      "term": "glowing marble run",
      "level": 0,
      "momentum": 1.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5820,17 +5800,17 @@
    "search_query": "Smush Mart Squishy Banana Toy",
    "source": "shopping",
    "trend": {
-    "score": 5.59,
+    "score": 6.35,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-29T07:30:23.865Z",
-    "rank": 38,
+    "rank": 33,
     "search": {
      "term": "smush mart",
      "level": 0.07,
      "momentum": 3.07,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5879,17 +5859,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 8.7,
+    "score": 8.42,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 17,
+    "rank": 14,
     "search": {
      "term": "stickerbox",
      "level": 0.24,
      "momentum": 2.57,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -5910,12 +5890,12 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTlXD_QL6X3tw2pM-I7oPmHx4QVYfKgiXrO-0_EuZ4qFHm2sCIMu04WaHIyV30pT-8-Xztfpi2OqRa9xFiGZJ_SjPWx2gDDNVIxTCJceFc6ncbm4QRyQIGYWw",
    "credit": "Walmart - Seller",
    "imageTitle": "Kids' Stickerbox AI Sticker Printer",
    "imageChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 76,
     "now": 59.99,
@@ -5948,12 +5928,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 25,
+    "rank": 22,
     "search": {
      "term": "magic jellykins",
      "level": 0.06,
      "momentum": 5.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6006,12 +5986,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 27,
+    "rank": 25,
     "search": {
      "term": "peekimo",
      "level": 0.05,
      "momentum": 4.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6033,7 +6013,7 @@
    "credit": "naptoyshop.com",
    "imageTitle": "Peekimo Interactive Pet & Wearable Toy Pink | NAP Toy Shop Blue",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "tamagotchi-paradise",
@@ -6055,17 +6035,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 8.38,
+    "score": 8.31,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 19,
+    "rank": 16,
     "search": {
      "term": "tamagotchi paradise",
      "level": 0.57,
      "momentum": 1.89,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6113,17 +6093,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 8.32,
+    "score": 8.26,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 22,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 21,
     "search": {
      "term": "kpop demon hunters furblets",
      "level": 0,
      "momentum": 1.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6151,7 +6131,7 @@
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
    "imageTitle": "Furby Furblets KPop Demon Hunters Derpy Tiger",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "rainbow-loom-spin-studio",
@@ -6172,17 +6152,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 1.68,
+    "score": 1.59,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 49,
+    "rank": 48,
     "search": {
      "term": "rainbow loom spin studio",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6211,7 +6191,7 @@
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
    "imageTitle": "Rainbow Loom Bracelet Bar Studio",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z",
    "deal": {
     "was": 30,
     "now": 26.1,
@@ -6240,17 +6220,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 8.19,
+    "score": 8.21,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 26,
+    "rank": 23,
     "search": {
      "term": "vtech guitar",
      "level": 0.06,
      "momentum": 3.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6301,17 +6281,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 6.23,
+    "score": 6.24,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 35,
+    "rank": 34,
     "search": {
      "term": "needoh nice cube",
      "level": 0.5,
      "momentum": 1.36,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6361,12 +6341,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 52,
+    "rank": 51,
     "search": {
      "term": "bud vase magnets",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6386,12 +6366,12 @@
      "checked": "2026-11-30T11:24:42.777Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRrDtCrqHM-CqYWMN6_igcbHXt88vMEi-Y2AXcT2Dz7-gJT6VSgbiY7T-QAJSQ-f2CkcDZra8hwlpKCJQrdjpZ8-CdehBHDftLJsUhi3bkG",
    "credit": "Walmart - Seller",
    "imageTitle": "10 Count RoveNova Magnetic Mini Vase Set Glass Hand-Finished Glass & Ceramic Bud Vases for Refrigerator",
    "imageChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "nodpod-weighted-sleep-mask",
@@ -6417,12 +6397,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 5,
+    "rank": 6,
     "search": {
      "term": "nodpod",
      "level": 1.45,
      "momentum": 3.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6439,7 +6419,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTn1mNy1z6sudgDA5riUy3UjancVmswftaWtj3QCrHea_5B7PmTiFZ4cASn7GNJXtsi3GBjVCbqHK41o3L-dGpSdsrbxx3HIaSQohPfm-gkotZzwU0OofFFVOs",
    "credit": "The Container Store",
    "imageTitle": "Nodpod 9 oz Silk Weighted Sleep Mask Twilight, 4\" x 29\" x 1\" h | The Container Store",
@@ -6473,12 +6453,12 @@
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 53,
+    "rank": 52,
     "search": {
      "term": "higherdose wand",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6527,17 +6507,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 8.28,
+    "score": 8.29,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 23,
+    "rank": 18,
     "search": {
      "term": "nori steamer",
      "level": 0.07,
      "momentum": 6,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6559,7 +6539,7 @@
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
    "imageTitle": "Nori Cloud Garment Steamer",
    "imageChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "buddha-board-water-painting-board",
@@ -6581,17 +6561,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 5.06,
+    "score": 4.94,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 44,
+    "rank": 37,
     "search": {
      "term": "buddha board",
      "level": 0.03,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6625,7 +6605,7 @@
    "category": "him",
    "name": "Murdoku Murder Mystery Logic Puzzles",
    "brand": "Murdoku",
-   "price": 15,
+   "price": 19,
    "basePrice": 19,
    "ages": null,
    "tags": [
@@ -6639,17 +6619,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 9.07,
+    "score": 8.97,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": null,
-    "rank": 22,
+    "rank": 16,
     "search": {
      "term": "murdoku",
      "level": 0.5,
      "momentum": 2.23,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6669,7 +6649,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://i5.walmartimages.com/seo/Murdoku-80-Murder-Mystery-Logic-Puzzles-Paperback-9781454961796_11ae8e25-3c54-4e2c-91ad-b47275a2fe41.2718a0b728e3de4e5d66069d7aea53ee.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Murdoku: 80 Murder Mystery Logic Puzzles (Paperback)",
@@ -6696,17 +6676,17 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 9.33,
+    "score": 12.03,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 21,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 10,
     "search": {
      "term": "xiaomi magnetic power bank",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6732,7 +6712,7 @@
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR1R0_8HY-9dcOhW8ib_kYoSO3btjSFO8WFvNoWBGfTL8pgbeZ8Y8BLHmRpSdChm0GajjmAM2429h_jAYw_ukO9KVytF_yn",
    "credit": "友和 Yoho",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "basePrice": 59,
    "imageTitle": "Xiaomi UltraThin Magnetic Power Bank 5000 15W",
    "imageChecked": "2026-11-30T17:32:19.457Z",
@@ -6745,7 +6725,7 @@
    "category": "her",
    "name": "Tea Forté Select Tea Chest",
    "brand": "Tea Forté",
-   "price": 52,
+   "price": 55,
    "basePrice": 55,
    "ages": null,
    "tags": [
@@ -6757,7 +6737,7 @@
    "search_query": "Tea Forté SELECT Tea Chest in Gift Box",
    "source": "shopping",
    "trend": {
-    "score": 0.03,
+    "score": 0.01,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -6767,7 +6747,7 @@
      "term": "tea forté select",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6784,7 +6764,7 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSCRvNquDGI4fSlXidC9jNdzSwM70yyNqJyar6HykV2v7j0Rlzu3vIz1lSG7nkyHREFhmXbXWP9vUlcWkBN-Fy3rJzX9ET4K-hnNr5WNlQH1SL8oF3UWy1-BA",
    "credit": "Tea Forte",
    "imageTitle": "Tea Forté SELECT Tea Chest in Gift Box",
@@ -6798,7 +6778,7 @@
    "category": "him",
    "name": "Ferragamo Men's Leather Wallet",
    "brand": "Ferragamo",
-   "price": 580,
+   "price": 550,
    "basePrice": 495,
    "ages": null,
    "tags": [
@@ -6809,7 +6789,7 @@
    "search_query": "Ferragamo Men's Leather Wallet",
    "source": "shopping",
    "trend": {
-    "score": 2.62,
+    "score": 2.98,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -6819,7 +6799,7 @@
      "term": "ferragamo men's leather",
      "level": 0.01,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6838,7 +6818,7 @@
    ],
    "image": "https://i5.walmartimages.com/seo/Salvatore-Ferragamo-Men-s-Embossed-Long-Leather-Wallet_a883975f-e3dd-44b5-b8f2-4b5c537ced77.d0f99d7d48ade6618f3eb41760aefd04.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageTitle": "Men's Embossed Long Leather Wallet",
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
@@ -6862,7 +6842,7 @@
    "search_query": "Gentleman Jon Deluxe Wet Shave Kit Includes 8 Items Safety Razor",
    "source": "shopping",
    "trend": {
-    "score": 0.03,
+    "score": 0.01,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -6872,7 +6852,7 @@
      "term": "gentleman jon deluxe",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6915,17 +6895,17 @@
    "search_query": "Lola Blankets Weighted Blanket Nordstrom",
    "source": "shopping",
    "trend": {
-    "score": 7.6,
+    "score": 7.1,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T00:49:49.185Z",
-    "rank": 28,
+    "rank": 29,
     "search": {
      "term": "lola blankets weighted",
      "level": 0.08,
      "momentum": 6.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -6947,7 +6927,7 @@
    "imageTitle": "ELLA JAYNE HOME Weighted Blanket - 12 lbs. in Grey/black at Nordstrom Rack",
    "imageChecked": "2026-11-30T17:27:25.281Z",
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-mars-dust-globe",
@@ -6966,7 +6946,7 @@
    "search_query": "Mars Dust Globe",
    "source": "shopping",
    "trend": {
-    "score": 0.77,
+    "score": 0.27,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -6976,7 +6956,7 @@
      "term": "mars dust globe",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7022,7 +7002,7 @@
    "search_query": "Dunlop Primetone Standard Grip",
    "source": "shopping",
    "trend": {
-    "score": 0.78,
+    "score": 0.27,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -7032,7 +7012,7 @@
      "term": "dunlop primetone standard",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7066,7 +7046,7 @@
    "category": "him",
    "name": "Stacy Adams Men's Tinsley Wingtip",
    "brand": "Stacy",
-   "price": 150,
+   "price": 90,
    "basePrice": 150,
    "ages": null,
    "tags": [
@@ -7078,17 +7058,17 @@
    "search_query": "Stacy Adams Men's Tinsley Wingtip",
    "source": "shopping",
    "trend": {
-    "score": 5.97,
+    "score": 5.62,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 35,
+    "rank": 30,
     "search": {
      "term": "stacy adams men's",
      "level": 0.02,
      "momentum": 2.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7109,7 +7089,7 @@
    "credit": "Walmart",
    "imageTitle": "Tinsley Wingtip Oxford Men's Shoes Black White Lace Up 25092-111",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRVAsVCtfACXt6E80K00mQB5r7Uvclyiu2RbdjwiKwALS6GqwpWYPoDdv_inTPB50_Ko8ObDtkdFf-7DNqwxhiUbe4vpT9TxpFMcrDsl8zdfgtxFSmRL4uAnQ",
    "imageHi": "walmart"
@@ -7119,7 +7099,7 @@
    "category": "him",
    "name": "New Balance 740",
    "brand": "",
-   "price": 91,
+   "price": 140,
    "basePrice": 91,
    "ages": null,
    "tags": [
@@ -7131,17 +7111,17 @@
    "search_query": "New Balance 740",
    "source": "shopping",
    "trend": {
-    "score": 9.61,
+    "score": 8.69,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 19,
+    "rank": 18,
     "search": {
      "term": "new balance 740",
      "level": 0.69,
      "momentum": 2.15,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7162,15 +7142,15 @@
    "credit": "New Balance",
    "imageTitle": "New Balance 740",
    "imageChecked": "2026-11-30T11:24:42.777Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-arm-hammer-essentials-deodorant",
    "category": "her",
    "name": "Arm Hammer Essentials Deodorant",
    "brand": "Essentials",
-   "price": 7,
+   "price": 6,
    "basePrice": 7,
    "ages": null,
    "tags": [
@@ -7183,26 +7163,27 @@
    "search_query": "Arm Hammer Essentials Deodorant",
    "source": "shopping",
    "trend": {
-    "score": 5.67,
+    "score": 4.04,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 41,
+    "rank": 39,
     "search": {
      "term": "arm hammer essentials",
      "level": 0.01,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 6.97,
+     "price": 11.19,
      "verified": true,
-     "checked": "2026-11-30T11:24:42.777Z"
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 12
     },
     {
      "retailer": "Amazon",
@@ -7217,7 +7198,7 @@
    "credit": "Walmart",
    "imageTitle": "ARM & HAMMER Essentials Deodorant, Fresh Rosemary Lavender, with Natural Deodorizers, 2.5 oz, 2 Ct",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQi-sQRRykzCro_6GPse6oWhlVviCXC-S4ds5UrXgbM1Ejd6pbNKuiKOG2M5D8L37iTVAYLA0BkS65_QGO8RyjIwUc3QlIWHpIeBzlyFA7OPeREkSxX0z_rvQ",
    "imageHi": "walmart"
@@ -7240,17 +7221,17 @@
    "search_query": "Barbasol Soothing Aloe Thick Rich Shaving Cream",
    "source": "shopping",
    "trend": {
-    "score": 2.55,
+    "score": 0.89,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 50,
+    "rank": 53,
     "search": {
      "term": "barbasol soothing aloe",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7274,7 +7255,7 @@
    "credit": "Walmart",
    "imageTitle": "3 Pack - Barbasol - Thick and Rich Shaving Cream With Soothing Aloe 10oz Each",
    "imageChecked": "2026-11-30T17:32:19.457Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSd5b-TibftjNUChDnNx-CBKhxphkp1E4BlNAuzZ0dZEvRwP49FiWTlfoUGBYHGCln7bhzM2X_yPbwzmcqouEkT7zcv_S5XkxcalxV9yaPe4Kk-VSshSCz_",
    "imageHi": "walmart"
@@ -7284,7 +7265,7 @@
    "category": "him",
    "name": "Zebra F",
    "brand": "Zebra",
-   "price": 4,
+   "price": 8,
    "basePrice": 4,
    "ages": null,
    "tags": [
@@ -7297,17 +7278,17 @@
    "search_query": "Zebra F",
    "source": "shopping",
    "trend": {
-    "score": 4.88,
+    "score": 3.77,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 40,
+    "rank": 42,
     "search": {
      "term": "zebra f",
      "level": 0.01,
      "momentum": 2,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7324,14 +7305,17 @@
     },
     {
      "retailer": "Walmart",
-     "seen": 0
+     "seen": 0,
+     "price": 7.5,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/F-402-Ballpoint-Stainless-Steel-Retractable-Pen-0-7mm-Black-Ink_a1c22df2-d649-406f-92a5-bdda8d691264.2704ae7cd5c01ff53dbb9fb9695840ef.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Zebra F-402 Ballpoint Stainless Steel Retractable Pen, 0.7mm, Black Ink",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSnoY-53KBl5mv-iGIl2kXb4aGMTwC4U1Zuq4mHLf-UrQZsie7kfnwM_l6lCligQQHKZuuJn1Y7ykXe8kCHCyYW6-wBIZpsIy_sLqigwbIJvLNNJLdRCHA8",
    "imageHi": "walmart"
@@ -7341,7 +7325,7 @@
    "category": "him",
    "name": "Live Bearded Beard Oil",
    "brand": "Live",
-   "price": 15,
+   "price": 20,
    "basePrice": 15,
    "ages": null,
    "tags": [
@@ -7354,17 +7338,17 @@
    "search_query": "Live Bearded Beard Oil",
    "source": "shopping",
    "trend": {
-    "score": 5.23,
+    "score": 4.22,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 38,
+    "rank": 40,
     "search": {
      "term": "live bearded beard",
      "level": 0.02,
      "momentum": 2.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7385,7 +7369,7 @@
    "credit": "Live Bearded",
    "imageTitle": "Live Bearded Beard Oil",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRcTlo2wwWXANw51bNy-pBpJzupXgoy5qr_mWR5T1dMJ2XUZeI-IKQIhD16BPXBu4TlQeRpeHFdvGSEB-WpFwonlfcFVBxoxhPHDXkgZrqtItnVBLhLrWzW-w",
    "imageHi": "google"
@@ -7408,17 +7392,17 @@
    "search_query": "Wild Willies Premium Beard Oil",
    "source": "shopping",
    "trend": {
-    "score": 2.6,
+    "score": 0.91,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 46,
+    "rank": 49,
     "search": {
      "term": "wild willies premium",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7439,7 +7423,7 @@
    "credit": "Walmart",
    "imageTitle": "Wild Willies Premium Beard Growth Oil and Conditioner, 2 fl oz",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQwxnUBNjLCv25AGUP8hFCi7G3qG5eP8F3yZ2mQNkQ0lS65cujt7m9GR5O5pW7WX_j9RLPrrjUgHA6nyG8Mfh4o2Ur0jga5D4BtWHhQpOB7HEfSM9X98n9uZg",
    "imageHi": "walmart"
@@ -7462,17 +7446,17 @@
    "search_query": "Hershey's Miniatures Assorted Chocolate Candy Share Pack",
    "source": "shopping",
    "trend": {
-    "score": 2.61,
+    "score": 1.19,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 45,
+    "rank": 51,
     "search": {
      "term": "hershey's miniatures assorted",
      "level": 0,
      "momentum": 1.14,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7493,7 +7477,7 @@
    "credit": "Walmart",
    "imageTitle": "Hershey's Miniatures Assorted Chocolate Candy Bars & Miniatures Variety Pack, Share Pack, 9.3 oz",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSV96WehkUd2AtYBaVK-qKRmXlpVc4ymW8PX0Rs9jwMjzsIRZPAPirW7unF_U5DgGxvq-E-NsPxUJ2bg3J2UelBnHZCo3iAAmkvtcRbYxBLvzccmsj87CsVzg",
    "imageHi": "walmart"
@@ -7503,7 +7487,7 @@
    "category": "her",
    "name": "Libre Yves Saint Laurent Eau de Parfum",
    "brand": "Libre",
-   "price": 77,
+   "price": 125,
    "basePrice": 77,
    "ages": null,
    "tags": [
@@ -7516,17 +7500,17 @@
    "search_query": "Libre Yves Saint Laurent Eau de Parfum",
    "source": "shopping",
    "trend": {
-    "score": 4.71,
+    "score": 2.7,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 46,
+    "rank": 45,
     "search": {
      "term": "libre yves saint",
      "level": 0.13,
      "momentum": 1.17,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7547,7 +7531,7 @@
    "credit": "Walmart",
    "imageTitle": "Yves Saint Laurent Libre Eau de Parfum 1 oz",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQNlbuE7qt56782V8DExsITAugPokhW8G4ZOS6nGUJiy1Lo4gJGCKN-gzSxYvrsSmPl5DIpLuyqaCxNbLyuzjOhw1-9-tj3r_q2E4p_DWOBGlunM9H9N1ZB0A",
    "imageHi": "walmart"
@@ -7557,7 +7541,7 @@
    "category": "her",
    "name": "Viktor Rolf Flowerbomb Eau de Parfum",
    "brand": "Viktor",
-   "price": 182,
+   "price": 140,
    "basePrice": 182,
    "ages": null,
    "tags": [
@@ -7570,17 +7554,17 @@
    "search_query": "Viktor Rolf Flowerbomb Eau de Parfum",
    "source": "shopping",
    "trend": {
-    "score": 8.77,
+    "score": 7.39,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 20,
+    "rank": 26,
     "search": {
      "term": "viktor rolf flowerbomb",
      "level": 0.14,
      "momentum": 2.78,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7603,13 +7587,20 @@
     {
      "retailer": "Walmart",
      "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0,
+     "price": 139.97,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQoPGdDabLpmDGv8r9Ap1hTr0ab9J4VXPRbew7cDHAcHOXAM4h9QtbUA07gAwPuGjh-FnDVeCgsQlUtVxniz60GsTWnArhcW9KBFpJqh8AD58MPmlga4gESnyo",
    "credit": "Macy's",
    "imageTitle": "Viktor&Rolf Flowerbomb Eau de Parfum 4-Piece Gift Set",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRKxhAmdUh0EDEY6NuQb9s8UWV2SvXOf55d6XkKYwy21X-3EEZH5tIjUoIzMMQScYcoLC65nSbeAgbJV1IshLW9eK8rJl5UVspIp88ge6QE-oqnMQ0eRtaD",
    "imageHi": "google",
@@ -7626,7 +7617,7 @@
    "category": "her",
    "name": "FreeSip Water Bottle Owala Stainless Steel",
    "brand": "Owala",
-   "price": 32,
+   "price": 56,
    "basePrice": 32,
    "ages": null,
    "tags": [
@@ -7639,17 +7630,17 @@
    "search_query": "FreeSip Water Bottle Owala Stainless Steel",
    "source": "shopping",
    "trend": {
-    "score": 6.61,
+    "score": 5.04,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 37,
+    "rank": 36,
     "search": {
      "term": "freesip water bottle",
      "level": 0.25,
      "momentum": 1.72,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7663,14 +7654,17 @@
     },
     {
      "retailer": "Walmart",
-     "seen": 0
+     "seen": 0,
+     "price": 27.99,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Owala-FreeSip-Stainless-Steel-Water-Bottle-24oz-Flamango-Salmon_635cadfa-f822-4046-a507-57f54d624b56.30f3cf7b7b272dfba6318cccf7062a95.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Owala FreeSip Stainless Steel Water Bottle, 24oz, Flamango Salmon",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQHzpen5RnyLC3E-okUS6u19k98ISPUMe2g7zwirK5mICZFaSNpDVS2URW_Ym-XDhQsTwX9pFsWJbaCRAse77lZlsmbgR64nOX2-CgQU6I",
    "imageHi": "walmart"
@@ -7680,7 +7674,7 @@
    "category": "her",
    "name": "Lancome 5",
    "brand": "Lancome",
-   "price": 50,
+   "price": 47,
    "basePrice": 50,
    "ages": null,
    "tags": [
@@ -7694,17 +7688,17 @@
    "search_query": "Lancome 5",
    "source": "shopping",
    "trend": {
-    "score": 4.78,
+    "score": 2.88,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 45,
+    "rank": 44,
     "search": {
      "term": "lancome 5",
      "level": 0.03,
      "momentum": 1.52,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7729,7 +7723,7 @@
    "credit": "Walmart",
    "imageTitle": "Lancome Miracle 5-Piece Set for Women 0.16 oz Eau de Parfum Splash",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRpRAyCQ9a2eHM6iMBnaZut-21adkdJYWQwchXN3xWUjSDxJUCNTM8b0pjbiCcnPV-xsVlqUSw64qqn7BLsmIKiaiSzgZeyNhAy6_Tdtb4m7XQgNuA4S1G0nw",
    "imageHi": "walmart"
@@ -7752,17 +7746,17 @@
    "search_query": "Aventus Creed",
    "source": "shopping",
    "trend": {
-    "score": 10,
+    "score": 8.89,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 18,
+    "rank": 17,
     "search": {
      "term": "aventus creed",
      "level": 1.2,
      "momentum": 1.42,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7783,7 +7777,7 @@
    "credit": "Walmart",
    "imageTitle": "Absolu Aventus by Creed, 2.5 oz EDP Spray for Men",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS2lfayM7YMOs42hnp2nz9xgd0pgDgqJyFe2jqttQZ2JeIxWxrvc5VoKrqq6Q2JTumZlCrc-jkedXlV6Mv_Y1yW6KjXd4ZIoYLfWDjjDSyD3sFgqZYQ929-0w",
    "imageHi": "walmart"
@@ -7793,7 +7787,7 @@
    "category": "him",
    "name": "Le Male Elixir Gift Set by Jean Paul Gaultier",
    "brand": "",
-   "price": 185,
+   "price": 100,
    "basePrice": 185,
    "ages": null,
    "tags": [
@@ -7807,17 +7801,17 @@
    "search_query": "Le Male Elixir Gift Set by Jean Paul Gaultier",
    "source": "shopping",
    "trend": {
-    "score": 6.06,
+    "score": 4.67,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 33,
+    "rank": 36,
     "search": {
      "term": "le male elixir",
      "level": 0.34,
      "momentum": 1.43,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7842,7 +7836,7 @@
    "credit": "Walmart",
    "imageTitle": "Le Male Elixir by Jean Paul Gaultier 4.2 Oz Parfum Gift Set for Men",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTJrUxZFQ3lHIkx2tGd27UUmfR9sop7xfm5IgJ1vQdg7KZF0InFhMTXBzkVD233i8WP5MYcThDpT9O7rKEKM1gX0EabDZmo06IoAWIsn6Jg5CLIxt3VThxK",
    "imageHi": "walmart"
@@ -7852,7 +7846,7 @@
    "category": "him",
    "name": "Paco Rabanne 1 Million Men 3 Piece Gift Set",
    "brand": "Paco",
-   "price": 90,
+   "price": 79,
    "basePrice": 90,
    "ages": null,
    "tags": [
@@ -7866,17 +7860,17 @@
    "search_query": "Paco Rabanne 1 Million Men 3 Piece Gift Set",
    "source": "shopping",
    "trend": {
-    "score": 6.08,
+    "score": 4.98,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 32,
+    "rank": 35,
     "search": {
      "term": "paco rabanne 1",
      "level": 0.23,
      "momentum": 1.83,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7901,17 +7895,28 @@
     },
     {
      "retailer": "Nordstrom",
-     "seen": 0
+     "seen": 0,
+     "was": 105,
+     "price": 78.75,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Paco-Rabanne-1-Million-3-Pc-Gift-Set-3-4Oz-Edt-Spray-0-34Oz-Edt-Spray-2-3Oz-Deodorant-Stick-by-Paco-Rabanne-Gift-Set-for-Men_722886c1-a8f4-46e1-98b1-1ce0fbcb5420.e8810aa2d188236cd48aa8ff578b78a5.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Paco Rabanne 1 Million 3 Pc Gift Set-3.4Oz Edt Spray,0.34Oz Edt Spray,2.3Oz Deodorant Stick by Paco Rabanne Gift Set for Men",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRXExPHymVSO9nYAF4Ydzk28vCz1BVYQIAtS87WfZLCYKKmPMKHArOG5BUHh4IO4iHOXQIoJgvq3NFiOsZVs7Sc4gK7GBQLSXQ3UXusPh-d",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 105,
+    "now": 78.75,
+    "basis": "store",
+    "store": "Nordstrom",
+    "pct": 25
+   }
   },
   {
    "id": "shop-yves-saint-laurent-la-nuit-de-l-homme-eau-de-toilette-gift-s",
@@ -7932,17 +7937,17 @@
    "search_query": "Yves Saint Laurent La Nuit de L'Homme Eau de Toilette Gift Set",
    "source": "shopping",
    "trend": {
-    "score": 10.56,
+    "score": 9.76,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 15,
+    "rank": 14,
     "search": {
      "term": "yves saint laurent",
      "level": 1.43,
      "momentum": 1.47,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -7967,15 +7972,15 @@
    "credit": "Macy's",
    "imageTitle": "Yves Saint Laurent La Nuit de L'Homme Eau de Toilette Gift Set",
    "imageChecked": "2026-11-30T11:24:42.777Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-hydrojug-traveler-tumbler",
    "category": "her",
    "name": "HydroJug Traveler Tumbler",
    "brand": "HydroJug",
-   "price": 22,
+   "price": 31,
    "basePrice": 22,
    "ages": null,
    "tags": [
@@ -7988,17 +7993,17 @@
    "search_query": "HydroJug Traveler Tumbler",
    "source": "shopping",
    "trend": {
-    "score": 8.91,
+    "score": 7.56,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 19,
+    "rank": 24,
     "search": {
      "term": "hydrojug traveler tumbler",
      "level": 0.08,
      "momentum": 5.71,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -8019,7 +8024,7 @@
    "credit": "Walmart",
    "imageTitle": "HydroJug Traveler 20 oz Water Bottle, Stainless Steel Insulated Tumbler with Flip Straw and Handle - Sage",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSEd4KenX0DZgHSlaQJ0RHfDNfrvTHYwqmokwswpAz4iU5Fd63rWuzvEjAf1UKnC-ta0tfApIYGPZbQ6M_aO_J6jWZym0nVyaAiQR4saxU",
    "imageHi": "walmart"
@@ -8029,7 +8034,7 @@
    "category": "her",
    "name": "Better Homes & Gardens Black Metal Candle Holder Lantern",
    "brand": "Better",
-   "price": 17,
+   "price": 15,
    "basePrice": 17,
    "ages": null,
    "tags": [
@@ -8043,31 +8048,30 @@
    "search_query": "Better Homes & Gardens Black Metal Candle Holder Lantern",
    "source": "shopping",
    "trend": {
-    "score": 7.51,
-    "mentions": 1,
+    "score": 7.98,
+    "mentions": 2,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-11-30T17:27:15.804Z",
-    "rank": 29,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 21,
     "search": {
      "term": "better homes &",
      "level": 0.29,
      "momentum": 0.7,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
     {
      "retailer": "Walmart",
      "seen": 0,
-     "was": 25,
-     "price": 17.48,
+     "price": 15.08,
      "verified": true,
-     "checked": "2026-11-30T11:24:42.777Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     },
     {
      "retailer": "Target",
-     "seen": 1
+     "seen": 2
     },
     {
      "retailer": "Etsy",
@@ -8082,24 +8086,17 @@
    "credit": "Walmart",
    "imageTitle": "Better Homes & Gardens Black Metal Lantern Candle Holder, 18\", Medium",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRjV8svu2XDc1SoBDdWP_szjA3yu2KSkHzMOmFRaTwPq8W-aJS3htpq-Ljiq6itA6puxNEgyYwagVJqrhqrWtrUoTJx-fRHuxUehN5eD_QMcro3UEG_HThz",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 25,
-    "now": 17.48,
-    "basis": "store",
-    "store": "Walmart",
-    "pct": 30
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-microsoft-wireless-controller-xbox",
    "category": "kids",
    "name": "Microsoft Wireless Controller Xbox",
    "brand": "Microsoft",
-   "price": 45,
+   "price": 66,
    "basePrice": 45,
    "ages": null,
    "tags": [
@@ -8112,17 +8109,17 @@
    "search_query": "Microsoft Wireless Controller Xbox",
    "source": "shopping",
    "trend": {
-    "score": 9.11,
+    "score": 7.63,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 14,
+    "rank": 28,
     "search": {
      "term": "microsoft wireless controller",
      "level": 0.08,
      "momentum": 6.86,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -8136,24 +8133,35 @@
     },
     {
      "retailer": "Target",
-     "seen": 0
+     "seen": 0,
+     "was": 77,
+     "price": 66.43,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Microsoft-Xbox-Wireless-Controller-Carbon-Black_3d50480e-652d-4742-aa8b-709fef93bee7.cbab62837ffd4173c53bd1593e6d3cd6.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Microsoft Xbox Wireless Controller - Carbon Black",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQvMhX4bCL_YFhE_z_76p1aAoCzF7nnzhIJgXDmpHrjyAI8UdX63RSSEshATivgbsM_TMvCvBxwUrWrx_2oVbuSduhr2gm9LCPPT88ypvj4T90GVvc_8v5eEA",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 77,
+    "now": 66.43,
+    "basis": "store",
+    "store": "Target",
+    "pct": 14
+   }
   },
   {
    "id": "shop-jbl-flip-7-bluetooth-portable-waterproof-speaker",
    "category": "kids",
    "name": "JBL Flip 7 Bluetooth Portable Waterproof Speaker",
    "brand": "JBL",
-   "price": 100,
+   "price": 124,
    "basePrice": 100,
    "ages": null,
    "tags": [
@@ -8166,17 +8174,17 @@
    "search_query": "JBL Flip 7 Bluetooth Portable Waterproof Speaker",
    "source": "shopping",
    "trend": {
-    "score": 8.43,
+    "score": 7.03,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 18,
+    "rank": 31,
     "search": {
      "term": "jbl flip 7",
      "level": 0.39,
      "momentum": 2.09,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -8190,24 +8198,42 @@
     },
     {
      "retailer": "Target",
-     "seen": 0
+     "seen": 0,
+     "price": 123.99,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z"
+    },
+    {
+     "retailer": "Best Buy",
+     "seen": 0,
+     "price": 189.95,
+     "verified": true,
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 299
     }
    ],
    "image": "https://i5.walmartimages.com/seo/JBL-Flip-7-Portable-Speaker-Purple-IP68-Waterproof-with-Travel-Case-International-Model_2e1c3007-f493-4a52-8ad6-d1942ec0411b.25e7247708d7480d745debc2a9364fa2.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "JBL Flip 7 Portable Speaker (Purple), IP68 Waterproof with Travel Case (International Model)",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://serpapi.com/searches/6b0d5d726c62549090e3c933/images/bCX7jeYkKlFbuIkGITW7ScGVydHuj1Efq7TUtolk2Bw.webp",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 299,
+    "now": 189.95,
+    "basis": "store",
+    "store": "Best Buy",
+    "pct": 36
+   }
   },
   {
    "id": "shop-fujifilm-instax-mini-12-instant-camera",
    "category": "kids",
    "name": "Fujifilm Instax Mini 12 Instant Camera",
    "brand": "Fujifilm",
-   "price": 94,
+   "price": 65,
    "basePrice": 94,
    "ages": null,
    "tags": [
@@ -8220,26 +8246,27 @@
    "search_query": "Fujifilm Instax Mini 12 Instant Camera",
    "source": "shopping",
    "trend": {
-    "score": 11.19,
+    "score": 10.21,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-11-30T11:24:42.777Z",
-    "rank": 8,
+    "rank": 9,
     "search": {
      "term": "fujifilm instax mini",
      "level": 0.65,
      "momentum": 2.7,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 93.95,
+     "price": 64.88,
      "verified": true,
-     "checked": "2026-11-30T11:24:42.777Z"
+     "checked": "2026-11-30T18:03:09.543Z",
+     "was": 69
     },
     {
      "retailer": "Amazon",
@@ -8254,7 +8281,7 @@
    "credit": "Walmart",
    "imageTitle": "FUJIFILM INSTAX MINI 12 Instant Film Camera | Clay White",
    "imageChecked": "2026-11-30T11:29:42.939Z",
-   "shoppingChecked": "2026-11-30T11:24:42.777Z",
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://serpapi.com/searches/6b0d5d726c62549090e3c933/images/bCX7jeYkKlFbuIkGITW7SXFcvu2MzJklJVeicmzIn3k.webp",
    "imageHi": "walmart"
@@ -8274,18 +8301,17 @@
    "search_query": "Expert-Approved Gifts",
    "source": "auto",
    "trend": {
-    "score": 11.24,
+    "score": 10.99,
     "mentions": 3,
     "sources": 3,
-    "isNew": true,
-    "added": "2026-11-30T17:27:15.804Z",
-    "lastSeen": "2026-11-30T17:27:15.804Z",
+    "pins": 0,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
     "rank": 7,
     "search": {
      "term": "expert-approved gifts",
      "level": 0,
      "momentum": 0.67,
-     "checked": "2026-11-30T17:40:32.136Z"
+     "checked": "2026-11-30T18:04:41.104Z"
     }
    },
    "offers": [
@@ -8302,8 +8328,8 @@
      "seen": 0
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-harry-s-foaming-shave-gel",
@@ -8323,23 +8349,33 @@
    "search_query": "Harry's Foaming Shave Gel",
    "source": "shopping",
    "trend": {
-    "score": 7.3,
+    "score": 2.55,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 46,
     "search": {
      "term": "harry's foaming shave",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 33
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://i5.walmartimages.com/seo/Harry-s-Men-s-Foaming-Shave-Gel-with-Aloe-6-7-oz-2-Pack_2ff13f20-7260-450b-9362-51bb2bd3cda9.92183ceac069cd0ec71c11193ff3b97f.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Harry's Men's Foaming Shave Gel with Aloe, 6.7 oz, 2 Pack",
@@ -8367,23 +8403,33 @@
    "search_query": "Men's Bombas Merino Wool Blend Calf Socks",
    "source": "shopping",
    "trend": {
-    "score": 9.56,
+    "score": 5.13,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 33,
     "search": {
      "term": "men's bombas merino",
      "level": 0.01,
      "momentum": 1.86,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 20
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRBf2wDks3OpNlG7XaaUvqiSE9yC0CAdc3BC8p7uTKg5rrz437zQeCyvthxcbEiETeNM2kz4FZvzd2U44pWMcV5OpWFOd1pnXv_455iXfSNmmpL3uZ6g41mRhI",
    "credit": "Bombas",
    "imageTitle": "Men's Bombas Merino Wool Blend Calf Socks",
@@ -8411,36 +8457,29 @@
    "search_query": "Lovery Exotic Rose Spa Gift Basket",
    "source": "shopping",
    "trend": {
-    "score": 6.92,
+    "score": 2.42,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 48,
     "search": {
      "term": "lovery exotic rose",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 36
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
    "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
     {
      "retailer": "Target",
      "seen": 0,
      "was": 115,
      "price": 40.25,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Ulta",
-     "seen": 0,
-     "was": 52,
-     "price": 33.79,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
     },
@@ -8486,23 +8525,33 @@
    "search_query": "Venus ET Fleur Eternity Rose Large Round Classic Box",
    "source": "shopping",
    "trend": {
-    "score": 10.03,
+    "score": 6.77,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 31,
     "search": {
      "term": "venus et fleur",
      "level": 0.08,
      "momentum": 2.41,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 15
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSD8NRZahqcTDjlEih0Qx9Nfu3bDAvDXpXXpteaXbCDOKeAb-2fp6SXVt08cWqQo-na6l6rg1YyYc0JfajU-xUTi_uw-RGkHqLWw7084KBMPmBz_46BSwK8IL8",
    "credit": "Venus et Fleur",
    "imageTitle": "Venus ET Fleur Eternity Rose Large Round Classic Box",
@@ -8530,23 +8579,33 @@
    "search_query": "Armani Stronger With You Intensely Eau de Parfum",
    "source": "shopping",
    "trend": {
-    "score": 12.27,
+    "score": 8.12,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 23,
     "search": {
      "term": "armani stronger with",
      "level": 0.36,
      "momentum": 2.03,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 10
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://i5.walmartimages.com/seo/Giorgio-Armani-Stronger-with-You-Intensely-Eau-de-Parfum-1-oz_2874a5d2-cff6-419d-9270-7c620e7e7170.f7344e966f1698850b3ed47fd5ce9c4b.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Giorgio Armani Stronger with You Intensely Eau de Parfum 1 oz",
@@ -8575,21 +8634,18 @@
    "search_query": "Versace Eros Men",
    "source": "shopping",
    "trend": {
-    "score": 11.09,
+    "score": 6.83,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 27,
     "search": {
      "term": "versace eros men",
      "level": 0.13,
      "momentum": 2.12,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 13
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
    "offers": [
     {
@@ -8599,6 +8655,22 @@
      "price": 69.99,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
+    },
+    {
+     "retailer": "Sephora",
+     "seen": 0
+    },
+    {
+     "retailer": "Ulta",
+     "seen": 0
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Nordstrom",
+     "seen": 0
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Versace-Eros-Eau-de-Toilette-Cologne-for-Men-3-4-oz_e03bc77d-b9ab-4ed9-a720-100c1a58b59f.abe938eee9ba8caeed66a4a8f6582ed3.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -8635,23 +8707,33 @@
    "search_query": "HydroJug Traveler 40 oz. Tumbler",
    "source": "shopping",
    "trend": {
-    "score": 8.32,
+    "score": 2.91,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 43,
     "search": {
      "term": "hydrojug traveler .",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 22
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://i5.walmartimages.com/seo/HydroJug-Traveler-40-oz-Water-Bottle-Handle-Flip-Straw-Fits-Cup-Holder-Leak-Resistant-Tumbler-Reusable-Insulated-Stainless-Steel-Rubber-Base-Gifts-Wo_5b211314-d10b-4da9-998a-3253af94fa55.f1a253d7fea3da4be84b4ceeaeaa7428.png?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "HydroJug Traveler 40 oz Water Bottle, Stainless Steel Insulated Tumbler with Flip Straw and Handle - Sage",
@@ -8679,29 +8761,39 @@
    "search_query": "The Ridge Bolt Action Pen",
    "source": "shopping",
    "trend": {
-    "score": 7.7,
+    "score": 3.61,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 41,
     "search": {
      "term": "the ridge bolt",
      "level": 0.01,
      "momentum": 1.43,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 27
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRZHM1VgVz4jgHqu6kXWRKg_XbdC7HPADyW7zwq3jIjTjZnJXP-at-E1bH_HcrQr5qRvqSFhArdVXI1JPXdAf2_-K_KoDgmKVxVKqFBWLX-H-yAQDBXAciK",
    "credit": "The Ridge",
    "imageTitle": "The Ridge Bolt Action Pen",
    "imageChecked": "2026-11-30T17:27:25.281Z",
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-fable-the-mugs",
@@ -8721,23 +8813,33 @@
    "search_query": "Fable The Mugs",
    "source": "shopping",
    "trend": {
-    "score": 7.04,
+    "score": 2.46,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 47,
     "search": {
      "term": "fable the mugs",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 35
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT2RQEPi0YR7LTOgC03EpBziUBgZ1w7d_D4BWrhpVpPqHaLH62eD2r_HGWO8Q0T0Larv3uSEQkGV_o6-sho-dUNyXWBnWeLvpT_hOeHpWUsWzjgLl5wSoSGeqRp",
    "credit": "Fable US",
    "imageTitle": "Fable The Mugs",
@@ -8765,33 +8867,38 @@
    "search_query": "Corelle Livingware 11 oz Mug",
    "source": "shopping",
    "trend": {
-    "score": 6.38,
+    "score": 1.57,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 49,
     "search": {
      "term": "corelle livingware mug",
      "level": 0,
      "momentum": 0.67,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 40
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
    "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
     {
      "retailer": "Walmart",
      "seen": 0,
      "price": 13.99,
      "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
+     "checked": "2026-11-30T18:03:09.543Z"
     }
    ],
-   "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "shoppingChecked": "2026-11-30T18:03:09.543Z",
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-nike-court-vision-low-next-nature-white-men-s-shoes",
@@ -8811,23 +8918,33 @@
    "search_query": "Nike Court Vision Low Next Nature White Men's Shoes",
    "source": "shopping",
    "trend": {
-    "score": 12,
+    "score": 8.16,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 22,
     "search": {
      "term": "nike court vision",
      "level": 0.37,
      "momentum": 2.07,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 11
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://i5.walmartimages.com/seo/Nike-Court-Vision-Next-Nature-Men-s-Low-Top-Shoes-Color-White-Size-10_f201ea9a-712d-4818-b779-1235e274ab1b.7d150b5a1fa6ab92e35f58e522f8ee26.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Court Vision Next Nature Men's Low-Top Shoes Color: White Size: 10",
@@ -8855,23 +8972,33 @@
    "search_query": "Nike Kids' Flex Runner 4 Shoes",
    "source": "shopping",
    "trend": {
-    "score": 8.64,
+    "score": 4.22,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 41,
     "search": {
      "term": "nike kids' flex",
      "level": 0.01,
      "momentum": 1.57,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 23
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    }
+   ],
    "image": "https://i5.walmartimages.com/seo/Nike-Flex-Runner-4-Big-Kids-Slip-On-Running-Shoes-Color-Laser-Fuchsia-Size-7_23a46f2f-24ee-4030-a562-c71c1f47e21b.37bbb03e3681dfd2ebd34dccfd66e544.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Flex Runner 4 Big Kids Slip-On Running Shoes Color: Laser Fuchsia Size: 7",
@@ -8899,29 +9026,39 @@
    "search_query": "James Avery Forged Link Charm Bracelet Womens",
    "source": "shopping",
    "trend": {
-    "score": 7.2,
+    "score": 2.52,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 44,
     "search": {
      "term": "james avery forged",
      "level": 0,
      "momentum": 1,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 32
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSmn3YRnD28r8m-LZDR5Wl5TudTiXLaM4jTYFsmXmuX-J9ntxf2D2xmn4sASaqDo7k3tc5tnqD04yhePthAGZxUwgLHyxPl6cHEwIh4BQKap_X4F2j1bj77Jus",
    "credit": "James Avery Jewelry",
    "imageTitle": "James Avery Forged Link Charm Bracelet Womens",
    "imageChecked": "2026-11-30T17:27:25.281Z",
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-mint-lily-birthstone-beaded-bracelet-gold",
@@ -8941,21 +9078,18 @@
    "search_query": "Mint & Lily Birthstone Beaded Bracelet Gold",
    "source": "shopping",
    "trend": {
-    "score": 10.88,
+    "score": 8.15,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 24,
     "search": {
      "term": "mint & lily",
      "level": 0.06,
      "momentum": 3.27,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 10
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
    "offers": [
     {
@@ -8965,6 +9099,18 @@
      "price": 31,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
     }
    ],
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSSbjNOo1cOZ4okv7JKeh7GI04wPfNNEmY54TUDZQV2TiJ571IaXdirPYBmpl0qrkbDvdHHGfcLGRbUwm_ULNxUQDgliIBw3D4XoOS_YbpPZMDWnggvujovyw",
@@ -9001,23 +9147,33 @@
    "search_query": "Columbia Men's Fairbanks Low",
    "source": "shopping",
    "trend": {
-    "score": 11.04,
+    "score": 8.03,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 26,
     "search": {
      "term": "columbia men's fairbanks",
      "level": 0.03,
      "momentum": 3.29,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 9
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQa2uA7t4bRLQbxmIZderlvRjeDlf192PQnTnwhtV9rHDhLuncf7V6JHUw92kfDvVy9F9lkoWY33yvGD_QgT5m0vekbmePB-HrUlvjWiYqVdJkXgCgehVCjD7g",
    "credit": "Steep & Cheap",
    "imageTitle": "Columbia Men's Fairbanks Low",
@@ -9045,21 +9201,18 @@
    "search_query": "Package",
    "source": "shopping",
    "trend": {
-    "score": 31.75,
+    "score": 34,
     "mentions": 0,
-    "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
+    "sources": 0,
+    "pins": 0,
     "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "rank": 1,
     "search": {
      "term": "package",
      "level": 50.17,
      "momentum": 1.09,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 1
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
    "offers": [
     {
@@ -9068,6 +9221,18 @@
      "price": 74.48,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
+    },
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
     }
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcThs9Z-pXhA8VjI5XbdsUjmHNDInBJtIz2OOXVFpVaUoTjoFrHokn1EvRHYN4GWdH5s_j-cYBBGBshq1MdnQm1SN9JuFfd3T9uOwYZZUcpsIlZrAIOwwO1U",
@@ -9075,7 +9240,7 @@
    "imageTitle": "Package - Microsoft - XBOX Wireless Controller for XBOX Series X, XBOX Series S, XBOX One, PCs, and Cloud-Enabled Devices - Shock Blue and",
    "imageChecked": "2026-11-30T17:27:25.281Z",
    "shoppingChecked": "2026-11-30T17:27:25.281Z",
-   "imageHiChecked": "2026-11-30T17:32:19.457Z"
+   "imageHiChecked": "2026-11-30T18:04:35.909Z"
   },
   {
    "id": "shop-sennheiser-momentum-4-wireless-headphones",
@@ -9095,23 +9260,33 @@
    "search_query": "Sennheiser MOMENTUM 4 Wireless Headphones",
    "source": "shopping",
    "trend": {
-    "score": 12.06,
-    "mentions": 0,
+    "score": 15.52,
+    "mentions": 1,
     "sources": 1,
-    "isNew": true,
-    "added": "2026-11-30T17:27:25.281Z",
-    "since": "2026-11-30T17:27:25.281Z",
-    "lastSeen": "2026-11-30T17:27:25.281Z",
-    "history": [],
+    "pins": 0,
+    "lastSeen": "2026-11-30T18:02:59.018Z",
+    "rank": 5,
     "search": {
      "term": "sennheiser momentum 4",
      "level": 0.5,
      "momentum": 1.86,
-     "checked": "2026-11-30T17:40:32.136Z"
-    },
-    "rank": 6
+     "checked": "2026-11-30T18:04:41.104Z"
+    }
    },
-   "offers": [],
+   "offers": [
+    {
+     "retailer": "Amazon",
+     "seen": 0
+    },
+    {
+     "retailer": "Walmart",
+     "seen": 0
+    },
+    {
+     "retailer": "Target",
+     "seen": 0
+    }
+   ],
    "image": "https://i5.walmartimages.com/seo/Sennheiser-Momentum-4-Wireless-Headphones-Bluetooth-Headset-Crystal-Clear-Calls-Adaptive-Noise-Cancellation-60h-Battery-Life-Customizable-Sound-Black_105c13b6-bfb9-494c-9765-1afa40a46765.9374ca06f77e05393548402736e65a4f.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
    "imageTitle": "Sennheiser Momentum 4 Wireless Headphones - Bluetooth Headset for Crystal-Clear Calls with Adaptive Noise Cancellation, 60h Battery Life and",
