@@ -1,12 +1,22 @@
 {
- "updated": "2026-11-30T11:24:33.578Z",
+ "updated": "2026-11-30T17:27:15.804Z",
  "candidates": [
   {
-   "phrase": "Men That Truly Stand Out",
+   "phrase": "Thought It Through",
+   "sources": 2,
+   "mentions": 4,
+   "score": 1.45,
+   "category": "him",
+   "seenAt": {
+    "Target": 4
+   }
+  },
+  {
+   "phrase": "Expert-Approved Gifts",
    "sources": 3,
    "mentions": 3,
-   "score": 2.32,
-   "category": "him",
+   "score": 0.59,
+   "category": "kids",
    "seenAt": {
     "Target": 3
    }
