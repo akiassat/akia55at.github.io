@@ -404,3 +404,13 @@ a.chip{display:inline-flex;align-items:center;padding:9px 16px;text-decoration:n
 .cm-copy.on{background:var(--accent);border-color:var(--accent);color:#241b12}
 .cm-gift{margin:36px 0 0}
 .cm-sec{scroll-margin-top:96px}
+/* Printable questionnaire (2026-11-30): blank fields print as clean write-in lines, with a small source line. */
+@media print{
+  #wl-tool :is(input,textarea)::placeholder{color:transparent}
+  #wl-tool :is(input,select){min-height:2.6em}
+  #wl-tool select{appearance:none;-webkit-appearance:none;background-image:none}
+  body.wl-blank #wl-tool select{color:transparent}
+  body:has(#wl-tool) .page-head{padding-top:8px}
+  body:has(#wl-tool) .page-head::after{display:none}
+  #wl-form::after{content:"Free printable from hotgiftlist.com";display:block;font-size:11px;color:#555;margin-top:18px}
+}

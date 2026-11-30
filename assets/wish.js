@@ -103,7 +103,10 @@
     ev("secret_santa_wishlist_create", { budget: p.b || "none", answers: Object.keys(p).length - 2 });
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  document.getElementById("wl-print").onclick = function () { window.print(); };
+  document.getElementById("wl-print").onclick = function () { ev("secret_santa_wishlist_print", {}); window.print(); };
+  // Printing an untouched form gives a blank handout: hide the default budget so it prints as an empty line.
+  window.addEventListener("beforeprint", function () { document.body.classList.toggle("wl-blank", !field("n").value.trim()); });
+  window.addEventListener("afterprint", function () { document.body.classList.remove("wl-blank"); });
   document.getElementById("wl-clear").onclick = function () {
     FIELDS.forEach(function (k) { var el = field(k); if (el) el.value = el.tagName === "SELECT" ? "25" : ""; });
     try { localStorage.removeItem(KEY); } catch (e) {}
