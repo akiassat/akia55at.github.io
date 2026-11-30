@@ -304,3 +304,4 @@ nav.main a{padding:6px 8px;font-size:.82rem}
 .link-btn#pl-add{background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);font-weight:600;padding:0}
 @media (max-width:640px){.planner .num{width:64px}.planner .chk{width:44px}}
 @media print{header.top,footer,.aff-note,.promo,.planner-bar,.planner-wrap h2,.planner-wrap h2+p,.mylist-pill,#welcome,.planner .del{display:none!important}body{background:#fff;color:#000}.planner input{color:#000}}
+.dg{padding-left:1.1em}.dg li{margin:.5em 0}

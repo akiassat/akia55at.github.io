@@ -81,7 +81,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <footer><div class="wrap">
 <div class="cols">
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
-<div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a></div>
+<div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
 <div><b>Budget</b><a href="all.html?max=25">Under $25</a><a href="all.html?max=50">Under $50</a><a href="all.html?max=100">Under $100</a></div>
 <div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a></div>
 </div>
@@ -146,7 +146,7 @@ const PROMO = NOW_ET <= "2026-12-02" && DEALS >= 4
   : NOW_ET <= "2026-12-19" && nextShip
   ? `<a class="promo" href="christmas-shipping-deadlines.html"><b>Christmas shipping</b><span>${daysTo(nextShip.d) === 0 ? "Today" : daysTo(nextShip.d) === 1 ? "Tomorrow" : `${shipDay(nextShip.d)}`} is the last day for USPS ${nextShip.svc.split(" and ")[0]}</span><i>All deadlines →</i></a>`
   : NOW_ET >= "2026-12-20" && NOW_ET <= "2026-12-24"
-  ? `<a class="promo" href="guides/last-minute-gifts/"><b>Out of time?</b><span>Gifts you can still get before Christmas</span><i>Last-minute ideas →</i></a>` : "";
+  ? `<a class="promo" href="digital-gifts.html"><b>Out of time?</b><span>E-gifts you can send today, even on Christmas Eve</span><i>Digital gifts →</i></a>` : "";
 const pages = {
   "index.html": layout({
     file: "index.html", page: "home",
@@ -226,11 +226,49 @@ ${SHIP.map((x) => `<tr${x.d < NOW_ET ? ' class="past"' : ""}><td>${shipDay(x.d)}
 </tbody></table>
 <p>USPS dates are for delivery by December 25. UPS and FedEx dates are for delivery by December 24. Alaska, Hawaii and US territories need about a day earlier with USPS. Carriers don't guarantee these dates, and all three are closed on Christmas Day. UPS Ground depends on the route; check the UPS time-in-transit tool.</p>
 <h2>Missed the deadline?</h2>
-<p>Pick something you can get locally or send digitally. Our <a href="guides/last-minute-gifts/">last-minute gifts</a> guide lists trending picks that big stores usually stock for same-day pickup, and an experience or subscription can be printed on the day.</p>
+<p>Pick something you can get locally or send digitally. Our <a href="guides/last-minute-gifts/">last-minute gifts</a> guide lists trending picks that big stores usually stock for same-day pickup. <a href="digital-gifts.html">Digital gifts and e-gift cards</a> arrive by email, even on Christmas Eve.</p>
 <h2>Still shopping?</h2>
 <p>Start with <a href="guides/stocking-stuffers/">stocking stuffers</a>, <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> or the <a href="all.html">full list</a>, re-ranked every morning.</p>
 <p class="note">Sources: published 2026 holiday schedules from USPS, UPS and FedEx. Last checked ${UPDATED}.</p></div>`
   }),
+  "digital-gifts.html": (() => {
+    // Hand-picked e-gifts. Every link was checked to load on 2026-11-29; Skimlinks adds affiliate tracking where a program exists.
+    const SECTIONS = [
+      ["Experiences and classes", "For the person who'd rather do than own.", [
+        ["MasterClass", "https://www.masterclass.com/gift", "Video classes from famous chefs, writers and athletes. Great for the curious one who has everything."],
+        ["ClassPass", "https://classpass.com/gifts", "Credits for fitness, yoga and spa visits at studios near them. A gift for the gym regular or the stressed-out friend."],
+        ["Ticketmaster", "https://www.ticketmaster.com/giftcards", "Let them pick the concert, game or show. Good for music fans whose taste you can never guess."],
+        ["Airbnb", "https://www.airbnb.com/giftcards", "Credit toward a weekend away. A thoughtful pick for couples and parents who need a break."]]],
+      ["Subscriptions they'll use every day", "Small monthly joys that last well past Christmas.", [
+        ["Audible", "https://www.audible.com/gift", "Audiobooks for commuters, runners and anyone who says they never have time to read."],
+        ["Headspace", "https://www.headspace.com/gift", "Guided meditation and sleep sounds. A kind gift for someone with a stressful year."],
+        ["Calm", "https://www.calm.com/gift", "Sleep stories and relaxation. Popular with people who struggle to switch off at night."]]],
+      ["Gift cards that never feel lazy", "Pick the store they already love, then add a note about what you'd buy them.", [
+        ["Sephora", "https://www.sephora.com/beauty/giftcards", "For the skincare and makeup fan. Pair it with a note naming the product you'd pick."],
+        ["Apple", "https://www.apple.com/shop/gift-cards", "Works for apps, games, iCloud storage, music and Apple hardware."],
+        ["Amazon", "https://www.amazon.com/gift-cards/b?node=2238192011", "The safe choice for anyone, from teens to grandparents."],
+        ["Target", "https://www.target.com/c/gift-cards/-/N-5xsxu", "For new parents and anyone setting up a home."],
+        ["Best Buy", "https://www.bestbuy.com/site/gift-cards/all-gift-cards/pcmcat151100050002.c", "For the gadget lover who knows exactly what they want."],
+        ["PlayStation", "https://www.playstation.com/en-us/playstation-gift-cards/", "Store credit for games and add-ons. Check they play on PlayStation first."],
+        ["Etsy", "https://www.etsy.com/gift-cards", "For the person who loves handmade, vintage and one-of-a-kind finds."],
+        ["Starbucks", "https://www.starbucks.com/gift", "An easy thank-you for teachers, coworkers and Secret Santa."],
+        ["DoorDash", "https://www.doordash.com/gift-cards/", "Dinner on you. Great for new parents, students and busy friends."]]],
+    ];
+    const faq = [
+      ["What can I give if it's too late to ship?", "An e-gift card, a subscription or an experience. They arrive by email, and many let you schedule delivery for Christmas morning."],
+      ["How do I make a gift card feel personal?", "Choose a store they already love, print the card inside a holiday card, and add one line about what you'd buy them with it."]];
+    const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    return layout({
+      file: "digital-gifts.html", page: "static", title: `Last-minute digital gifts and e-gift cards (2026) | ${SITE}`,
+      desc: "Too late to ship? E-gift cards, subscriptions and experiences you can send by email today, picked by who they suit.",
+      head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+      body: `<div class="page-head prose"><h1>Last-minute digital gifts</h1><p>Missed the <a href="christmas-shipping-deadlines.html">shipping deadlines</a>? These arrive by email, so you can send them today, even on Christmas Eve. We picked them by who they suit, not by who pays us.</p></div><div class="prose">
+${SECTIONS.map(([h, sub, items]) => `<h2>${escH(h)}</h2><p>${escH(sub)}</p><ul class="dg">${items.map(([n, u, t]) => `<li><a href="${u}" target="_blank" rel="noopener sponsored">${escH(n)}</a>: ${escH(t)}</li>`).join("")}</ul>`).join("\n")}
+<h2>Quick answers</h2>
+${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+<p>Prefer something to unwrap? Big stores often have same-day pickup: see <a href="guides/last-minute-gifts/">last-minute gifts</a>.</p></div>`
+    });
+  })(),
   "christmas-gift-list.html": layout({
     file: "christmas-gift-list.html", page: "static", title: `Printable Christmas gift list 2026 (free planner) | ${SITE}`,
     desc: "A free Christmas gift list planner: names, gift ideas, budget and a bought checkbox, with a running total. Saves in your browser and prints on one page.",
@@ -680,7 +718,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
