@@ -41,12 +41,20 @@ function relevant(g, title, accessoryOk = false) {
   const hit = Math.max(share(want), share(q));
   return (hit >= 0.6 || (brandHit && hit >= 0.5)) && (accessoryOk || !(ACCESSORY.test(title || "") && !ACCESSORY.test(g.name)));
 }
-function photoFit(g, title) {
-  const brandW = new Set(tokens(g.brand || ""));
-  const nameW = [...new Set(tokens(g.name))].filter((w) => !brandW.has(w));
-  const have = new Set(tokens(title));
-  return !nameW.length || nameW.filter((w) => have.has(w)).length / nameW.length >= 0.5;
+// Stricter than shopping-data's photo check, because a miss only keeps the old photo while a wrong match shows the
+// wrong product: 3/4 of the name words, the longest name word, and the brand (in the title or the image's URL slug).
+function photoFit(g, title, slug) {
+  const brandW = tokens(g.brand || "");
+  const nameW = [...new Set(tokens(g.name))].filter((w) => !brandW.includes(w));
+  const have = new Set(tokens(`${title} ${slug}`));
+  if (brandW.length && !brandW.every((w) => have.has(w))) return false;
+  if (!nameW.length) return true;
+  const longest = nameW.slice().sort((x, y) => y.length - x.length)[0];
+  return have.has(longest) && nameW.filter((w) => have.has(w)).length / nameW.length >= 0.75;
 }
+// Never a used, refurbished or bundle listing (their photos can show wear or extra items).
+const NOT_NEW = /\b(restored|refurbished|renewed|pre-?owned|used|open box)\b/i;
+const slugOf = (u) => { const m = String(u || "").match(/\/seo\/([^_/?]+)/); return m ? m[1].replace(/-/g, " ") : ""; };
 
 // Walmart image URLs take their size as query parameters; ask for a large square on white.
 function bigWalmart(u) {
@@ -86,7 +94,8 @@ for (const g of queue) {
     if (!r.thumbnail || !r.title) return false;
     const p = price(r), near = !!(ref && p && p >= ref * 0.7 && p <= ref * 1.5);
     const title = decode(r.title);
-    if (!relevant(g, title, near) || !photoFit(g, title)) return false;
+    if (NOT_NEW.test(title) || (/\bbundle\b/i.test(title) && !/\bbundle\b/i.test(g.name))) return false;
+    if (!relevant(g, title, near) || !photoFit(g, title, slugOf(r.thumbnail))) return false;
     return !(ref && p && (p < ref * 0.5 || p > ref * 2));
   });
   const big = pick && bigWalmart(pick.thumbnail);
