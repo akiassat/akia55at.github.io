@@ -438,11 +438,11 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
       ["Does this reveal who my Secret Santa is?", "No. You share your list with the whole group or the organizer, and only your Santa knows it's meant for them. Pair it with our Secret Santa generator, which gives each person a private link with their match."],
       ["Do you save my answers?", "No. Your answers are stored inside the link itself and in this browser so you can come back and edit them. Nothing is sent to us."],
     ];
-    const desc = "Free Secret Santa questionnaire: fill in your likes, sizes and no-gos, then send one link to your Santa. Includes 25 questions to ask and gift ideas under budget.";
+    const desc = "Free printable Secret Santa questionnaire: fill in your likes, sizes and no-gos, then print it or send one link to your Santa. 25 questions plus gift ideas under budget.";
     const sel = `<option value="">No limit</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="25" selected>$25</option><option value="30">$30</option><option value="50">$50</option><option value="75">$75</option><option value="100">$100</option>`;
     const f = (k, label, ph, max = 90) => `<label>${label}<input id="wl-${k}" maxlength="${max}" placeholder="${ph}"></label>`;
     return layout({
-      file: "secret-santa-wish-list.html", page: "static", title: `Secret Santa questionnaire: free wish list to send your Santa (${Y0}) | ${SITE}`, desc,
+      file: "secret-santa-wish-list.html", page: "static", title: `Secret Santa questionnaire: free printable template (${Y0}) | ${SITE}`, desc,
       ld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "HotGiftList Secret Santa wish list", url: `${ORIGIN}/secret-santa-wish-list.html`,
         applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", description: desc,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${ORIGIN}/#org` } },
@@ -490,15 +490,15 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
       ["What can I write instead of Merry Christmas?", "\"Happy holidays,\" \"Season's greetings,\" \"Warm wishes for the season\" and \"Wishing you peace and joy\" all work for anyone, whatever they celebrate."],
       ["When should I mail Christmas cards?", fc ? `Mail cards by ${longDay(fc.d)} so they arrive before Christmas within the contiguous US (USPS ${fc.svc}). Earlier is safer for rural addresses. See our Christmas shipping deadlines for every carrier.` : "Mail cards by mid-December so they arrive before Christmas, and earlier for rural or overseas addresses."],
     ];
-    const desc = `What to write in a Christmas card: ${count} messages to copy for family, friends, your partner, coworkers and teachers, plus funny lines, gift tags and sign-offs.`;
+    const desc = `${count} Christmas card messages to copy for family, friends, your partner, coworkers and teachers, plus funny sayings, gift tag lines and sign-offs.`;
     const jump = CM.sections.map((s) => `<a class="chip" href="christmas-card-messages.html#${s.id}">${escH(s.h.replace(/^Christmas messages for /, "").replace(/ Christmas (card )?messages$/, "").replace(/^Ways to sign a Christmas card$/, "Sign-offs").replace(/^someone having /, "").replace(/^./, (c) => c.toUpperCase()))}</a>`).join("");
     const sec = (s) => `<section class="cm-sec" id="${s.id}"><h2>${escH(s.h)}</h2><p>${escH(s.intro)}</p><ul class="cm-list">${s.items.map((m) => `<li><span>${escH(m)}</span><button type="button" class="cm-copy" aria-label="Copy this message">Copy</button></li>`).join("")}</ul></section>`;
     const gifts = `<aside class="ss-card cm-gift"><h2>Still need the gift?</h2><p>These ship fast or arrive by email: <a href="guides/last-minute-gifts/">last-minute gifts</a> · <a href="digital-gifts.html">digital gifts you can send today</a> · <a href="guides/stocking-stuffers/">stocking stuffers</a> · <a href="guides/gifts-under-25/">gifts under $25</a> · <a href="guides/gifts-for-coworkers/">gifts for coworkers</a>.</p></aside>`;
     return layout({
-      file: "christmas-card-messages.html", page: "static", title: `What to write in a Christmas card: ${count} messages to copy (${Y0}) | ${SITE}`, desc,
+      file: "christmas-card-messages.html", page: "static", title: `Christmas card messages: ${count} things to write (${Y0}) | ${SITE}`, desc,
       ld: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
         crumbs([["Christmas card messages", "/christmas-card-messages.html"]])],
-      body: `<div class="page-head prose"><h1>What to write in a Christmas card</h1><p>${count} Christmas card messages you can copy, sorted by who they're for, plus gift tag lines and ways to sign off. Tap Copy, paste it in, add a name.</p>
+      body: `<div class="page-head prose"><h1>Christmas card messages: what to write</h1><p>${count} Christmas card messages you can copy, sorted by who they're for, plus gift tag lines and ways to sign off. Tap Copy, paste it in, add a name.</p>
 <p class="answer">The short answer: start with their name, add one personal line (a memory, a thank-you or a wish for the new year), then a warm sign-off. For example: "Merry Christmas, Jo. Thank you for every Sunday coffee this year. Here's to many more. Love, Sam."</p></div>
 <nav class="chips cm-jump" aria-label="Jump to">${jump}</nav>
 <div class="cm" id="cm-tool">
