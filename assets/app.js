@@ -123,7 +123,7 @@
     var b = e.target.closest && e.target.closest("[data-save]"); if (!b) return;
     e.preventDefault();
     var id = b.getAttribute("data-save"), ids = getList(), i = ids.indexOf(id);
-    if (i >= 0) ids.splice(i, 1); else ids.unshift(id);
+    if (i >= 0) ids.splice(i, 1); else { ids.unshift(id); if (window.gtag) window.gtag("event", "add_to_wishlist", { item_id: id }); }
     setList(ids);
   });
   function renderMyList(data) {
@@ -209,6 +209,9 @@
     document.body.appendChild(s);
   }
   function trackClicks() {
+    document.addEventListener("submit", function (e) {
+      if (e.target.classList && e.target.classList.contains("em-f") && window.gtag) window.gtag("event", "sign_up", { method: "price_alerts" });
+    }, true);
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[data-gift]");
       if (a && window.gtag) window.gtag("event", "outbound_gift_click", { gift_id: a.getAttribute("data-gift"), store: a.getAttribute("data-store") });

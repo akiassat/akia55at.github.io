@@ -45,6 +45,8 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YRP5KMWL8D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-YRP5KMWL8D")</script>
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
@@ -269,6 +271,7 @@ ${SHIP.map((x) => `<tr${x.d < NOW_ET ? ' class="past"' : ""}><td>${shipDay(x.d)}
     body: `<div class="page-head prose"><h1>Privacy policy</h1></div><div class="prose">
 <p>We don't ask you to create an account. If you sign up for price-drop alerts, we collect your email address through our email provider, Kit, only to send those alerts; every email has an unsubscribe link, and you can ask us to delete your address at hello@hotgiftlist.com. Like most websites, we and our partners may use cookies and similar technologies for analytics, to measure affiliate referrals, and to show advertising.</p>
 <p>Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this or other websites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads">Google Ads Settings</a>.</p>
+<p>We measure visits with Google Analytics and Cloudflare Web Analytics to see which pages and gift ideas people find useful. Google Analytics uses cookies and collects data such as pages viewed, approximate location and device type; it does not tell us who you are. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>. Lists you save on this site (your gift list and planner) stay in your own browser and are never sent to us.</p>
 <p>When you click a product link you leave ${SITE}, and the retailer's own privacy policy applies.</p></div>`
   }),
   "404.html": layout({

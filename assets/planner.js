@@ -32,6 +32,6 @@
     rows.splice(+d.getAttribute("data-del"), 1); if (!rows.length) rows.push({}); save(); draw();
   });
   document.getElementById("pl-add").onclick = function () { rows.push({}); save(); draw(); var ins = root.querySelectorAll("tr:last-child input"); if (ins[0]) ins[0].focus(); };
-  document.getElementById("pl-print").onclick = function () { window.print(); };
+  document.getElementById("pl-print").onclick = function () { if (window.gtag) window.gtag("event", "print_planner"); window.print(); };
   draw();
 })();
