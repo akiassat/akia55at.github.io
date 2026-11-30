@@ -386,10 +386,13 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
       ["Do you store our names or email anyone?", "No. The draw happens in your browser and nothing is sent to us. The match is tucked inside each link, and the organizer's device keeps a copy of the links until the next draw."],
       ["Can I stop couples from drawing each other?", "Yes. List anyone who should be kept apart, one pair per line, like \"Sam & Alex\". The draw will never match them with each other."],
       ["How much should we spend on Secret Santa?", "Most groups pick $20 to $30. Offices often go lower, around $15 to $25, so everyone can join. Set one clear limit so nobody feels awkward."],
+      ["Can I draw names for a family gift exchange or a long-distance group?", "Yes. It works for families, friends, offices, classrooms and online groups. Send each person their link by text, email or group chat, so nobody has to be in the same room for the draw."],
+      ["Does it work in the UK, Canada and Australia?", "Yes. The name draw works anywhere and in any language. The budget list is in dollars, but it's only a guide for the gift ideas: pick the closest amount in your own currency."],
+      ["Do I need an account like other Secret Santa organizers?", "No. Most Secret Santa organizers ask everyone to sign up with an email address. Here you just type the names and share the links. The trade-off: there are no reminder emails, so the organizer shares the links."],
     ];
-    const desc = "Free Secret Santa generator: draw names online, keep couples apart and send everyone a private link. No sign-up or email needed. Plus trending gift ideas under your budget.";
+    const desc = "Free Secret Santa generator and organizer: draw names online, keep couples apart and send everyone a private link. No sign-up or email needed.";
     return layout({
-      file: "secret-santa-generator.html", page: "static", title: `Secret Santa generator: free online name draw, no sign-up (${Y0}) | ${SITE}`, desc,
+      file: "secret-santa-generator.html", page: "static", title: `Secret Santa generator: draw names online free, no sign-up (${Y0}) | ${SITE}`, desc,
       ld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "HotGiftList Secret Santa generator", url: `${ORIGIN}/secret-santa-generator.html`,
         applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", description: desc,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${ORIGIN}/#org` } },
