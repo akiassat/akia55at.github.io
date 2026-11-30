@@ -63,6 +63,22 @@ const TOOLS = [
     ]
   },
   {
+    slug: "secret-santa-wish-list", url: "/secret-santa-wish-list.html", from: "gifts-under-25", until: "2026-12-20",
+    pinTitle: "Secret Santa wish list", sub: "Tell your Santa what you'd love. One free link.",
+    steps: ["Fill in likes and sizes", "Add your no-gos", "Send one link to your Santa"],
+    titles: [
+      `Secret Santa questionnaire: a free wish list to send (${YEAR})`,
+      "25 Secret Santa questions, plus a wish list link to share",
+      "Help your Secret Santa: send your likes, sizes and no-gos",
+      "Free Secret Santa wish list template, shareable in one link"
+    ],
+    descs: [
+      "A free Secret Santa questionnaire: fill in your likes, sizes and no-gos, then send one link to your Santa. Comes with trending gift ideas that match.",
+      "Make Secret Santa easy for everyone. Answer a few quick questions (favorite snacks, sizes, hobbies, hard no's) and share your wish list with one link.",
+      "Organizing Secret Santa? Have everyone fill in this free wish list after the draw so nobody ends up with another mug."
+    ]
+  },
+  {
     slug: "white-elephant-game", url: "/white-elephant-game.html", from: "gifts-under-50", until: "2026-12-22",
     pinTitle: "White elephant made easy", sub: "Simple rules and a free helper for your phone.",
     steps: ["Random turn order", "Track steals and locked gifts", "Final swap for player one"],
