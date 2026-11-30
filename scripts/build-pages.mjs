@@ -72,7 +72,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <meta property="og:site_name" content="${SITE}">${image ? `\n<meta property="og:image" content="${image}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
 <meta name="twitter:site" content="@HotGiftList">
-<link rel="canonical" href="${canon}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}${head}${ld.map((x) => `\n<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
+<link rel="canonical" href="${canon}">\n<meta name="robots" content="${robots ? robots + "," : ""}max-image-preview:large">${head}${ld.map((x) => `\n<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
 <meta name="theme-color" content="#f7f3ec">
 <meta name="p:domain_verify" content="4c27b3ff9c6568c493cebd758a428fe3">
 <meta name="google-site-verification" content="acmAcPz0vO0Oh6-MiohqwprYRMh2lKpWBGxOOeG7dD4">
@@ -99,7 +99,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
 <div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -203,7 +203,7 @@ const pages = {
 <a class="tier" href="guides/gifts-under-100/"><canvas data-gen="tier100" data-pal="him"></canvas><b>Under $100</b><span>Big smiles</span></a>
 <a class="tier" href="all.html?max=200%2B"><canvas data-gen="tier200" data-pal="all"></canvas><b>Splurge</b><span>Go all out</span></a>
 </div></section>
-<section class="prose home-guides"><h2>Popular gift guides</h2><p><a href="guides/gifts-for-wife/">Gifts for your wife</a> · <a href="guides/gifts-for-husband/">Gifts for your husband</a> · <a href="guides/hottest-toys-2026/">Hottest toys of 2026</a> · <a href="guides/stocking-stuffers/">Stocking stuffers</a> · <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="guides/last-minute-gifts/">Last-minute gifts</a> · <a href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a> · <a href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a> · <a href="guides/">All gift guides</a></p></section>
+<section class="prose home-guides"><h2>Popular gift guides</h2><p><a href="guides/gifts-for-wife/">Gifts for your wife</a> · <a href="guides/gifts-for-husband/">Gifts for your husband</a> · <a href="guides/hottest-toys-2026/">Hottest toys of 2026</a> · <a href="guides/stocking-stuffers/">Stocking stuffers</a> · <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="secret-santa-generator.html">Secret Santa generator</a> · <a href="guides/last-minute-gifts/">Last-minute gifts</a> · <a href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a> · <a href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a> · <a href="guides/">All gift guides</a></p></section>
 <div class="ad-slot" data-slot="home-mid"></div>
 <section><div class="sec-head"><h2>Top for her</h2><a href="her.html">All gifts for her</a></div><div class="grid" id="top-her"></div></section>
 <section><div class="sec-head"><h2>Top for him</h2><a href="him.html">All gifts for him</a></div><div class="grid" id="top-him"></div></section>
@@ -318,6 +318,49 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 </div>
 <script src="assets/planner.js?v=${ver("planner.js")}" defer></script>`
   }),
+  "secret-santa-generator.html": (() => {
+    const adult = DATA0.gifts.filter((g) => (g.category === "her" || g.category === "him") && g.price != null && g.price <= 25).sort(byTrend0).slice(0, 8);
+    const faq = [
+      ["How does this Secret Santa generator work?", "Type everyone's names, pick a budget and tap Draw names. You get one private link per person. Each link shows only that person who they're buying for, so even the organizer doesn't have to know the matches."],
+      ["Do you store our names or email anyone?", "No. The draw happens in your browser and nothing is sent to us. The match is tucked inside each link, and the organizer's device keeps a copy of the links until the next draw."],
+      ["Can I stop couples from drawing each other?", "Yes. List anyone who should be kept apart, one pair per line, like \"Sam & Alex\". The draw will never match them with each other."],
+      ["How much should we spend on Secret Santa?", "Most groups pick $20 to $30. Offices often go lower, around $15 to $25, so everyone can join. Set one clear limit so nobody feels awkward."],
+    ];
+    const desc = "Free Secret Santa generator: draw names online, keep couples apart and send everyone a private link. No sign-up or email needed. Plus trending gift ideas under your budget.";
+    return layout({
+      file: "secret-santa-generator.html", page: "static", title: `Secret Santa generator: free online name draw, no sign-up (${Y0}) | ${SITE}`, desc,
+      ld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "HotGiftList Secret Santa generator", url: `${ORIGIN}/secret-santa-generator.html`,
+        applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", description: desc,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${ORIGIN}/#org` } },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        crumbs([["Secret Santa generator", "/secret-santa-generator.html"]])],
+      body: `<div class="page-head prose"><h1>Secret Santa generator</h1><p>Draw names for your family, friends or office in a minute. Everyone gets a private link that shows only who they're buying for. Free, no sign-up, no emails collected.</p></div>
+<div class="ss" id="ss-tool">
+<section class="ss-card ss-reveal" id="ss-reveal" hidden></section>
+<section class="ss-card" id="ss-form">
+<div class="ss-grid"><label>Group name (optional)<input id="ss-event" maxlength="60" placeholder="e.g. Office Secret Santa"></label>
+<label>Budget<select id="ss-budget"><option value="">No limit</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="25" selected>$25</option><option value="30">$30</option><option value="50">$50</option><option value="75">$75</option><option value="100">$100</option></select></label></div>
+<p class="ss-label">Who's taking part?</p>
+<ol class="ss-names" id="ss-names"></ol>
+<button type="button" class="link-btn ss-add" id="ss-add">+ Add a person</button>
+<details class="ss-more"><summary>Keep people apart (optional)</summary><label>One pair per line, for example couples: <textarea id="ss-apart" rows="3" placeholder="Sam & Alex"></textarea></label></details>
+<p class="ss-bar"><button type="button" class="btn" id="ss-draw">Draw names</button> <span class="ss-err" id="ss-err" role="alert"></span></p>
+</section>
+<section class="ss-card" id="ss-out" hidden></section>
+<p class="ss-own"><a href="secret-santa-generator.html">Draw names for your own group →</a></p>
+<section class="ss-card" id="ss-picker"><h2>Gift ideas under your budget</h2><p>Trending gifts for adults, ranked every morning from searches and gift-guide mentions.</p>
+<div id="ss-pick"><div class="chips"><button class="chip" data-max="10">$10</button><button class="chip" data-max="15">$15</button><button class="chip" data-max="20">$20</button><button class="chip" data-max="25" aria-pressed="true">$25</button><button class="chip" data-max="30">$30</button><button class="chip" data-max="50">$50</button><button class="chip" data-max="100">$100</button></div>
+<div class="chips"><button class="chip" data-who="" aria-pressed="true">Anyone</button><button class="chip" data-who="her">For her</button><button class="chip" data-who="him">For him</button></div></div>
+<ol class="ss-gifts" id="ss-gifts">${adult.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a> <span class="ss-p">about ${usd(g.price)}</span><br><span class="ss-b">${escH(g.blurb || "")}</span></li>`).join("")}</ol>
+<p>More ideas: <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="guides/white-elephant-gifts/">White elephant gifts</a> · <a href="guides/gifts-for-coworkers/">Gifts for coworkers</a> · <a href="guides/stocking-stuffers-for-adults/">Stocking stuffers for adults</a></p></section>
+</div>
+<div class="prose ss-faq"><h2>Quick answers</h2>
+${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+<h2>How to run a Secret Santa</h2>
+<p>Agree on a budget and an exchange date first. Draw names here and send each person their link by text, email or your group chat. Ask everyone to add a few gift hints to the group, and remind people a week before the exchange. On the day, open gifts one at a time and let everyone guess who their Santa was.</p></div>
+<script src="assets/santa.js?v=${ver("santa.js")}" defer></script>`
+    });
+  })(),
   "list.html": layout({
     file: "list.html", page: "mylist", robots: "noindex,follow", title: `Your gift list | ${SITE}`,
     desc: "Save trending gift ideas and share the list with one link.",
@@ -543,7 +586,8 @@ const GUIDES = [
   { slug: "secret-santa-gifts-under-25", h1: "Secret Santa gifts under $25", cats: ["her", "him"], max: "25",
     intro: "Drew a name and have a $25 limit? These are the trending gifts that land well with almost anyone, all under $25: small luxuries, clever gadgets and treats people actually use. Ranked daily by what's getting the most buzz.",
     faq: () => [["What is a good Secret Santa gift for someone you don't know well?", "Pick something useful and neutral: a cozy item, a good mug or tumbler, a game, or a treat. Skip anything personal like fragrance or clothing sizes. Every pick here is trending with a broad crowd."],
-      ["What if our limit is lower than $25?", "See our trending gifts under $25 sorted by price, or try stocking stuffers for adults, which are mostly under $20."]] },
+      ["What if our limit is lower than $25?", "See our trending gifts under $25 sorted by price, or try stocking stuffers for adults, which are mostly under $20."]],
+    more: () => `<h2>Still need to draw names?</h2><p>Use our free <a href="secret-santa-generator.html">Secret Santa generator</a>: everyone gets a private link showing who they're buying for, with gift ideas under your budget. No sign-up or emails.</p>` },
   { slug: "gifts-for-coworkers", h1: "Gifts for coworkers", cats: ["her", "him"], max: "35",
     intro: "Office-friendly gifts that feel thoughtful without being personal, all under $35. Good for teammates, your boss, the office gift exchange and anyone you only know from meetings." },
   { slug: "stocking-stuffers-for-adults", h1: "Stocking stuffers for adults", cats: ["her", "him"], max: "30",
@@ -822,7 +866,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));

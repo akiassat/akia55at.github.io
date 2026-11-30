@@ -305,3 +305,34 @@ nav.main a{padding:6px 8px;font-size:.82rem}
 @media (max-width:640px){.planner .num{width:64px}.planner .chk{width:44px}}
 @media print{header.top,footer,.aff-note,.promo,.planner-bar,.planner-wrap h2,.planner-wrap h2+p,.mylist-pill,#welcome,.planner .del{display:none!important}body{background:#fff;color:#000}.planner input{color:#000}}
 .dg{padding-left:1.1em}.dg li{margin:.5em 0}
+/* Secret Santa generator */
+.ss{max-width:760px;display:grid;gap:18px;margin:8px 0 28px}
+.ss-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ss-card h2{margin-top:0}
+.ss-grid{display:grid;grid-template-columns:1fr 160px;gap:12px}
+.ss label{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.ss input,.ss select,.ss textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}
+.ss input:focus,.ss select:focus,.ss textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.ss-label{font-size:.85rem;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.ss-names{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;counter-reset:n}
+.ss-names li{display:flex;align-items:center;gap:4px}
+.ss-x{border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px 6px}
+.ss-add{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.ss-more{margin:14px 0 4px}.ss-more summary{cursor:pointer;font-size:.9rem;font-weight:600}
+.ss-more label{margin-top:8px}
+.ss-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
+.ss-err{color:#b3261e;font-size:.9rem}
+.ss-msg{color:var(--muted);font-size:.9rem}
+.ss-links{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ss-links li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ss-copy{background:none;border:0;cursor:pointer;font:inherit}
+.ss-gifts{padding-left:1.2em;margin:6px 0 14px}.ss-gifts li{margin:.6em 0}
+.ss-p{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ss-b{color:var(--muted);font-size:.9rem}
+.ss-reveal{text-align:center;padding:34px 22px}
+.ss-reveal .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--muted);margin:0 0 8px}
+.ss-who{font-size:1.25rem;margin:16px 0 0}
+.ss-own{display:none;margin:0}
+.ss-reveal-mode #ss-form,.ss-reveal-mode #ss-out{display:none}
+.ss-reveal-mode .ss-own{display:block}
+@media (max-width:640px){.ss-grid{grid-template-columns:1fr}.ss-names{grid-template-columns:1fr}.ss-card{padding:18px}}
