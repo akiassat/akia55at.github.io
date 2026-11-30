@@ -165,7 +165,7 @@ const NOT_NOVEL = /\b(shoes?|sneakers?|boots?|running|slippers?|wine|cabernet|wh
 // Listing titles that are ad copy, not product names ("An Anson gift Box is a great gift idea!").
 // Parts and refills ("Guitar Picks Refill Bag", "Dive Strap") are accessories, not gifts.
 const PARTS = /\b(refills?|replacement|picks?|straps?|bands?|case|cover|cable|charger|adapter|parts?)\b/i;
-const AD_COPY = /!|\bgreat gift\b|\bgift ideas?\b|\bperfect gift\b|\bgifts for\b|\bbirthday gifts\b|\bwho has everything\b/i;
+const AD_COPY = /!|\bgreat gift\b|\bgift ideas?\b|\bperfect gift\b|\bgifts? for\b|\bbirthday gifts\b|\bwho has everything\b|^(funny|personali[sz]ed|custom)\b.*\bgifts?\b/i;
 const BIG = /\b(airpods|apple watch|ipad|iphone|kindle|playstation|xbox|nintendo switch|stanley|yeti|lego|barbie|hot wheels)\b/i;
 const perNovel = { kids: 0, her: 0, him: 0 };
 data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includes("unique")) perNovel[g.category]++; });
@@ -180,7 +180,8 @@ data.gifts.forEach((g) => { if (g.source === "shopping" && g.lane) { const k = g
 for (const { q, category, novel, budget, lane, tags: laneTags } of CFG.discoveryQueries) {
   const res = await shopping(q);
   const minRev = novel ? (CFG.novelMinReviews || 80) : CFG.minReviews;
-  const ranked = res.filter((r) => r.title && r.extracted_price && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !PARTS.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)))
+  // Occasion lanes skip Etsy: its listings there are mostly personalised one-offs with generic names ("Personalised Grandad Gift").
+  const ranked = res.filter((r) => r.title && r.extracted_price && !(lane && /^Etsy\b/i.test(r.source || "")) && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !PARTS.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)))
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
     const name = clean(r.title), low = name.toLowerCase();
