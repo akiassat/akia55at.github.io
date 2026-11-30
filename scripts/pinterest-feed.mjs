@@ -44,6 +44,42 @@ const DESCS = [
   (g, p) => `Fresh ranking for ${YEAR}: ${p}, and more. Updated daily, so the list moves when trends do.`
 ];
 
+// Free party tools (not guides). Their pins link to the tool and show gift photos from the `from` guide.
+const TOOLS = [
+  {
+    slug: "secret-santa-generator", url: "/secret-santa-generator.html", from: "gifts-under-25", until: "2026-12-22",
+    pinTitle: "Secret Santa generator", sub: "Draw names online in a minute. Free and private.",
+    steps: ["Add everyone's names", "Keep couples apart", "Send each person a private link"],
+    titles: [
+      `Free Secret Santa generator: draw names online (${YEAR})`,
+      "Secret Santa name draw with private links, no sign-up",
+      "Draw Secret Santa names online in a minute",
+      "Office or family Secret Santa? Draw names free online"
+    ],
+    descs: [
+      "Draw Secret Santa names online for free. Add your group, keep couples apart, set a budget and send each person a private link. No sign-up or email needed, plus gift ideas under your budget.",
+      "No hat, no spreadsheet: this free Secret Santa generator draws names, keeps partners apart and gives everyone a private link to see who they got. Works for family, friends and the office.",
+      "Running Secret Santa this year? Draw names in a minute with private reveal links, then browse trending gifts under $25 and $50."
+    ]
+  },
+  {
+    slug: "white-elephant-game", url: "/white-elephant-game.html", from: "gifts-under-50", until: "2026-12-22",
+    pinTitle: "White elephant made easy", sub: "Simple rules and a free helper for your phone.",
+    steps: ["Random turn order", "Track steals and locked gifts", "Final swap for player one"],
+    titles: [
+      `White elephant rules and a free game helper (${YEAR})`,
+      "How to play white elephant, plus a free steal tracker",
+      "White elephant gift exchange: rules that end the arguments",
+      "Hosting white elephant? Use this free turn and steal tracker"
+    ],
+    descs: [
+      "White elephant rules in plain English, plus a free helper that picks the turn order, counts steals and locks gifts. Works on any phone, no sign-up.",
+      "Settle the steal rules before the party: a simple white elephant guide with a free game helper for turn order, steal limits and the final swap.",
+      "Hosting a white elephant gift exchange? Get the rules, a free steal tracker and trending gift ideas under $50 that people actually fight over."
+    ]
+  }
+];
+
 if (!state.items.some((i) => i.date === today)) {
   const boards = Object.keys(BOARD);
   const ready = guides.filter((g) => existsSync(join(root, "pins", `${g.slug}.jpg`)) && boardFor(g.slug));
@@ -69,6 +105,22 @@ if (!state.items.some((i) => i.date === today)) {
     added++;
   }
   state.boardCursor = (state.boardCursor + added) % boards.length;
+  // Party-season tools get at most one extra pin a day, each tool resting 4+ days between pins.
+  const rest = new Date(now.getTime() - 4 * 864e5).toISOString().slice(0, 10);
+  const tool = TOOLS.filter((t) => today <= t.until && boardFor(t.slug) && !((state.last[t.slug] || "") > rest))
+    .sort((a, b) => (state.last[a.slug] || "").localeCompare(state.last[b.slug] || ""))[0];
+  if (tool) {
+    state.toolN = state.toolN || {};
+    const v = state.toolN[tool.slug] = (state.toolN[tool.slug] || 0) + 1;   // each tool walks its own captions in order
+    state.items.push({
+      guid: `${tool.slug}-${today}`, date: today, board: boardFor(tool.slug), slug: tool.slug, variant: "tool", tool: true,
+      url: tool.url, from: tool.from, pinTitle: tool.pinTitle, sub: tool.sub, steps: tool.steps,
+      title: tool.titles[v % tool.titles.length].slice(0, 100),
+      desc: (tool.descs[v % tool.descs.length] + " We may earn a commission from links on our site.").slice(0, 500)
+    });
+    state.last[tool.slug] = today;
+    console.log(`Added tool pin ${tool.slug}`);
+  }
   console.log(`Added ${added} pin(s) for ${today}`);
 } else console.log(`Pins for ${today} already in the feeds`);
 
@@ -81,12 +133,13 @@ writeFileSync(STATE, JSON.stringify(state, null, 1));
 mkdirSync(join(root, "pins", "feeds"), { recursive: true });
 for (const board of Object.keys(BOARD)) {
   const items = state.items.filter((i) => i.board === board).sort((a, b) => b.date.localeCompare(a.date));
-  const xml = items.map((i) => {
+  // A tool pin has no guide image to fall back on, so it waits until its own image exists.
+  const xml = items.filter((i) => !i.tool || existsSync(join(root, "pins", "v", `${i.guid}.jpg`))).map((i) => {
     const own = join(root, "pins", "v", `${i.guid}.jpg`);
     const file = existsSync(own) ? own : join(root, "pins", `${i.slug}.jpg`);
     const img = existsSync(own) ? `${ORIGIN}/pins/v/${i.guid}.jpg` : `${ORIGIN}/pins/${i.slug}.jpg?d=${i.date.replace(/-/g, "")}`;
     const len = existsSync(file) ? statSync(file).size : 0;
-    const link = `${ORIGIN}/guides/${i.slug}/?utm_source=pinterest&utm_medium=social&utm_campaign=autopin`;
+    const link = `${ORIGIN}${i.url || `/guides/${i.slug}/`}?utm_source=pinterest&utm_medium=social&utm_campaign=autopin`;
     return `<item><title>${esc(i.title)}</title><link>${esc(link)}</link><guid isPermaLink="false">${esc(i.guid)}</guid>` +
       `<pubDate>${new Date(i.date + "T10:00:00Z").toUTCString()}</pubDate><description>${esc(i.desc)}</description>` +
       `<enclosure url="${esc(img)}" type="image/jpeg" length="${len}"/><media:content url="${esc(img)}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>`;

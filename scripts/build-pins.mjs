@@ -45,10 +45,21 @@ if (existsSync(FEED)) {
   for (const it of feed.items.filter((i) => i.variant)) {
     const out = join(root, "pins", "v", `${it.guid}.jpg`);
     if (existsSync(out)) continue;
-    const gd = guides.find((x) => x.slug === it.slug);
+    const gd = guides.find((x) => x.slug === (it.tool ? it.from : it.slug));
     if (!gd) continue;
     let items = gd.ids.map((id) => byId.get(id)).filter((g) => g && g.image && /^https:/.test(g.image));
     if (items.length < 5) continue;
+    if (it.tool) {
+      // Rotate which three gift photos a tool pin shows, so its pins don't repeat.
+      const k = (it.date ? Number(it.date.slice(8)) : 0) % Math.max(1, items.length - 2);
+      await page.setContent(pinHTML("tool", { title: it.pinTitle, sub: it.sub, steps: it.steps, items: items.slice(k, k + 3) }), { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
+      await page.evaluate(() => document.fonts.ready);
+      const bad = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).length);
+      if (bad) { console.warn(`tool pin ${it.guid}: photo failed, skipped`); continue; }
+      writeFileSync(out, await page.screenshot({ type: "jpeg", quality: 86 }));
+      v++;
+      continue;
+    }
     const rank = it.rank || 1;
     if (it.variant === "hero") { const k = Math.min(rank, items.length) - 1; items = [items[k], ...items.filter((_, i) => i !== k)]; }
     const badge = (gd.h1.match(/under \$\d+/i) || [""])[0].replace(/^u/, "U") || "Top 6";

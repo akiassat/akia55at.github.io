@@ -91,7 +91,26 @@ h1{font-size:64px;margin:18px 0 14px;display:-webkit-box;-webkit-line-clamp:2;-w
 <div class="c"><div class="k">No. ${rank} in ${esc(title.toLowerCase())}</div><h1>${esc(items[0].name)}</h1>
 <div class="m">${items[0].price != null ? `About <b>${price(items[0].price)}</b> today` : "Trending now"}</div>
 ${items.length > 2 ? `<div class="also">Also trending: ${esc(items.slice(1, 3).map((g) => g.name.split(" - ")[0].slice(0, 38)).join(" · "))}</div>` : ""}
-<div class="f"><b>hotgiftlist.com</b><span>See the full list</span></div></div>`
+<div class="f"><b>hotgiftlist.com</b><span>See the full list</span></div></div>`,
+
+  // F: Tool. For the free party tools (Secret Santa draw, white elephant helper): three steps, then a gift-photo strip.
+  tool: ({ title, sub, items, steps = [], badge = "Free tool" }) => `<style>${BASE}
+body{background:radial-gradient(900px 700px at 80% 10%,rgba(214,180,124,.26),transparent 60%),#16120e;color:#f6efe3;padding:84px 70px 64px;display:flex;flex-direction:column}
+.k{display:inline-block;align-self:flex-start;font-size:20px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:#2a2016;background:linear-gradient(135deg,#f1e2c4,#d6b47c);padding:10px 20px;border-radius:999px}
+h1{font-size:108px;margin:38px 0 24px}
+.s{font-size:32px;color:rgba(246,239,227,.7);line-height:1.35}
+ol{list-style:none;margin:60px 0 0;display:flex;flex-direction:column;gap:30px}
+li{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:26px;font-size:38px;font-weight:500}
+li b{width:84px;height:84px;border-radius:50%;border:2px solid #d6b47c;color:#e9d3a8;display:flex;align-items:center;justify-content:center;font-family:"Inter Tight";font-size:34px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:340px}.row .ph{border-radius:22px;position:relative}
+.row span{position:absolute;right:12px;bottom:12px;background:#16120e;color:#f3dfb8;font-weight:600;font-size:22px;padding:6px 13px;border-radius:999px}
+.cap{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,227,.55);margin:0 0 16px}
+.f{margin-top:30px;display:flex;justify-content:space-between;font-size:26px;color:rgba(246,239,227,.66)}.f b{color:#e9d3a8;letter-spacing:.02em}</style>
+<div class="k">${esc(badge)}</div><h1>${esc(title)}</h1><div class="s">${esc(sub)}</div>
+<ol>${steps.slice(0, 3).map((t, i) => `<li><b>${i + 1}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+<div class="cap" style="margin-top:auto">Gift ideas people want this week</div>
+<div class="row">${items.slice(0, 3).map((g) => `<div class="ph"><img src="${esc(g.image)}">${g.price != null ? `<span>${price(g.price)}</span>` : ""}</div>`).join("")}</div>
+<div class="f"><b>hotgiftlist.com</b><span>No sign-up needed</span></div>`
 };
 
 export const PIN_VARIANTS = Object.keys(VARIANTS);
