@@ -336,3 +336,15 @@ nav.main a{padding:6px 8px;font-size:.82rem}
 .ss-reveal-mode #ss-form,.ss-reveal-mode #ss-out{display:none}
 .ss-reveal-mode .ss-own{display:block}
 @media (max-width:640px){.ss-grid{grid-template-columns:1fr}.ss-names{grid-template-columns:1fr}.ss-card{padding:18px}}
+/* White elephant helper */
+.we-check{display:flex!important;align-items:center;justify-content:space-between;gap:10px;align-self:end;padding:10px 0}
+.we-check input{width:20px!important;height:20px;accent-color:var(--accent)}
+.we-order ol{columns:2;column-gap:24px;padding-left:1.4em;margin:8px 0 18px}
+.we-order li{margin:.25em 0;break-inside:avoid}
+.we-order li.on{font-weight:700;color:var(--accent)}
+.we-now{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:0 0 16px}
+.we-now h2{margin:4px 0 10px}
+.we-now .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--muted);margin:0}
+.we-now .ss-bar input{flex:1;min-width:180px}
+.we-gifts ul{padding-left:1.1em;margin:8px 0}
+.we-gifts li{margin:.35em 0}

@@ -99,7 +99,7 @@ ${page === "static" ? "" : `<p class="aff-note">We may earn a commission when yo
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="kids.html">Kids</a><a href="her.html">For Her</a><a href="him.html">For Him</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
 <div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a></div>
-<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a></div>
+<div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a><a href="christmas-gift-list.html">Gift list planner</a><a href="secret-santa-generator.html">Secret Santa generator</a><a href="white-elephant-game.html">White elephant game</a></div>
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
@@ -203,7 +203,7 @@ const pages = {
 <a class="tier" href="guides/gifts-under-100/"><canvas data-gen="tier100" data-pal="him"></canvas><b>Under $100</b><span>Big smiles</span></a>
 <a class="tier" href="all.html?max=200%2B"><canvas data-gen="tier200" data-pal="all"></canvas><b>Splurge</b><span>Go all out</span></a>
 </div></section>
-<section class="prose home-guides"><h2>Popular gift guides</h2><p><a href="guides/gifts-for-wife/">Gifts for your wife</a> · <a href="guides/gifts-for-husband/">Gifts for your husband</a> · <a href="guides/hottest-toys-2026/">Hottest toys of 2026</a> · <a href="guides/stocking-stuffers/">Stocking stuffers</a> · <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="secret-santa-generator.html">Secret Santa generator</a> · <a href="guides/last-minute-gifts/">Last-minute gifts</a> · <a href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a> · <a href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a> · <a href="guides/">All gift guides</a></p></section>
+<section class="prose home-guides"><h2>Popular gift guides</h2><p><a href="guides/gifts-for-wife/">Gifts for your wife</a> · <a href="guides/gifts-for-husband/">Gifts for your husband</a> · <a href="guides/hottest-toys-2026/">Hottest toys of 2026</a> · <a href="guides/stocking-stuffers/">Stocking stuffers</a> · <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="secret-santa-generator.html">Secret Santa generator</a> · <a href="white-elephant-game.html">White elephant rules</a> · <a href="guides/last-minute-gifts/">Last-minute gifts</a> · <a href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a> · <a href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a> · <a href="guides/">All gift guides</a></p></section>
 <div class="ad-slot" data-slot="home-mid"></div>
 <section><div class="sec-head"><h2>Top for her</h2><a href="her.html">All gifts for her</a></div><div class="grid" id="top-her"></div></section>
 <section><div class="sec-head"><h2>Top for him</h2><a href="him.html">All gifts for him</a></div><div class="grid" id="top-him"></div></section>
@@ -318,6 +318,56 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 </div>
 <script src="assets/planner.js?v=${ver("planner.js")}" defer></script>`
   }),
+  "white-elephant-game.html": (() => {
+    const picks = DATA0.gifts.filter((g) => (g.category === "her" || g.category === "him") && g.price != null && g.price <= 40).sort(byTrend0).slice(0, 6);
+    const faq = [
+      ["How do you play white elephant?", "Everyone brings one wrapped gift. Draw a random order. The first player opens a gift. Each next player either opens a new gift or steals one that's already open. Anyone who loses a gift picks again: steal a different gift or open a new one. The game ends when every gift is open."],
+      ["How many times can a gift be stolen?", "Most groups allow three steals per gift. After the third steal the gift is locked and stays with its owner. You also can't steal back the gift that was just taken from you."],
+      ["What is a good price limit for white elephant?", "$20 to $40 is the most common range. Pick one number and tell everyone in advance, so the gifts feel fair."],
+      ["What's the difference between white elephant and Secret Santa?", "In Secret Santa you buy for one person you drew. In white elephant gifts go into a shared pile and people steal from each other, so the gift should suit almost anyone."],
+      ["Does the first player get a turn at the end?", "In many groups, yes. Player one never got the chance to steal, so they get one final swap at the end. Our game helper has this as an option."],
+    ];
+    const desc = "White elephant rules in plain English, plus a free game helper: random turn order, a steal counter and locked gifts. Works on any phone, no sign-up.";
+    return layout({
+      file: "white-elephant-game.html", page: "static", title: `White elephant rules and free game helper (${Y0}) | ${SITE}`, desc,
+      ld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "HotGiftList white elephant game helper", url: `${ORIGIN}/white-elephant-game.html`,
+        applicationCategory: "GameApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", description: desc,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${ORIGIN}/#org` } },
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        crumbs([["White elephant game", "/white-elephant-game.html"]])],
+      body: `<div class="page-head prose"><h1>White elephant rules and game helper</h1><p>Everything you need to run a white elephant gift exchange: the rules in plain English and a free helper that picks a random turn order, counts steals and locks gifts. Put it on one phone and pass it around.</p>
+<p class="answer">The short version: everyone brings one wrapped gift, draws a turn number, then on their turn either opens a new gift or steals an opened one. A gift can be stolen 3 times before it's locked, and you can't steal straight back.</p></div>
+<div class="ss" id="we-tool">
+<section class="ss-card" id="we-setup">
+<p class="ss-label" style="margin-top:0">Who's playing?</p>
+<ol class="ss-names" id="we-names"></ol>
+<button type="button" class="link-btn ss-add" id="we-add">+ Add a player</button>
+<div class="ss-grid" style="margin-top:16px"><label>Steals before a gift locks<select id="we-max"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="0">No limit</option></select></label>
+<label class="we-check"><span>Final turn for player 1</span><input type="checkbox" id="we-final" checked></label></div>
+<p class="ss-bar"><button type="button" class="btn" id="we-start">Shuffle and start</button> <span class="ss-err" id="we-err" role="alert"></span></p>
+</section>
+<section class="ss-card" id="we-game" hidden></section>
+</div>
+<div class="prose ss-faq">
+<h2>White elephant rules, step by step</h2>
+<ol><li>Set a price limit (most groups pick $20 to $40) and ask everyone to bring one wrapped gift.</li>
+<li>Put all the gifts in one pile and draw a random turn order.</li>
+<li>Player 1 opens any gift from the pile.</li>
+<li>Each next player chooses: open a new gift, or steal any gift that's already open.</li>
+<li>If your gift is stolen, you choose again: open a new gift or steal a different one. No stealing straight back.</li>
+<li>After a gift has been stolen 3 times it's locked with its current owner.</li>
+<li>When the last gift is opened, player 1 may make one final swap (optional).</li></ol>
+<h2>Popular variations</h2>
+<p><b>Dice white elephant:</b> roll a die each round; numbers mean open, swap, pass left or steal. <b>Book exchange:</b> everyone brings a favorite book. <b>Re-gift edition:</b> only things you already own. <b>Time limit:</b> set a 20-minute timer and freeze when it rings.</p>
+<h2>Trending white elephant gifts under $40</h2>
+<ol class="ss-gifts">${picks.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a> <span class="ss-p">about ${usd(g.price)}</span><br><span class="ss-b">${escH(g.blurb || "")}</span></li>`).join("")}</ol>
+<p>More ideas: <a href="guides/white-elephant-gifts/">White elephant gift ideas</a> · <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="guides/gifts-for-coworkers/">Gifts for coworkers</a>. Drawing names instead? Use our <a href="secret-santa-generator.html">Secret Santa generator</a>.</p>
+<h2>Quick answers</h2>
+${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+</div>
+<script src="assets/elephant.js?v=${ver("elephant.js")}" defer></script>`
+    });
+  })(),
   "secret-santa-generator.html": (() => {
     const adult = DATA0.gifts.filter((g) => (g.category === "her" || g.category === "him") && g.price != null && g.price <= 25).sort(byTrend0).slice(0, 8);
     const faq = [
@@ -577,7 +627,8 @@ const GUIDES = [
   { slug: "interactive-toys", h1: "Best interactive toys", cat: "kids", tags: ["interactive", "plush"],
     intro: "Toys that talk, giggle, hatch and react: the interactive toys kids are most excited about this year." },
   { slug: "white-elephant-gifts", h1: "White elephant gift ideas", cats: ["her", "him"], max: "40",
-    intro: "Crowd-pleasing white elephant and Secret Santa gifts everyone will fight over, all under $40." },
+    intro: "Crowd-pleasing white elephant and Secret Santa gifts everyone will fight over, all under $40.",
+    more: () => `<h2>Running the game?</h2><p>Our free <a href="white-elephant-game.html">white elephant game helper</a> shuffles the turn order, counts steals and locks gifts, with the rules in plain English.</p>` },
   { slug: "cyber-monday-gift-deals", h1: "Cyber Monday gift deals", deal: true, keep: true, until: "2026-12-07", moved: "gift-deals",
     intro: "Trending gifts with a verified price drop right now. A drop counts only when the price is at least 10% under its own 30-day typical price from our daily checks, or a major store has marked it down from its own regular price. Ranked by how much buzz each gift has this week. Prices move fast during Cyber Monday week, so check the store before you buy." },
   { slug: "gift-deals", h1: "Trending gifts on sale", deal: true, keep: true,
@@ -616,6 +667,35 @@ const GUIDES = [
     faq: (gd) => [["What do you get a husband who says he wants nothing?", `Replace something he uses every day with a better version. Right now the most popular pick is ${gd.items[0] ? gd.items[0].name : "a tech upgrade"}. For less-expected ideas, see gifts for him who has everything.`],
       ["How much should I spend on a gift for my husband?", budgetAnswer(gd.items)]],
     more: () => `<h2>More ideas for him</h2><p>Browse every <a href="him.html">trending gift for him</a>, or narrow it down: <a href="guides/gifts-for-him-under-50/">under $50</a>, <a href="guides/tech-gifts-for-him/">tech gifts</a>, <a href="guides/gifts-for-him-who-has-everything/">for the guy who has everything</a>. Planning ahead? See <a href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a>.</p>` },
+  // Evergreen occasions: searched all year, so they carry traffic after the holidays.
+  { slug: "birthday-gifts-for-her", h1: "Birthday gifts for her", cat: "her", limit: 20,
+    tags: ["beauty", "jewelry", "fragrance", "wellness", "tech", "fashion", "experience", "sentimental", "cozy"],
+    intro: "Birthday gifts she'll actually use, from beauty favorites and jewelry to the gadgets and cozy upgrades people are buying right now. Ranked every morning from searches and gift-guide mentions, with today's prices.",
+    faq: (gd) => [["What is a good birthday gift for her?", `Something she uses every day, in a nicer version than she'd buy herself. The most popular pick in our data right now is ${gd.items[0] ? gd.items[0].name : "a beauty favorite"}.`],
+      ["What do you get a woman for her birthday who has everything?", "An experience (a class, a spa day, a dinner out), a refill of something she already loves, or a small luxury she'd never buy herself. See our gifts for her who has everything."]],
+    more: () => `<h2>More birthday ideas</h2><p>Shopping on a budget? See <a href="guides/gifts-for-her-under-50/">gifts for her under $50</a>. For a milestone birthday, try <a href="guides/luxury-gifts-for-her/">luxury gifts for her</a>. For your partner, see <a href="guides/gifts-for-wife/">gifts for your wife</a>.</p>` },
+  { slug: "birthday-gifts-for-him", h1: "Birthday gifts for him", cat: "him", limit: 20,
+    tags: ["tech", "grooming", "fitness", "outdoors", "kitchen", "audio", "games", "travel", "experience", "food"],
+    intro: "Birthday gifts he'll actually use: gadgets, grooming, fitness and outdoor gear, and the everyday upgrades people are buying right now. Ranked every morning from what people are searching for and buying.",
+    faq: (gd) => [["What is a good birthday gift for him?", `Upgrade something he already uses every day. The most popular pick in our data right now is ${gd.items[0] ? gd.items[0].name : "a tech upgrade"}.`],
+      ["What do you get a man who says he wants nothing for his birthday?", "Something consumable or an experience: good coffee, a tasting, tickets, or a class you do together. See our gifts for him who has everything."]],
+    more: () => `<h2>More birthday ideas</h2><p>On a budget? See <a href="guides/gifts-for-him-under-50/">gifts for him under $50</a>. For a milestone birthday, try <a href="guides/luxury-gifts-for-him/">luxury gifts for him</a>. For your partner, see <a href="guides/gifts-for-husband/">gifts for your husband</a>.</p>` },
+  { slug: "anniversary-gifts", h1: "Anniversary gifts", cats: ["her", "him"], limit: 20,
+    tags: ["romantic", "sentimental", "jewelry", "home", "experience", "travel", "cozy", "kitchen", "photography"],
+    intro: "Anniversary gifts for your wife, husband or partner, from sentimental keepsakes to things you'll use together. Ranked every morning from what people are searching for and buying, with the traditional gift for each year below.",
+    faq: () => [["What is the traditional gift for each anniversary year?", "1st paper, 2nd cotton, 3rd leather, 4th fruit or flowers, 5th wood, 10th tin or aluminum, 15th crystal, 20th china, 25th silver, 30th pearl, 40th ruby, 50th gold, 60th diamond. The full list is in the table on this page."],
+      ["What is a good anniversary gift for a couple?", "Something you share: a trip, a class, a framed photo, or an upgrade for the home you both use every day."]],
+    more: () => `<h2>Traditional anniversary gifts by year</h2><table class="ship"><thead><tr><th>Year</th><th>Traditional gift</th><th>Gift idea</th></tr></thead><tbody>${[
+      [1, "Paper", "A framed print, concert tickets or a photo book"], [2, "Cotton", "Pajamas, a robe or nice bedding"], [3, "Leather", "A wallet, bag or watch strap"],
+      [4, "Fruit and flowers", "A fruit club or a flower subscription"], [5, "Wood", "A cutting board, frame or keepsake box"], [6, "Iron", "A cast-iron skillet or Dutch oven"],
+      [7, "Wool or copper", "A wool blanket or copper mugs"], [8, "Bronze", "A bronze bookend or jewelry"], [9, "Pottery", "Handmade mugs or a vase"],
+      [10, "Tin or aluminum", "A camping set or engraved tin"], [11, "Steel", "A steel tumbler or knife set"], [12, "Silk or linen", "Silk pillowcases or linen sheets"],
+      [13, "Lace", "Lace lingerie or table linens"], [14, "Ivory", "Ivory-colored decor or jewelry (no real ivory)"], [15, "Crystal", "Glassware or a crystal decanter"],
+      [20, "China", "A fine dinnerware set"], [25, "Silver", "Silver jewelry or a silver frame"], [30, "Pearl", "Pearl earrings or a necklace"],
+      [35, "Coral", "Coral-colored jewelry or a beach trip"], [40, "Ruby", "Ruby jewelry or red wine"], [45, "Sapphire", "Sapphire jewelry"],
+      [50, "Gold", "Gold jewelry or a family party"], [55, "Emerald", "Emerald jewelry"], [60, "Diamond", "Diamond jewelry"]
+    ].map(([y, t, idea]) => `<tr><td>${y}</td><td>${t}</td><td>${idea}</td></tr>`).join("")}</tbody></table>
+<p>For more ideas see <a href="guides/gifts-for-wife/">gifts for your wife</a>, <a href="guides/gifts-for-husband/">gifts for your husband</a> and <a href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts</a>.</p>` },
   { slug: "gifts-for-mom", h1: "Gifts for mom", cat: "her", tags: ["cozy", "home", "wellness", "sentimental", "kitchen", "sleep"],
     intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
   { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
@@ -866,7 +946,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/white-elephant-game.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
