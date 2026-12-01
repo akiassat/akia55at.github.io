@@ -60,6 +60,16 @@ function fitDesc(d) {
   const s = d.slice(0, 160), dot = s.lastIndexOf(". ");
   return dot >= 90 ? s.slice(0, dot + 1) : s.slice(0, s.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…";
 }
+// FTC-style disclosure, kept short and quiet (Ali, 2026-12-01): placed under the page title and its intro line
+// (still before any product link) instead of above everything.
+const AFF_NOTE = `<p class="aff-note">Links may earn us a commission, at no cost to you. <a href="disclosure.html">Learn more</a></p>`;
+function withAffNote(body) {
+  const h = body.indexOf("</h1>");
+  if (h < 0) return AFF_NOTE + "\n" + body;
+  const p = body.indexOf("</p>", h), a = body.indexOf("<a ", h);
+  const at = p > 0 && p - h < 700 && (a < 0 || a > p) ? p + 4 : h + 5;
+  return body.slice(0, at) + AFF_NOTE + body.slice(at);
+}
 function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "", head = "", ogType = "website", image = "", attrs = "", robots = "", ld = [] }) {
   title = fitTitle(title); desc = fitDesc(desc);
   const canon = ORIGIN + (path ?? (file === "index.html" ? "/" : "/" + file));
@@ -103,7 +113,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <nav class="main" aria-label="Main">${links}</nav>
 </div></header>
 <main class="wrap">
-${page === "static" ? "" : `<p class="aff-note">We may earn a commission when you buy through links on this page, at no extra cost to you. <a href="about.html">How we pick</a></p>\n`}${body}
+${page === "static" ? body : withAffNote(body)}
 </main>
 <footer><div class="wrap">
 <div class="cols">
