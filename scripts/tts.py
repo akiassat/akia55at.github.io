@@ -2,7 +2,7 @@
 stdin: JSON {"model": path, "voices": path?, "voice": name?, "out": dir, "cues": [{"id": "c0", "text": "..."}]}
 stdout: JSON {"c0": seconds, ...}.
 
-Engines (picked from the model file):
+Engines: ElevenLabs when "eleven_key" is given (ELEVENLABS_API_KEY), else (picked from the model file):
 - Kokoro (kokoro-v1.0.onnx + voices-v1.0.bin, Apache-2.0): natural, human-sounding narration.
   Ali asked for a far less robotic voice on 2026-11-30, so this is the default in the workflows.
 - Piper (*.onnx with a .onnx.json next to it): the older, more robotic fallback.
@@ -13,7 +13,26 @@ req = json.load(sys.stdin)
 os.makedirs(req["out"], exist_ok=True)
 durs = {}
 
-if req.get("voices"):
+if req.get("eleven_key"):
+    # ElevenLabs (paid, most natural). One request per line; mp3 converted to wav for exact timing.
+    import urllib.request, subprocess
+    vid = req.get("voice") or "21m00Tcm4TlvDq8ikWAM"
+    prev = ""
+    for cue in req["cues"]:
+        body = json.dumps({"text": cue["text"], "model_id": req.get("eleven_model", "eleven_multilingual_v2"),
+                           "previous_text": prev,
+                           "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}}).encode()
+        r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128", data=body,
+                                   headers={"xi-api-key": req["eleven_key"], "Content-Type": "application/json", "Accept": "audio/mpeg"})
+        mp3 = os.path.join(req["out"], cue["id"] + ".mp3")
+        with urllib.request.urlopen(r, timeout=60) as resp, open(mp3, "wb") as f:
+            f.write(resp.read())
+        path = os.path.join(req["out"], cue["id"] + ".wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", path], check=True)
+        with wave.open(path, "rb") as wf:
+            durs[cue["id"]] = wf.getnframes() / float(wf.getframerate())
+        prev = (prev + " " + cue["text"])[-400:]
+elif req.get("voices"):
     import numpy as np
     import soundfile as sf
     from kokoro_onnx import Kokoro

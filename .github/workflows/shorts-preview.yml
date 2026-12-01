@@ -41,6 +41,9 @@ jobs:
           echo "KOKORO_MODEL=$HOME/voices/kokoro-v1.0.onnx" >> "$GITHUB_ENV"
           echo "KOKORO_VOICES=$HOME/voices/voices-v1.0.bin" >> "$GITHUB_ENV"
       - name: Render
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
         run: node scripts/build-shorts.mjs --style=${{ inputs.styles }} ${{ inputs.guides }}
       - uses: actions/upload-artifact@v4
         with:

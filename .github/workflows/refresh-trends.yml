@@ -76,6 +76,9 @@ jobs:
         if: ${{ !inputs.data_only }}
         id: shorts
         continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # optional: most human voice; Kokoro (free) when unset
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           node scripts/build-shorts.mjs --n=1   # 1 a day (growth plan 2026-11-29: fewer, better Shorts; YouTube inauthentic-content policy)
