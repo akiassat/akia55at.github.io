@@ -1,6 +1,6 @@
 // Generates the static HTML pages from one shared layout.
 // Run: node scripts/build-pages.mjs
-import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
@@ -1079,6 +1079,13 @@ ${giftWriteup(g, label)}`
   });
   mkdirSync(join(root, "gift", g.id), { recursive: true });
   writeFileSync(join(root, "gift", g.id, "index.html"), html);
+}
+// Gifts that dropped out of the data (expired, or removed as junk) keep no stale page: their old URL becomes a
+// noindex redirect to the full list, so search engines and old links don't land on outdated prices.
+{
+  const live = new Set(DATA0.gifts.map((g) => g.id));
+  for (const id of readdirSync(join(root, "gift"), { withFileTypes: true }).filter((d) => d.isDirectory() && !live.has(d.name)).map((d) => d.name))
+    writeFileSync(join(root, "gift", id, "index.html"), `<!doctype html><meta charset="utf-8"><title>No longer tracked</title><link rel="canonical" href="${ORIGIN}/all.html"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=/all.html"><p>This gift is no longer in our trending list. <a href="/all.html">See today's trending gifts</a>.</p>`);
 }
 
 
