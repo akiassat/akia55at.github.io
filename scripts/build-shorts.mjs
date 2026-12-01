@@ -249,7 +249,7 @@ ${tags.map((t) => "#" + t).join(" ")}`;
 // Without either (or if TTS fails) the Short stays silent apart from the music bed.
 const ELEVEN = process.env.ELEVENLABS_API_KEY || "";   // paid, most human voice; takes priority when the secret is set
 const KOKORO = process.env.KOKORO_MODEL && existsSync(process.env.KOKORO_MODEL) && process.env.KOKORO_VOICES && existsSync(process.env.KOKORO_VOICES);
-const VOICE = ELEVEN ? "elevenlabs" : KOKORO ? process.env.KOKORO_MODEL : process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
+const VOICE = ELEVEN ? "elevenlabs" : process.env.TTS_ENGINE === "chatterbox" ? "chatterbox" : KOKORO ? process.env.KOKORO_MODEL : process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
 // Kokoro voice per day so the channel doesn't sound like one synthetic narrator on repeat (all warm American voices).
 const VOICES = (process.env.KOKORO_VOICE || "af_heart").split(",");   // Kokoro's best-rated voice only (Ali: others sounded robotic)
 const sayUsd = (p) => `${Math.round(p)} dollars`;
@@ -290,8 +290,15 @@ function voiceTimings(style, d) {
   return { hook: d.hook + 0.5, each: Array.from({ length: n }, (_, i) => d["i" + i] + 0.5), end: d.end + 0.6 };
 }
 function speak(cues, dir) {
+  // Free voice order: Chatterbox (TTS_ENGINE=chatterbox, most natural) -> Kokoro -> silent.
+  if (process.env.TTS_ENGINE === "chatterbox" && !ELEVEN) {
+    try {
+      const out = execFileSync("python3", [join(root, "scripts", "tts.py")], { input: JSON.stringify({ engine: "chatterbox", seed: day, out: dir, cues }), maxBuffer: 1 << 20, timeout: 20 * 60 * 1000 });
+      return JSON.parse(String(out).trim().split("\n").pop());
+    } catch (e) { console.warn("Chatterbox failed, trying Kokoro:", String(e.message || e).slice(0, 300)); }
+  }
   try {
-    const req = ELEVEN ? { eleven_key: ELEVEN, voice: process.env.ELEVENLABS_VOICE_ID || "", out: dir, cues } : KOKORO ? { model: VOICE, voices: process.env.KOKORO_VOICES, voice: pickOf(VOICES, day), out: dir, cues } : { model: VOICE, out: dir, cues };
+    const req = ELEVEN ? { eleven_key: ELEVEN, voice: process.env.ELEVENLABS_VOICE_ID || "", out: dir, cues } : KOKORO ? { model: process.env.KOKORO_MODEL, voices: process.env.KOKORO_VOICES, voice: pickOf(VOICES, day), out: dir, cues } : { model: VOICE, out: dir, cues };
     const out = execFileSync("python3", [join(root, "scripts", "tts.py")], { input: JSON.stringify(req), maxBuffer: 1 << 20 });
     return JSON.parse(String(out).trim().split("\n").pop());
   } catch (e) { console.warn("Voiceover failed, keeping the Short silent:", String(e.message || e).slice(0, 200)); return null; }

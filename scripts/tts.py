@@ -2,7 +2,8 @@
 stdin: JSON {"model": path, "voices": path?, "voice": name?, "out": dir, "cues": [{"id": "c0", "text": "..."}]}
 stdout: JSON {"c0": seconds, ...}.
 
-Engines: ElevenLabs when "eleven_key" is given (ELEVENLABS_API_KEY), else (picked from the model file):
+Engines: Chatterbox when "engine" is "chatterbox" (free, most natural open-source voice; Ali 2026-11-30 "stay free"),
+ElevenLabs when "eleven_key" is given (ELEVENLABS_API_KEY), else (picked from the model file):
 - Kokoro (kokoro-v1.0.onnx + voices-v1.0.bin, Apache-2.0): natural, human-sounding narration.
   Ali asked for a far less robotic voice on 2026-11-30, so this is the default in the workflows.
 - Piper (*.onnx with a .onnx.json next to it): the older, more robotic fallback.
@@ -13,7 +14,24 @@ req = json.load(sys.stdin)
 os.makedirs(req["out"], exist_ok=True)
 durs = {}
 
-if req.get("eleven_key"):
+if req.get("engine") == "chatterbox":
+    # Chatterbox (Resemble AI, MIT license): open-source voice that rates close to ElevenLabs in blind tests.
+    # Runs on the CPU in GitHub Actions; slower than Kokoro, so build-shorts falls back to Kokoro if it fails.
+    import torch, torchaudio as ta
+    from chatterbox.tts import ChatterboxTTS
+    torch.set_num_threads(max(1, os.cpu_count() or 1))
+    model = ChatterboxTTS.from_pretrained(device="cpu")
+    torch.manual_seed(int(req.get("seed", 7)))
+    for cue in req["cues"]:
+        wav = model.generate(cue["text"], exaggeration=float(req.get("exaggeration", 0.55)), cfg_weight=float(req.get("cfg", 0.45)), temperature=0.7)
+        x = wav.squeeze(0)
+        loud = (x.abs() > 0.01).nonzero()
+        if len(loud):
+            x = x[max(0, int(loud[0]) - int(model.sr * 0.03)): int(loud[-1]) + int(model.sr * 0.08)]
+        path = os.path.join(req["out"], cue["id"] + ".wav")
+        ta.save(path, x.unsqueeze(0), model.sr)
+        durs[cue["id"]] = x.shape[0] / float(model.sr)
+elif req.get("eleven_key"):
     # ElevenLabs (paid, most natural). One request per line; mp3 converted to wav for exact timing.
     import urllib.request, subprocess
     vid = req.get("voice") or "21m00Tcm4TlvDq8ikWAM"

@@ -57,6 +57,22 @@ jobs:
       - name: Pinterest auto-publish feeds (a few new pins a day, one RSS feed per board)
         continue-on-error: true
         run: node scripts/pinterest-feed.mjs
+      - uses: actions/setup-python@v5
+        if: ${{ !inputs.data_only }}
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        if: ${{ !inputs.data_only }}
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-v1
+      - name: Chatterbox voice (open-source, MIT; most natural free voice)
+        if: ${{ !inputs.data_only }}
+        continue-on-error: true
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+          python -c "from chatterbox.tts import ChatterboxTTS; ChatterboxTTS.from_pretrained(device='cpu')" && echo "TTS_ENGINE=chatterbox" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         with:
           path: ~/voices
