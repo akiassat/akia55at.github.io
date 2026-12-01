@@ -47,6 +47,11 @@ const pick = slugs.length ? usable.filter((gd) => slugs.includes(gd.slug))
 const focus = usable.filter((gd) => (site.focusGuides || []).includes(gd.slug));
 if (!slugs.length && focus.length && pick.length && day % 2 === 0) pick[0] = focus[Math.floor(day / 2) % focus.length];
 
+// Prices in Shorts. A verified drop (g.deal) is one store's sale price next to that store's own "was" price, so
+// when we show the drop we show that store's sale price, never the typical price (which can be higher than "was":
+// Ali caught "$150 crossed out, $168" on 2026-11-30). Without a real drop we show the typical price alone.
+const shownDeal = (g) => (g.deal && g.deal.pct >= 10 && g.deal.now && g.deal.was > g.deal.now * 1.05 ? g.deal : null);
+const priceOf = (g) => { const d = shownDeal(g); return d ? d.now : g.price; };
 // ---------- shared page frame ----------
 const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">`;
 const BASE = `*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
@@ -95,7 +100,7 @@ function ranked(gd, T = {}) {
 <div class="k a" style="${a("up", .15, .4)}">${esc(gd.h1)}</div></div>
 <div class="ph a" style="height:900px;margin-top:30px;${a("pop", .1, .5)}"><img class="a" style="${a("drift", 0, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
 <div class="t a" style="font-size:72px;font-weight:800;line-height:1.05;margin-top:56px;${a("up", .3, .45)}">${esc(shortName(g))}</div>
-${g.price != null ? `<div class="a" style="display:inline-block;margin-top:26px;background:#211b16;color:#fffdf9;font-size:50px;font-weight:700;padding:14px 34px;border-radius:999px;${a("pop", .55, .4)}">about ${usd(g.price)}</div>` : ""}
+${g.price != null ? `<div class="a" style="display:inline-block;margin-top:26px;background:#211b16;color:#fffdf9;font-size:50px;font-weight:700;padding:14px 34px;border-radius:999px;${a("pop", .55, .4)}">about ${usd(priceOf(g))}</div>` : ""}
 </div><div class="brand"><b>hotgiftlist.com</b><span>Top ${top.length} this week</span></div>`.replace(/animation-delay:([\d.]+)s/g, (m, d) => `animation-delay:${(s + Number(d)).toFixed(2)}s`));
     t += EACH;
   });
@@ -135,7 +140,7 @@ ${["Stop", "scrolling."].map((w, i) => `<span class="word a" style="${a("slam", 
     body += scene(s, EACH, `<div class="rk t a" style="${a("slam", s, .25)}">${i + 1}</div>
 <div class="img"><div class="card a" style="${a("pop", s, .35)}"><img class="a" style="${a("drift", s, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div></div>
 <div class="cap t" style="top:1400px;font-size:78px;font-weight:900;line-height:1.08">${words.map((w, j) => `<span class="word a" style="${a("slam", s + .15 + j * .08, .2)}">${esc(w)}</span>`).join("")}</div>
-${g.price != null ? `<div class="cap t a" style="top:1640px;font-size:84px;font-weight:900;${a("pop", s + .6, .3)}"><span class="hl">${usd(g.price)}</span></div>` : ""}
+${g.price != null ? `<div class="cap t a" style="top:1640px;font-size:84px;font-weight:900;${a("pop", s + .6, .3)}"><span class="hl">${usd(priceOf(g))}</span></div>` : ""}
 <div class="url">HOTGIFTLIST.COM</div>`);
     t += EACH;
   });
@@ -170,13 +175,13 @@ function guess(gd, T = {}) {
     const R = Math.max(1.5, (T.reveal || [])[i] || 0), EACH = Math.max(3.0, (T.each || [])[i] || 0);
     const s = t, reveal = s + R;
     cueAt["n" + i] = s + 0.1; cueAt["p" + i] = reveal + 0.05;
-    const deal = g.deal && g.deal.pct >= 10 ? g.deal : null;
+    const deal = shownDeal(g);
     body += scene(s, EACH, `<div class="cap t a" style="top:130px;font-size:60px;font-weight:800;${a("up", s, .3)}">${i + 1} of ${top.length}</div>
 <div class="card a" style="${a("pop", s, .4)}"><img class="a" style="${a("drift", s, EACH)};animation-timing-function:linear" src="${esc(g.image)}"></div>
 <svg class="ring a" viewBox="0 0 190 190" style="${a("fadeout", reveal, .2)}"><circle cx="95" cy="95" r="86" fill="#fff" stroke="#e7dfd2" stroke-width="14"/>
 <circle cx="95" cy="95" r="86" fill="none" stroke="#211b16" stroke-width="14" stroke-dasharray="540" transform="rotate(-90 95 95)" class="a" style="${a("ring", s, R)};animation-timing-function:linear"/></svg>
 <div class="cap t a" style="top:1350px;font-size:70px;font-weight:800;line-height:1.08;${a("up", s + .2, .35)}">${esc(shortName(g))}</div>
-<div class="cap a" style="top:1560px;${a("flip", reveal, .35)}">${deal ? `<span class="was">${usd(deal.was)}</span>` : ""}<span class="price t">${usd(g.price)}</span></div>
+<div class="cap a" style="top:1560px;${a("flip", reveal, .35)}">${deal ? `<span class="was">${usd(deal.was)}</span>` : ""}<span class="price t">${usd(priceOf(g))}</span>${deal && deal.store ? `<div style="margin-top:18px;font-size:44px;font-weight:600;color:#5d544b">on sale at ${esc(deal.store)}</div>` : ""}</div>
 <div class="url">HOTGIFTLIST.COM</div>`);
     t += EACH;
   });
@@ -209,7 +214,7 @@ const caption = (gd, style, slot) => {
     : pickOf([`${gd.h1}: top ${n} trending right now`, `Top ${n} ${topic} people are buying this week`, `${gd.h1}, ranked by this week's trend data`, `The ${n} most wanted ${topic} right now`], seed);
   const ask = style === "guess" ? pickOf(["How many did you get right?", "Which price surprised you most?", "Drop your score below.", "Which one would you actually gift?"], seed + 1)
     : pickOf(["Which one would you pick?", "Did your favorite make the list?", "Agree with No. 1?", "Which one is going on your list?"], seed + 1);
-  const list = top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(g.price)})` : ""}`).join("\n");
+  const list = top.map((g, i) => `${i + 1}. ${shortName(g)}${g.price != null ? ` (about ${usd(priceOf(g))})` : ""}`).join("\n");
   const url = gd.url || `https://hotgiftlist.com/guides/${gd.slug}/`;
   const yt = `${ask}${fact ? " " + fact : ""}
 
@@ -245,9 +250,9 @@ ${tags.map((t) => "#" + t).join(" ")}`;
 const KOKORO = process.env.KOKORO_MODEL && existsSync(process.env.KOKORO_MODEL) && process.env.KOKORO_VOICES && existsSync(process.env.KOKORO_VOICES);
 const VOICE = KOKORO ? process.env.KOKORO_MODEL : process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
 // Kokoro voice per day so the channel doesn't sound like one synthetic narrator on repeat (all warm American voices).
-const VOICES = (process.env.KOKORO_VOICE || "af_heart,af_heart,af_bella,am_michael,af_heart,am_puck,af_nicole").split(",");
+const VOICES = (process.env.KOKORO_VOICE || "af_heart").split(",");   // Kokoro's best-rated voice only (Ali: others sounded robotic)
 const sayUsd = (p) => `${Math.round(p)} dollars`;
-const sayName = (g) => shortName(g).replace(/…$/, "").replace(/&/g, "and").replace(/\boz\b/gi, "ounce").replace(/\bpk\b/gi, "pack").replace(/\s*\(.*?\)/g, "");
+const sayName = (g) => shortName(g).replace(/…$/, "").replace(/\bIII\b/g, "3").replace(/\bII\b/g, "2").replace(/\bUGG\b/g, "Ugg").replace(/\bCOSRX\b/gi, "Cos R X").replace(/(\d+)\s?GB\b/g, "$1 gigabyte").replace(/(\d+)\s?oz\b/gi, "$1 ounce").replace(/\b([A-Z]{2,})\b/g, (w) => (/^(LEGO|NASA)$/.test(w) ? w : w.length <= 3 ? w.split("").join(" ") : w[0] + w.slice(1).toLowerCase())).replace(/&/g, "and").replace(/\boz\b/gi, "ounce").replace(/\bpk\b/gi, "pack").replace(/\s*\(.*?\)/g, "");
 const sayTopic = (gd) => gd.h1.replace(/^Best /, "").replace(/^Gifts for your /, "gifts for your ").replace(/^./, (c) => c.toLowerCase());
 // Lines are written the way a person talks: contractions, varied openers, no "Number 1. Number 2." drone.
 function narration(gd, style) {
@@ -259,9 +264,9 @@ function narration(gd, style) {
       `Quick game: guess the price. These are ${sayTopic(gd)}.`], v);
     return [{ id: "hook", text: hook },
       ...top.flatMap((g, i) => {
-        const deal = g.deal && g.deal.pct >= 10 ? g.deal : null;
+        const deal = shownDeal(g);
         return [{ id: "n" + i, text: `${lead[i] || "Next"}, the ${sayName(g)}.` },
-          { id: "p" + i, text: deal ? `It was ${sayUsd(deal.was)}, now it's about ${sayUsd(g.price)}.` : pickOf([`It's about ${sayUsd(g.price)}.`, `About ${sayUsd(g.price)}.`, `Around ${sayUsd(g.price)}.`], v + i) }];
+          { id: "p" + i, text: deal ? `It was ${sayUsd(deal.was)}${deal.store ? ` at ${deal.store}` : ""}, now it's about ${sayUsd(deal.now)}.` : pickOf([`It's about ${sayUsd(g.price)}.`, `About ${sayUsd(g.price)}.`, `Around ${sayUsd(g.price)}.`], v + i) }];
       }),
       { id: "end", text: pickOf([`How'd you do? There are ${gd.ids.length} more, with today's prices, at hot gift list dot com.`,
         `How many did you get? See all ${gd.ids.length}, with prices, at hot gift list dot com.`], v) }];
@@ -269,7 +274,7 @@ function narration(gd, style) {
   const top = gd.items.slice(0, gd.count || 5);
   return [{ id: "hook", text: pickOf([`Here are this week's top ${top.length} ${sayTopic(gd)}, counted down.`, `The ${top.length} ${sayTopic(gd)} everyone's buying this week. Let's count down.`], v) },
     ...top.slice().reverse().map((g, i) => {
-      const rank = top.length - i, price = g.price != null ? `, about ${sayUsd(g.price)}` : "";
+      const rank = top.length - i, price = g.price != null ? `, about ${sayUsd(priceOf(g))}` : "";
       return { id: "i" + i, text: rank === 1 ? `And number one: the ${sayName(g)}${price}.` : `${pickOf(["At number", "Number"], v + i)} ${rank}, the ${sayName(g)}${price}.` };
     }),
     { id: "end", text: `All ${gd.total || gd.ids.length} picks are updated every morning at hot gift list dot com.` }];
