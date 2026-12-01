@@ -1,4 +1,25 @@
 {
- "updated": "2026-12-01T12:30:28.722Z",
- "candidates": []
+ "updated": "2026-12-01T17:53:35.611Z",
+ "candidates": [
+  {
+   "phrase": "Tech Gifts",
+   "sources": 2,
+   "mentions": 5,
+   "score": 1.71,
+   "category": "him",
+   "seenAt": {
+    "Target": 5
+   }
+  },
+  {
+   "phrase": "Thought It Through",
+   "sources": 3,
+   "mentions": 3,
+   "score": 0.91,
+   "category": "him",
+   "seenAt": {
+    "Target": 3
+   }
+  }
+ ]
 }
