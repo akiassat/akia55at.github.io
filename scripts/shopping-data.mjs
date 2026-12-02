@@ -178,7 +178,16 @@ data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includ
 // so occasion pages have real inventory weeks before the occasion.
 const perLane = {};
 data.gifts.forEach((g) => { if (g.source === "shopping" && g.lane) { const k = g.lane + ":" + g.category; perLane[k] = (perLane[k] || 0) + 1; } });
-for (const { q, category, novel, budget, lane, tags: laneTags } of CFG.discoveryQueries) {
+// Discovery gets at most 60% of today's searches so price checks (enrichment) always run. Under-filled lanes
+// (fewer than half their cap) go first; the rest rotate daily so queries late in the list still run.
+const discCap = Math.ceil(CFG.maxCallsPerRun * 0.6);
+const dayN = Math.floor(Date.now() / 864e5);
+const underFilled = (x) => x.lane && (perLane[x.lane + ":" + x.category] || 0) < ((CFG.laneCaps || {})[x.lane] || 6) / 2;
+const rest = CFG.discoveryQueries.filter((x) => !underFilled(x));
+const off = rest.length ? (dayN * discCap) % rest.length : 0;
+const discovery = [...CFG.discoveryQueries.filter(underFilled), ...rest.slice(off), ...rest.slice(0, off)].slice(0, discCap);
+console.log(`Discovery: ${discovery.length} of ${CFG.discoveryQueries.length} queries today (${CFG.discoveryQueries.filter(underFilled).length} for under-filled lanes).`);
+for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
   const res = await shopping(q);
   const minRev = novel ? (CFG.novelMinReviews || 80) : CFG.minReviews;
   // Occasion lanes skip Etsy: its listings there are mostly personalised one-offs with generic names ("Personalised Grandad Gift").
