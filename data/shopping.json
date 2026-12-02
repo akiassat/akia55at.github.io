@@ -364,6 +364,124 @@
     "beauty",
     "clean-beauty"
    ]
+  },
+  {
+   "q": "Tatcha gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "Summer Fridays lip balm set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty",
+    "stocking-stuffer"
+   ]
+  },
+  {
+   "q": "Kosas gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "Tower 28 gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "ILIA beauty gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "Drunk Elephant gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "Youth To The People gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "clean-beauty"
+   ]
+  },
+  {
+   "q": "Biodance collagen mask",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "Anua skincare set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "Sulwhasoo gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "Torriden serum set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "Round Lab skincare set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
+  },
+  {
+   "q": "Dr. Jart gift set",
+   "category": "her",
+   "lane": "kbeauty",
+   "tags": [
+    "beauty",
+    "kbeauty"
+   ]
   }
  ],
  "novelMinReviews": 80,
@@ -378,7 +496,7 @@
   "teacher": 6,
   "grandparent": 6,
   "teen": 8,
-  "kbeauty": 12
+  "kbeauty": 18
  },
  "laneUntil": {
   "valentine": "2027-02-15",
