@@ -1,7 +1,7 @@
 // Generates the static HTML pages from one shared layout.
 // Run: node scripts/build-pages.mjs
 import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
-import { KBEAUTY, CLEAN } from "./beauty-brands.mjs";
+import { KBEAUTY, CLEAN, beautyBrand } from "./beauty-brands.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
@@ -642,6 +642,7 @@ const TAG_RULES = [
 for (const g of data.gifts) {
   const t = new Set(g.tags || []);
   for (const [tag, re] of TAG_RULES) if (re.test(`${g.brand || ""} ${g.name}`)) t.add(tag);
+  if (g.source === "shopping" && beautyBrand(g.name)) g.brand = beautyBrand(g.name);
   // Beauty niche tags follow the brand lists only, never the search query that found the gift.
   for (const [tag, re] of [["kbeauty", KBEAUTY], ["clean-beauty", CLEAN]]) if (!re.test(`${g.brand || ""} ${g.name}`)) t.delete(tag);
   g.tags = [...t];
