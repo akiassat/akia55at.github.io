@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap");
+/* Rosé (proposal): blush pearl background, deep plum ink, rose-gold accent, editorial serif headlines.
+   Light in every OS mode (the stacked :root beats the dark-mode block in style.css). */
+:root,:root:root:root{color-scheme:light;
+  --bg:#fcf3f1;--surface:#fffaf9;--surface-2:#f6e6e3;--ink:#2e1820;--muted:#86686f;--line:rgba(46,24,32,.10);
+  --brand:#a8475e;--brand-ink:#fff6f4;--accent:#b8566c;--her:#c45f76;--him:#8d6a7c;--kids:#d98c6f;--up:#2e9d6b;--down:#c8463d;
+  --shadow:0 1px 2px rgba(80,30,45,.05),0 14px 44px rgba(150,70,90,.10);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --gen-1:#f4c9cf;--gen-2:#f9dcd3;--gen-3:#fbe9e4;--gen-4:#e9b3bd;--gen-5:#f6d6c4;--gen-base:#fcf0ee;
+  --gen-her:#f1bfc8;--gen-him:#e3c9d2;--gen-kids:#f7d2bf;--gen-all:#f4c9cf;
+}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em}
+.hero h1{font-weight:500;letter-spacing:-.03em}
+.hero h1 em,.statement em{font-style:italic;background:linear-gradient(100deg,#9b3d55,#d98a8f 50%,#9b3d55);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+.logo{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.logo i{background:radial-gradient(circle at 35% 30%,#fde3e1,#d98a8f 55%,#9b3d55);box-shadow:0 0 14px rgba(216,120,135,.5)}
+.promo{background:linear-gradient(100deg,#f7d9d6,#fbe8e1);color:#4a2130}
+.promo b{color:#a8475e}
+.chip{border-radius:999px;background:#fff;border:1px solid rgba(46,24,32,.12);color:#4a2f37}
+.chip:hover{border-color:#d98a8f}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#f7d3d2,#e6a3a8);color:#3a1622;border-color:transparent;box-shadow:0 6px 20px rgba(216,120,135,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn{background:linear-gradient(110deg,#b8566c,#d98a8f 50%,#b8566c);background-size:220% 100%;color:#fff;box-shadow:0 6px 18px rgba(184,86,108,.28);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-position .8s var(--ease)}
+.btn:hover{background-position:100% 0;box-shadow:0 10px 28px rgba(184,86,108,.38)}
+.picker .go{border-radius:999px;font-weight:600;padding:17px;box-shadow:0 10px 30px rgba(184,86,108,.3)}
+.badge{background:rgba(255,250,249,.86);color:#6e2b3e}
+:root:root:root:root .tier canvas{opacity:.55}

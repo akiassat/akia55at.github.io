@@ -30,6 +30,7 @@
   function dark() {
     var t = document.documentElement.getAttribute("data-theme");
     if (t) return t === "dark";
+    if (getComputedStyle(document.documentElement).colorScheme === "light") return false;
     return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
   }
   function size(c, scale) {
