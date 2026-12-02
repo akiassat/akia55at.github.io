@@ -44,6 +44,9 @@ jobs:
       - name: Record today's prices (price history for gift pages and price-drop checks)
         continue-on-error: true
         run: node scripts/price-history.mjs
+      - name: Data-quality gate (drop junk names, implausible deals; warn on odd photos and prices)
+        continue-on-error: true
+        run: node scripts/check-data.mjs
       - name: Rebuild pages (gift pages + sitemap)
         run: node scripts/build-pages.mjs
       - name: Pinterest images for each guide
