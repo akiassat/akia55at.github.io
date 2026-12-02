@@ -54,7 +54,9 @@ async function shopping(q) {
 }
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-const clean = (t) => t.replace(/\s*[,|(\-–].*$/, "").replace(/\s+/g, " ").trim().slice(0, 70);
+// Listing title -> product name: cut at a comma, pipe, bracket or a spaced dash ("Name - Size"), never at a
+// hyphen inside a word ("F-402", "5-Piece"), and drop store prefixes like "Package - " or "Bundle - ".
+const clean = (t) => t.replace(/^\s*(package|bundle|new|sale)\s*[-–:]\s*/i, "").replace(/\s*(,|\||\(|\s[-–]\s).*$/, "").replace(/\s+/g, " ").trim().slice(0, 70);
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
 // Only trust results whose title clearly names this product (skips cases, bands, accessories, bundles).
@@ -195,6 +197,8 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
     const name = clean(r.title), low = name.toLowerCase();
+    // A one-word or cut-off name ("Package", "Zebra F") is not a product name anyone would search for.
+    if (name.split(" ").length < 2 || /\s[A-Za-z]$/.test(name)) continue;
     // Beauty lane: only brands on the K-beauty / clean-beauty lists, tagged by brand rather than by query.
     const bt = lane === "kbeauty" ? beautyTags(r.title) : null;
     if (bt && !bt.length) continue;
