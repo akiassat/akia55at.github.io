@@ -25,3 +25,12 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em}
 .badge{background:#c1202f;color:#fff}
 .card{border-radius:16px}
 :root:root:root:root .tier canvas{opacity:.55}
+/* Email signup: a colored panel instead of the near-black one. */
+.signup{background:linear-gradient(135deg,#a3172a,#c1202f 60%,#d9463f);color:#fff}
+.signup h3,.signup .thanks,.signup .row b{color:#fff}
+.signup p{color:rgba(255,255,255,.82)}
+.signup .small,.signup .row s,.signup .em-f input::placeholder{color:rgba(255,255,255,.66)}
+.signup .lbl{color:#ffe1c9}
+.signup .em-f{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.signup .row{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+.signup .row i{color:#ffe1c9}

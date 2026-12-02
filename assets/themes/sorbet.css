@@ -23,3 +23,12 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em}
 .picker .go{border-radius:999px;font-weight:700;padding:17px;box-shadow:0 10px 30px rgba(240,104,58,.3)}
 .badge{background:rgba(255,255,255,.9);color:#171c3a}
 :root:root:root:root .tier canvas{opacity:.6}
+/* Email signup: a colored panel instead of the near-black one. */
+.signup{background:linear-gradient(135deg,#2f4fd6,#4a5fe6 50%,#7a63e8);color:#fff}
+.signup h3,.signup .thanks,.signup .row b{color:#fff}
+.signup p{color:rgba(255,255,255,.82)}
+.signup .small,.signup .row s,.signup .em-f input::placeholder{color:rgba(255,255,255,.66)}
+.signup .lbl{color:#ffd8a8}
+.signup .em-f{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.signup .row{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+.signup .row i{color:#ffd8a8}
