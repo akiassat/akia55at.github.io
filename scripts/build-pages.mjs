@@ -249,7 +249,7 @@ const pages = {
 <section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25"></div></section>`
   }),
   "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true, `Hottest gifts for kids (${Y0}): {n} trending toys by age and budget`),
-  "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, beauty must-haves and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
+  "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, Korean and clean beauty, and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
   "him.html": listPage("him.html", "him", "Hot gifts for men", "Trending gifts for the men on your list, whether he's your husband, dad, brother or boyfriend: gear, gadgets and things he'll actually use.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for men (${Y0}): {n} trending ideas for him`),
   "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest.", false, `All trending gifts (${Y0}): the {n} most-wanted gifts, ranked daily`),
   "gift.html": layout({
@@ -941,24 +941,26 @@ const thin = (gd) => gd.items.length < 4;
 writeFileSync(join(root, "index.html"), pages["index.html"].replace("<!--PERSONS-->", shopByPerson(new Set(liveGuides.filter((gd) => !thin(gd)).map((gd) => gd.slug)))));
 // Women page niche (Ali, 2026-12-01): a clean and Korean beauty edit above the main list, fed by the kbeauty lane.
 function beautyEdit(live) {
-  const pick = (tag) => data.gifts.filter((g) => g.category === "her" && (g.tags || []).includes(tag)).sort(byScore);
+  // Only gifts with a store price we confirmed in the last 7 days, shown with that store, so every price here is checkable.
+  const storePrice = (g) => (g.offers || []).filter((o) => o.verified && o.price && o.checked && Date.now() - Date.parse(o.checked) < 7 * 864e5).sort((a, b) => a.price - b.price)[0];
+  const pick = (tag) => data.gifts.filter((g) => g.category === "her" && (g.tags || []).includes(tag) && storePrice(g)).sort(byScore);
   const cols = [
     ["kbeauty", "korean-skincare-gifts", "Korean skincare", "Lip masks, overnight masks and routine sets from the Seoul brands people are searching for."],
     ["clean-beauty", "clean-beauty-gifts", "Clean beauty", "Skincare and lip care from clean-positioned brands. Each brand defines clean its own way."]
-  ].map(([tag, slug, h, p]) => ({ items: pick(tag), slug: live.has(slug) ? slug : "", h, p })).filter((c) => c.items.length >= 2);
+  ].map(([tag, slug, h, p]) => ({ items: pick(tag), slug: live.has(slug) ? slug : "", n: live.get(slug) || 0, h, p })).filter((c) => c.items.length >= 2);
   if (!cols.length) return "";
   const thumb = (g) => g.image
     ? `<img src="${escH(g.image)}" alt="" loading="lazy" decoding="async" data-seed="${escH(g.id)}" data-pal="her" onerror="GPfallback(this)">`
     : `<canvas data-gen="${escH(g.id)}" data-pal="her" aria-hidden="true"></canvas>`;
   // "LANEIGE Icons To Go Set" under a LANEIGE label reads twice; drop the brand from the start of the name.
   const bare = (g) => (g.brand && g.name.toLowerCase().startsWith(g.brand.toLowerCase() + " ") ? g.name.slice(g.brand.length + 1) : g.name);
-  const col = (c) => `<div class="edit-col"><div class="edit-h"><div><h3>${c.h}</h3><p>${c.p}</p></div>${c.slug ? `<a href="guides/${c.slug}/">See all ${c.items.length}</a>` : ""}</div>
-<ol>${c.items.slice(0, 4).map((g) => `<li><a href="gift/${g.id}/"><span class="t">${thumb(g)}</span><span class="x"><span class="b">${escH(g.brand || "")}</span><span class="n">${escH(bare(g))}</span></span><span class="p">${g.price != null ? usd(g.price) : ""}</span></a></li>`).join("")}</ol></div>`;
+  const col = (c) => `<div class="edit-col"><div class="edit-h"><div>${cols.length > 1 ? `<h3>${c.h}</h3>` : ""}<p>${c.p}</p></div>${c.slug ? `<a href="guides/${c.slug}/">See all ${c.n}</a>` : ""}</div>
+<ol>${c.items.slice(0, 4).map((g) => `<li><a href="gift/${g.id}/"><span class="t">${thumb(g)}</span><span class="x"><span class="b">${escH(g.brand || "")}</span><span class="n">${escH(bare(g))}</span></span><span class="p">${usd(storePrice(g).price)}<small>${escH(storePrice(g).retailer)}</small></span></a></li>`).join("")}</ol></div>`;
   return `<section class="edit" aria-labelledby="edit-h"><div class="edit-top"><span class="eyebrow">The beauty edit</span><h2 id="edit-h">${cols.length === 2 ? "Clean and Korean beauty gifts" : cols[0].h + " gifts"}</h2><p>${cols.length === 2 ? "Two corners of beauty she may already follow" : "A corner of beauty she may already follow"}, ranked every morning from searches and gift guides, with today's prices.</p></div>
 <div class="edit-cols${cols.length === 1 ? " one" : ""}">${cols.map(col).join("")}</div></section>`;
 }
 {
-  const live = new Set(liveGuides.filter((gd) => !thin(gd)).map((gd) => gd.slug));
+  const live = new Map(liveGuides.filter((gd) => !thin(gd)).map((gd) => [gd.slug, gd.items.length]));
   writeFileSync(join(root, "her.html"), pages["her.html"].replace("<!--BEAUTY-->", beautyEdit(live)));
 }
 // build-pins.mjs renders a Pinterest image per guide from this list.
