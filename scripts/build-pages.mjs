@@ -1,6 +1,7 @@
 // Generates the static HTML pages from one shared layout.
 // Run: node scripts/build-pages.mjs
 import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { KBEAUTY, CLEAN } from "./beauty-brands.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
@@ -152,7 +153,7 @@ const listPage = (file, cat, h1, sub, kids = false, seoTitle = "") => layout({
   title: `${seoTitle ? seoTitle.replace("{n}", DATA0.gifts.filter((g) => !cat || g.category === cat).length) : h1} | ${SITE}`,
   desc: sub,
   ld: [crumbs([[h1, "/" + file]]), collection(h1, "/" + file, sub)],
-  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for women", him: "for men" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}`
+  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for women", him: "for men" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${cat === "her" ? "<!--BEAUTY-->" : ""}${filters(kids, cat)}`
 });
 
 // Seasonal promo bar, rebuilt every morning: Cyber Monday deals through Dec 2 (only with 4+ verified deals),
@@ -248,7 +249,7 @@ const pages = {
 <section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25"></div></section>`
   }),
   "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true, `Hottest gifts for kids (${Y0}): {n} trending toys by age and budget`),
-  "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, beauty must-haves and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
+  "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, Korean and clean beauty, and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
   "him.html": listPage("him.html", "him", "Hot gifts for men", "Trending gifts for the men on your list, whether he's your husband, dad, brother or boyfriend: gear, gadgets and things he'll actually use.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for men (${Y0}): {n} trending ideas for him`),
   "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest.", false, `All trending gifts (${Y0}): the {n} most-wanted gifts, ranked daily`),
   "gift.html": layout({
@@ -627,8 +628,8 @@ const TAG_RULES = [
   ["home", /dutch oven|le creuset|candle|lamp|throw\b|blanket/i],
   ["beauty", /laneige|lip|serum|skincare|makeup|moistur|sheet mask/i],
   // K-beauty and clean beauty (Ali, 2026-11-30: focus some content here). Brand lists, not claims about formulas.
-  ["kbeauty", /laneige|cosrx|biodance|bio[- ]?collagen|innisfree|sulwhasoo|beauty of joseon|\banua\b|round lab|torriden|skin1004|medicube|missha|etude|klairs|dr\.? ?jart|peripera|rom&nd|romand|tirtir|mediheal|numbuzin|isntree|banila|k-?beauty|korean (skin|beauty)/i],
-  ["clean-beauty", /summer fridays|tatcha|drunk elephant|\bilia\b|kosas|tower ?28|\bsaie\b|rms beauty|herbivore|youth to the people|glow recipe|\bosea\b|true botanicals|biossance|kopari|n[ée]cessaire|clean beauty|non-?toxic/i],
+  ["kbeauty", KBEAUTY],
+  ["clean-beauty", CLEAN],
   ["fragrance", /eau de|parfum|cologne|perfume|sauvage/i],
   ["cozy", /ugg|slipper|blanket|robe|tasman|fleece/i],
   ["fashion", /ugg|sneaker|boot|tasman|hoodie|jacket/i],
@@ -641,6 +642,8 @@ const TAG_RULES = [
 for (const g of data.gifts) {
   const t = new Set(g.tags || []);
   for (const [tag, re] of TAG_RULES) if (re.test(`${g.brand || ""} ${g.name}`)) t.add(tag);
+  // Beauty niche tags follow the brand lists only, never the search query that found the gift.
+  for (const [tag, re] of [["kbeauty", KBEAUTY], ["clean-beauty", CLEAN]]) if (!re.test(`${g.brand || ""} ${g.name}`)) t.delete(tag);
   g.tags = [...t];
 }
 // Data-driven answers for guide FAQs (built from today's ranking, so they change as the list does).
@@ -936,6 +939,30 @@ const liveGuides = GUIDES.filter((gd) => !(gd.until && NOW_ET > gd.until))
   .map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4 || gd.keep);
 const thin = (gd) => gd.items.length < 4;
 writeFileSync(join(root, "index.html"), pages["index.html"].replace("<!--PERSONS-->", shopByPerson(new Set(liveGuides.filter((gd) => !thin(gd)).map((gd) => gd.slug)))));
+// Women page niche (Ali, 2026-12-01): a clean and Korean beauty edit above the main list, fed by the kbeauty lane.
+function beautyEdit(live) {
+  // Only gifts with a store price we confirmed in the last 7 days, shown with that store, so every price here is checkable.
+  const storePrice = (g) => (g.offers || []).filter((o) => o.verified && o.price && o.checked && Date.now() - Date.parse(o.checked) < 7 * 864e5).sort((a, b) => a.price - b.price)[0];
+  const pick = (tag) => data.gifts.filter((g) => g.category === "her" && (g.tags || []).includes(tag) && storePrice(g)).sort(byScore);
+  const cols = [
+    ["kbeauty", "korean-skincare-gifts", "Korean skincare", "Lip masks, overnight masks and routine sets from the Seoul brands people are searching for."],
+    ["clean-beauty", "clean-beauty-gifts", "Clean beauty", "Skincare and lip care from clean-positioned brands. Each brand defines clean its own way."]
+  ].map(([tag, slug, h, p]) => ({ items: pick(tag), slug: live.has(slug) ? slug : "", n: live.get(slug) || 0, h, p })).filter((c) => c.items.length >= 2);
+  if (!cols.length) return "";
+  const thumb = (g) => g.image
+    ? `<img src="${escH(g.image)}" alt="" loading="lazy" decoding="async" data-seed="${escH(g.id)}" data-pal="her" onerror="GPfallback(this)">`
+    : `<canvas data-gen="${escH(g.id)}" data-pal="her" aria-hidden="true"></canvas>`;
+  // "LANEIGE Icons To Go Set" under a LANEIGE label reads twice; drop the brand from the start of the name.
+  const bare = (g) => (g.brand && g.name.toLowerCase().startsWith(g.brand.toLowerCase() + " ") ? g.name.slice(g.brand.length + 1) : g.name);
+  const col = (c) => `<div class="edit-col"><div class="edit-h"><div>${cols.length > 1 ? `<h3>${c.h}</h3>` : ""}<p>${c.p}</p></div>${c.slug ? `<a href="guides/${c.slug}/">See all ${c.n}</a>` : ""}</div>
+<ol>${c.items.slice(0, 4).map((g) => `<li><a href="gift/${g.id}/"><span class="t">${thumb(g)}</span><span class="x"><span class="b">${escH(g.brand || "")}</span><span class="n">${escH(bare(g))}</span></span><span class="p">${usd(storePrice(g).price)}<small>${escH(storePrice(g).retailer)}</small></span></a></li>`).join("")}</ol></div>`;
+  return `<section class="edit" aria-labelledby="edit-h"><div class="edit-top"><span class="eyebrow">The beauty edit</span><h2 id="edit-h">${cols.length === 2 ? "Clean and Korean beauty gifts" : cols[0].h + " gifts"}</h2><p>${cols.length === 2 ? "Two corners of beauty she may already follow" : "A corner of beauty she may already follow"}, ranked every morning from searches and gift guides, with today's prices.</p></div>
+<div class="edit-cols${cols.length === 1 ? " one" : ""}">${cols.map(col).join("")}</div></section>`;
+}
+{
+  const live = new Map(liveGuides.filter((gd) => !thin(gd)).map((gd) => [gd.slug, gd.items.length]));
+  writeFileSync(join(root, "her.html"), pages["her.html"].replace("<!--BEAUTY-->", beautyEdit(live)));
+}
 // build-pins.mjs renders a Pinterest image per guide from this list.
 writeFileSync(join(root, "data", "guides.json"), JSON.stringify(liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ slug: gd.slug, h1: gd.h1, ids: gd.items.map((g) => g.id) })), null, 1) + "\n");
 const pinUrl = (slug) => existsSync(join(root, "pins", `${slug}.jpg`)) ? `${ORIGIN}/pins/${slug}.jpg` : "";

@@ -160,13 +160,16 @@
     document.addEventListener("click", function (e) { if (!shared.length && e.target.closest && e.target.closest("[data-save]")) setTimeout(draw, 0); });
   }
 
+  // Readable names for tags whose slug reads badly ("kbeauty").
+  function tagName(t) { return { kbeauty: "korean beauty", "stocking-stuffer": "stocking stuffer" }[t] || t.replace(/-/g, " "); }
+
   // ---------- Card ----------
   function card(g) {
     var st = status(g), offers = offersFor(g), best = offers[0], more = offers.slice(1, 3);
     var r = g.trend && g.trend.rank;
     var badge = g.trend && g.trend.isNew ? '<span class="badge">New this week</span>' : (r && r <= 3 ? '<span class="badge">No. ' + r + " " + ({ kids: "for kids", her: "for women", him: "for men" }[g.category] || "") + "</span>" : "");
     var tags = (g.ages ? '<span class="tag">Ages ' + esc(g.ages) + "</span>" : "") +
-      (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t.replace(/-/g, " ")) + "</span>"; }).join("");
+      (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(tagName(t)) + "</span>"; }).join("");
     var href = "gift/" + encodeURIComponent(g.id) + "/";
     return (
       '<article class="card">' + saveBtn(g.id) +
@@ -340,7 +343,7 @@
     var chips = document.getElementById("chips");
     if (chips) {
       chips.innerHTML = '<button class="chip" data-tag="">Everything</button>' + topTags.map(function (t) {
-        return '<button class="chip" data-tag="' + esc(t) + '">' + esc(t.replace(/-/g, " ")) + "</button>";
+        return '<button class="chip" data-tag="' + esc(t) + '">' + esc(tagName(t)) + "</button>";
       }).join("");
       chips.addEventListener("click", function (e) {
         var b = e.target.closest(".chip"); if (!b) return; state.tag = b.getAttribute("data-tag"); draw();
@@ -415,7 +418,7 @@
       if (i === 0) return o.seen ? "Where the buzz is pointing. Check here first." : "Our pick to check first.";
       return o.seen ? "Recent gift coverage linked to this store." : "Compare price and delivery date.";
     };
-    var tagsLine = (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return t.replace(/-/g, " "); });
+    var tagsLine = (g.tags || []).filter(function (t) { return t !== "trending"; }).slice(0, 2).map(function (t) { return tagName(t); });
 
     root.innerHTML =
       '<div class="buybar" id="buybar"><div class="wrap"><span class="n">' + esc(g.name) + '</span><span class="p">' + price + "</span>" + storeLink(g, best, "btn", bestLabel) + "</div></div>" +
