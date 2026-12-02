@@ -1,4 +1,15 @@
 {
- "updated": "2026-12-02T05:21:18.849Z",
- "candidates": []
+ "updated": "2026-12-02T12:27:16.367Z",
+ "candidates": [
+  {
+   "phrase": "Thought It Through",
+   "sources": 3,
+   "mentions": 3,
+   "score": 0.8,
+   "category": "him",
+   "seenAt": {
+    "Target": 3
+   }
+  }
+ ]
 }
