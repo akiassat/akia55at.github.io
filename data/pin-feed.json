@@ -122,6 +122,45 @@
    ],
    "title": "Secret Santa name draw with private links, no sign-up",
    "desc": "No hat, no spreadsheet: this free Secret Santa generator draws names, keeps partners apart and gives everyone a private link to see who they got. Works for family, friends and the office. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "birthday-gifts-for-her-2026-12-02",
+   "date": "2026-12-02",
+   "board": "Gift Ideas for Her",
+   "slug": "birthday-gifts-for-her",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Birthday gifts for her (updated Dec 1)",
+   "desc": "Kindle 6-Inch, Apple Watch Series 12, Skylight Calendar 2 lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "birthday-gifts-for-him-2026-12-02",
+   "date": "2026-12-02",
+   "board": "Gift Ideas for Him",
+   "slug": "birthday-gifts-for-him",
+   "variant": "hero",
+   "rank": 1,
+   "title": "Birthday gifts for him 2026: today's top 10",
+   "desc": "Stuck on what to get? Start with Oura Ring 4, Nintendo Switch 2, Meta Quest 3 512GB. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "secret-santa-wish-list-2026-12-02",
+   "date": "2026-12-02",
+   "board": "Gifts Under $50",
+   "slug": "secret-santa-wish-list",
+   "variant": "tool",
+   "tool": true,
+   "url": "/secret-santa-wish-list.html",
+   "from": "gifts-under-25",
+   "pinTitle": "Secret Santa wish list",
+   "sub": "Tell your Santa what you'd love. One free link.",
+   "steps": [
+    "Fill in likes and sizes",
+    "Add your no-gos",
+    "Send one link to your Santa"
+   ],
+   "title": "25 Secret Santa questions, plus a wish list link to share",
+   "desc": "Make Secret Santa easy for everyone. Answer a few quick questions (favorite snacks, sizes, hobbies, hard no's) and share your wish list with one link. We may earn a commission from links on our site."
   }
  ],
  "last": {
@@ -168,10 +207,14 @@
   "valentines-day-gifts-for-her": "2026-12-01",
   "valentines-day-gifts-for-him": "2026-12-01",
   "secret-santa-gifts-under-25": "2026-12-01",
-  "secret-santa-generator": "2026-12-01"
+  "secret-santa-generator": "2026-12-01",
+  "birthday-gifts-for-her": "2026-12-02",
+  "birthday-gifts-for-him": "2026-12-02",
+  "secret-santa-wish-list": "2026-12-02"
  },
- "boardCursor": 3,
+ "boardCursor": 5,
  "toolN": {
-  "secret-santa-generator": 1
+  "secret-santa-generator": 1,
+  "secret-santa-wish-list": 1
  }
 }
