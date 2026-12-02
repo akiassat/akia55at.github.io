@@ -1,30 +1,30 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap");
-/* Sorbet (proposal): sunny daylight, layered apricot / mint / sky / lilac glow, deep navy ink, tangerine + cobalt accents.
+/* Sorbet (proposal): sunny daylight, layered sunshine / mint / sky glow, deep navy ink, tangerine + cobalt accents.
    Light in every OS mode (the stacked :root beats the dark-mode block in style.css). */
 :root,:root:root:root{color-scheme:light;
   --bg:#fffaf2;--surface:#ffffff;--surface-2:#f4efe6;--ink:#171c3a;--muted:#646985;--line:rgba(23,28,58,.09);
-  --brand:#171c3a;--brand-ink:#ffffff;--accent:#f0683a;--her:#f0683a;--him:#3a5be0;--kids:#16a394;--up:#16a394;--down:#e2493a;
+  --brand:#171c3a;--brand-ink:#ffffff;--accent:#f2741f;--her:#e8890c;--him:#3a5be0;--kids:#16a394;--up:#16a394;--down:#e2493a;
   --radius:26px;--shadow:0 1px 2px rgba(23,28,58,.04),0 16px 44px rgba(23,28,58,.08);
   --display:"Bricolage Grotesque","Inter Tight",ui-sans-serif,system-ui,sans-serif;
-  --gen-1:#ffc9a8;--gen-2:#bfe8dc;--gen-3:#c8dcff;--gen-4:#e3d2ff;--gen-5:#ffe6a6;--gen-base:#fff8ee;
-  --gen-her:#ffc4aa;--gen-him:#c4d6ff;--gen-kids:#bfeada;--gen-all:#ffc9a8;
+  --gen-1:#ffe08a;--gen-2:#bfe8dc;--gen-3:#c4dcff;--gen-4:#b9e6f0;--gen-5:#ffd6a0;--gen-base:#fffaef;
+  --gen-her:#ffe3a3;--gen-him:#c4d6ff;--gen-kids:#bfeada;--gen-all:#ffe08a;
 }
 h1,h2,h3{font-weight:700;letter-spacing:-.03em}
 .hero h1{font-weight:800}
-.hero h1 em,.statement em{background:linear-gradient(100deg,#f0683a,#f39b3b 30%,#16a394 65%,#3a5be0);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
-.logo i{background:conic-gradient(from 200deg,#f0683a,#f6b23e,#16a394,#3a5be0,#f0683a)}
-.promo{background:linear-gradient(100deg,#ffe2cc,#fff1c7 50%,#d6f1e8);color:#171c3a}
-.promo b{color:#d4521f}
+.hero h1 em,.statement em{background:linear-gradient(100deg,#f2741f,#f5a623 30%,#16a394 65%,#3a5be0);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+.logo i{background:conic-gradient(from 200deg,#f2741f,#f6b23e,#16a394,#3a5be0,#f2741f)}
+.promo{background:linear-gradient(100deg,#fff0bf,#e3f5ec 55%,#dde9ff);color:#171c3a}
+.promo b{color:#c75a0c}
 .chip{border-radius:999px;background:#fff;border:1px solid rgba(23,28,58,.10);color:#2a2f4d;font-weight:500}
 .chip:hover{border-color:rgba(58,91,224,.45)}
 .chip[aria-pressed=true]{background:#171c3a;color:#fff;border-color:#171c3a;box-shadow:0 6px 18px rgba(23,28,58,.22)}
-.btn{background:linear-gradient(100deg,#f0683a,#f58a3c);color:#fff;box-shadow:0 6px 18px rgba(240,104,58,.28);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.btn:hover{box-shadow:0 10px 26px rgba(240,104,58,.4);transform:translateY(-1px)}
-.picker .go{border-radius:999px;font-weight:700;padding:17px;box-shadow:0 10px 30px rgba(240,104,58,.3)}
+.btn{background:linear-gradient(100deg,#f2741f,#f79a2a);color:#fff;box-shadow:0 6px 18px rgba(242,116,31,.28);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{box-shadow:0 10px 26px rgba(242,116,31,.4);transform:translateY(-1px)}
+.picker .go{border-radius:999px;font-weight:700;padding:17px;box-shadow:0 10px 30px rgba(242,116,31,.3)}
 .badge{background:rgba(255,255,255,.9);color:#171c3a}
 :root:root:root:root .tier canvas{opacity:.6}
 /* Email signup: a colored panel instead of the near-black one. */
-.signup{background:linear-gradient(135deg,#2f4fd6,#4a5fe6 50%,#7a63e8);color:#fff}
+.signup{background:linear-gradient(135deg,#2a47c9,#3a5be0 50%,#1f8fb8);color:#fff}
 .signup h3,.signup .thanks,.signup .row b{color:#fff}
 .signup p{color:rgba(255,255,255,.82)}
 .signup .small,.signup .row s,.signup .em-f input::placeholder{color:rgba(255,255,255,.66)}
