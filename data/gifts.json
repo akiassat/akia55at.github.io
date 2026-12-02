@@ -638,21 +638,14 @@
    "basePrice": 15,
    "imageTitle": "Furby Furblets KPop Demon Hunters Derpy Tiger",
    "imageChecked": "2026-11-30T00:49:49.185Z",
-   "imageHiChecked": "2026-12-02T03:09:55.724Z",
-   "deal": {
-    "was": 13,
-    "now": 9.67,
-    "basis": "store",
-    "store": "Walmart",
-    "pct": 26
-   }
+   "imageHiChecked": "2026-12-02T03:09:55.724Z"
   },
   {
    "id": "gui-gui-mega-slime-haul",
    "category": "kids",
    "name": "GUI GUI Mega Slime Haul",
    "brand": "GUI GUI",
-   "price": 55,
+   "price": 28,
    "ages": "6-8",
    "tags": [
     "creative",
@@ -1814,7 +1807,7 @@
    "category": "her",
    "name": "Lip Sleeping Mask Gift Set",
    "brand": "Laneige",
-   "price": 34,
+   "price": 23,
    "ages": null,
    "tags": [
     "beauty",
@@ -2284,14 +2277,7 @@
    "basePrice": 35,
    "imageTitle": "Sol de Janeiro Hydrating Jet Set",
    "imageChecked": "2026-11-30T22:34:05.361Z",
-   "imageHiChecked": "2026-12-02T03:09:55.724Z",
-   "deal": {
-    "was": 39,
-    "now": 27.3,
-    "basis": "store",
-    "store": "Sephora",
-    "pct": 30
-   }
+   "imageHiChecked": "2026-12-02T03:09:55.724Z"
   },
   {
    "id": "bio-collagen-real-deep-mask",
@@ -2352,14 +2338,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT-BkyYvATB2Jpb6w_t8lfnMeHlH4JSv_80Ll9NjuPmMxgkKVyP11bSDckDPW1rkhwy7ZRBCb03mrZMh6oWF_uh9OhWviJWBHbdu0Thzk_oJUMMWsjTYgpPyg",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 37,
-    "now": 22.02,
-    "basis": "store",
-    "store": "Sephora",
-    "pct": 40
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "quencher-h2-0-flowstate-tumbler-40-oz",
@@ -2530,14 +2509,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTcBmXpge7V2LBHtV_LCkeMWfW12xFQf5eq2d_Xru24RQ0M3g8Gch-_ICzgseVizwdlQZeUzoiRhTu85c0Yh2eaSRzIA_J1s-Q8KVwdeSZ2g9PAPjSqRB9O",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 350,
-    "now": 269.99,
-    "basis": "store",
-    "store": "Best Buy",
-    "pct": 23
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "sparkling-tennis-bracelet",
@@ -2654,21 +2626,14 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTzdlGTzpsQwDJj9mgrxHe_ZDU_-DXlIdAuGvNfB6mgo_YM6ftKD5ERXvXdBcs3JktMLWyJ7nMH_gAME1NDuaXCARmEys9VP8V3n3nHqS6f",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 300,
-    "now": 249.99,
-    "basis": "store",
-    "store": "Target",
-    "pct": 17
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "filtered-showerhead",
    "category": "her",
    "name": "Filtered Showerhead",
    "brand": "Jolie",
-   "price": 168,
+   "price": 105,
    "ages": null,
    "tags": [
     "beauty",
@@ -3153,11 +3118,11 @@
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRO5Pb-FodPHzz_k4fMWTCowJgF8YQJaQqbobbNjv2nB8EjeRLjaHr0zk1Jn2ZAWkP60QEkxQgH_3dhEE3ZTkHAVLWReF6Rd8x94AZRcnk",
    "imageHi": "walmart",
    "deal": {
-    "was": 60,
-    "now": 43.99,
+    "was": 50,
+    "now": 39.99,
     "basis": "store",
-    "store": "Target",
-    "pct": 27
+    "store": "Best Buy",
+    "pct": 20
    }
   },
   {
@@ -3228,11 +3193,11 @@
    "imageChecked": "2026-11-30T18:03:09.543Z",
    "imageHiChecked": "2026-12-02T03:09:55.724Z",
    "deal": {
-    "was": 880,
-    "now": 579.59,
+    "was": 747,
+    "now": 559.99,
     "basis": "store",
-    "store": "Walmart",
-    "pct": 34
+    "store": "Target",
+    "pct": 25
    }
   },
   {
@@ -3534,7 +3499,7 @@
    "category": "him",
    "name": "Oura Ring 4",
    "brand": "Oura",
-   "price": 349,
+   "price": 279,
    "ages": null,
    "tags": [
     "fitness",
@@ -4382,7 +4347,7 @@
    "category": "kids",
    "name": "Tapple Game",
    "brand": "Tapple",
-   "price": 23,
+   "price": 20,
    "ages": null,
    "tags": [
     "trending"
@@ -4489,14 +4454,7 @@
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT3zxVhHi0Jk4H4FGSDyEkz1nU4yZKKf84aUz624MyM1Y98Jmx7TvM5z5L1MENj-RCbu0uDMw1dEr0KZmJH1Jqt21Ov4B1Cg6nc6sLI1zJkDBhJSdhi1o2EkQ",
-   "imageHi": "google",
-   "deal": {
-    "was": 154,
-    "now": 76.99,
-    "basis": "store",
-    "store": "Target",
-    "pct": 50
-   }
+   "imageHi": "google"
   },
   {
    "id": "shop-melissa-doug-super-smile-dentist-play-set",
@@ -4618,14 +4576,7 @@
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRVCOQb4InLhgCu9eRVWwrABRo7cYQFUnnGKYmgI9Z0ckw0qRZ3sdeB2P5oPBrHmpnhfU8ZH3EDsuLmfv44wBQOzc55TgX-9ThZHcVLkJA7wmFVVzO9lywk",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 40,
-    "now": 27.99,
-    "basis": "store",
-    "store": "Target",
-    "pct": 30
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-le-creuset-oval-dutch-oven",
@@ -4684,7 +4635,7 @@
    "category": "her",
    "name": "LANEIGE Icons To Go Set",
    "brand": "LANEIGE",
-   "price": 30,
+   "price": 20,
    "ages": null,
    "tags": [
     "trending"
@@ -4848,14 +4799,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://serpapi.com/searches/6b0d5dbdf9bee96cd4816ab4/images/6mzVca8w3q2eL0N20Bbh_nanjW7wtpN9hJYpLTkowGs.webp",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 162,
-    "now": 131.11,
-    "basis": "store",
-    "store": "Walmart",
-    "pct": 19
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-jbl-grip-portable-bluetooth-speaker",
@@ -4914,14 +4858,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSbxv-6WhCUcUpZk93LyZeygfYJHmYVoqPXuSC2OdLoJ1O3Ndn25YKPOxmWrQkEhfC3neqSsvPpFCAJCVCM5fg_7eXExjH79gCeq-8iGK6eIb1gd-E-7_kDiA",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 80,
-    "now": 49.99,
-    "basis": "store",
-    "store": "Target",
-    "pct": 38
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-hume-band-2-0",
@@ -5260,14 +5197,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQezy_mQRN2t3avXB95fSdEQmsDAas1-NWKxSOUcWuHCAf4EnqSJEnyLLjySmSBp4Y1t5RduKuDOW7BXclB3gw_zMU9cXUSVJfSpNUL-RXX",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 113,
-    "now": 75.67,
-    "basis": "store",
-    "store": "Nordstrom",
-    "pct": 33
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-summer-fridays-lip-butter-balm",
@@ -5780,14 +5710,7 @@
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSrETNnrtX6_PTxLzGkf_JhD5Yn4HcOtnVIRUUUr5Xb9FSD_bkVvL6yH5rqNpnfllFKs_y_YjkQ-71m0SND1tTjeHkX6NPr88Z7pVVijYxExj2B-YRIz495",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 61,
-    "now": 39.99,
-    "basis": "store",
-    "store": "Target",
-    "pct": 34
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-smush-mart-squishy-banana-toy",
@@ -6616,7 +6539,7 @@
    "category": "him",
    "name": "Murdoku Murder Mystery Logic Puzzles",
    "brand": "Murdoku",
-   "price": 19,
+   "price": 15,
    "basePrice": 19,
    "ages": null,
    "tags": [
@@ -7279,9 +7202,9 @@
   {
    "id": "shop-zebra-f",
    "category": "him",
-   "name": "Zebra F",
+   "name": "Zebra F-402 Retractable Pen",
    "brand": "Zebra",
-   "price": 8,
+   "price": 4,
    "basePrice": 4,
    "ages": null,
    "tags": [
@@ -7291,7 +7214,7 @@
    ],
    "blurb": "A top-rated pick right now: 4.7★ from 5,600 reviews.",
    "retailer": "Target",
-   "search_query": "Zebra F",
+   "search_query": "Zebra F-402 retractable ballpoint pen",
    "source": "shopping",
    "trend": {
     "score": 2.9,
@@ -7557,7 +7480,7 @@
    "category": "her",
    "name": "Viktor Rolf Flowerbomb Eau de Parfum",
    "brand": "Viktor",
-   "price": 140,
+   "price": 182,
    "basePrice": 182,
    "ages": null,
    "tags": [
@@ -7681,8 +7604,8 @@
   {
    "id": "shop-lancome-5",
    "category": "her",
-   "name": "Lancome 5",
-   "brand": "Lancome",
+   "name": "Lancôme Miracle 5-Piece Fragrance Set",
+   "brand": "Lancôme",
    "price": 47,
    "basePrice": 50,
    "ages": null,
@@ -7694,7 +7617,7 @@
    "lane": "valentine",
    "blurb": "A top-rated pick right now: 4.7★ from 24,000 reviews.",
    "retailer": "Amazon",
-   "search_query": "Lancome 5",
+   "search_query": "Lancome Miracle 5-piece fragrance set",
    "source": "shopping",
    "trend": {
     "score": 5.22,
@@ -7740,8 +7663,8 @@
   {
    "id": "shop-aventus-creed",
    "category": "him",
-   "name": "Aventus Creed",
-   "brand": "Aventus",
+   "name": "Creed Absolu Aventus",
+   "brand": "Creed",
    "price": 680,
    "basePrice": 680,
    "ages": null,
@@ -7752,7 +7675,7 @@
    "lane": "valentine",
    "blurb": "A top-rated pick right now: 4.4★ from 4,800 reviews.",
    "retailer": "Amazon",
-   "search_query": "Aventus Creed",
+   "search_query": "Creed Absolu Aventus eau de parfum",
    "source": "shopping",
    "trend": {
     "score": 8.21,
@@ -8283,51 +8206,6 @@
    "imageHi": "walmart"
   },
   {
-   "id": "auto-expert-approved-gifts",
-   "category": "kids",
-   "name": "Expert-Approved Gifts",
-   "brand": "",
-   "price": null,
-   "ages": null,
-   "tags": [
-    "trending"
-   ],
-   "blurb": "Popping up across 3 gift guides and trend feeds this week.",
-   "retailer": "Target",
-   "search_query": "Expert-Approved Gifts",
-   "source": "auto",
-   "trend": {
-    "score": 7.23,
-    "mentions": 2,
-    "sources": 2,
-    "pins": 0,
-    "lastSeen": "2026-12-02T03:08:04.192Z",
-    "rank": 28,
-    "search": {
-     "term": "expert-approved gifts",
-     "level": 0,
-     "momentum": 1,
-     "checked": "2026-12-02T03:14:19.272Z"
-    }
-   },
-   "offers": [
-    {
-     "retailer": "Target",
-     "seen": 2
-    },
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    }
-   ],
-   "shoppingChecked": "2026-11-30T22:34:05.361Z",
-   "imageHiChecked": "2026-12-02T03:09:55.724Z"
-  },
-  {
    "id": "shop-harry-s-foaming-shave-gel",
    "category": "her",
    "name": "Harry's Foaming Shave Gel",
@@ -8497,14 +8375,7 @@
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSIQH8XRmQ_gS0f8SomYXpQ1LJf8Cxf-2bnboFHXv4s6DX3VUuV-dk9irnhAu1Dzut5LJmemFBV5z4PB_sl_kYcVagoTliwDBYOqxPiYg5PN1qaqrHXKSSe",
-   "imageHi": "google",
-   "deal": {
-    "was": 115,
-    "now": 40.25,
-    "basis": "store",
-    "store": "Target",
-    "pct": 65
-   }
+   "imageHi": "google"
   },
   {
    "id": "shop-venus-et-fleur-eternity-rose-large-round-classic-box",
@@ -8679,14 +8550,7 @@
    "shoppingChecked": "2026-11-30T22:34:05.361Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRVKYSDSns0gGzRJ0255OX-cm6gcnVPWUCtFxonMnMv-D0fTeX2TBRzD51b7WYYoQYwWLiOBJNUQNWGuMoOJYFpc5PbmqosFkdRAtDsrRL3XO-qH8q2gwhR",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 141,
-    "now": 69.99,
-    "basis": "store",
-    "store": "Walmart",
-    "pct": 50
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-hydrojug-traveler-40-oz-tumbler",
@@ -9196,65 +9060,6 @@
    "imageHi": "google"
   },
   {
-   "id": "shop-package",
-   "category": "kids",
-   "name": "Package",
-   "brand": "Package",
-   "price": 56,
-   "basePrice": 74,
-   "ages": null,
-   "tags": [
-    "trending",
-    "teen"
-   ],
-   "lane": "teen",
-   "blurb": "A top-rated pick right now: 4.6★ from 72,000 reviews.",
-   "retailer": "Best Buy",
-   "search_query": "Package",
-   "source": "shopping",
-   "trend": {
-    "score": 34.15,
-    "mentions": 0,
-    "sources": 0,
-    "pins": 0,
-    "lastSeen": "2026-11-30T17:27:25.281Z",
-    "rank": 1,
-    "search": {
-     "term": "package",
-     "level": 43.57,
-     "momentum": 1.09,
-     "checked": "2026-12-02T03:14:19.272Z"
-    }
-   },
-   "offers": [
-    {
-     "retailer": "Best Buy",
-     "seen": 0,
-     "price": 74.48,
-     "verified": true,
-     "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    },
-    {
-     "retailer": "Target",
-     "seen": 0
-    }
-   ],
-   "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcThs9Z-pXhA8VjI5XbdsUjmHNDInBJtIz2OOXVFpVaUoTjoFrHokn1EvRHYN4GWdH5s_j-cYBBGBshq1MdnQm1SN9JuFfd3T9uOwYZZUcpsIlZrAIOwwO1U",
-   "credit": "Best Buy",
-   "imageTitle": "Package - Microsoft - XBOX Wireless Controller for XBOX Series X, XBOX Series S, XBOX One, PCs, and Cloud-Enabled Devices - Shock Blue and",
-   "imageChecked": "2026-11-30T17:27:25.281Z",
-   "shoppingChecked": "2026-11-30T22:34:05.361Z",
-   "imageHiChecked": "2026-12-02T03:09:55.724Z"
-  },
-  {
    "id": "shop-sennheiser-momentum-4-wireless-headphones",
    "category": "kids",
    "name": "Sennheiser MOMENTUM 4 Wireless Headphones",
@@ -9573,7 +9378,7 @@
   {
    "id": "shop-aluratek-10-ips-lcd-wi",
    "category": "her",
-   "name": "Aluratek 10\" IPS LCD Wi",
+   "name": "Aluratek 10-Inch Wi-Fi Digital Photo Frame",
    "brand": "Aluratek",
    "price": 55,
    "basePrice": 55,
@@ -9586,7 +9391,7 @@
    "lane": "grandparent",
    "blurb": "A top-rated pick right now: 4.4★ from 826 reviews.",
    "retailer": "Best Buy",
-   "search_query": "Aluratek 10\" IPS LCD Wi",
+   "search_query": "Aluratek 10 inch WiFi digital photo frame",
    "source": "shopping",
    "trend": {
     "score": 0.3,
@@ -9621,14 +9426,7 @@
    "shoppingChecked": "2026-11-30T22:34:05.361Z",
    "imageHiChecked": "2026-11-30T22:38:58.577Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRUBFkMYfyzq0g5p_GcjWZC-N1jwewLOic1oRHw-iy-oF0QHF5nTPBwpu9bPmLQQ8St0uZmerZrQeXO-AvubFM5FQfnzvo64B9sM05pjEkqkkacgMVN2k3Ehg",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 100,
-    "now": 54.99,
-    "basis": "store",
-    "store": "Best Buy",
-    "pct": 45
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-uncommon-goods-whiskey-making-kit",
@@ -10376,44 +10174,6 @@
    "imageHi": "google"
   },
   {
-   "id": "auto-thought-it-through",
-   "category": "him",
-   "name": "Thought It Through",
-   "brand": "",
-   "price": null,
-   "ages": null,
-   "tags": [
-    "trending"
-   ],
-   "blurb": "Popping up across 3 gift guides and trend feeds this week.",
-   "retailer": "Target",
-   "search_query": "Thought It Through",
-   "source": "auto",
-   "trend": {
-    "score": 14.73,
-    "mentions": 3,
-    "sources": 3,
-    "pins": 0,
-    "lastSeen": "2026-12-02T03:08:04.192Z",
-    "rank": 9
-   },
-   "offers": [
-    {
-     "retailer": "Target",
-     "seen": 3
-    },
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    }
-   ],
-   "imageHiChecked": "2026-12-02T03:09:55.724Z"
-  },
-  {
    "id": "shop-carhartt-men-s-fleece-hat",
    "category": "him",
    "name": "Carhartt Men's Fleece Hat",
@@ -10553,45 +10313,6 @@
    "imageTitle": "Vitruvi Stone Diffuser",
    "imageChecked": "2026-12-01T17:54:04.412Z",
    "shoppingChecked": "2026-12-01T17:54:04.412Z",
-   "imageHiChecked": "2026-12-02T03:09:55.724Z"
-  },
-  {
-   "id": "auto-please-skip-the-gift-card",
-   "category": "him",
-   "name": "Please Skip the Gift Card",
-   "brand": "",
-   "price": null,
-   "ages": null,
-   "tags": [
-    "trending"
-   ],
-   "blurb": "Popping up across 3 gift guides and trend feeds this week.",
-   "retailer": "Target",
-   "search_query": "Please Skip the Gift Card",
-   "source": "auto",
-   "trend": {
-    "score": 19.1,
-    "mentions": 3,
-    "sources": 3,
-    "isNew": true,
-    "added": "2026-12-02T03:08:04.192Z",
-    "lastSeen": "2026-12-02T03:08:04.192Z",
-    "rank": 6
-   },
-   "offers": [
-    {
-     "retailer": "Target",
-     "seen": 3
-    },
-    {
-     "retailer": "Amazon",
-     "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0
-    }
-   ],
    "imageHiChecked": "2026-12-02T03:09:55.724Z"
   }
  ],

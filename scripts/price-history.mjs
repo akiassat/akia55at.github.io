@@ -10,6 +10,22 @@ const FILE = join(root, "data", "price-history.json");
 const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
 const hist = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : { items: {} };
 const today = (process.env.NOW ? new Date(process.env.NOW) : new Date()).toISOString().slice(0, 10);
+// Keep the headline price in line with what stores show today. A seed gift's price was typed in once, and
+// Best Buy checks (refresh-trends) update only that store's offer, so a page could say "~$349" above
+// "Best Buy $279". Only first-party stores count (Walmart and Amazon results are often marketplace sellers,
+// refurbished units or bundles), their prices must agree within 20%, and the new price must stay within
+// 0.6-1.4x of the price we first saw, so a different model or size can't take over the headline.
+const TRUSTED = /^(Best Buy|Target|Sephora|Ulta|Nordstrom|Macy's|Kohl's|Costco|Apple|Brand site)$/;
+let fixed = 0;
+for (const g of data.gifts) {
+  if (g.price == null) continue;
+  const vp = (g.offers || []).filter((o) => o.verified && o.price != null && TRUSTED.test(o.retailer)).map((o) => o.price);
+  if (!vp.length || Math.max(...vp) > Math.min(...vp) * 1.2) continue;
+  const ref = Math.min(...vp), base = g.basePrice || g.price;
+  // Never raise the headline price while another store still sells it near the current one.
+  if (ref > g.price && (g.offers || []).some((o) => o.verified && o.price != null && o.price <= g.price * 1.15)) continue;
+  if (Math.abs(g.price - ref) / ref > 0.15 && ref >= base * 0.6 && ref <= base * 1.4) { g.price = Math.round(ref); fixed++; }
+}
 let n = 0;
 for (const g of data.gifts) {
   if (g.price == null) continue;
@@ -39,7 +55,13 @@ for (const g of data.gifts) {
     if (g.price <= med * 0.9) d = { was: med, now: g.price, basis: "history" };
   }
   if (!d) {
-    const o = (g.offers || []).filter((o) => o.was && o.price && BIG.test(o.retailer) && o.price <= o.was * 0.9).sort((a, b) => a.price / a.was - b.price / b.was)[0];
+    // A store "was" price must be believable: the sale price must be this product's price (not a different
+    // size or model), and "was" can't be far above what we've seen it sell for or what other stores charge
+    // today (marketplace sellers inflate "was" prices, e.g. a $70 cologne "was $141").
+    const others = (o) => (g.offers || []).filter((x) => x !== o && x.price != null).map((x) => x.price);
+    const sane = (o) => Math.abs(o.price - g.price) / g.price <= 0.25 && o.was <= Math.max(g.basePrice || 0, g.price) * 1.6
+      && (!others(o).length || o.was <= Math.max(...others(o)) * 1.35);
+    const o = (g.offers || []).filter((o) => o.was && o.price && BIG.test(o.retailer) && o.price <= o.was * 0.9 && sane(o)).sort((a, b) => a.price / a.was - b.price / b.was)[0];
     if (o) d = { was: o.was, now: o.price, basis: "store", store: o.retailer };
   }
   if (d) {
@@ -49,4 +71,5 @@ for (const g of data.gifts) {
 }
 writeFileSync(join(root, "data", "gifts.json"), JSON.stringify(data, null, 1));
 console.log(`Verified deals: ${deals}`);
+console.log(`Headline prices realigned to store prices: ${fixed}`);
 console.log(`Price history: recorded ${n} gifts for ${today}`);
