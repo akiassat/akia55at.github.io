@@ -592,7 +592,13 @@ const HIST = existsSync(join(root, "data", "price-history.json")) ? JSON.parse(r
 // and prices from at least two stores. Until then it is noindex,follow and left out of the sitemap
 // (Google's thin-affiliate and scaled-content policies; see the growth strategy report).
 const priceStores = (g) => new Set((g.offers || []).filter((o) => o.price != null).map((o) => o.retailer)).size;
-const qualifies = (g) => (HIST[g.id] || []).length >= 14 && priceStores(g) >= 2;
+// Also indexable sooner (Ali, 2026-12-02: waiting 14 days missed the December peak): a gift with its own written
+// description (not the generic "A top-rated pick right now: 4.6★..." line), a real photo and at least one
+// store price we checked ourselves. Generic-blurb gifts stay noindex until they get a real description.
+const GENERIC_BLURB = /^(A top-rated pick right now|A less-expected find that shoppers rate|A Korean skincare favorite that shoppers rate|From a popular clean-beauty brand, rated|Popping up across)/;
+const checkedPrice = (g) => (g.offers || []).some((o) => o.verified && o.price != null);
+const qualifies = (g) => ((HIST[g.id] || []).length >= 14 && priceStores(g) >= 2)
+  || (!!g.blurb && !GENERIC_BLURB.test(g.blurb) && /^https:/.test(g.image || "") && g.price != null && checkedPrice(g));
 function priceHistory(g) {
   const h = (HIST[g.id] || []).slice(-90);
   if (h.length < 7) return "";
@@ -1079,6 +1085,18 @@ ${priceHistory(g)}
 ${gl.length ? `<h2>Featured in these gift guides</h2>\n<p>${gl.map((gd) => `<a href="guides/${gd.slug}/">${escH(gd.h1)}</a>`).join(" · ")}</p>` : ""}
 </section>`;
 }
+// Product + offers structured data, from store prices we checked ourselves only. No ratings: we don't collect
+// reviews, and marking up other sites' ratings breaks Google's review-snippet rules.
+function productLd(g, blurb, img) {
+  const priced = (g.offers || []).filter((o) => o.verified && o.price != null);
+  if (!priced.length) return null;
+  const ps = priced.map((o) => o.price);
+  const offers = priced.length === 1
+    ? { "@type": "Offer", price: ps[0].toFixed(2), priceCurrency: "USD", url: `${ORIGIN}/gift/${g.id}/`, seller: { "@type": "Organization", name: priced[0].retailer } }
+    : { "@type": "AggregateOffer", lowPrice: Math.min(...ps).toFixed(2), highPrice: Math.max(...ps).toFixed(2), offerCount: priced.length, priceCurrency: "USD" };
+  return { "@context": "https://schema.org", "@type": "Product", name: g.name, description: blurb, ...(img ? { image: g.image } : {}),
+    ...(g.brand ? { brand: { "@type": "Brand", name: g.brand } } : {}), offers };
+}
 for (const g of data.gifts) {
   const [label, catUrl, whoWord] = WHO[g.category] || ["Gifts", "all.html", "everyone"];
   const price = g.price != null ? `~$${Math.round(g.price)}` : "";
@@ -1104,7 +1122,7 @@ for (const g of data.gifts) {
     title: [`${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`, `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`,
       `${name}: Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`, `${name} | ${SITE}`].find((t) => t.length <= 65) || name,
     desc,
-    head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
+    head: [ld, productLd(g, blurb, img)].filter(Boolean).map((x) => `\n<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join(""),
     body: `<div id="pdp"><article class="prose page-head">
 <p><a href="${catUrl}">${label}</a></p>
 <h1>${name}</h1>
