@@ -1,47 +1,4 @@
 {
- "updated": "2026-12-02T03:08:04.192Z",
- "candidates": [
-  {
-   "phrase": "Tech Gifts",
-   "sources": 2,
-   "mentions": 5,
-   "score": 1.6,
-   "category": "him",
-   "seenAt": {
-    "Target": 5
-   }
-  },
-  {
-   "phrase": "Please Skip the Gift Card",
-   "sources": 3,
-   "mentions": 3,
-   "score": 1.31,
-   "category": "him",
-   "seenAt": {
-    "Target": 3
-   }
-  },
-  {
-   "phrase": "Practical Tech Gifts",
-   "sources": 2,
-   "mentions": 3,
-   "score": 0.33,
-   "category": "her",
-   "seenAt": {
-    "Target": 3,
-    "Best Buy": 3
-   }
-  },
-  {
-   "phrase": "Some Are",
-   "sources": 2,
-   "mentions": 3,
-   "score": 0.33,
-   "category": "her",
-   "seenAt": {
-    "Target": 3,
-    "Best Buy": 3
-   }
-  }
- ]
+ "updated": "2026-12-02T05:21:18.849Z",
+ "candidates": []
 }
