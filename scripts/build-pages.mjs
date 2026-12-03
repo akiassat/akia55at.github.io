@@ -94,8 +94,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
 <meta name="twitter:site" content="@HotGiftList">
 <link rel="canonical" href="${canon}">\n<meta name="robots" content="${robots ? robots + "," : ""}max-image-preview:large">${head}${ld.map((x) => `\n<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}
-<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf6f0">
 <meta name="p:domain_verify" content="4c27b3ff9c6568c493cebd758a428fe3">
 <meta name="google-site-verification" content="acmAcPz0vO0Oh6-MiohqwprYRMh2lKpWBGxOOeG7dD4">
 <meta name="impact-site-verification" value="ab769a6d-a3a4-4b5a-b93c-c6983cc1d77e">
