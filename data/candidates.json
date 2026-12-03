@@ -1,4 +1,15 @@
 {
- "updated": "2026-12-02T05:21:18.849Z",
- "candidates": []
+ "updated": "2026-12-03T12:35:04.886Z",
+ "candidates": [
+  {
+   "phrase": "Real Teens",
+   "sources": 3,
+   "mentions": 3,
+   "score": 2.05,
+   "category": "kids",
+   "seenAt": {
+    "Target": 3
+   }
+  }
+ ]
 }
