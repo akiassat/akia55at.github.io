@@ -8,7 +8,7 @@
 //   SERPAPI_KEY=... node scripts/shopping-data.mjs
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { beautyTags } from "./beauty-brands.mjs";
+import { beautyTags, beautyBrand } from "./beauty-brands.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -196,7 +196,7 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
   const ranked = res.filter((r) => r.title && r.extracted_price && !(lane && /^Etsy\b/i.test(r.source || "")) && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !PARTS.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)) && !(lane === "kbeauty" && !beautyTags(r.title).length))
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
-    const name = clean(r.title), low = name.toLowerCase();
+    const name = clean(r.title).replace(/^(.{4,30}?)\s+(?:Beauty\s+)?\1\s+/i, "$1 "), low = name.toLowerCase();
     // A one-word or cut-off name ("Package", "Zebra F") is not a product name anyone would search for.
     if (name.split(" ").length < 2 || /\s[A-Za-z]$/.test(name)) continue;
     // Beauty lane: only brands on the K-beauty / clean-beauty lists, tagged by brand rather than by query.
@@ -209,7 +209,7 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
     if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
     if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
     const g = {
-      id: "shop-" + slug(name), category, name, brand: brandOf(name), price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
+      id: "shop-" + slug(name), category, name, brand: (bt && beautyBrand(name)) || brandOf(name), price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
       tags: bt ? ["trending", ...new Set([...(laneTags || []).filter((t) => t !== "kbeauty" && t !== "clean-beauty"), ...bt])] : lane ? ["trending", ...(laneTags || [])] : novel ? ["trending", "unique"] : budget ? ["trending", "budget", "stocking-stuffer"] : ["trending"],
       ...(lane ? { lane } : {}),
       blurb: bt ? (bt.includes("kbeauty") ? `A Korean skincare favorite that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `From a popular clean-beauty brand, rated ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.`) : novel ? `A less-expected find that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `A top-rated pick right now: ${r.rating}★ from ${Number(r.reviews).toLocaleString("en-US")} reviews.`,
