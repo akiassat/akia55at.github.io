@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap");
+/* Ribbon (proposal): bright white gift box, lacquer-red ribbon accent, warm cream panels, crisp modern sans.
+   Light in every OS mode (the stacked :root beats the dark-mode block in style.css). */
+:root,:root:root:root{color-scheme:light;
+  --bg:#ffffff;--surface:#ffffff;--surface-2:#f8f2ec;--ink:#1d1414;--muted:#7b6f6a;--line:rgba(29,20,20,.09);
+  --brand:#c1202f;--brand-ink:#ffffff;--accent:#c1202f;--her:#d2425a;--him:#2f4a7a;--kids:#e0862f;--up:#1f8f5c;--down:#c1202f;
+  --radius:16px;--shadow:0 1px 2px rgba(0,0,0,.04),0 12px 36px rgba(120,20,30,.07);
+  --display:"Instrument Sans","Inter",ui-sans-serif,system-ui,sans-serif;
+  --gen-1:#ffd9d4;--gen-2:#ffe9dc;--gen-3:#fff3ea;--gen-4:#f9c3bd;--gen-5:#fde4cf;--gen-base:#fff8f4;
+  --gen-her:#ffd1cf;--gen-him:#dbe3f2;--gen-kids:#ffe2c4;--gen-all:#ffd9d4;
+}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em}
+.hero h1 em,.statement em{background:none;-webkit-background-clip:initial;background-clip:initial;color:#c1202f;animation:none;position:relative}
+.logo i{border-radius:3px;transform:rotate(45deg);background:#c1202f;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(193,32,47,.35);animation:none}
+.promo{background:#c1202f;color:#fff;border-radius:12px}
+.promo b{color:#ffe1c9}
+.chip{border-radius:10px;background:#fff;border:1px solid rgba(29,20,20,.12);color:#2a2020;font-weight:500}
+.chip:hover{border-color:#c1202f;color:#c1202f}
+.chip[aria-pressed=true]{background:#c1202f;color:#fff;border-color:#c1202f;box-shadow:0 6px 16px rgba(193,32,47,.25)}
+.btn{background:#c1202f;color:#fff;border-radius:10px;box-shadow:0 6px 16px rgba(193,32,47,.22);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
+.btn:hover{background:#a3172a;box-shadow:0 10px 24px rgba(193,32,47,.32)}
+.picker{border-radius:20px;border-top:4px solid #c1202f}
+.picker .go{border-radius:12px;font-weight:600;padding:17px}
+.edit{border-radius:18px;border-left:4px solid #c1202f}
+.badge{background:#c1202f;color:#fff}
+.card{border-radius:16px}
+:root:root:root:root .tier canvas{opacity:.55}
+/* Email signup: a colored panel instead of the near-black one. */
+.signup{background:linear-gradient(135deg,#a3172a,#c1202f 60%,#d9463f);color:#fff}
+.signup h3,.signup .thanks,.signup .row b{color:#fff}
+.signup p{color:rgba(255,255,255,.82)}
+.signup .small,.signup .row s,.signup .em-f input::placeholder{color:rgba(255,255,255,.66)}
+.signup .lbl{color:#ffe1c9}
+.signup .em-f{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.signup .row{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+.signup .row i{color:#ffe1c9}
