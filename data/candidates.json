@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T12:27:16.367Z",
+ "updated": "2026-12-03T12:35:04.886Z",
  "candidates": [
   {
-   "phrase": "Thought It Through",
+   "phrase": "Real Teens",
    "sources": 3,
    "mentions": 3,
-   "score": 0.8,
-   "category": "him",
+   "score": 2.05,
+   "category": "kids",
    "seenAt": {
     "Target": 3
    }
