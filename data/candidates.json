@@ -1,12 +1,42 @@
 {
- "updated": "2026-12-03T12:35:04.886Z",
+ "updated": "2026-12-03T22:38:49.169Z",
  "candidates": [
   {
-   "phrase": "Real Teens",
+   "phrase": "Are Selling Out",
+   "sources": 4,
+   "mentions": 4,
+   "score": 1.36,
+   "category": "her",
+   "seenAt": {
+    "Target": 4
+   }
+  },
+  {
+   "phrase": "Actually Want",
+   "sources": 2,
+   "mentions": 3,
+   "score": 1.34,
+   "category": "her",
+   "seenAt": {
+    "Target": 3
+   }
+  },
+  {
+   "phrase": "Please Skip the Gift Card",
    "sources": 3,
    "mentions": 3,
-   "score": 2.05,
-   "category": "kids",
+   "score": 0.95,
+   "category": "him",
+   "seenAt": {
+    "Target": 3
+   }
+  },
+  {
+   "phrase": "Thought It Through",
+   "sources": 3,
+   "mentions": 3,
+   "score": 0.57,
+   "category": "him",
    "seenAt": {
     "Target": 3
    }
