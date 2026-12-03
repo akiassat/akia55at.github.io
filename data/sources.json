@@ -1,216 +1,216 @@
 {
- "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts.",
- "windowDays": 21,
- "halfLifeDays": 4,
- "discover": {
-  "minSources": 2,
-  "minMentions": 3,
-  "autoAddMinSources": 3,
-  "maxAutoPerCategory": 6,
-  "expireDays": 14
- },
- "feeds": [
-  {
-   "id": "gnews-hot-toys",
-   "category": "kids",
-   "url": "https://news.google.com/rss/search?q=%22hottest+toys%22+OR+%22top+toys%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+  "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts.",
+  "windowDays": 21,
+  "halfLifeDays": 4,
+  "discover": {
+    "minSources": 2,
+    "minMentions": 3,
+    "autoAddMinSources": 3,
+    "maxAutoPerCategory": 0,
+    "expireDays": 14
   },
-  {
-   "id": "gnews-kids-gifts",
-   "category": "kids",
-   "url": "https://news.google.com/rss/search?q=%22gifts+for+kids%22+trending+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-gifts-her",
-   "category": "her",
-   "url": "https://news.google.com/rss/search?q=%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-gifts-him",
-   "category": "him",
-   "url": "https://news.google.com/rss/search?q=%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-viral-gifts",
-   "category": null,
-   "url": "https://news.google.com/rss/search?q=%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out%22+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "toy-insider",
-   "category": "kids",
-   "url": "https://www.thetoyinsider.com/feed/"
-  },
-  {
-   "id": "google-trends-us",
-   "category": null,
-   "url": "https://trends.google.com/trending/rss?geo=US"
-  },
-  {
-   "id": "gnews-bestsellers",
-   "category": null,
-   "url": "https://news.google.com/rss/search?q=%22best-selling%22+gift+OR+%22bestseller%22+gift+holiday+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-amazon-top",
-   "category": null,
-   "url": "https://news.google.com/rss/search?q=%22most+wished+for%22+OR+%22movers+and+shakers%22+amazon+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-tech-gifts",
-   "category": "him",
-   "url": "https://news.google.com/rss/search?q=%22tech+gifts%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-beauty-gifts",
-   "category": "her",
-   "url": "https://news.google.com/rss/search?q=%22beauty+gifts%22+OR+%22gift+sets%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-ca-gifts",
-   "category": null,
-   "url": "https://news.google.com/rss/search?q=%22gift+guide%22+canada+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
-  },
-  {
-   "id": "pinterest-etsy",
-   "category": null,
-   "url": "https://www.pinterest.com/etsy/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-goodhousemag",
-   "category": null,
-   "url": "https://www.pinterest.com/goodhousemag/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-buzzfeed",
-   "category": null,
-   "url": "https://www.pinterest.com/buzzfeed/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-oprahdaily",
-   "category": "her",
-   "url": "https://www.pinterest.com/oprahdaily/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-realsimple",
-   "category": null,
-   "url": "https://www.pinterest.com/realsimple/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-bhg",
-   "category": null,
-   "url": "https://www.pinterest.com/bhg/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-popsugar",
-   "category": null,
-   "url": "https://www.pinterest.com/popsugar/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-nordstrom",
-   "category": null,
-   "url": "https://www.pinterest.com/nordstrom/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-target",
-   "category": null,
-   "url": "https://www.pinterest.com/target/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-sephora",
-   "category": "her",
-   "url": "https://www.pinterest.com/sephora/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-uncommongoods",
-   "category": null,
-   "url": "https://www.pinterest.com/uncommongoods/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-parents",
-   "category": "kids",
-   "url": "https://www.pinterest.com/parents/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-todayshow",
-   "category": null,
-   "url": "https://www.pinterest.com/todayshow/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-menshealthmag",
-   "category": "him",
-   "url": "https://www.pinterest.com/menshealthmag/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-people",
-   "category": null,
-   "url": "https://www.pinterest.com/people/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "pinterest-refinery29",
-   "category": "her",
-   "url": "https://www.pinterest.com/refinery29/feed.rss",
-   "discover": false,
-   "enabled": false
-  },
-  {
-   "id": "gnews-unique-her",
-   "category": "her",
-   "url": "https://news.google.com/rss/search?q=%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-unique-him",
-   "category": "him",
-   "url": "https://news.google.com/rss/search?q=%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "gnews-unique-kids",
-   "category": "kids",
-   "url": "https://news.google.com/rss/search?q=%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-  },
-  {
-   "id": "coolmaterial",
-   "url": "https://www.coolmaterial.com/feed/",
-   "discover": false
-  },
-  {
-   "id": "gadgetflow",
-   "url": "https://thegadgetflow.com/feed/",
-   "discover": false
-  },
-  {
-   "id": "yankodesign",
-   "url": "https://www.yankodesign.com/feed/",
-   "discover": false
-  }
- ]
+  "feeds": [
+    {
+      "id": "gnews-hot-toys",
+      "category": "kids",
+      "url": "https://news.google.com/rss/search?q=%22hottest+toys%22+OR+%22top+toys%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-kids-gifts",
+      "category": "kids",
+      "url": "https://news.google.com/rss/search?q=%22gifts+for+kids%22+trending+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-gifts-her",
+      "category": "her",
+      "url": "https://news.google.com/rss/search?q=%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-gifts-him",
+      "category": "him",
+      "url": "https://news.google.com/rss/search?q=%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-viral-gifts",
+      "category": null,
+      "url": "https://news.google.com/rss/search?q=%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out%22+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "toy-insider",
+      "category": "kids",
+      "url": "https://www.thetoyinsider.com/feed/"
+    },
+    {
+      "id": "google-trends-us",
+      "category": null,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "gnews-bestsellers",
+      "category": null,
+      "url": "https://news.google.com/rss/search?q=%22best-selling%22+gift+OR+%22bestseller%22+gift+holiday+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-amazon-top",
+      "category": null,
+      "url": "https://news.google.com/rss/search?q=%22most+wished+for%22+OR+%22movers+and+shakers%22+amazon+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-tech-gifts",
+      "category": "him",
+      "url": "https://news.google.com/rss/search?q=%22tech+gifts%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-beauty-gifts",
+      "category": "her",
+      "url": "https://news.google.com/rss/search?q=%22beauty+gifts%22+OR+%22gift+sets%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-ca-gifts",
+      "category": null,
+      "url": "https://news.google.com/rss/search?q=%22gift+guide%22+canada+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
+    },
+    {
+      "id": "pinterest-etsy",
+      "category": null,
+      "url": "https://www.pinterest.com/etsy/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-goodhousemag",
+      "category": null,
+      "url": "https://www.pinterest.com/goodhousemag/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-buzzfeed",
+      "category": null,
+      "url": "https://www.pinterest.com/buzzfeed/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-oprahdaily",
+      "category": "her",
+      "url": "https://www.pinterest.com/oprahdaily/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-realsimple",
+      "category": null,
+      "url": "https://www.pinterest.com/realsimple/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-bhg",
+      "category": null,
+      "url": "https://www.pinterest.com/bhg/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-popsugar",
+      "category": null,
+      "url": "https://www.pinterest.com/popsugar/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-nordstrom",
+      "category": null,
+      "url": "https://www.pinterest.com/nordstrom/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-target",
+      "category": null,
+      "url": "https://www.pinterest.com/target/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-sephora",
+      "category": "her",
+      "url": "https://www.pinterest.com/sephora/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-uncommongoods",
+      "category": null,
+      "url": "https://www.pinterest.com/uncommongoods/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-parents",
+      "category": "kids",
+      "url": "https://www.pinterest.com/parents/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-todayshow",
+      "category": null,
+      "url": "https://www.pinterest.com/todayshow/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-menshealthmag",
+      "category": "him",
+      "url": "https://www.pinterest.com/menshealthmag/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-people",
+      "category": null,
+      "url": "https://www.pinterest.com/people/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "pinterest-refinery29",
+      "category": "her",
+      "url": "https://www.pinterest.com/refinery29/feed.rss",
+      "discover": false,
+      "enabled": false
+    },
+    {
+      "id": "gnews-unique-her",
+      "category": "her",
+      "url": "https://news.google.com/rss/search?q=%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-unique-him",
+      "category": "him",
+      "url": "https://news.google.com/rss/search?q=%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "gnews-unique-kids",
+      "category": "kids",
+      "url": "https://news.google.com/rss/search?q=%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "id": "coolmaterial",
+      "url": "https://www.coolmaterial.com/feed/",
+      "discover": false
+    },
+    {
+      "id": "gadgetflow",
+      "url": "https://thegadgetflow.com/feed/",
+      "discover": false
+    },
+    {
+      "id": "yankodesign",
+      "url": "https://www.yankodesign.com/feed/",
+      "discover": false
+    }
+  ]
 }

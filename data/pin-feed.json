@@ -122,12 +122,120 @@
    ],
    "title": "Secret Santa name draw with private links, no sign-up",
    "desc": "No hat, no spreadsheet: this free Secret Santa generator draws names, keeps partners apart and gives everyone a private link to see who they got. Works for family, friends and the office. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "birthday-gifts-for-her-2026-12-02",
+   "date": "2026-12-02",
+   "board": "Gift Ideas for Her",
+   "slug": "birthday-gifts-for-her",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Birthday gifts for her (updated Dec 1)",
+   "desc": "Kindle 6-Inch, Apple Watch Series 12, Skylight Calendar 2 lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "birthday-gifts-for-him-2026-12-02",
+   "date": "2026-12-02",
+   "board": "Gift Ideas for Him",
+   "slug": "birthday-gifts-for-him",
+   "variant": "hero",
+   "rank": 1,
+   "title": "Birthday gifts for him 2026: today's top 10",
+   "desc": "Stuck on what to get? Start with Oura Ring 4, Nintendo Switch 2, Meta Quest 3 512GB. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "secret-santa-wish-list-2026-12-02",
+   "date": "2026-12-02",
+   "board": "Gifts Under $50",
+   "slug": "secret-santa-wish-list",
+   "variant": "tool",
+   "tool": true,
+   "url": "/secret-santa-wish-list.html",
+   "from": "gifts-under-25",
+   "pinTitle": "Secret Santa wish list",
+   "sub": "Tell your Santa what you'd love. One free link.",
+   "steps": [
+    "Fill in likes and sizes",
+    "Add your no-gos",
+    "Send one link to your Santa"
+   ],
+   "title": "25 Secret Santa questions, plus a wish list link to share",
+   "desc": "Make Secret Santa easy for everyone. Answer a few quick questions (favorite snacks, sizes, hobbies, hard no's) and share your wish list with one link. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "outdoor-gifts-2026-12-03",
+   "date": "2026-12-03",
+   "board": "Gifts for Dad",
+   "slug": "outdoor-gifts",
+   "variant": "budget",
+   "rank": 1,
+   "title": "Gifts for outdoor lovers 2026: today's top 5",
+   "desc": "Stuck on what to get? Start with Rambler 20 oz Tumbler, Rambler French Press, FreeSip 32 oz Insulated Water Bottle. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-under-100-2026-12-03",
+   "date": "2026-12-03",
+   "board": "Tech Gift Ideas",
+   "slug": "gifts-under-100",
+   "variant": "spotlight",
+   "rank": 2,
+   "title": "Best gifts under $100: what people want right now",
+   "desc": "Fresh ranking for 2026: KPop Demon Hunters HUNTR/X Zoey, UGG Men's Tasman II, Camp Snap 201 Screen-Free Digital, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-her-under-50-2026-12-03",
+   "date": "2026-12-03",
+   "board": "Gift Ideas for Her",
+   "slug": "gifts-for-her-under-50",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Gifts for her under $50, ranked by what's trending",
+   "desc": "Today's top picks: Nodpod Weighted Sleep Mask, Loop Quiet 2 Ear Plugs, COSRX All About Snail Kit. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-him-under-50-2026-12-03",
+   "date": "2026-12-03",
+   "board": "Gift Ideas for Him",
+   "slug": "gifts-for-him-under-50",
+   "variant": "hero",
+   "rank": 1,
+   "title": "Trending now: gifts for him under $50",
+   "desc": "Rambler 20 oz Tumbler, Murdoku Murder Mystery Logic Puzzles, Nano Power Bank lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-under-25-2026-12-03",
+   "date": "2026-12-03",
+   "board": "Gifts Under $50",
+   "slug": "gifts-under-25",
+   "variant": "gallery",
+   "rank": 2,
+   "title": "Best gifts under $25 (updated Dec 3)",
+   "desc": "Stuck on what to get? Start with Furby KPop Demon Hunters Derpy, KPop Demon Hunters Furblets, Mega Bloks First Builders. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "white-elephant-game-2026-12-03",
+   "date": "2026-12-03",
+   "board": "Gifts Under $50",
+   "slug": "white-elephant-game",
+   "variant": "tool",
+   "tool": true,
+   "url": "/white-elephant-game.html",
+   "from": "gifts-under-50",
+   "pinTitle": "White elephant made easy",
+   "sub": "Simple rules and a free helper for your phone.",
+   "steps": [
+    "Random turn order",
+    "Track steals and locked gifts",
+    "Final swap for player one"
+   ],
+   "title": "How to play white elephant, plus a free steal tracker",
+   "desc": "Settle the steal rules before the party: a simple white elephant guide with a free game helper for turn order, steal limits and the final swap. We may earn a commission from links on our site."
   }
  ],
  "last": {
-  "gifts-under-25": "2026-11-29",
-  "gifts-under-100": "2026-11-29",
-  "gifts-for-her-under-50": "2026-11-29",
+  "gifts-under-25": "2026-12-03",
+  "gifts-under-100": "2026-12-03",
+  "gifts-for-her-under-50": "2026-12-03",
   "luxury-gifts-for-him": "2026-11-30",
   "stocking-stuffers": "2026-11-30",
   "cozy-gifts": "2026-11-30",
@@ -158,8 +266,8 @@
   "stem-toys": "2026-12-05",
   "interactive-toys": "2026-12-05",
   "fragrance-gifts": "2026-11-29",
-  "gifts-for-him-under-50": "2026-11-29",
-  "outdoor-gifts": "2026-11-29",
+  "gifts-for-him-under-50": "2026-12-03",
+  "outdoor-gifts": "2026-12-03",
   "gifts-for-coworkers": "2026-11-30",
   "stocking-stuffers-for-adults": "2026-11-30",
   "gifts-for-her-who-has-everything": "2026-11-30",
@@ -168,10 +276,16 @@
   "valentines-day-gifts-for-her": "2026-12-01",
   "valentines-day-gifts-for-him": "2026-12-01",
   "secret-santa-gifts-under-25": "2026-12-01",
-  "secret-santa-generator": "2026-12-01"
+  "secret-santa-generator": "2026-12-01",
+  "birthday-gifts-for-her": "2026-12-02",
+  "birthday-gifts-for-him": "2026-12-02",
+  "secret-santa-wish-list": "2026-12-02",
+  "white-elephant-game": "2026-12-03"
  },
- "boardCursor": 3,
+ "boardCursor": 2,
  "toolN": {
-  "secret-santa-generator": 1
+  "secret-santa-generator": 1,
+  "secret-santa-wish-list": 1,
+  "white-elephant-game": 1
  }
 }

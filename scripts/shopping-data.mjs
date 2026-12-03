@@ -8,7 +8,7 @@
 //   SERPAPI_KEY=... node scripts/shopping-data.mjs
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { beautyTags } from "./beauty-brands.mjs";
+import { beautyTags, beautyBrand } from "./beauty-brands.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,7 +54,9 @@ async function shopping(q) {
 }
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-const clean = (t) => t.replace(/\s*[,|(\-–].*$/, "").replace(/\s+/g, " ").trim().slice(0, 70);
+// Listing title -> product name: cut at a comma, pipe, bracket or a spaced dash ("Name - Size"), never at a
+// hyphen inside a word ("F-402", "5-Piece"), and drop store prefixes like "Package - " or "Bundle - ".
+const clean = (t) => t.replace(/^\s*(package|bundle|new|sale)\s*[-–:]\s*/i, "").replace(/\s*(,|\||\(|\s[-–]\s).*$/, "").replace(/\s+/g, " ").trim().slice(0, 70);
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
 // Only trust results whose title clearly names this product (skips cases, bands, accessories, bundles).
@@ -178,14 +180,25 @@ data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includ
 // so occasion pages have real inventory weeks before the occasion.
 const perLane = {};
 data.gifts.forEach((g) => { if (g.source === "shopping" && g.lane) { const k = g.lane + ":" + g.category; perLane[k] = (perLane[k] || 0) + 1; } });
-for (const { q, category, novel, budget, lane, tags: laneTags } of CFG.discoveryQueries) {
+// Discovery gets at most 60% of today's searches so price checks (enrichment) always run. Under-filled lanes
+// (fewer than half their cap) go first; the rest rotate daily so queries late in the list still run.
+const discCap = Math.ceil(CFG.maxCallsPerRun * 0.6);
+const dayN = Math.floor(Date.now() / 864e5);
+const underFilled = (x) => x.lane && (perLane[x.lane + ":" + x.category] || 0) < ((CFG.laneCaps || {})[x.lane] || 6) / 2;
+const rest = CFG.discoveryQueries.filter((x) => !underFilled(x));
+const off = rest.length ? (dayN * discCap) % rest.length : 0;
+const discovery = [...CFG.discoveryQueries.filter(underFilled), ...rest.slice(off), ...rest.slice(0, off)].slice(0, discCap);
+console.log(`Discovery: ${discovery.length} of ${CFG.discoveryQueries.length} queries today (${CFG.discoveryQueries.filter(underFilled).length} for under-filled lanes).`);
+for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
   const res = await shopping(q);
   const minRev = novel ? (CFG.novelMinReviews || 80) : CFG.minReviews;
   // Occasion lanes skip Etsy: its listings there are mostly personalised one-offs with generic names ("Personalised Grandad Gift").
   const ranked = res.filter((r) => r.title && r.extracted_price && !(lane && /^Etsy\b/i.test(r.source || "")) && (r.reviews || 0) >= minRev && (r.rating || 0) >= CFG.minRating && !AD_COPY.test(r.title) && !PARTS.test(r.title) && !(novel && (BIG.test(r.title) || NOT_NOVEL.test(r.title))) && !(category === "kids" && ADULT_WEAR.test(r.title) && !KID_WORD.test(r.title)) && !(lane === "kbeauty" && !beautyTags(r.title).length))
     .sort(novel ? (a, b) => (b.rating - a.rating) || (a.reviews - b.reviews) : (a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 3);
   for (const r of ranked) {
-    const name = clean(r.title), low = name.toLowerCase();
+    const name = clean(r.title).replace(/^(.{4,30}?)\s+(?:Beauty\s+)?\1\s+/i, "$1 "), low = name.toLowerCase();
+    // A one-word or cut-off name ("Package", "Zebra F") is not a product name anyone would search for.
+    if (name.split(" ").length < 2 || /\s[A-Za-z]$/.test(name)) continue;
     // Beauty lane: only brands on the K-beauty / clean-beauty lists, tagged by brand rather than by query.
     const bt = lane === "kbeauty" ? beautyTags(r.title) : null;
     if (bt && !bt.length) continue;
@@ -196,7 +209,7 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of CFG.discovery
     if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
     if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
     const g = {
-      id: "shop-" + slug(name), category, name, brand: brandOf(name), price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
+      id: "shop-" + slug(name), category, name, brand: (bt && beautyBrand(name)) || brandOf(name), price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
       tags: bt ? ["trending", ...new Set([...(laneTags || []).filter((t) => t !== "kbeauty" && t !== "clean-beauty"), ...bt])] : lane ? ["trending", ...(laneTags || [])] : novel ? ["trending", "unique"] : budget ? ["trending", "budget", "stocking-stuffer"] : ["trending"],
       ...(lane ? { lane } : {}),
       blurb: bt ? (bt.includes("kbeauty") ? `A Korean skincare favorite that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `From a popular clean-beauty brand, rated ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.`) : novel ? `A less-expected find that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `A top-rated pick right now: ${r.rating}★ from ${Number(r.reviews).toLocaleString("en-US")} reviews.`,
