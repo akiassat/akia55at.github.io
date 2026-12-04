@@ -1,0 +1,95 @@
+✗ gnews-hot-toys: robots.txt disallows this feed; skipped
+✗ gnews-kids-gifts: robots.txt disallows this feed; skipped
+✗ gnews-gifts-her: robots.txt disallows this feed; skipped
+✗ gnews-gifts-him: robots.txt disallows this feed; skipped
+✗ gnews-viral-gifts: robots.txt disallows this feed; skipped
+✓ toy-insider: 10 items
+✓ google-trends-us: 10 items
+✗ gnews-bestsellers: robots.txt disallows this feed; skipped
+✗ gnews-amazon-top: robots.txt disallows this feed; skipped
+✗ gnews-tech-gifts: robots.txt disallows this feed; skipped
+✗ gnews-beauty-gifts: robots.txt disallows this feed; skipped
+✗ gnews-ca-gifts: robots.txt disallows this feed; skipped
+✗ gnews-unique-her: robots.txt disallows this feed; skipped
+✗ gnews-unique-him: robots.txt disallows this feed; skipped
+✗ gnews-unique-kids: robots.txt disallows this feed; skipped
+✗ coolmaterial: robots.txt disallows this feed; skipped
+✓ gadgetflow: 20 items
+✓ yankodesign: 16 items
+✗ gnews-tiktok-shop: robots.txt disallows this feed; skipped
+✗ gnews-tiktok-made-me-buy: robots.txt disallows this feed; skipped
+✗ gnews-whatnot: robots.txt disallows this feed; skipped
+✗ netinfluencer: robots.txt disallows this feed; skipped
+✓ tubefilter-whatnot: 0 items
+✗ buzzfeed-shopping: robots.txt disallows this feed; skipped
+Scored 201 gifts from 56 items across 4 sources; 0 candidates.
+---
+News 503 giggle max elmo
+News 503 bluey heeler house
+News 503 furreal tiger
+News 503 play doh kitchen
+News 503 paw patrol megasaurus
+Google News is refusing us today; stopping.
+News buzz: 0 terms checked today, 0 cached, 0 gifts scored from news.
+---
+Wikipedia: 40 lookups, 11 articles mapped, 11 view series fetched, 13 gifts scored.
+---
+play-doh-super-sizzlin-kitchen-playset {} {"title":"Play-Doh","own":false,"views7":362,"momentum":1.18}
+paw-patrol-the-dino-movie-megasaurus-dino-vehicle {} {"title":"Spin Master","own":false,"views7":280,"momentum":0.97}
+cheery-lane-modular-play-house-figures {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
+tonies-cuddle-minnie-mouse-audio-plush {} {"title":"Tonies","own":false,"views7":124,"momentum":1.12}
+kpop-demon-hunters-huntr-x-zoey-singing-doll {} {"title":"KPop Demon Hunters","own":true,"views7":4985,"momentum":0.94}
+primal-hatch-megalodon-hatching-shark-egg {} {"title":"Primal (TV series)","own":true,"views7":560,"momentum":0.84}
+lego-city-lava-land-roller-coaster-park-60501 {} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
+lego-star-wars-smart-play-throne-room-duel-a-wing {} {"title":"Lego Star Wars","own":true,"views7":174,"momentum":1.05}
+disney-lorcana-tcg-collection-starter-set-rapunzel-edition {} {"title":"Ravensburger","own":false,"views7":105,"momentum":1.18}
+the-crunchinator-by-mark-rober {} {"title":"CrunchLabs","own":false,"views7":214,"momentum":1.58}
+lego-botanicals-orchid {} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
+shop-melissa-doug-super-smile-dentist-play-set {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
+shop-melissa-doug-vroom-zoom-interactive-dashboard {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
+---
+{
+ "_note": "Gift or brand -> English Wikipedia article (null = no clear article). Edit freely.",
+ "items": {
+  "gift:tickle-me-elmo-giggle-max-18-inch-interactive-plush": null,
+  "brand:sesame street": null,
+  "gift:bluey-light-and-surprise-heeler-house": null,
+  "brand:bluey": null,
+  "gift:furreal-gabby-the-grow-roar-tiger": null,
+  "brand:furreal": null,
+  "gift:play-doh-super-sizzlin-kitchen-playset": null,
+  "brand:play-doh": "Play-Doh",
+  "gift:paw-patrol-the-dino-movie-megasaurus-dino-vehicle": null,
+  "brand:spin master": "Spin Master",
+  "gift:magna-tiles-undersea-adventure-58-piece-set": null,
+  "brand:magna-tiles": null,
+  "gift:cheery-lane-modular-play-house-figures": null,
+  "brand:melissa & doug": "Melissa & Doug",
+  "gift:tonies-cuddle-minnie-mouse-audio-plush": null,
+  "brand:tonies": "Tonies",
+  "gift:pokemon-pikachu-puppetronic-interactive-plush": null,
+  "brand:realfx": null,
+  "gift:kpop-demon-hunters-huntr-x-zoey-singing-doll": "KPop Demon Hunters",
+  "brand:mattel": "Mattel",
+  "gift:furby-kpop-demon-hunters-derpy-tiger-interactive-plush": null,
+  "brand:furby": null,
+  "gift:gui-gui-mega-slime-haul": null,
+  "brand:gui gui": null,
+  "gift:primal-hatch-megalodon-hatching-shark-egg": "Primal (TV series)",
+  "brand:primal hatch": null,
+  "gift:lego-city-lava-land-roller-coaster-park-60501": null,
+  "brand:lego": "Lego",
+  "gift:pokemon-tcg-30th-celebration-elite-trainer-box": null,
+  "brand:pokemon": null,
+  "gift:lego-star-wars-smart-play-throne-room-duel-a-wing": "Lego Star Wars",
+  "gift:disney-lorcana-tcg-collection-starter-set-rapunzel-edition": null,
+  "brand:ravensburger": "Ravensburger",
+  "gift:chompsaw-with-inventor-s-workbook": null,
+  "brand:chompsaw": null,
+  "gift:the-crunchinator-by-mark-rober": null,
+  "brand:crunchlabs": "CrunchLabs",
+  "gift:camp-snap-201-screen-free-digital-camera": null,
+  "brand:camp snap": null,
+  "gift:mrbeast-the-ultimate-game": null
+ }
+}
