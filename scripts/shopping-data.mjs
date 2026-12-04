@@ -32,7 +32,9 @@ try {
   const a = STATUS.account || await (await fetch(`https://serpapi.com/account.json?api_key=${KEY}`)).json();
   const left = a.plan_searches_left ?? a.total_searches_left;
   if (Number.isFinite(left)) {
-    const d = new Date(), daysLeft = Math.max(1, Math.ceil((Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - d) / 864e5));
+    // Spread what's left over the days until the plan ends: month end, or CFG.planEndsOn if sooner (plan cancelled).
+    const d = new Date(), end = Math.min(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1), CFG.planEndsOn ? Date.parse(CFG.planEndsOn) : Infinity);
+    const daysLeft = Math.max(1, Math.ceil((end - d) / 864e5));
     const daily = Math.floor(left / daysLeft) - (CFG.reserveForTrends ?? 40) - (CFG.reservePerDay ?? 8);
     CFG.maxCallsPerRun = Math.max(20, Math.min(CFG.maxCallsCap ?? 140, daily));
     console.log(`SerpApi: ${left} searches left this month (${a.this_month_usage ?? "?"} used), ${daysLeft} days left -> ${CFG.maxCallsPerRun} shopping searches today.`);
