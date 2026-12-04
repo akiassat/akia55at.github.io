@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ageDays, lastPriceCheck } from "./serpapi-status.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(root, "data", "price-history.json");
@@ -26,9 +27,14 @@ for (const g of data.gifts) {
   if (ref > g.price && (g.offers || []).some((o) => o.verified && o.price != null && o.price <= g.price * 1.15)) continue;
   if (Math.abs(g.price - ref) / ref > 0.15 && ref >= base * 0.6 && ref <= base * 1.4) { g.price = Math.round(ref); fixed++; }
 }
-let n = 0;
+// Only prices a store check actually confirmed recently go into the history. If price checks stop (say the
+// shopping data source is down), we stop logging the old price as "today's", so the 30-day typical price
+// and any drop claims never rest on a copied-forward number. Checks normally rotate every 1-3 days.
+const FRESH_DAYS = 7, DEAL_DAYS = 4;
+let n = 0, stale = 0;
 for (const g of data.gifts) {
   if (g.price == null) continue;
+  if (ageDays(lastPriceCheck(g)) > FRESH_DAYS) { stale++; continue; }
   const priced = (g.offers || []).filter((o) => o.price != null);
   const low = priced.length ? Math.min(...priced.map((o) => o.price)) : g.price;
   const row = [today, Math.round(g.price * 100) / 100, Math.round(low * 100) / 100, new Set(priced.map((o) => o.retailer)).size];
@@ -48,6 +54,8 @@ let deals = 0;
 for (const g of data.gifts) {
   delete g.deal;
   if (g.price == null) continue;
+  // No "% off" on a price we haven't confirmed in the last few days.
+  if (ageDays(lastPriceCheck(g)) > DEAL_DAYS) continue;
   const h = (hist.items[g.id] || []).slice(-30).map((r) => r[1]);
   let d = null;
   if (h.length >= 14) {
@@ -61,7 +69,7 @@ for (const g of data.gifts) {
     const others = (o) => (g.offers || []).filter((x) => x !== o && x.price != null).map((x) => x.price);
     const sane = (o) => Math.abs(o.price - g.price) / g.price <= 0.25 && o.was <= Math.max(g.basePrice || 0, g.price) * 1.6
       && (!others(o).length || o.was <= Math.max(...others(o)) * 1.35);
-    const o = (g.offers || []).filter((o) => o.was && o.price && BIG.test(o.retailer) && o.price <= o.was * 0.9 && sane(o)).sort((a, b) => a.price / a.was - b.price / b.was)[0];
+    const o = (g.offers || []).filter((o) => o.was && o.price && ageDays(o.checked) <= DEAL_DAYS && BIG.test(o.retailer) && o.price <= o.was * 0.9 && sane(o)).sort((a, b) => a.price / a.was - b.price / b.was)[0];
     if (o) d = { was: o.was, now: o.price, basis: "store", store: o.retailer };
   }
   if (d) {
@@ -72,4 +80,4 @@ for (const g of data.gifts) {
 writeFileSync(join(root, "data", "gifts.json"), JSON.stringify(data, null, 1));
 console.log(`Verified deals: ${deals}`);
 console.log(`Headline prices realigned to store prices: ${fixed}`);
-console.log(`Price history: recorded ${n} gifts for ${today}`);
+console.log(`Price history: recorded ${n} gifts for ${today}${stale ? ` (${stale} skipped: no store check in ${FRESH_DAYS} days)` : ""}`);

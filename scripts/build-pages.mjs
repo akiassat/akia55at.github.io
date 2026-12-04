@@ -1088,7 +1088,8 @@ ${gl.length ? `<h2>Featured in these gift guides</h2>\n<p>${gl.map((gd) => `<a h
 // Product + offers structured data, from store prices we checked ourselves only. No ratings: we don't collect
 // reviews, and marking up other sites' ratings breaks Google's review-snippet rules.
 function productLd(g, blurb, img) {
-  const priced = (g.offers || []).filter((o) => o.verified && o.price != null);
+  // Only prices checked in the last two weeks: structured data must match what the store charges now.
+  const priced = (g.offers || []).filter((o) => o.verified && o.price != null && (!o.checked || Date.now() - Date.parse(o.checked) < 14 * 864e5));
   if (!priced.length) return null;
   const ps = priced.map((o) => o.price);
   const offers = priced.length === 1
