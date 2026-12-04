@@ -1,25 +1,4 @@
 {
- "updated": "2026-12-04T03:34:09.297Z",
- "candidates": [
-  {
-   "phrase": "Are Selling Out",
-   "sources": 3,
-   "mentions": 3,
-   "score": 0.99,
-   "category": "her",
-   "seenAt": {
-    "Target": 3
-   }
-  },
-  {
-   "phrase": "Thought It Through",
-   "sources": 2,
-   "mentions": 4,
-   "score": 0.73,
-   "category": "him",
-   "seenAt": {
-    "Target": 4
-   }
-  }
- ]
+ "updated": "2026-12-04T04:59:04.715Z",
+ "candidates": []
 }
