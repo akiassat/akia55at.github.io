@@ -1,41 +1,4 @@
-== news.google.com
-User-agent: *
-Disallow: /
-Allow: /$
-Allow: /?
-Allow: /home$
-Allow: /home?
-Allow: /home/
-Allow: /nwshp$
-Allow: /topics/
-Allow: /publications/
-Allow: /stories/
-Allow: /swg/
-Allow: /about$
-Allow: /about?
-Allow: /about/
-User-agent: Googlebot
-Disallow: /
-Allow: /$
-Allow: /?
-Allow: /home$
-Allow: /home?
-Allow: /home/
-Allow: /swg/js/v1/swg-basic.js
-User-agent: CCBot
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: PerplexityBot
-User-agent: anthropic-ai
-User-agent: ClaudeBot
-User-agent: Claude-Web
-Disallow: /
-== www.netinfluencer.com
-User-agent: *
-Disallow: /wp-admin/
-Disallow: */feed/
-Disallow: /*feed/
-Allow: /wp-admin/admin-ajax.php
+== api.gdeltproject.org
 == www.buzzfeed.com
 User-agent: msnbot
 Disallow: /*.xml$
@@ -77,54 +40,56 @@ Disallow: /embed/
 Disallow: /_comments/
 Disallow: /bookmarks/
 Disallow: /drafts/
-== www.coolmaterial.com
 ---
-gnews search 200
-✗ gnews-hot-toys: robots.txt disallows this feed; skipped
-✗ gnews-kids-gifts: robots.txt disallows this feed; skipped
-✗ gnews-gifts-her: robots.txt disallows this feed; skipped
-✗ gnews-gifts-him: robots.txt disallows this feed; skipped
-✗ gnews-viral-gifts: robots.txt disallows this feed; skipped
+✗ news-hot-toys: HTTP 429
+✗ news-kids-gifts: HTTP 429
+✗ news-gifts-her: HTTP 429
+✗ news-gifts-him: fetch failed
+✗ news-viral-gifts: HTTP 429
 ✓ toy-insider: 10 items
 ✓ google-trends-us: 10 items
-✗ gnews-bestsellers: robots.txt disallows this feed; skipped
-✗ gnews-amazon-top: robots.txt disallows this feed; skipped
-✗ gnews-tech-gifts: robots.txt disallows this feed; skipped
-✗ gnews-beauty-gifts: robots.txt disallows this feed; skipped
-✗ gnews-ca-gifts: robots.txt disallows this feed; skipped
-✗ gnews-unique-her: robots.txt disallows this feed; skipped
-✗ gnews-unique-him: robots.txt disallows this feed; skipped
-✗ gnews-unique-kids: robots.txt disallows this feed; skipped
+✗ news-bestsellers: HTTP 429
+✗ news-amazon-top: fetch failed
+✗ news-tech-gifts: fetch failed
+✗ news-beauty-gifts: HTTP 429
+✗ news-ca-gifts: HTTP 429
+✗ news-unique-her: HTTP 429
+✗ news-unique-him: HTTP 429
+✗ news-unique-kids: HTTP 429
 ✓ coolmaterial: 16 items
 ✓ gadgetflow: 20 items
 ✓ yankodesign: 16 items
-✗ gnews-tiktok-shop: robots.txt disallows this feed; skipped
-✗ gnews-tiktok-made-me-buy: robots.txt disallows this feed; skipped
-✗ gnews-whatnot: robots.txt disallows this feed; skipped
-✗ netinfluencer: robots.txt disallows this feed; skipped
+✓ news-tiktok-shop: 0 items
+✓ news-tiktok-made-me-buy: 4 items
+✗ news-whatnot: HTTP 429
 ✓ tubefilter-whatnot: 0 items
 ✓ buzzfeed-shopping: 48 items
-Scored 201 gifts from 120 items across 6 sources; 0 candidates.
+Scored 201 gifts from 124 items across 7 sources; 0 candidates.
 ---
-News buzz: 15 terms checked today, 15 cached, 0 gifts scored from news.
+GDELT 429 giggle max elmo
+GDELT 429 bluey heeler house
+GDELT 429 play doh kitchen
+GDELT 429 paw patrol megasaurus
+GDELT 429 magna tiles undersea
+GDELT fetch failed cheery lane house fetch failed
+GDELT 429 kpop demon hunters doll
+GDELT 429 derpy tiger furby
+GDELT 429 gui gui slime
+GDELT 429 primal hatch
+GDELT 429 lego roller coaster
+GDELT is refusing us today; stopping.
+News buzz: 3 terms checked today, 3 cached, 0 gifts scored from news.
 ---
 Wikipedia: 40 lookups, 10 articles mapped, 10 view series fetched, 12 gifts scored.
 ---
-tickle-me-elmo-giggle-max-18-inch-interactive-plush {"term":"giggle max elmo","n7":0,"momentum":0.7,"checked":"2026-12-04T03:17:21.866Z"} {}
-bluey-light-and-surprise-heeler-house {"term":"bluey heeler house","n7":0,"momentum":0.7,"checked":"2026-12-04T03:17:21.866Z"} {}
-furreal-gabby-the-grow-roar-tiger {"term":"furreal tiger","n7":0,"momentum":0.7,"checked":"2026-12-04T03:17:21.866Z"} {}
-play-doh-super-sizzlin-kitchen-playset {"term":"play doh kitchen","n7":3,"momentum":1.67,"checked":"2026-12-04T03:17:21.866Z"} {"title":"Play-Doh","own":false,"views7":362,"momentum":1.18}
-paw-patrol-the-dino-movie-megasaurus-dino-vehicle {"term":"paw patrol megasaurus","n7":2,"momentum":1.22,"checked":"2026-12-04T03:17:21.866Z"} {"title":"Spin Master","own":false,"views7":280,"momentum":0.97}
-magna-tiles-undersea-adventure-58-piece-set {"term":"magna tiles undersea","n7":3,"momentum":1.31,"checked":"2026-12-04T03:17:21.866Z"} {}
-cheery-lane-modular-play-house-figures {"term":"cheery lane house","n7":0,"momentum":0.28,"checked":"2026-12-04T03:17:21.866Z"} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
-tonies-cuddle-minnie-mouse-audio-plush {"term":"tonies minnie","n7":0,"momentum":1,"checked":"2026-12-04T03:17:21.866Z"} {"title":"Tonies","own":false,"views7":124,"momentum":1.12}
-pokemon-pikachu-puppetronic-interactive-plush {"term":"puppetronic pikachu","n7":1,"momentum":1.3,"checked":"2026-12-04T03:17:21.866Z"} {}
-kpop-demon-hunters-huntr-x-zoey-singing-doll {"term":"kpop demon hunters doll","n7":1,"momentum":2.43,"checked":"2026-12-04T03:17:21.866Z"} {"title":"KPop Demon Hunters","own":true,"views7":4985,"momentum":0.94}
-furby-kpop-demon-hunters-derpy-tiger-interactive-plush {"term":"derpy tiger furby","n7":0,"momentum":1,"checked":"2026-12-04T03:17:21.866Z"} {}
-gui-gui-mega-slime-haul {"term":"gui gui slime","n7":4,"momentum":2.12,"checked":"2026-12-04T03:17:21.866Z"} {}
-primal-hatch-megalodon-hatching-shark-egg {"term":"primal hatch","n7":6,"momentum":1.54,"checked":"2026-12-04T03:17:21.866Z"} {}
-lego-city-lava-land-roller-coaster-park-60501 {"term":"lego roller coaster","n7":0,"momentum":1,"checked":"2026-12-04T03:17:21.866Z"} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
-pokemon-tcg-30th-celebration-elite-trainer-box {"term":"pokemon elite trainer box","n7":8,"momentum":8.66,"checked":"2026-12-04T03:17:21.866Z"} {}
+furreal-gabby-the-grow-roar-tiger {"term":"furreal tiger","n7":0,"momentum":1,"checked":"2026-12-04T03:22:40.395Z"} {}
+play-doh-super-sizzlin-kitchen-playset {} {"title":"Play-Doh","own":false,"views7":362,"momentum":1.18}
+paw-patrol-the-dino-movie-megasaurus-dino-vehicle {} {"title":"Spin Master","own":false,"views7":280,"momentum":0.97}
+cheery-lane-modular-play-house-figures {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
+tonies-cuddle-minnie-mouse-audio-plush {"term":"tonies minnie","n7":0,"momentum":1,"checked":"2026-12-04T03:22:40.395Z"} {"title":"Tonies","own":false,"views7":124,"momentum":1.12}
+pokemon-pikachu-puppetronic-interactive-plush {"term":"puppetronic pikachu","n7":0,"momentum":1,"checked":"2026-12-04T03:22:40.395Z"} {}
+kpop-demon-hunters-huntr-x-zoey-singing-doll {} {"title":"KPop Demon Hunters","own":true,"views7":4985,"momentum":0.94}
+lego-city-lava-land-roller-coaster-park-60501 {} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
 lego-star-wars-smart-play-throne-room-duel-a-wing {} {"title":"Lego Star Wars","own":true,"views7":174,"momentum":1.05}
 disney-lorcana-tcg-collection-starter-set-rapunzel-edition {} {"title":"Ravensburger","own":false,"views7":105,"momentum":1.18}
 the-crunchinator-by-mark-rober {} {"title":"CrunchLabs","own":false,"views7":214,"momentum":1.58}
