@@ -1,6 +1,7 @@
 {
- "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The daily budget is set from the plan's remaining searches (see the script); maxCallsPerRun is only the fallback.",
+ "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The daily budget is set from the plan's remaining searches (see the script); maxCallsPerRun is only the fallback. planEndsOn: the SerpApi plan is cancelled and ends around this date, so the remaining searches are used up by then.",
  "country": "us",
+ "planEndsOn": "2026-12-24",
  "maxCallsPerRun": 50,
  "minReviews": 300,
  "minRating": 4.4,

@@ -23,15 +23,53 @@ const DAY = 864e5;
 const UA = "HotGiftListBot/1.0 (+trend digest; respects robots.txt)";
 
 // ---------- feed fetching & parsing ----------
+// Honour each site's robots.txt for every feed we read (we only read titles and summaries, never copy them).
+const robotsCache = new Map();
+async function robotsAllows(url) {
+  const u = new URL(url);
+  if (!robotsCache.has(u.origin)) {
+    let rules = [];
+    try {
+      const r = await fetch(u.origin + "/robots.txt", { headers: { "User-Agent": UA } });
+      if (r.ok) {
+        // Rules in the "User-agent: *" group (or one naming us); Disallow/Allow prefixes, longest match wins.
+        let applies = false, inGroup = false;
+        for (const line of (await r.text()).split(/\r?\n/)) {
+          const [k, ...rest] = line.replace(/#.*/, "").split(":"); const key = (k || "").trim().toLowerCase(), val = rest.join(":").trim();
+          if (key === "user-agent") { if (!inGroup) applies = false; inGroup = true; if (val === "*" || /hotgiftlist/i.test(val)) applies = true; }
+          else if (key === "disallow" || key === "allow") { inGroup = false; if (applies && val) rules.push({ allow: key === "allow", path: val }); }
+        }
+      }
+    } catch { /* no robots.txt reachable: treat as allowed, like browsers and search engines do */ }
+    robotsCache.set(u.origin, rules);
+  }
+  const path = u.pathname + u.search;
+  // Google-style matching: "*" is any run of characters, a trailing "$" anchors the end, longest rule wins.
+  const matches = (rule) => new RegExp("^" + rule.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$")).test(path);
+  const hit = robotsCache.get(u.origin).filter((r) => matches(r.path)).sort((a, b) => b.path.length - a.path.length || (b.allow ? 1 : -1))[0];
+  return !hit || hit.allow;
+}
+let lastGdelt = 0;
 async function fetchFeed(src) {
   if (fixturesDir) {
     const f = join(fixturesDir, src.id + ".xml");
     return existsSync(f) ? readFileSync(f, "utf8") : "";
   }
+  if (!(await robotsAllows(src.url))) throw new Error("robots.txt disallows this feed; skipped");
+  // GDELT asks for at most one request every 5 seconds.
+  if (/api\.gdeltproject\.org/.test(src.url)) { const wait = lastGdelt + 15000 - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait)); lastGdelt = Date.now(); }
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 20000);
   try {
-    const r = await fetch(src.url, { headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, text/xml, */*" }, signal: ctl.signal });
+    let r;
+    // GDELT often answers 429 to busy shared IPs (GitHub runners): back off and retry a few times.
+    const gdelt = /gdeltproject/.test(src.url);
+    for (let i = 0; ; i++) {
+      try { r = await fetch(src.url, { headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, text/xml, */*" }, signal: gdelt ? undefined : ctl.signal }); }
+      catch (e) { if (!gdelt || i >= 1) throw e; r = null; } // GDELT also drops the connection when busy
+      if ((r && r.status !== 429) || i >= 1 || !gdelt) break;
+      await new Promise((res) => setTimeout(res, 20000 * (i + 1)));
+    }
     if (!r.ok) throw new Error("HTTP " + r.status);
     return await r.text();
   } finally { clearTimeout(t); }
@@ -178,7 +216,7 @@ for (const src of SOURCES.feeds) {
     if (items.length) ok++;
     for (const it of items) {
       const raw = it.title + ". " + it.body;
-      docs.push({ raw, text: norm(raw), date: it.date, category: src.category || null, sourceId: src.id, discover: src.discover !== false, pinterest: /pinterest\.com/.test(src.url) });
+      docs.push({ raw, text: norm(raw), date: it.date, category: src.category || null, sourceId: src.id, weight: src.weight ?? 1, discover: src.discover !== false, pinterest: /pinterest\.com/.test(src.url) });
     }
     console.log(`✓ ${src.id}: ${items.length} items`);
   } catch (e) {
@@ -199,7 +237,7 @@ for (const g of gifts) {
   const srcs = new Set();
   const seenAt = {};
   for (const d of docs) if (m(d.text)) {
-    fresh += decay(d.date); hits++; srcs.add(d.sourceId); if (d.pinterest) pins++;
+    fresh += decay(d.date) * d.weight; hits++; srcs.add(d.sourceId); if (d.pinterest) pins++;
     for (const [name, re] of RETAILER_RE) if (re.test(d.raw)) seenAt[name] = (seenAt[name] || 0) + 1;
   }
   g.seenAt = seenAt;

@@ -21,6 +21,7 @@
   // ---------- Retailer-agnostic, affiliate-ready links ----------
   function offerUrl(g, o) {
     var R = (CFG.retailers || {})[o.retailer] || {};
+    if (o.tracked && o.url) return o.url; // store-feed link that already carries our affiliate tracking
     var q = encodeURIComponent(g.search_query || (g.brand + " " + g.name));
     var url = o.url || (R.search ? R.search.replace("{q}", q) : "https://www.amazon.com/s?k=" + q);
     if (R.wrap) return R.wrap.replace("{url}", encodeURIComponent(url));
@@ -34,7 +35,7 @@
     if (!list.length) list = [{ retailer: "Amazon" }];
     function rank(o) {
       var r = R[o.retailer] || {};
-      return (r.wrap || r.param ? 100 : 0) + (o.verified ? 20 : 0) + (o.seen || 0) * 3 + (r.rate || 0);
+      return (r.wrap || r.param || o.tracked ? 100 : 0) + (o.inStock === false ? -50 : 0) + (o.verified ? 20 : 0) + (o.seen || 0) * 3 + (r.rate || 0);
     }
     return list.slice().sort(function (a, b) { return rank(b) - rank(a); });
   }
@@ -79,7 +80,9 @@
     if (g.trend && g.trend.isNew) return { cls: "breaking", label: "Breaking out" };
     if (d != null && d > 0.25) return { cls: "breaking", label: "Breaking out" };
     // Google search momentum (last 7 days vs the 2 weeks before), from search-interest.mjs.
-    var m = g.trend && g.trend.search && g.trend.search.momentum;
+    // Only a reading from the last week; an old one says nothing about "now".
+    var se = g.trend && g.trend.search;
+    var m = se && se.checked && (Date.now() - Date.parse(se.checked)) < 7 * 864e5 ? se.momentum : null;
     if (m != null && m >= 3) return { cls: "breaking", label: "Searches surging" };
     if (r && r <= 5) return { cls: "hot", label: "Hot" };
     if (m != null && m >= 1.5) return { cls: "hot", label: "Searches rising" };
@@ -406,7 +409,7 @@
     var price = g.price == null ? "" : "~$" + Math.round(g.price);
     var bestLabel = best.retailer === "Brand site" ? "See best price" : "See price at " + esc(best.retailer);
     var mentions = g.trend && g.trend.mentions, srcs = g.trend && g.trend.sources;
-    var se = g.trend && g.trend.search, searchLine = se && se.momentum >= 1.25 && se.level >= 0.2 ? "US Google searches for it this week are up " + Math.round((Math.min(se.momentum, 4) - 1) * 100) + "% on earlier this month. " : "";
+    var se = g.trend && g.trend.search, seFresh = se && se.checked && (Date.now() - Date.parse(se.checked)) < 4 * 864e5, searchLine = seFresh && se.momentum >= 1.25 && se.level >= 0.2 ? "US Google searches for it this week are up " + Math.round((Math.min(se.momentum, 4) - 1) * 100) + "% on earlier this month. " : "";
     var proofLine = searchLine + (srcs > 1 ? "Picked up by " + srcs + " separate gift guides and news sources in the past few weeks." :
       mentions ? "Featured in recent gift coverage, and ranked in our daily scan of guides and news." : "Featured in this season's major gift guides and hot-toy lists.");
     // Similar gifts picked by the embedding model at build time (scripts/similar.mjs), else by shared tags.
