@@ -1,0 +1,25 @@
+name: Site quality check
+# Rebuilds the pages and fails on broken internal links, invalid structured data,
+# missing titles/canonicals, images without alt text, or sitemap URLs that are missing or noindex.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild pages
+        run: node scripts/build-pages.mjs
+      - name: Check pages
+        run: node scripts/check-site.mjs
