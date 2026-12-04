@@ -1,0 +1,93 @@
+auth outcome: success
+token len: 1024
+yt key set: 
+Search Console: 39 queries, 24 pages, 9 gift pages with impressions, 0 opportunities.
+YouTube: 3/3 gifts checked; 3 gifts have a reading.
+kpop-demon-hunters-huntr-x-zoey-singing-doll {"videos7":1,"videos30":12,"views":70027,"momentum":0.42,"capped":false,"checked":"2026-12-04T04:56:37.978Z"}
+kindle-6-inch {"videos7":3,"videos30":3,"views":2871,"momentum":1,"capped":true,"checked":"2026-12-04T04:56:37.978Z"}
+oura-ring-4 {"videos7":10,"videos30":11,"views":1135,"momentum":0.78,"capped":true,"checked":"2026-12-04T04:56:37.978Z"}
+{
+ "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
+ "updated": "2026-12-04T04:56:37.934Z",
+ "range": [
+  "2026-11-04",
+  "2026-12-03"
+ ],
+ "totals": [
+  {
+   "date": "2026-11-28",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-11-29",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "date": "2026-11-30",
+   "clicks": 1,
+   "impressions": 50,
+   "ctr": 0.02,
+   "position": 26.14
+  },
+  {
+   "date": "2026-12-01",
+   "clicks": 0,
+   "impressions": 119,
+   "ctr": 0,
+   "position": 25.11
+  }
+ ],
+ "queries": [
+  {
+   "q": "$100 gift ideas for him",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 85
+  },
+  {
+   "q": "best gifts for him under 100",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 86
+  },
+  {
+   "q": "best gifts for men under 100 dollars",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 100
+  },
+  {
+   "q": "best gifts for women under $50",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 94
+  },
+  {
+   "q": "best gifts under $100 for men",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 78
+  },
+  {
+   "q": "christmas shipping deadlines",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 65.25
+  },
+  {
+   "q": "cool gift ideas for coworkers",
+   "clicks": 0,
+   "impressions": 1,
+   "c
