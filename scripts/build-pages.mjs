@@ -12,12 +12,46 @@ const ORIGIN = "https://hotgiftlist.com";
 const THEME = (readFileSync(join(root, "assets", "config.js"), "utf8").match(/theme:\s*"([a-z]*)"/) || [])[1] || "champagne";
 const escH = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // Most AI crawlers (GPTBot, PerplexityBot) read the raw HTML and never run app.js,
-// so every list page also ships its ranking as plain HTML; app.js swaps in the card grid.
+// so every list page ships its gift cards (photo, name, blurb, price, link) as plain HTML; app.js re-draws them live.
 const DATA0 = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
 const byTrend0 = (a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0) || ((a.trend && a.trend.rank) || 99) - ((b.trend && b.trend.rank) || 99) || (a.price || 0) - (b.price || 0);
 const UPDATED = new Date(DATA0.updated || Date.now()).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 const usd = (x) => `$${Math.round(x)}`;
-const staticList = (gifts, n = 40) => `<ol class="prose">\n${gifts.slice().sort(byTrend0).slice(0, n).map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about ${usd(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}\n</ol>`;
+// Photos as app.js picks them: the gift's own product photo, else a matching stock photo from images.json.
+const IMAGES0 = (() => { try { return JSON.parse(readFileSync(join(root, "data", "images.json"), "utf8")); } catch { return {}; } })();
+const imageFor0 = (g) => {
+  if (g.image && /^https:/.test(g.image)) return g.image;
+  const m = IMAGES0[g.id];
+  return m && !m.skip && (m.file || m.url) && /^(https:|assets\/)/.test(m.file || m.url) ? m.file || m.url : "";
+};
+const FALLBACK = `onerror="window.GPfallback&&GPfallback(this)"`;
+const mediaH = (g, eager) => {
+  const src = imageFor0(g);
+  return src
+    ? `<img src="${escH(src)}" alt="${escH(g.name)}" width="400" height="300" loading="${eager ? "eager" : "lazy"}"${eager === 1 ? ` fetchpriority="high"` : ""} decoding="async" data-seed="${escH(g.id)}" data-pal="${escH(g.category)}" ${FALLBACK}>`
+    : `<canvas data-gen="${escH(g.id)}" data-pal="${escH(g.category)}" aria-hidden="true"></canvas>`;
+};
+// The same card app.js draws, written into the HTML so crawlers that never run JavaScript (most AI crawlers)
+// still see every gift's photo, name, blurb, price and link. app.js re-draws it with live store links and filters.
+const staticCard = (g, i = 99) => {
+  const href = `gift/${encodeURIComponent(g.id)}/`;
+  return `<article class="card"><a class="art" href="${href}" tabindex="-1" aria-hidden="true">${mediaH(g, i === 0 ? 1 : i < 4)}</a><div class="body"><div class="meta"><span class="brand">${escH(g.brand || "Trending")}</span></div><h3><a href="${href}">${escH(g.name)}</a></h3><p class="blurb">${escH(g.blurb || "")}</p><div class="row"><span class="price">${g.price == null ? "" : "~$" + Math.round(g.price)}</span><a class="btn" href="${href}">See best price</a></div></div></article>`;
+};
+const staticCards = (gifts, n = 40, sort = true) => (sort ? gifts.slice().sort(byTrend0) : gifts).slice(0, n).map(staticCard).join("\n");
+// Home sections, picked the way app.js renderHome does: each section skips gifts already shown above it.
+const HOME0 = (() => {
+  const all = DATA0.gifts.slice().sort(byTrend0), shown = new Set();
+  const take = (list, n) => { const out = list.filter((g) => !shown.has(g.id)).slice(0, n); out.forEach((g) => shown.add(g.id)); return out.map(staticCard).join("\n"); };
+  const hot = all.slice(0, 8).map((g, i) => { shown.add(g.id); return staticCard(g, i); }).join("\n");
+  const out = { hot };
+  for (const c of ["kids", "her", "him"]) out[c] = take(all.filter((g) => g.category === c), 4);
+  out.under25 = take(all.filter((g) => g.price != null && g.price <= 25), 4);
+  return out;
+})();
+const catHero = (c) => {
+  const h = IMAGES0["hero-" + c], src = h && (h.file || h.url);
+  return src ? `<img src="${escH(src)}" alt="" width="600" height="450" loading="eager" decoding="async" data-seed="cat-${c}" data-pal="${c}" ${FALLBACK}>` : `<canvas data-gen="cat-${c}" data-pal="${c}"></canvas>`;
+};
 // One answer-first sentence pair for the top of a list: the kind of line AI answers quote.
 function quickAnswer(gifts, forWhom) {
   const r = gifts.slice().sort(byTrend0);
@@ -103,7 +137,7 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=${V.css}">
-<script src="assets/config.js?v=${V.cfg}"></script>
+<script src="assets/config.js?v=${V.cfg}" defer></script>
 <link rel="stylesheet" id="theme-css" href="assets/themes/${THEME}.css">
 <script>(function(){var t=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1];if(t)document.getElementById("theme-css").href="assets/themes/"+t+".css"})()</script>
 </head>
@@ -125,8 +159,8 @@ ${page === "static" ? body : withAffNote(body)}
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
-<script src="assets/gen.js"></script>
-<script src="assets/app.js?v=${V.js}"></script>
+<script src="assets/gen.js" defer></script>
+<script src="assets/app.js?v=${V.js}" defer></script>
 <script async src="https://s.skimresources.com/js/313858X1802618.skimlinks.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "127c8d9bb86a45178ebc5e3b1299d1d2"}'></script>
 </body>
@@ -145,7 +179,7 @@ ${kids ? `<label>Age<select name="age"><option value="">All ages</option><option
 <div class="chips" id="bands"><button class="chip" data-max="">Any budget</button><button class="chip" data-max="25">Under $25</button><button class="chip" data-max="50">Under $50</button><button class="chip" data-max="100">Under $100</button><button class="chip" data-max="200+">Splurge</button></div>
 <div class="chips" id="chips"></div>
 <div class="ad-slot" data-slot="list-top"></div>
-<div class="grid" id="list">${staticList(DATA0.gifts.filter((g) => !cat || g.category === cat))}</div>`;
+<div class="grid" id="list">${staticCards(DATA0.gifts.filter((g) => !cat || g.category === cat))}</div>`;
 
 const listPage = (file, cat, h1, sub, kids = false, seoTitle = "") => layout({
   file, page: "list", cat,
@@ -227,11 +261,11 @@ const pages = {
 </div>
 <section><div class="sec-head"><div><h2>Rising today</h2><p>The biggest movers in our trend data.</p></div><a href="all.html">See all</a></div><div class="rising" id="rising"></div></section>
 <div class="cats">
-<a class="cat" href="her.html"><span class="media" id="cat-her"></span><h2>Women</h2><p>Wife, mom, sister, best friend. Gifts she'll keep forever.</p><span class="arrow">Explore</span></a>
-<a class="cat" href="him.html"><span class="media" id="cat-him"></span><h2>Men</h2><p>Husband, dad, brother, boyfriend. Gifts he'll actually use.</p><span class="arrow">Explore</span></a>
-<a class="cat" href="kids.html"><span class="media" id="cat-kids"></span><h2>Kids and teens</h2><p>The toys and tech they're asking for, by age.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="her.html"><span class="media" id="cat-her">${catHero("her")}</span><h2>Women</h2><p>Wife, mom, sister, best friend. Gifts she'll keep forever.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="him.html"><span class="media" id="cat-him">${catHero("him")}</span><h2>Men</h2><p>Husband, dad, brother, boyfriend. Gifts he'll actually use.</p><span class="arrow">Explore</span></a>
+<a class="cat" href="kids.html"><span class="media" id="cat-kids">${catHero("kids")}</span><h2>Kids and teens</h2><p>The toys and tech they're asking for, by age.</p><span class="arrow">Explore</span></a>
 </div>
-<section><div class="sec-head"><div><h2>Trending right now</h2><p>Ranked by daily buzz across the web.</p></div><a href="all.html">See all</a></div><div class="grid" id="hot">${staticList(DATA0.gifts, 10)}</div></section>
+<section><div class="sec-head"><div><h2>Trending right now</h2><p>Ranked by daily buzz across the web.</p></div><a href="all.html">See all</a></div><div class="grid" id="hot">${HOME0.hot}</div></section>
 <!--PERSONS-->
 <section><div class="sec-head"><h2>Shop by budget</h2></div>
 <div class="tiers">
@@ -242,10 +276,10 @@ const pages = {
 </div></section>
 <section class="home-guides"><div class="sec-head"><h2>Popular gift guides</h2><a href="guides/">All gift guides</a></div><div class="chips"><a class="chip" href="guides/gifts-for-wife/">Gifts for your wife</a><a class="chip" href="guides/gifts-for-husband/">Gifts for your husband</a><a class="chip" href="guides/hottest-toys-2026/">Hottest toys of 2026</a><a class="chip" href="guides/stocking-stuffers/">Stocking stuffers</a><a class="chip" href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a><a class="chip" href="secret-santa-generator.html">Secret Santa generator</a><a class="chip" href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a class="chip" href="christmas-card-messages.html">Christmas card messages</a><a class="chip" href="white-elephant-game.html">White elephant rules</a><a class="chip" href="guides/last-minute-gifts/">Last-minute gifts</a><a class="chip" href="guides/valentines-day-gifts-for-her/">Valentine's Day gifts for her</a><a class="chip" href="guides/valentines-day-gifts-for-him/">Valentine's Day gifts for him</a></div></section>
 <div class="ad-slot" data-slot="home-mid"></div>
-<section><div class="sec-head"><h2>Top gifts for women</h2><a href="her.html">All gifts for women</a></div><div class="grid" id="top-her"></div></section>
-<section><div class="sec-head"><h2>Top gifts for men</h2><a href="him.html">All gifts for men</a></div><div class="grid" id="top-him"></div></section>
-<section><div class="sec-head"><h2>Top gifts for kids</h2><a href="kids.html">All kids gifts</a></div><div class="grid" id="top-kids"></div></section>
-<section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25"></div></section>`
+<section><div class="sec-head"><h2>Top gifts for women</h2><a href="her.html">All gifts for women</a></div><div class="grid" id="top-her">${HOME0["her"]}</div></section>
+<section><div class="sec-head"><h2>Top gifts for men</h2><a href="him.html">All gifts for men</a></div><div class="grid" id="top-him">${HOME0["him"]}</div></section>
+<section><div class="sec-head"><h2>Top gifts for kids</h2><a href="kids.html">All kids gifts</a></div><div class="grid" id="top-kids">${HOME0["kids"]}</div></section>
+<section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25">${HOME0.under25}</div></section>`
   }),
   "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true, `Hottest gifts for kids (${Y0}): {n} trending toys by age and budget`),
   "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, Korean and clean beauty, and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
@@ -956,7 +990,7 @@ function beautyEdit(live) {
   ].map(([tag, slug, h, p]) => ({ items: pick(tag), slug: live.has(slug) ? slug : "", n: live.get(slug) || 0, h, p })).filter((c) => c.items.length >= 2);
   if (!cols.length) return "";
   const thumb = (g) => g.image
-    ? `<img src="${escH(g.image)}" alt="" loading="lazy" decoding="async" data-seed="${escH(g.id)}" data-pal="her" onerror="GPfallback(this)">`
+    ? `<img src="${escH(g.image)}" alt="" loading="lazy" decoding="async" data-seed="${escH(g.id)}" data-pal="her" ${FALLBACK}>`
     : `<canvas data-gen="${escH(g.id)}" data-pal="her" aria-hidden="true"></canvas>`;
   // "LANEIGE Icons To Go Set" under a LANEIGE label reads twice; drop the brand from the start of the name.
   const bare = (g) => (g.brand && g.name.toLowerCase().startsWith(g.brand.toLowerCase() + " ") ? g.name.slice(g.brand.length + 1) : g.name);
@@ -1005,9 +1039,9 @@ for (const gd of liveGuides) {
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
     body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => b.deal.pct - a.deal.pct).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.deal.now)}${g.deal.store ? ` at ${escH(g.deal.store)}` : ""}, ${g.deal.basis === "store" ? "marked down from" : "usually about"} ${usd(g.deal.was)}, ${g.deal.pct}% off)`).join("; ")}.</p>` : ""}${emptyNote}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${gd.year || YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 ${gd.stock ? stockTable(gd.items) : ""}<div class="ad-slot" data-slot="list-top"></div>
-<div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}"><ol class="prose">
-${gd.items.map((g) => `<li><a href="gift/${g.id}/">${escH(g.name)}</a>${g.price != null ? ` (about $${Math.round(g.price)})` : ""}: ${escH(g.blurb || "")}</li>`).join("\n")}
-</ol></div>
+<div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}">
+${staticCards(gd.items, gd.items.length, false)}
+</div>
 ${gd.max || gd.deal || n < 8 ? "" : budgetBands(gd.items)}${gd.more ? `<section class="prose">${gd.more(gd)}</section>` : ""}
 <section class="prose faq"><h2>Quick answers</h2>
 ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
@@ -1127,6 +1161,7 @@ for (const g of data.gifts) {
     body: `<div id="pdp"><article class="prose page-head">
 <p><a href="${catUrl}">${label}</a></p>
 <h1>${name}</h1>
+${imageFor0(g) ? `<p class="pdp-photo">${mediaH(g, 1)}</p>` : ""}
 <p>${escH(blurb)}</p>
 ${price ? `<p>Price: about ${price}</p>` : ""}
 ${stores.length ? `<p>Available at: ${stores.map(escH).join(", ")}</p>` : ""}
