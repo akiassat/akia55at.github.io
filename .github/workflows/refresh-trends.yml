@@ -53,6 +53,9 @@ jobs:
       - name: News buzz per gift (free Google News counts; ranks gifts that have no fresh Google Trends reading)
         continue-on-error: true
         run: node scripts/news-buzz.mjs
+      - name: Wikipedia page views per gift and brand (free; public interest + years of history for the model)
+        continue-on-error: true
+        run: node scripts/wiki-views.mjs
       - name: Record today's prices (price history for gift pages and price-drop checks)
         continue-on-error: true
         run: node scripts/price-history.mjs
