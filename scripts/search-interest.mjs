@@ -30,14 +30,14 @@ const rankAll = () => {
     data.gifts.filter((g) => g.category === cat).sort((a, b) => (b.trend?.score || 0) - (a.trend?.score || 0)).forEach((g, i) => { if (g.trend) g.trend.rank = i + 1; });
   }
 };
-// No SerpApi today: reuse each gift's last search reading (up to 14 days old) so the ranking doesn't collapse
+// No SerpApi today: reuse each gift's last search reading (up to 7 days old) so the ranking doesn't collapse
 // into ties overnight. Older readings are dropped, so stale demand doesn't steer the list for long.
 if (!STATUS.ok) {
   let reused = 0;
   for (const g of data.gifts) {
     const s = g.trend && g.trend.search;
     if (!s) continue;
-    if (ageDays(s.checked) > 14) { delete g.trend.search; continue; }
+    if (ageDays(s.checked) > 7) { delete g.trend.search; continue; }
     g.trend.score = r2((g.trend.score || 0) + bonusOf(s));
     reused++;
   }

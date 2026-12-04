@@ -34,6 +34,12 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/shopping-data.mjs
+      - name: Store catalogs via impact.com (prices, was-prices, stock, photos, tracked product links; free)
+        continue-on-error: true
+        env:
+          IMPACT_ACCOUNT_SID: ${{ secrets.IMPACT_ACCOUNT_SID }}
+          IMPACT_AUTH_TOKEN: ${{ secrets.IMPACT_AUTH_TOKEN }}
+        run: node scripts/impact-catalog.mjs
       - name: Sharper product photos (1000px store photos via SerpApi's Walmart engine; same product-match rules)
         continue-on-error: true
         env:
@@ -44,6 +50,9 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/search-interest.mjs
+      - name: News buzz per gift (free Google News counts; ranks gifts that have no fresh Google Trends reading)
+        continue-on-error: true
+        run: node scripts/news-buzz.mjs
       - name: Record today's prices (price history for gift pages and price-drop checks)
         continue-on-error: true
         run: node scripts/price-history.mjs
