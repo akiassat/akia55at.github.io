@@ -66,8 +66,8 @@ async function fetchFeed(src) {
     const gdelt = /gdeltproject/.test(src.url);
     for (let i = 0; ; i++) {
       try { r = await fetch(src.url, { headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, text/xml, */*" }, signal: gdelt ? undefined : ctl.signal }); }
-      catch (e) { if (!gdelt || i >= 3) throw e; r = null; } // GDELT also drops the connection when busy
-      if ((r && r.status !== 429) || i >= 3 || !gdelt) break;
+      catch (e) { if (!gdelt || i >= 1) throw e; r = null; } // GDELT also drops the connection when busy
+      if ((r && r.status !== 429) || i >= 1 || !gdelt) break;
       await new Promise((res) => setTimeout(res, 20000 * (i + 1)));
     }
     if (!r.ok) throw new Error("HTTP " + r.status);
