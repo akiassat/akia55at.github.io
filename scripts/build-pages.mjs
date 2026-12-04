@@ -619,6 +619,8 @@ console.log("Wrote", Object.keys(pages).length, "pages");
 // Pages for gifts that drop off the list are left in place; app.js shows "That gift moved on" for them,
 // and they are no longer listed in the sitemap.
 const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
+// Similar gifts from scripts/similar.mjs (embedding model); empty if it has not run.
+const SIMILAR = (() => { try { return JSON.parse(readFileSync(join(root, "data", "similar.json"), "utf8")); } catch { return {}; } })();
 // Daily price checks (scripts/price-history.mjs): [[date, price, lowestStorePrice, storesWithPrice], ...]
 const HIST = existsSync(join(root, "data", "price-history.json")) ? JSON.parse(readFileSync(join(root, "data", "price-history.json"), "utf8")).items || {} : {};
 // A gift page is offered to search engines only once it carries data of its own: 14+ days of price history
@@ -1098,7 +1100,10 @@ function giftWriteup(g, label) {
   const pool = alike.length >= 2 ? alike : sameCat.filter((x) => x.price != null);
   const cheaper = g.price != null ? pool.filter((x) => x.price < g.price * 0.8).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0] : null;
   const pricier = g.price != null ? pool.filter((x) => x.price > g.price * 1.25).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0] : null;
-  const similar = sameCat.filter((x) => ov(x) > 0 && x !== cheaper && x !== pricier).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0];
+  const byIdS = new Map(data.gifts.map((x) => [x.id, x]));
+  const simList = (SIMILAR[g.id] || []).map((id) => byIdS.get(id)).filter(Boolean);
+  const similar = simList.find((x) => x !== cheaper && x !== pricier) || sameCat.filter((x) => ov(x) > 0 && x !== cheaper && x !== pricier).sort((a, b) => ov(b) - ov(a) || byScore(a, b))[0];
+  const more = simList.filter((x) => x !== cheaper && x !== pricier && x !== similar).slice(0, 4);
   const alts = [
     cheaper && `<li>Want to spend less? ${linkGift(cheaper)}.</li>`,
     similar && `<li>Something similar: ${linkGift(similar)}.</li>`,
@@ -1115,6 +1120,7 @@ function giftWriteup(g, label) {
 <h2>Who it is best for</h2>
 <p>${escH(whoS + fitS)} ${escH(priceS)}</p>
 ${alts.length ? `<h2>Alternatives worth a look</h2>\n<ul>${alts.join("")}</ul>` : ""}
+${more.length ? `<h2>More gifts like this</h2>\n<ul>${more.map((x) => `<li>${linkGift(x)}</li>`).join("")}</ul>` : ""}
 ${priceHistory(g)}
 ${gl.length ? `<h2>Featured in these gift guides</h2>\n<p>${gl.map((gd) => `<a href="guides/${gd.slug}/">${escH(gd.h1)}</a>`).join(" · ")}</p>` : ""}
 </section>`;
@@ -1153,7 +1159,7 @@ for (const g of data.gifts) {
     ]
   };
   const html = layout({
-    file: "", page: "gift", id: g.id, path: `/gift/${g.id}/`, ogType: "product", image: img, robots: qualifies(g) ? "" : "noindex,follow",
+    file: "", page: "gift", id: g.id, attrs: SIMILAR[g.id] ? ` data-similar="${escH(SIMILAR[g.id].join(","))}"` : "", path: `/gift/${g.id}/`, ogType: "product", image: img, robots: qualifies(g) ? "" : "noindex,follow",
     title: [`${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR} | ${SITE}`, `${name}: Trending Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`,
       `${name}: Gift for ${escH(whoWord[0].toUpperCase() + whoWord.slice(1))} ${YEAR}`, `${name} | ${SITE}`].find((t) => t.length <= 65) || name,
     desc,

@@ -409,11 +409,15 @@
     var se = g.trend && g.trend.search, searchLine = se && se.momentum >= 1.25 && se.level >= 0.2 ? "US Google searches for it this week are up " + Math.round((Math.min(se.momentum, 4) - 1) * 100) + "% on earlier this month. " : "";
     var proofLine = searchLine + (srcs > 1 ? "Picked up by " + srcs + " separate gift guides and news sources in the past few weeks." :
       mentions ? "Featured in recent gift coverage, and ranked in our daily scan of guides and news." : "Featured in this season's major gift guides and hot-toy lists.");
-    var related = data.gifts.filter(function (x) { return x.category === g.category && x.id !== g.id; })
+    // Similar gifts picked by the embedding model at build time (scripts/similar.mjs), else by shared tags.
+    var simIds = (document.body.getAttribute("data-similar") || "").split(",").filter(Boolean);
+    var byIdR = {}; data.gifts.forEach(function (x) { byIdR[x.id] = x; });
+    var related = simIds.map(function (x) { return byIdR[x]; }).filter(Boolean).slice(0, 4);
+    if (related.length < 4) related = related.concat(data.gifts.filter(function (x) { return x.category === g.category && x.id !== g.id; })
       .sort(function (a, b) {
         var ov = function (x) { return (x.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length; };
         return ov(b) - ov(a) || trendScore(b) - trendScore(a);
-      }).slice(0, 4);
+      }).filter(function (x) { return related.indexOf(x) < 0; })).slice(0, 4);
     var storeNote = function (o, i) {
       if (i === 0) return o.seen ? "Where the buzz is pointing. Check here first." : "Our pick to check first.";
       return o.seen ? "Recent gift coverage linked to this store." : "Compare price and delivery date.";

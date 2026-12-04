@@ -1,0 +1,27 @@
+name: Similar gifts preview
+# Runs the embedding model on a pull request and uploads data/similar.json for review.
+on:
+  pull_request:
+    paths: ["scripts/similar.mjs", ".github/workflows/similar-preview.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  similar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
+      - run: time node scripts/similar.mjs
+      - name: Show samples
+        run: node -e 'const s=require("./data/similar.json"),g=require("./data/gifts.json").gifts,n=Object.fromEntries(g.map(x=>[x.id,x.name]));for(const id of Object.keys(s).slice(0,25))console.log(n[id]," => ",s[id].map(x=>n[x]).join(" | "))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: similar
+          path: |
+            data/similar.json
+            data/embeddings.json
