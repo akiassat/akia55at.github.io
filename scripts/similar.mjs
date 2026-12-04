@@ -54,14 +54,19 @@ const live = new Set(gifts.map((g) => g.id));
 for (const id of Object.keys(cache.vectors)) if (!live.has(id)) delete cache.vectors[id];
 
 const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+const ids = gifts.map((g) => g.id).filter((id) => cache.vectors[id]);
+const cat = Object.fromEntries(gifts.map((g) => [g.id, g.category]));
+const cos = {};
+for (const a of ids) cos[a] = Object.fromEntries(ids.filter((b) => b !== a).map((b) => [b, dot(cache.vectors[a].v, cache.vectors[b].v)]));
+// Some generic items (crayons, candy) sit close to everything and would show up on every page.
+// Discount each candidate by how close it is to its own 10 nearest neighbours (a CSLS-style hubness fix).
+const hub = Object.fromEntries(ids.map((x) => [x, Object.values(cos[x]).sort((p, q) => q - p).slice(0, 10).reduce((t, v) => t + v, 0) / 10]));
 const similar = {};
-for (const g of gifts) {
-  const a = cache.vectors[g.id]; if (!a) continue;
-  similar[g.id] = gifts
-    .filter((x) => x.id !== g.id && cache.vectors[x.id])
+for (const a of ids) {
+  similar[a] = ids
+    .filter((x) => x !== a && cos[a][x] > 0.3)
     // Same audience first: a gift for him shouldn't suggest a kids' toy unless it's a very close match.
-    .map((x) => ({ id: x.id, s: dot(a.v, cache.vectors[x.id].v) + (x.category === g.category ? 0.08 : 0) }))
-    .filter((x) => x.s > 0.35)
+    .map((x) => ({ id: x, s: cos[a][x] - 0.5 * hub[x] + (cat[x] === cat[a] ? 0.15 : 0) }))
     .sort((p, q) => q.s - p.s)
     .slice(0, N)
     .map((x) => x.id);

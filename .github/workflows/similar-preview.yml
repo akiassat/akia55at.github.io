@@ -21,7 +21,7 @@ jobs:
         run: npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
       - run: time node scripts/similar.mjs
       - name: Show samples
-        run: node -e 'const s=require("./data/similar.json"),g=require("./data/gifts.json").gifts,n=Object.fromEntries(g.map(x=>[x.id,x.name]));for(const id of Object.keys(s).slice(0,25))console.log(n[id]," => ",s[id].map(x=>n[x]).join(" | "))'
+        run: node -e 'const s=require("./data/similar.json"),g=require("./data/gifts.json").gifts,n=Object.fromEntries(g.map(x=>[x.id,x.name]));for(const id of Object.keys(s).slice(0,40))console.log(n[id]," => ",s[id].map(x=>n[x]).join(" | "));const c={};for(const v of Object.values(s))for(const x of v)c[x]=(c[x]||0)+1;console.log("most-suggested:",Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>n[k]+" "+v).join(", "))'
       - uses: actions/upload-artifact@v4
         with:
           name: similar
