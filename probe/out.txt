@@ -41,11 +41,11 @@ Disallow: /_comments/
 Disallow: /bookmarks/
 Disallow: /drafts/
 ---
-✓ news-kids: 19 items
-✗ news-her: fetch failed
-✗ news-him: fetch failed
+✗ news-kids: fetch failed
+✗ news-her: HTTP 429
+✗ news-him: HTTP 429
 ✗ news-bestsellers: fetch failed
-✗ news-social-commerce: fetch failed
+✗ news-social-commerce: HTTP 429
 ✓ toy-insider: 10 items
 ✓ google-trends-us: 10 items
 ✓ coolmaterial: 16 items
@@ -53,7 +53,7 @@ Disallow: /drafts/
 ✓ yankodesign: 16 items
 ✓ tubefilter-whatnot: 0 items
 ✓ buzzfeed-shopping: 48 items
-Scored 201 gifts from 139 items across 7 sources; 0 candidates.
+Scored 201 gifts from 120 items across 6 sources; 0 candidates.
 ---
 Wikipedia: 40 lookups, 10 articles mapped, 10 view series fetched, 12 gifts scored.
 ---
@@ -62,11 +62,11 @@ paw-patrol-the-dino-movie-megasaurus-dino-vehicle {} {"title":"Spin Master","own
 cheery-lane-modular-play-house-figures {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
 tonies-cuddle-minnie-mouse-audio-plush {} {"title":"Tonies","own":false,"views7":124,"momentum":1.12}
 kpop-demon-hunters-huntr-x-zoey-singing-doll {} {"title":"KPop Demon Hunters","own":true,"views7":4985,"momentum":0.94}
-lego-city-lava-land-roller-coaster-park-60501 {} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
-lego-star-wars-smart-play-throne-room-duel-a-wing {} {"title":"Lego Star Wars","own":true,"views7":174,"momentum":1.05}
-disney-lorcana-tcg-collection-starter-set-rapunzel-edition {} {"title":"Ravensburger","own":false,"views7":105,"momentum":1.18}
+lego-city-lava-land-roller-coaster-park-60501 {} {"title":"Lego","own":false,"views7":1924,"momentum":1.16}
+lego-star-wars-smart-play-throne-room-duel-a-wing {} {"title":"Lego Star Wars","own":true,"views7":179,"momentum":1.08}
+disney-lorcana-tcg-collection-starter-set-rapunzel-edition {} {"title":"Ravensburger","own":false,"views7":102,"momentum":1.14}
 the-crunchinator-by-mark-rober {} {"title":"CrunchLabs","own":false,"views7":214,"momentum":1.58}
-lego-botanicals-orchid {} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
+lego-botanicals-orchid {} {"title":"Lego","own":false,"views7":1924,"momentum":1.16}
 shop-melissa-doug-super-smile-dentist-play-set {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
 shop-melissa-doug-vroom-zoom-interactive-dashboard {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
 ---
