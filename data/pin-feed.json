@@ -230,17 +230,67 @@
    ],
    "title": "How to play white elephant, plus a free steal tracker",
    "desc": "Settle the steal rules before the party: a simple white elephant guide with a free game helper for turn order, steal limits and the final swap. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "luxury-gifts-for-him-2026-12-04",
+   "date": "2026-12-04",
+   "board": "Gift Ideas for Him",
+   "slug": "luxury-gifts-for-him",
+   "variant": "hero",
+   "rank": 2,
+   "title": "Luxury gifts for him: what people want right now",
+   "desc": "Fresh ranking for 2026: Oura Ring 4, Nintendo Switch 2, Ray-Ban Meta Wayfarer Smart Glasses, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "games-gifts-2026-12-04",
+   "date": "2026-12-04",
+   "board": "Gift Ideas for Kids",
+   "slug": "games-gifts",
+   "variant": "gallery",
+   "rank": 3,
+   "title": "Best games to gift, ranked by what's trending",
+   "desc": "Today's top picks: Nintendo Switch 2, Meta Quest 3 512GB, Murdoku Murder Mystery Logic Puzzles. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-coworkers-2026-12-04",
+   "date": "2026-12-04",
+   "board": "Gifts Under $50",
+   "slug": "gifts-for-coworkers",
+   "variant": "budget",
+   "rank": 1,
+   "title": "Trending now: gifts for coworkers",
+   "desc": "Loop Quiet 2 Ear Plugs, Murdoku Murder Mystery Logic Puzzles, HydroJug Traveler Tumbler lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "cozy-gifts-2026-12-04",
+   "date": "2026-12-04",
+   "board": "Gifts for Mom",
+   "slug": "cozy-gifts",
+   "variant": "spotlight",
+   "rank": 2,
+   "title": "Cozy gifts (updated Dec 3)",
+   "desc": "Stuck on what to get? Start with UGG Men's Tasman II, The Crunchinator by Mark Rober, Dreamer Blanket. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-dad-2026-12-04",
+   "date": "2026-12-04",
+   "board": "Gifts for Dad",
+   "slug": "gifts-for-dad",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Gifts for dad 2026: today's top 10",
+   "desc": "Fresh ranking for 2026: Oura Ring 4, Meta Quest 3 512GB, AirTag 4-Pack, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
   }
  ],
  "last": {
   "gifts-under-25": "2026-12-03",
   "gifts-under-100": "2026-12-03",
   "gifts-for-her-under-50": "2026-12-03",
-  "luxury-gifts-for-him": "2026-11-30",
+  "luxury-gifts-for-him": "2026-12-04",
   "stocking-stuffers": "2026-11-30",
-  "cozy-gifts": "2026-11-30",
-  "games-gifts": "2026-11-30",
-  "gifts-for-dad": "2026-11-30",
+  "cozy-gifts": "2026-12-04",
+  "games-gifts": "2026-12-04",
+  "gifts-for-dad": "2026-12-04",
   "gifts-under-50": "2026-12-01",
   "tech-gifts": "2026-12-01",
   "luxury-gifts-for-her": "2026-12-01",
@@ -268,7 +318,7 @@
   "fragrance-gifts": "2026-11-29",
   "gifts-for-him-under-50": "2026-12-03",
   "outdoor-gifts": "2026-12-03",
-  "gifts-for-coworkers": "2026-11-30",
+  "gifts-for-coworkers": "2026-12-04",
   "stocking-stuffers-for-adults": "2026-11-30",
   "gifts-for-her-who-has-everything": "2026-11-30",
   "gifts-for-him-who-has-everything": "2026-11-30",
@@ -282,7 +332,7 @@
   "secret-santa-wish-list": "2026-12-02",
   "white-elephant-game": "2026-12-03"
  },
- "boardCursor": 2,
+ "boardCursor": 7,
  "toolN": {
   "secret-santa-generator": 1,
   "secret-santa-wish-list": 1,

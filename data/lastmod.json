@@ -1,22 +1,22 @@
 {
  "/": {
-  "h": "081b4a1f6e6a34c52ddc8b24736f9e5a",
+  "h": "8c5bc4dfa2258ccddbc8584c3c750d67",
   "d": "2026-12-04"
  },
  "/kids.html": {
-  "h": "df399f4be4ff07ba048724c3fb1c243e",
+  "h": "c3ca2c5f6f134d40b73cfacae311388b",
   "d": "2026-12-04"
  },
  "/her.html": {
-  "h": "5a6250103a8a872b7c464b20f80a3bfa",
+  "h": "8aa70a1c465ea3b14b665d44d5cd9d97",
   "d": "2026-12-04"
  },
  "/him.html": {
-  "h": "bccdf3736b3276f6fc6e4e6f68337615",
+  "h": "0913714f82a56149266fca9811b76427",
   "d": "2026-12-04"
  },
  "/all.html": {
-  "h": "845ff2f342f493d919ef0046f1bea04b",
+  "h": "849ced4ee4f547f76259b96c84fdbb6c",
   "d": "2026-12-04"
  },
  "/about.html": {
@@ -40,8 +40,8 @@
   "d": "2026-11-30"
  },
  "/secret-santa-generator.html": {
-  "h": "d09737b60bbfe56ee094224d3014a6b8",
-  "d": "2026-12-03"
+  "h": "036067a0bab611bafeae8018201ea378",
+  "d": "2026-12-04"
  },
  "/secret-santa-wish-list.html": {
   "h": "f128ca3fb4c7dff9f0f2c45fab586719",
@@ -52,35 +52,35 @@
   "d": "2026-11-30"
  },
  "/white-elephant-game.html": {
-  "h": "c5c445ef7c464930bd1241c82e29fdc8",
-  "d": "2026-12-03"
+  "h": "91896447df09b706049a9f5bfc3f4935",
+  "d": "2026-12-04"
  },
  "/trend-index/": {
-  "h": "c52a4877aa6588bb389b1cd2a432b344",
-  "d": "2026-12-03"
+  "h": "9a739ed07f0b09b0c6a4f681b190add5",
+  "d": "2026-12-04"
  },
  "/guides/": {
   "h": "bd393745fb5df818c2d4e7f529c128ee",
   "d": "2026-12-02"
  },
  "/guides/gifts-under-25/": {
-  "h": "5a022510a2ad9e7a2076f68f4fc40a51",
+  "h": "c96466bf20b48fce7b07cd4016df8705",
   "d": "2026-12-04"
  },
  "/guides/gifts-under-50/": {
-  "h": "1c13569ef63bc40a98aa0d71d0ebb143",
+  "h": "58b5b85668601eb24e99c931d7d08633",
   "d": "2026-12-04"
  },
  "/guides/gifts-under-100/": {
-  "h": "76fa60462c28ea83ac2ae928607b368b",
+  "h": "9aacf9c1ca63c4743f10c10d4e2559a7",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-her-under-50/": {
-  "h": "550ac3ace8d8dcef170954e449c27204",
+  "h": "86196b495fc91be0298a54c1b515b5f3",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-him-under-50/": {
-  "h": "a3bdc1efc3e38226e393ff66c45636bb",
+  "h": "56e29cc46ed69bce262f227cdd3f4f20",
   "d": "2026-12-04"
  },
  "/guides/luxury-gifts-for-her/": {
@@ -88,27 +88,27 @@
   "d": "2026-12-04"
  },
  "/guides/luxury-gifts-for-him/": {
-  "h": "93724e0d08766f365d2cb9365eeaf4b5",
+  "h": "b1c425765d2a8cb097aeb7da128c9111",
   "d": "2026-12-04"
  },
  "/guides/tech-gifts-for-him/": {
-  "h": "8acc4279484996f75901787b72944ba6",
+  "h": "212f8a7293079354076853931eef0f3f",
   "d": "2026-12-04"
  },
  "/guides/beauty-gifts-for-her/": {
-  "h": "683be9ddb8c42ffa3747509492e4ab22",
+  "h": "d9d892f978d93fafb46d1d7c664a1735",
   "d": "2026-12-04"
  },
  "/guides/stocking-stuffers/": {
-  "h": "3a3e8628686e84321f1a2822d985d70a",
+  "h": "2b268eda6dd01cc5be11897560ae20ed",
   "d": "2026-12-04"
  },
  "/guides/unique-gifts/": {
-  "h": "8526d503ecbe0b122f64eb0c2d47e2cd",
+  "h": "0a185c633751354a35d17d63376c9dc0",
   "d": "2026-12-04"
  },
  "/guides/cozy-gifts/": {
-  "h": "264294c829f3ff6b65800d6a783d4949",
+  "h": "12ea2c0d3715c4d176002cfc028a6f6f",
   "d": "2026-12-04"
  },
  "/guides/fitness-gifts/": {
@@ -116,43 +116,43 @@
   "d": "2026-12-04"
  },
  "/guides/home-gifts/": {
-  "h": "8f8cd26bbb8dec7195913eef86563eee",
+  "h": "ed12517ec6e6535dffa79aa0ae9cc420",
   "d": "2026-12-04"
  },
  "/guides/games-gifts/": {
-  "h": "e26e57379308dcbb7fe3de98884b435f",
+  "h": "8dffea1bb03b064859670b3b8588f853",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-kids-ages-3-5/": {
-  "h": "f3802e143ac07eb3326a65921b75d8c5",
+  "h": "b32db1ddaa0050fb7f81412177453a72",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-kids-ages-6-8/": {
-  "h": "c4940e891680fe6bd316e7ac6a7d8598",
+  "h": "6e07c6bf619f4a9b24b2d3294e89662e",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-kids-ages-9-12/": {
-  "h": "b6942f58cba03077a7e968430d87613c",
+  "h": "14f37df931c4e739d1a655aafc62b7bf",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-toddlers/": {
-  "h": "a76234d795efea97fc5c18723f6c0f73",
+  "h": "ffa0666266ead63ebf3139599b4a9e72",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-kids-under-25/": {
-  "h": "5f110ffc5254eb46fcba531e00ee4033",
+  "h": "af91f4967bd49f589fee3c582943bda1",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-kids-under-50/": {
-  "h": "692b422112e99b08bc27e90d98a5bef7",
+  "h": "e2ca32cdee91b523230f42d9af6c2bce",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-her-under-100/": {
-  "h": "3681fd3684a04e174afabcb9c56abea7",
+  "h": "c6856bdfafb7f5adfae29424b72ca33d",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-him-under-100/": {
-  "h": "1c9f0f8dbafc43aae3c87fe32eadc3b4",
+  "h": "1e1320f3d7de29ab4fe33f7db5ce0ca7",
   "d": "2026-12-04"
  },
  "/guides/tech-gifts-for-her/": {
@@ -160,167 +160,167 @@
   "d": "2026-12-04"
  },
  "/guides/tech-gifts/": {
-  "h": "49bba06886d42f494b5c8e7a09644029",
+  "h": "c39984181e745b88371b36aa76b8bc6c",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-gamers/": {
-  "h": "c62230e40676699f0c244d4693e911c2",
+  "h": "64a48e11fc0c9d7edf580e69354b2bfa",
   "d": "2026-12-04"
  },
  "/guides/self-care-gifts/": {
-  "h": "f600697a75a69b75a82adfbc5c62fe61",
+  "h": "786e4cc62c6e8f08ed0bf31227a08b62",
   "d": "2026-12-04"
  },
  "/guides/kitchen-gifts/": {
-  "h": "4cf3b19fc56b8e3f8691647cc6e93100",
+  "h": "3868c51e12ea22ce6f97d5f2f4c28e63",
   "d": "2026-12-04"
  },
  "/guides/fragrance-gifts/": {
-  "h": "8f1e9481cce8e76e71394102f835d2cb",
+  "h": "8c5202a22c33b23704f64a56e5e3af44",
   "d": "2026-12-04"
  },
  "/guides/outdoor-gifts/": {
-  "h": "5f52848d39bfe5d33f51cec5ed560d68",
+  "h": "070606f5c7f05fccdf1e01766a09b5dc",
   "d": "2026-12-04"
  },
  "/guides/sleep-gifts/": {
-  "h": "c4a3022da75dae2b588c25975439a53b",
+  "h": "f57469533d5bce043535586709ff4e8b",
   "d": "2026-12-04"
  },
  "/guides/stem-toys/": {
-  "h": "4a45d626ebdfd366fd2cb7b02eb7ee28",
+  "h": "8425127f7dd7f975b3e017ee3a484930",
   "d": "2026-12-04"
  },
  "/guides/hottest-toys-2026/": {
-  "h": "f25532edfb5fd61cad35321676f25e2c",
+  "h": "54cbf2bb4f75f7d1079a11457cd119f9",
   "d": "2026-12-04"
  },
  "/guides/valentines-day-gifts-for-her/": {
-  "h": "27051d78dbb999dab252db1ea7bae02d",
+  "h": "b903c58a610f9e9d1854ceba0993b172",
   "d": "2026-12-04"
  },
  "/guides/valentines-day-gifts-for-him/": {
-  "h": "19b14af83ecd8c6980f457724cd67b8e",
+  "h": "75b831ebd4687e57d1e0fe5faf3f50b9",
   "d": "2026-12-04"
  },
  "/guides/galentines-day-gifts/": {
-  "h": "f95a35ccefd7e1db53d0c35e0965bc87",
+  "h": "d0ba23489e2dc0e25fea3d053d1350bc",
   "d": "2026-12-04"
  },
  "/guides/interactive-toys/": {
-  "h": "2bce27da1371b6170574d54d264f9cfc",
+  "h": "edca073da8a926eda9bbf8aa83ca2c15",
   "d": "2026-12-04"
  },
  "/guides/white-elephant-gifts/": {
-  "h": "c7f4e8ef5ce3daa13b6218b709a0b9fe",
+  "h": "6ee496373b1edc10146c1a5ce6402fba",
   "d": "2026-12-04"
  },
  "/guides/cyber-monday-gift-deals/": {
-  "h": "c9c79ac343b10618cd8344f842a66be5",
+  "h": "f90b9384c42e7c41eaf396f795450710",
   "d": "2026-12-04"
  },
  "/guides/gift-deals/": {
-  "h": "356880baa4f4b1d7aecf8387958fb658",
+  "h": "4178be1d560a5e5073e362548be991e6",
   "d": "2026-12-04"
  },
  "/guides/secret-santa-gifts-under-25/": {
-  "h": "7058e4c255b5e93faa200308e01cce94",
+  "h": "77b27b279b208fd1d8da35941807da00",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-coworkers/": {
-  "h": "1f075b4101c0759be1687aee5c2fec9f",
+  "h": "81bfc713728d618d5c5851b960d9a86e",
   "d": "2026-12-04"
  },
  "/guides/stocking-stuffers-for-adults/": {
-  "h": "a21246891d9a91f0d4f0cd90f41ae0dc",
+  "h": "daf075dfcf49d5c1e956a8c223247b2c",
   "d": "2026-12-04"
  },
  "/guides/stocking-stuffers-for-kids/": {
-  "h": "52fc76724461aa829b9dd723fd5f99a4",
+  "h": "948631f1ea59ca02a64b550149665990",
   "d": "2026-12-04"
  },
  "/guides/last-minute-gifts/": {
-  "h": "12e6dfbc843745774f6ed7aa1e1b9dcf",
+  "h": "1fa6551838a434607d0d8243ac184ac7",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-her-who-has-everything/": {
-  "h": "f00c6e208e0047e53488e703f0c5cfb8",
+  "h": "d18fff4f3ba0e34db9e045e2aab6edf6",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-him-who-has-everything/": {
-  "h": "a79c18a0cb8571b0e31f5e4bfde67a24",
+  "h": "798e134acfd4181964ccbe07759ed20b",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-wife/": {
-  "h": "4ac06f53310de2fe6613039c37dbac25",
+  "h": "f1a13129711b018479644a4f0ec059d2",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-husband/": {
-  "h": "e0361dbf9620b6aa253696a582eaf13c",
+  "h": "d786303ce0d297e46fb11c24448dc3b1",
   "d": "2026-12-04"
  },
  "/guides/birthday-gifts-for-her/": {
-  "h": "122050d39e80b14532b73dd2dc980b7d",
+  "h": "734e7b0266259e67f2fdd2f95189f55f",
   "d": "2026-12-04"
  },
  "/guides/birthday-gifts-for-him/": {
-  "h": "2d117aed34ac13ac83318d00ee22fa08",
+  "h": "d14e4eabc06109184e64c3288ebcdf97",
   "d": "2026-12-04"
  },
  "/guides/anniversary-gifts/": {
-  "h": "cdcacf1d5e1a015d42b54e1687d1d40a",
+  "h": "d46c5ada5ff17f4d3c3d2e535f504da4",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-mom/": {
-  "h": "02cf17f9d13c6ec1253e08f750911702",
+  "h": "5aaeab51a4e31d0981073647c479e3e1",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-dad/": {
-  "h": "af745b3797d83de292a7558cb0ccdf4d",
+  "h": "35dc00e75d4e0b0380230a9b7ecc4b80",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-teachers/": {
-  "h": "8b137eb937d997091d9275add482a2c0",
+  "h": "a3a057f887dafcd85ebdd17157611178",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-teens/": {
-  "h": "26d073c482c376cf74bed195fae89fec",
+  "h": "16c9b5f4d15bebcfebf6f468c0dbc80c",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-boyfriend/": {
-  "h": "9a50946f023a05f56ed4e5f745410423",
+  "h": "3f8ac762e7782dd99bb1e190374441b6",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-girlfriend/": {
-  "h": "08567aade5c8f0e7615f3f910091a8ac",
+  "h": "6b4fdf397202f0535fc055bb0f14ec6c",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-sister/": {
-  "h": "a9f6fecc479c670d8d27f23fc59381b4",
+  "h": "2f82746ec5d2b295012a8b84287317ab",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-brother/": {
-  "h": "0afab930e40d7eb52cec4e13ae00d51f",
+  "h": "75c181a4f9c59229f66b1cf1e89894d5",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-grandpa/": {
-  "h": "7913042a955b4483351903d84e2e9c1d",
+  "h": "85d0aa2ef720dea4e9d588a5c826f542",
   "d": "2026-12-04"
  },
  "/guides/korean-skincare-gifts/": {
-  "h": "22cda35a53bf3a1ca062216dc2fff34a",
+  "h": "6afd2a167e51f47243879e97ff5b0bc4",
   "d": "2026-12-04"
  },
  "/guides/gifts-for-grandma/": {
-  "h": "498ca685876787eed8c24703a25c6231",
+  "h": "1211158f14b97ba78dcd91ebb7038478",
   "d": "2026-12-04"
  },
  "/guides/clean-beauty-gifts/": {
-  "h": "e4120f472b47972ae89b762baeea5e25",
+  "h": "aef31255c9e7d338868a8815fe514d79",
   "d": "2026-12-04"
  },
  "/gift/bluey-light-and-surprise-heeler-house/": {
-  "h": "c9e8b621f9c98ca8b917259b368e3ee8",
+  "h": "a26145b8e8c8b89117205e856110b62a",
   "d": "2026-12-04"
  },
  "/gift/furreal-gabby-the-grow-roar-tiger/": {
@@ -332,7 +332,7 @@
   "d": "2026-12-04"
  },
  "/gift/paw-patrol-the-dino-movie-megasaurus-dino-vehicle/": {
-  "h": "2f447f6d377b8d4161174a5a81b9493b",
+  "h": "feb3b6f1f2d71018c44e95964f5fc719",
   "d": "2026-12-04"
  },
  "/gift/magna-tiles-undersea-adventure-58-piece-set/": {
@@ -348,15 +348,15 @@
   "d": "2026-12-04"
  },
  "/gift/kpop-demon-hunters-huntr-x-zoey-singing-doll/": {
-  "h": "232c25bd3929e7680d354462266783d4",
+  "h": "2bf5c672f79d3dfeda7a7a0f68466f4b",
   "d": "2026-12-04"
  },
  "/gift/furby-kpop-demon-hunters-derpy-tiger-interactive-plush/": {
-  "h": "8e353fb6bf1c6bb798cf0c60c63b351e",
+  "h": "299fe13022e9591e1c4fb24cbb752af3",
   "d": "2026-12-04"
  },
  "/gift/gui-gui-mega-slime-haul/": {
-  "h": "0a5c0d440776481953e09f6eb6f06df7",
+  "h": "9572fd713d200ecb10337b446f2d990f",
   "d": "2026-12-04"
  },
  "/gift/primal-hatch-megalodon-hatching-shark-egg/": {
@@ -368,7 +368,7 @@
   "d": "2026-12-04"
  },
  "/gift/lego-star-wars-smart-play-throne-room-duel-a-wing/": {
-  "h": "19700b53df1173db5629b64aa750c5a3",
+  "h": "1928ef221b356d296f7956fe5e9bde44",
   "d": "2026-12-04"
  },
  "/gift/the-crunchinator-by-mark-rober/": {
@@ -376,11 +376,11 @@
   "d": "2026-12-04"
  },
  "/gift/camp-snap-201-screen-free-digital-camera/": {
-  "h": "63803e1d6b1fd9a02dee8dc3a0713432",
+  "h": "cb44a3f00e4dc69775039ec6d9df92f4",
   "d": "2026-12-04"
  },
  "/gift/mrbeast-the-ultimate-game/": {
-  "h": "c63bce6bc074496c92097a7afddb1c0b",
+  "h": "0a3175a58853042e271784cf60139544",
   "d": "2026-12-04"
  },
  "/gift/kanoodle-fan-edition-20th-anniversary/": {
@@ -388,11 +388,11 @@
   "d": "2026-12-04"
  },
  "/gift/nba-wall-game/": {
-  "h": "b1b499dfec5a9e964cebc922e7f2cf0d",
+  "h": "4dfafa0b949f421a31a1e13dd633ff2b",
   "d": "2026-12-04"
  },
  "/gift/bistro-electric-tea-kettle/": {
-  "h": "2f8a77021c3513043a2caf5fb1d91be4",
+  "h": "ecb58a255a7b0286d9d3310afab52902",
   "d": "2026-12-04"
  },
  "/gift/skylight-calendar-2/": {
@@ -400,11 +400,11 @@
   "d": "2026-12-04"
  },
  "/gift/women-s-scuffette-ii-slipper/": {
-  "h": "7ac3ef51345a9a9c1de3d5912a7cdf0e",
+  "h": "2f3337ffd9fe99f5f746d2e504db5392",
   "d": "2026-12-04"
  },
  "/gift/lego-botanicals-orchid/": {
-  "h": "fc7ee902deb60c04474b5d9d091c5bb6",
+  "h": "a7479da2e7c8ac2c75b908a0c556a821",
   "d": "2026-12-04"
  },
  "/gift/lip-sleeping-mask-gift-set/": {
@@ -424,11 +424,11 @@
   "d": "2026-12-04"
  },
  "/gift/jet-set-kit/": {
-  "h": "060dde94d2729d4c4e0e98b4ec45c0f5",
+  "h": "c51c430154e99e77d3567d46410bc26f",
   "d": "2026-12-04"
  },
  "/gift/bio-collagen-real-deep-mask/": {
-  "h": "43a4ea9af455c655177d4b7754c8af8b",
+  "h": "0b4c6dfd549444a673b9f65b3904873f",
   "d": "2026-12-04"
  },
  "/gift/flexstyle-air-styling-drying-system/": {
@@ -440,11 +440,11 @@
   "d": "2026-12-04"
  },
  "/gift/filtered-showerhead/": {
-  "h": "d72700da9d5f9b0f7423401895b9a5ca",
+  "h": "ce141d4cc9501874b15607358eeefd6a",
   "d": "2026-12-04"
  },
  "/gift/goddess-eau-de-parfum/": {
-  "h": "84ff26951cd5947350715061e52f9084",
+  "h": "3cde6e521c6000df0a698ae7ca4a2c20",
   "d": "2026-12-04"
  },
  "/gift/airtag-4-pack/": {
@@ -464,7 +464,7 @@
   "d": "2026-12-04"
  },
  "/gift/nebula-capsule-3-portable-projector/": {
-  "h": "406af3f3aa9a228a8f673e313456c3a4",
+  "h": "f5cca88e77715ab10de15ab652945d64",
   "d": "2026-12-04"
  },
  "/gift/freesip-32-oz-insulated-water-bottle/": {
@@ -476,11 +476,11 @@
   "d": "2026-12-04"
  },
  "/gift/theragun-mini-3rd-gen/": {
-  "h": "443bd85a05edf6e06cc9b6010da541cc",
+  "h": "8cac39909ab1653fa6d5ada72d416e0e",
   "d": "2026-12-04"
  },
  "/gift/forerunner-165-gps-running-smartwatch/": {
-  "h": "fa8f6420a303ccebfd041e5394995a08",
+  "h": "9496eda6e521ad3b0d2510a78cb697e0",
   "d": "2026-12-04"
  },
  "/gift/oura-ring-4/": {
@@ -492,7 +492,7 @@
   "d": "2026-12-04"
  },
  "/gift/cs-8-digital-video-camera/": {
-  "h": "9aa47d1ff1d60d8ae3a2df24a3b1f659",
+  "h": "58e524ab0cda17ddfebc72730d21974c",
   "d": "2026-12-04"
  },
  "/gift/nintendo-switch-2/": {
@@ -504,11 +504,11 @@
   "d": "2026-12-04"
  },
  "/gift/koda-12-gas-pizza-oven/": {
-  "h": "6485a0ec9f7ef1949ea6de96bc9968c6",
+  "h": "15ed2121ac136a6a3ff5420de4821bcd",
   "d": "2026-12-04"
  },
  "/gift/ray-ban-meta-wayfarer-gen-2-smart-glasses/": {
-  "h": "666830d047a078f18bdf8eb815b64c68",
+  "h": "9a8f89390df42e5d622e68d9e0650325",
   "d": "2026-12-04"
  },
  "/gift/shop-bitzee-disney-interactive-toy-digital-pet/": {
@@ -532,11 +532,11 @@
   "d": "2026-12-04"
  },
  "/gift/shop-laneige-icons-to-go-set/": {
-  "h": "3be7a4338d2d9654edeeeecc397d0c9f",
+  "h": "13860fa3e5c0259d2a33ebb001b94c7b",
   "d": "2026-12-04"
  },
  "/gift/shop-ugg-men-s-tasman-ii/": {
-  "h": "b5ff30d821d059c55075ba7dede7a8e7",
+  "h": "3dd7c9067b40bbc0efb9a102c0e4f9c0",
   "d": "2026-12-04"
  },
  "/gift/shop-jbl-grip-portable-bluetooth-speaker/": {
@@ -548,19 +548,19 @@
   "d": "2026-12-04"
  },
  "/gift/shop-logitech-mx-keys-mini-wireless-keyboard/": {
-  "h": "c95571a628c280a888f4b357c21a4e35",
+  "h": "6d0493742a0000afd81b6bef0aef69b4",
   "d": "2026-12-04"
  },
  "/gift/shop-mega-bloks-first-builders-big-building-bag/": {
-  "h": "f716d7c8c10c49d83d1f42fdd16081bf",
+  "h": "255eec084cda5bedcd34c6c7cb9f1f58",
   "d": "2026-12-04"
  },
  "/gift/shop-coach-6-7-oz-eau-de-toilette-spray-for-men/": {
-  "h": "2f2d896d46099ff27508bfe3dea70eba",
+  "h": "469b319f52e066c30a787640e1c04cf8",
   "d": "2026-12-04"
  },
  "/gift/shop-blissy-silk-pillowcase/": {
-  "h": "eba9b56e926785c6c317e578424de5f1",
+  "h": "648ef319df2ff548a9cb502474d4ee18",
   "d": "2026-12-04"
  },
  "/gift/shop-dyson-airwrap-i-d-multi/": {
@@ -580,7 +580,7 @@
   "d": "2026-12-04"
  },
  "/gift/shop-joyfy-236-pcs-glowing-marble-run-with-motorized-elevator-con/": {
-  "h": "39fee5af500e050676d12b40b56a5eed",
+  "h": "0d862ec192855f336bbdf54533c39f83",
   "d": "2026-12-04"
  },
  "/gift/shop-smush-mart-squishy-banana-toy/": {
@@ -592,7 +592,7 @@
   "d": "2026-12-04"
  },
  "/gift/magic-jellykins-surprise-plush/": {
-  "h": "83bf3cf193d6a794fef7906e3168803b",
+  "h": "7463d70d9b5dfc62188810cfae5be5cf",
   "d": "2026-12-04"
  },
  "/gift/tamagotchi-paradise/": {
@@ -600,7 +600,7 @@
   "d": "2026-12-04"
  },
  "/gift/kpop-demon-hunters-furblets/": {
-  "h": "e46fe8f1d137ee471daea69a2f998418",
+  "h": "52a12c89917e90d4e1e185bd94c20353",
   "d": "2026-12-04"
  },
  "/gift/rainbow-loom-spin-studio/": {
@@ -612,11 +612,11 @@
   "d": "2026-12-04"
  },
  "/gift/orivell-mini-bud-vase-magnets-10-pack/": {
-  "h": "8691b6194bc9c3572708b3b019f24a1f",
+  "h": "0d2f69c9dd8d7a1259532544b27c9d18",
   "d": "2026-12-04"
  },
  "/gift/buddha-board-water-painting-board/": {
-  "h": "d655d9e4120b1f15f261ebbaf0f675d5",
+  "h": "1f249e8ba6af1deaf6ed262bcb2fa914",
   "d": "2026-12-04"
  },
  "/gift/murdoku-murder-mystery-logic-puzzles/": {
@@ -624,7 +624,7 @@
   "d": "2026-12-04"
  },
  "/gift/xiaomi-ultrathin-magnetic-power-bank/": {
-  "h": "9258e43cceaaa4e7dac5fa6369ae5047",
+  "h": "bdced16e7c72024fbb536a84083f1edd",
   "d": "2026-12-04"
  }
 }

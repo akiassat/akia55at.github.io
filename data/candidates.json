@@ -1,44 +1,24 @@
 {
- "updated": "2026-12-03T22:38:49.169Z",
+ "updated": "2026-12-04T03:34:09.297Z",
  "candidates": [
   {
    "phrase": "Are Selling Out",
-   "sources": 4,
-   "mentions": 4,
-   "score": 1.36,
-   "category": "her",
-   "seenAt": {
-    "Target": 4
-   }
-  },
-  {
-   "phrase": "Actually Want",
-   "sources": 2,
-   "mentions": 3,
-   "score": 1.34,
-   "category": "her",
-   "seenAt": {
-    "Target": 3
-   }
-  },
-  {
-   "phrase": "Please Skip the Gift Card",
    "sources": 3,
    "mentions": 3,
-   "score": 0.95,
-   "category": "him",
+   "score": 0.99,
+   "category": "her",
    "seenAt": {
     "Target": 3
    }
   },
   {
    "phrase": "Thought It Through",
-   "sources": 3,
-   "mentions": 3,
-   "score": 0.57,
+   "sources": 2,
+   "mentions": 4,
+   "score": 0.73,
    "category": "him",
    "seenAt": {
-    "Target": 3
+    "Target": 4
    }
   }
  ]
