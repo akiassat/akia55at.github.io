@@ -1,5 +1,5 @@
 {
-  "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts. \"weight\" (default 1) scales a feed's say in the ranking; social-commerce trend sources (TikTok Shop, Whatnot roundups) are a secondary signal at 0.6. Every feed is skipped if its site's robots.txt disallows it; we read titles and summaries only and never republish them.",
+  "_note": "Public RSS/Atom feeds only. News searches go through the GDELT DOC API (free, built for programmatic use); Google News RSS is not used because its robots.txt disallows it. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts. \"weight\" (default 1) scales a feed's say in the ranking; social-commerce trend sources (TikTok Shop, Whatnot roundups) are a secondary signal at 0.6. Every feed is skipped if its site's robots.txt disallows it; we read titles and summaries only and never republish them.",
   "windowDays": 21,
   "halfLifeDays": 4,
   "discover": {
@@ -11,29 +11,29 @@
   },
   "feeds": [
     {
-      "id": "gnews-hot-toys",
+      "id": "news-hot-toys",
       "category": "kids",
-      "url": "https://news.google.com/rss/search?q=%22hottest+toys%22+OR+%22top+toys%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22hottest+toys%22+OR+%22top+toys%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-kids-gifts",
+      "id": "news-kids-gifts",
       "category": "kids",
-      "url": "https://news.google.com/rss/search?q=%22gifts+for+kids%22+trending+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gifts+for+kids%22+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-gifts-her",
+      "id": "news-gifts-her",
       "category": "her",
-      "url": "https://news.google.com/rss/search?q=%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-gifts-him",
+      "id": "news-gifts-him",
       "category": "him",
-      "url": "https://news.google.com/rss/search?q=%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-viral-gifts",
+      "id": "news-viral-gifts",
       "category": null,
-      "url": "https://news.google.com/rss/search?q=%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out%22+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out+gift%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
       "id": "toy-insider",
@@ -46,29 +46,29 @@
       "url": "https://trends.google.com/trending/rss?geo=US"
     },
     {
-      "id": "gnews-bestsellers",
+      "id": "news-bestsellers",
       "category": null,
-      "url": "https://news.google.com/rss/search?q=%22best-selling%22+gift+OR+%22bestseller%22+gift+holiday+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22best-selling+gifts%22+OR+%22best+selling+gifts%22+OR+%22bestselling+gifts%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-amazon-top",
+      "id": "news-amazon-top",
       "category": null,
-      "url": "https://news.google.com/rss/search?q=%22most+wished+for%22+OR+%22movers+and+shakers%22+amazon+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22most+wished+for%22+OR+%22movers+and+shakers%22%29+amazon+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-tech-gifts",
+      "id": "news-tech-gifts",
       "category": "him",
-      "url": "https://news.google.com/rss/search?q=%22tech+gifts%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22tech+gifts%22+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-beauty-gifts",
+      "id": "news-beauty-gifts",
       "category": "her",
-      "url": "https://news.google.com/rss/search?q=%22beauty+gifts%22+OR+%22gift+sets%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22beauty+gifts%22+OR+%22beauty+gift+sets%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-ca-gifts",
+      "id": "news-ca-gifts",
       "category": null,
-      "url": "https://news.google.com/rss/search?q=%22gift+guide%22+canada+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gift+guide%22+sourcecountry%3ACA+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
       "id": "pinterest-etsy",
@@ -183,19 +183,19 @@
       "enabled": false
     },
     {
-      "id": "gnews-unique-her",
+      "id": "news-unique-her",
       "category": "her",
-      "url": "https://news.google.com/rss/search?q=%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-unique-him",
+      "id": "news-unique-him",
       "category": "him",
-      "url": "https://news.google.com/rss/search?q=%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-unique-kids",
+      "id": "news-unique-kids",
       "category": "kids",
-      "url": "https://news.google.com/rss/search?q=%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
       "id": "coolmaterial",
@@ -213,32 +213,25 @@
       "discover": false
     },
     {
-      "id": "gnews-tiktok-shop",
+      "id": "news-tiktok-shop",
       "category": null,
       "weight": 0.6,
       "discover": false,
-      "url": "https://news.google.com/rss/search?q=%22TikTok+Shop%22+(%22best-selling%22+OR+%22best+sellers%22+OR+%22top+products%22+OR+viral)+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22TikTok+Shop%22+%28bestseller+OR+%22best+sellers%22+OR+%22top+products%22+OR+viral%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-tiktok-made-me-buy",
+      "id": "news-tiktok-made-me-buy",
       "category": null,
       "weight": 0.6,
       "discover": false,
-      "url": "https://news.google.com/rss/search?q=%22TikTok+made+me+buy+it%22+OR+%22viral+on+TikTok%22+OR+%22TikTok-famous%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22TikTok+made+me+buy+it%22+OR+%22viral+on+TikTok%22+OR+%22TikTok-famous%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-whatnot",
+      "id": "news-whatnot",
       "category": null,
       "weight": 0.6,
       "discover": false,
-      "url": "https://news.google.com/rss/search?q=Whatnot+(%22live+shopping%22+OR+trending+OR+%22best-selling%22+OR+collectibles)+when:30d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "netinfluencer",
-      "category": null,
-      "weight": 0.6,
-      "discover": false,
-      "url": "https://www.netinfluencer.com/feed/"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Whatnot+%28%22live+shopping%22+OR+collectibles+OR+trending%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=30d&sort=datedesc"
     },
     {
       "id": "tubefilter-whatnot",

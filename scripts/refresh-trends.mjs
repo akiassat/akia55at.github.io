@@ -49,12 +49,15 @@ async function robotsAllows(url) {
   const hit = robotsCache.get(u.origin).filter((r) => matches(r.path)).sort((a, b) => b.path.length - a.path.length || (b.allow ? 1 : -1))[0];
   return !hit || hit.allow;
 }
+let lastGdelt = 0;
 async function fetchFeed(src) {
   if (fixturesDir) {
     const f = join(fixturesDir, src.id + ".xml");
     return existsSync(f) ? readFileSync(f, "utf8") : "";
   }
   if (!(await robotsAllows(src.url))) throw new Error("robots.txt disallows this feed; skipped");
+  // GDELT asks for at most one request every 5 seconds.
+  if (/api\.gdeltproject\.org/.test(src.url)) { const wait = lastGdelt + 5500 - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait)); lastGdelt = Date.now(); }
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 20000);
   try {
