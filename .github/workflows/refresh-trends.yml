@@ -50,6 +50,13 @@ jobs:
       - name: Data-quality gate (drop junk names, implausible deals; warn on odd photos and prices)
         continue-on-error: true
         run: node scripts/check-data.mjs
+      - name: Similar gifts (open embedding model all-MiniLM-L6-v2, CPU; keeps yesterday's on failure)
+        continue-on-error: true
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: |
+          npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
+          node scripts/similar.mjs
       - name: Rebuild pages (gift pages + sitemap)
         run: node scripts/build-pages.mjs
       - name: Pinterest images for each guide
