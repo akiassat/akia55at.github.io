@@ -59,9 +59,15 @@ async function fetchFeed(src) {
   // GDELT asks for at most one request every 5 seconds.
   if (/api\.gdeltproject\.org/.test(src.url)) { const wait = lastGdelt + 5500 - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait)); lastGdelt = Date.now(); }
   const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), 20000);
+  const t = setTimeout(() => ctl.abort(), /gdeltproject/.test(src.url) ? 150000 : 20000);
   try {
-    const r = await fetch(src.url, { headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, text/xml, */*" }, signal: ctl.signal });
+    let r;
+    // GDELT often answers 429 to busy shared IPs (GitHub runners): back off and retry a few times.
+    for (let i = 0; ; i++) {
+      r = await fetch(src.url, { headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, text/xml, */*" }, signal: ctl.signal });
+      if (r.status !== 429 || i >= 3 || !/gdeltproject/.test(src.url)) break;
+      await new Promise((res) => setTimeout(res, 15000 * (i + 1)));
+    }
     if (!r.ok) throw new Error("HTTP " + r.status);
     return await r.text();
   } finally { clearTimeout(t); }

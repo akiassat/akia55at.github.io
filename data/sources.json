@@ -11,29 +11,31 @@
   },
   "feeds": [
     {
-      "id": "news-hot-toys",
+      "id": "news-kids",
       "category": "kids",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22hottest+toys%22+OR+%22top+toys%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22hottest+toys%22+OR+%22top+toys%22+OR+%22gifts+for+kids%22+OR+%22unique+toys%22+OR+%22cool+toys%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "news-kids-gifts",
-      "category": "kids",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gifts+for+kids%22+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-gifts-her",
+      "id": "news-her",
       "category": "her",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+OR+%22beauty+gifts%22+OR+%22unique+gifts+for+her%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "news-gifts-him",
+      "id": "news-him",
       "category": "him",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+OR+%22tech+gifts%22+OR+%22cool+gifts+for+men%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "news-viral-gifts",
+      "id": "news-bestsellers",
       "category": null,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out+gift%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22best-selling+gifts%22+OR+%22bestselling+gifts%22+OR+%22most+wished+for%22+OR+%22movers+and+shakers%22+OR+%22sold+out+gift%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
+    },
+    {
+      "id": "news-social-commerce",
+      "category": null,
+      "weight": 0.6,
+      "discover": false,
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22TikTok+Shop%22+OR+%22TikTok+made+me+buy%22+OR+%22viral+on+TikTok%22+OR+%22viral+gift%22+OR+Whatnot%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
       "id": "toy-insider",
@@ -44,31 +46,6 @@
       "id": "google-trends-us",
       "category": null,
       "url": "https://trends.google.com/trending/rss?geo=US"
-    },
-    {
-      "id": "news-bestsellers",
-      "category": null,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22best-selling+gifts%22+OR+%22best+selling+gifts%22+OR+%22bestselling+gifts%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-amazon-top",
-      "category": null,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22most+wished+for%22+OR+%22movers+and+shakers%22%29+amazon+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-tech-gifts",
-      "category": "him",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22tech+gifts%22+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-beauty-gifts",
-      "category": "her",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22beauty+gifts%22+OR+%22beauty+gift+sets%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-ca-gifts",
-      "category": null,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gift+guide%22+sourcecountry%3ACA+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
     },
     {
       "id": "pinterest-etsy",
@@ -183,21 +160,6 @@
       "enabled": false
     },
     {
-      "id": "news-unique-her",
-      "category": "her",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-unique-him",
-      "category": "him",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-unique-kids",
-      "category": "kids",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
       "id": "coolmaterial",
       "url": "https://www.coolmaterial.com/feed/",
       "discover": false
@@ -211,27 +173,6 @@
       "id": "yankodesign",
       "url": "https://www.yankodesign.com/feed/",
       "discover": false
-    },
-    {
-      "id": "news-tiktok-shop",
-      "category": null,
-      "weight": 0.6,
-      "discover": false,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22TikTok+Shop%22+%28bestseller+OR+%22best+sellers%22+OR+%22top+products%22+OR+viral%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-tiktok-made-me-buy",
-      "category": null,
-      "weight": 0.6,
-      "discover": false,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22TikTok+made+me+buy+it%22+OR+%22viral+on+TikTok%22+OR+%22TikTok-famous%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=14d&sort=datedesc"
-    },
-    {
-      "id": "news-whatnot",
-      "category": null,
-      "weight": 0.6,
-      "discover": false,
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Whatnot+%28%22live+shopping%22+OR+collectibles+OR+trending%29+sourcelang%3Aenglish&mode=artlist&maxrecords=75&format=rss&timespan=30d&sort=datedesc"
     },
     {
       "id": "tubefilter-whatnot",
