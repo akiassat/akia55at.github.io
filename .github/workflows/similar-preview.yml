@@ -15,7 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
+      - name: Install transformers.js (CPU only; skip the CUDA binary download)
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
       - run: time node scripts/similar.mjs
       - name: Show samples
         run: node -e 'const s=require("./data/similar.json"),g=require("./data/gifts.json").gifts,n=Object.fromEntries(g.map(x=>[x.id,x.name]));for(const id of Object.keys(s).slice(0,25))console.log(n[id]," => ",s[id].map(x=>n[x]).join(" | "))'

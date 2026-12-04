@@ -4,7 +4,7 @@
 // vectors point the same way are similar. Vectors are cached in data/embeddings.json by a hash of the
 // text, so a daily run only embeds new or changed gifts.
 // Output: data/similar.json { "<gift id>": ["<id>", ...] } (up to 6, best first).
-// Needs: npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
+// Needs (CPU only): ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install --no-save --no-package-lock @huggingface/transformers@3.7.5
 // If the library or model can't load, it keeps yesterday's files and exits 0, so the build never breaks.
 // Run: node scripts/similar.mjs
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
