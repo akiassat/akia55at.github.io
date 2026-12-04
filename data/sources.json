@@ -1,5 +1,5 @@
 {
-  "_note": "Public RSS/Atom feeds only. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts.",
+  "_note": "Public RSS/Atom feeds only. News searches go through the GDELT DOC API (free, built for programmatic use); Google News RSS is not used because its robots.txt disallows it. Add or remove feeds freely; category is used to place newly discovered products. Pinterest account feeds (pinterest.com/<user>/feed.rss) are off (\"enabled\": false) until Pinterest allowlists our bot, since its robots.txt disallows unlisted bots; \"discover\": false means a feed only scores known gifts. \"weight\" (default 1) scales a feed's say in the ranking; social-commerce trend sources (TikTok Shop, Whatnot roundups) are a secondary signal at 0.6. Every feed is skipped if its site's robots.txt disallows it; we read titles and summaries only and never republish them.",
   "windowDays": 21,
   "halfLifeDays": 4,
   "discover": {
@@ -11,29 +11,31 @@
   },
   "feeds": [
     {
-      "id": "gnews-hot-toys",
+      "id": "news-kids",
       "category": "kids",
-      "url": "https://news.google.com/rss/search?q=%22hottest+toys%22+OR+%22top+toys%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22hottest+toys%22+OR+%22top+toys%22+OR+%22gifts+for+kids%22+OR+%22unique+toys%22+OR+%22cool+toys%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-kids-gifts",
-      "category": "kids",
-      "url": "https://news.google.com/rss/search?q=%22gifts+for+kids%22+trending+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-gifts-her",
+      "id": "news-her",
       "category": "her",
-      "url": "https://news.google.com/rss/search?q=%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+her%22+OR+%22gifts+for+women%22+OR+%22gifts+for+wife%22+OR+%22beauty+gifts%22+OR+%22unique+gifts+for+her%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-gifts-him",
+      "id": "news-him",
       "category": "him",
-      "url": "https://news.google.com/rss/search?q=%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22gifts+for+him%22+OR+%22gifts+for+men%22+OR+%22gifts+for+husband%22+OR+%22tech+gifts%22+OR+%22cool+gifts+for+men%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
-      "id": "gnews-viral-gifts",
+      "id": "news-bestsellers",
       "category": null,
-      "url": "https://news.google.com/rss/search?q=%22viral+gift%22+OR+%22tiktok+made+me+buy%22+OR+%22sold+out%22+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22best-selling+gifts%22+OR+%22bestselling+gifts%22+OR+%22most+wished+for%22+OR+%22movers+and+shakers%22+OR+%22sold+out+gift%22%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
+    },
+    {
+      "id": "news-social-commerce",
+      "category": null,
+      "weight": 0.6,
+      "discover": false,
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22TikTok+Shop%22+OR+%22TikTok+made+me+buy%22+OR+%22viral+on+TikTok%22+OR+%22viral+gift%22+OR+Whatnot%29+sourcelang%3Aenglish&mode=artlist&maxrecords=150&format=rss&timespan=14d&sort=datedesc"
     },
     {
       "id": "toy-insider",
@@ -44,31 +46,6 @@
       "id": "google-trends-us",
       "category": null,
       "url": "https://trends.google.com/trending/rss?geo=US"
-    },
-    {
-      "id": "gnews-bestsellers",
-      "category": null,
-      "url": "https://news.google.com/rss/search?q=%22best-selling%22+gift+OR+%22bestseller%22+gift+holiday+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-amazon-top",
-      "category": null,
-      "url": "https://news.google.com/rss/search?q=%22most+wished+for%22+OR+%22movers+and+shakers%22+amazon+gift+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-tech-gifts",
-      "category": "him",
-      "url": "https://news.google.com/rss/search?q=%22tech+gifts%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-beauty-gifts",
-      "category": "her",
-      "url": "https://news.google.com/rss/search?q=%22beauty+gifts%22+OR+%22gift+sets%22+2026+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-ca-gifts",
-      "category": null,
-      "url": "https://news.google.com/rss/search?q=%22gift+guide%22+canada+when:14d&hl=en-CA&gl=CA&ceid=CA:en"
     },
     {
       "id": "pinterest-etsy",
@@ -183,21 +160,6 @@
       "enabled": false
     },
     {
-      "id": "gnews-unique-her",
-      "category": "her",
-      "url": "https://news.google.com/rss/search?q=%22unique+gifts+for+her%22+OR+%22unusual+gifts+for+women%22+OR+%22gifts+for+women+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-unique-him",
-      "category": "him",
-      "url": "https://news.google.com/rss/search?q=%22cool+gifts+for+men%22+OR+%22unique+gifts+for+him%22+OR+%22gifts+for+men+who+have+everything%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
-      "id": "gnews-unique-kids",
-      "category": "kids",
-      "url": "https://news.google.com/rss/search?q=%22unique+toys%22+OR+%22cool+toys%22+OR+%22unusual+gifts+for+kids%22+when:14d&hl=en-US&gl=US&ceid=US:en"
-    },
-    {
       "id": "coolmaterial",
       "url": "https://www.coolmaterial.com/feed/",
       "discover": false
@@ -211,6 +173,20 @@
       "id": "yankodesign",
       "url": "https://www.yankodesign.com/feed/",
       "discover": false
+    },
+    {
+      "id": "tubefilter-whatnot",
+      "category": null,
+      "weight": 0.6,
+      "discover": false,
+      "url": "https://www.tubefilter.com/category/whatnot/feed/"
+    },
+    {
+      "id": "buzzfeed-shopping",
+      "category": null,
+      "weight": 0.6,
+      "discover": false,
+      "url": "https://www.buzzfeed.com/shopping.xml"
     }
   ]
 }

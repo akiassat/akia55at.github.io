@@ -6,7 +6,7 @@
 //
 //   SERPAPI_KEY=... node scripts/search-interest.mjs
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,14 +30,14 @@ const rankAll = () => {
     data.gifts.filter((g) => g.category === cat).sort((a, b) => (b.trend?.score || 0) - (a.trend?.score || 0)).forEach((g, i) => { if (g.trend) g.trend.rank = i + 1; });
   }
 };
-// No SerpApi today: reuse each gift's last search reading (up to 14 days old) so the ranking doesn't collapse
+// No SerpApi today: reuse each gift's last search reading (up to 7 days old) so the ranking doesn't collapse
 // into ties overnight. Older readings are dropped, so stale demand doesn't steer the list for long.
 if (!STATUS.ok) {
   let reused = 0;
   for (const g of data.gifts) {
     const s = g.trend && g.trend.search;
     if (!s) continue;
-    if (ageDays(s.checked) > 14) { delete g.trend.search; continue; }
+    if (ageDays(s.checked) > 7) { delete g.trend.search; continue; }
     g.trend.score = r2((g.trend.score || 0) + bonusOf(s));
     reused++;
   }
@@ -51,9 +51,9 @@ if (!STATUS.ok) {
 const termOf = (g) => (CFG.terms[g.id] || g.name.replace(/\(.*?\)/g, "").split(/ - | with |:|,/)[0]
   .replace(/\b\d+(-inch|-pack|-piece| pcs| oz)\b/gi, "").replace(/\s+/g, " ").trim().split(" ").slice(0, 3).join(" ")).toLowerCase();
 
-async function trends(terms) {
+async function trends(terms, date = "today 1-m") {
   const u = new URL("https://serpapi.com/search.json");
-  u.search = new URLSearchParams({ engine: "google_trends", q: [ANCHOR, ...terms].join(","), data_type: "TIMESERIES", date: "today 1-m", geo: "US", api_key: KEY }).toString();
+  u.search = new URLSearchParams({ engine: "google_trends", q: [ANCHOR, ...terms].join(","), data_type: "TIMESERIES", date, geo: "US", api_key: KEY }).toString();
   let j;
   try {
     const r = await fetch(u);
@@ -71,7 +71,7 @@ async function trends(terms) {
 const byTerm = new Map();
 for (const g of data.gifts) { const t = termOf(g); if (t && t !== ANCHOR) (byTerm.get(t) || byTerm.set(t, []).get(t)).push(g); }
 const terms = [...byTerm.keys()];
-const result = new Map();
+const result = new Map(), daily = new Map();
 let calls = 0;
 for (let i = 0; i < terms.length && calls < MAX_CALLS; i += 4) {
   const batch = terms.slice(i, i + 4);
@@ -84,8 +84,29 @@ for (let i = 0; i < terms.length && calls < MAX_CALLS; i += 4) {
     const v = s[k + 1];
     const recent = mean(v.slice(-7)), earlier = mean(v.slice(0, 14));
     result.set(t, { level: r2(recent / anchorLevel), momentum: r2((recent + 1) / (earlier + 1)) });
+    daily.set(t, { checked: NOW, values: v.map((x, j) => r2(x / Math.max(1, s[0][j] || 1))) });
   });
 }
+
+// Keep the readings as training data for the ranking model after SerpApi ends (~Dec 25, 2026): every daily
+// 30-day series (scaled to the anchor gift, so all terms are comparable), plus a one-time 12-month weekly
+// backfill per term, a few batches a day, so the model can learn seasonality.
+const HIST = join(root, "data", "trends-history.json");
+const hist = existsSync(HIST) ? JSON.parse(readFileSync(HIST, "utf8")) : { anchor: ANCHOR, daily: {}, weekly: {} };
+for (const [t, r] of daily) hist.daily[t] = r;
+const needYear = terms.filter((t) => !hist.weekly[t]);
+let yearCalls = 0;
+for (let i = 0; i < needYear.length && yearCalls < (CFG.backfillCallsPerDay ?? 12); i += 4) {
+  const batch = needYear.slice(i, i + 4);
+  yearCalls++;
+  const sY = await trends(batch, "today 12-m");
+  if (!sY) continue;
+  const a = sY[0];
+  batch.forEach((t, k) => { hist.weekly[t] = { checked: NOW, values: sY[k + 1].map((v, j) => r2(v / Math.max(1, a[j] || 1))) }; });
+}
+hist.updated = NOW;
+writeFileSync(HIST, JSON.stringify(hist));
+console.log(`Trends history: ${Object.keys(hist.daily).length} daily series, ${Object.keys(hist.weekly).length} 12-month series (${yearCalls} backfill searches today).`);
 
 let scored = 0;
 for (const g of data.gifts) {
