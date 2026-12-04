@@ -32,7 +32,11 @@ async function findArticle(q, mustHave, isBrand) {
   const hits = j.query.search || [];
   // Accept only a title whose words are all in the query (e.g. "Oura Ring", "Stanley (brand)"), never a loose topic page.
   for (const h of hits) {
+    // A film, show, album or book named like the toy is not the toy ("Primal (TV series)" for Primal Hatch).
+    if (/\((tv series|film|album|song|novel|band|video game|book|series|season|episode|soundtrack|musician|footballer)[^)]*\)/i.test(h.title)) continue;
     const t = tokens(h.title.replace(/\s*\(.*?\)\s*/g, " "));
+    // A product article needs at least two words ("Oura Ring", "Lego Star Wars"); one word is a brand, checked separately.
+    if (!isBrand && t.length < 2) continue;
     // A brand article must read like a company page, so "Apple" the fruit can't stand in for Apple Inc.
     if (isBrand && !/\b(company|brand|manufacturer|corporation|founded|headquartered|retailer|maker)\b/i.test(h.snippet || "")) continue;
     if (t.length && t.every((w) => mustHave.has(w))) return h.title;

@@ -44,7 +44,9 @@ async function robotsAllows(url) {
     robotsCache.set(u.origin, rules);
   }
   const path = u.pathname + u.search;
-  const hit = robotsCache.get(u.origin).filter((r) => path.startsWith(r.path.replace(/\*.*$/, ""))).sort((a, b) => b.path.length - a.path.length)[0];
+  // Google-style matching: "*" is any run of characters, a trailing "$" anchors the end, longest rule wins.
+  const matches = (rule) => new RegExp("^" + rule.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$")).test(path);
+  const hit = robotsCache.get(u.origin).filter((r) => matches(r.path)).sort((a, b) => b.path.length - a.path.length || (b.allow ? 1 : -1))[0];
   return !hit || hit.allow;
 }
 async function fetchFeed(src) {
