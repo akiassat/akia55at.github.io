@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # keyless sign-in to Google (Search Console, YouTube); no stored Google keys
 
 concurrency:
   group: refresh-trends
@@ -50,6 +51,27 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/search-interest.mjs
+      - name: Sign in to Google without keys (workload identity; read-only Search Console + YouTube)
+        id: google
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/324095482909/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: hgl-actions@hotgiftlist-data.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/youtube.readonly
+          create_credentials_file: false
+      - name: YouTube buzz (new creator videos per gift this week vs before; free YouTube Data API)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/youtube-buzz.mjs
+      - name: Search Console (what people searched before seeing our pages; history for the model)
+        continue-on-error: true
+        env:
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/search-console.mjs
       - name: Wikipedia page views per gift and brand (free; public interest + years of history for the model)
         continue-on-error: true
         run: node scripts/wiki-views.mjs
