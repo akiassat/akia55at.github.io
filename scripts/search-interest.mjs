@@ -10,8 +10,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { serpapiStatus, ageDays } from "./serpapi-status.mjs";
 const KEY = process.env.SERPAPI_KEY;
-if (!KEY) { console.log("SERPAPI_KEY not set; skipping search interest."); process.exit(0); }
+const STATUS = await serpapiStatus(KEY);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(root, "data", "gifts.json");
@@ -20,19 +21,45 @@ const data = JSON.parse(readFileSync(DATA, "utf8"));
 const ANCHOR = CFG.anchor || "ember mug";
 const MAX_CALLS = CFG.maxCalls || 40;
 const NOW = new Date().toISOString();
+const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
+const r2 = (x) => Math.round(x * 100) / 100;
+// Level 1 = searched as much as the anchor gift. log2 keeps a mega-brand from drowning out everything else.
+const bonusOf = (res) => 4 * Math.log2(1 + res.level) + 2 * Math.max(-0.5, Math.min(2, res.momentum - 1));
+const rankAll = () => {
+  for (const cat of ["kids", "her", "him"]) {
+    data.gifts.filter((g) => g.category === cat).sort((a, b) => (b.trend?.score || 0) - (a.trend?.score || 0)).forEach((g, i) => { if (g.trend) g.trend.rank = i + 1; });
+  }
+};
+// No SerpApi today: reuse each gift's last search reading (up to 14 days old) so the ranking doesn't collapse
+// into ties overnight. Older readings are dropped, so stale demand doesn't steer the list for long.
+if (!STATUS.ok) {
+  let reused = 0;
+  for (const g of data.gifts) {
+    const s = g.trend && g.trend.search;
+    if (!s) continue;
+    if (ageDays(s.checked) > 14) { delete g.trend.search; continue; }
+    g.trend.score = r2((g.trend.score || 0) + bonusOf(s));
+    reused++;
+  }
+  rankAll();
+  writeFileSync(DATA, JSON.stringify(data, null, 1));
+  console.log(`SerpApi unavailable (${STATUS.reason}); reused the last search reading for ${reused} gifts.`);
+  process.exit(0);
+}
 
 // Fallback phrase: the start of the product name, without sizes, pack counts or subtitles.
 const termOf = (g) => (CFG.terms[g.id] || g.name.replace(/\(.*?\)/g, "").split(/ - | with |:|,/)[0]
   .replace(/\b\d+(-inch|-pack|-piece| pcs| oz)\b/gi, "").replace(/\s+/g, " ").trim().split(" ").slice(0, 3).join(" ")).toLowerCase();
-const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
-const r2 = (x) => Math.round(x * 100) / 100;
 
 async function trends(terms) {
   const u = new URL("https://serpapi.com/search.json");
   u.search = new URLSearchParams({ engine: "google_trends", q: [ANCHOR, ...terms].join(","), data_type: "TIMESERIES", date: "today 1-m", geo: "US", api_key: KEY }).toString();
-  const r = await fetch(u);
-  if (!r.ok) { console.warn("SerpApi trends", r.status, terms.join(", ")); return null; }
-  const j = await r.json();
+  let j;
+  try {
+    const r = await fetch(u);
+    if (!r.ok) { console.warn("SerpApi trends", r.status, terms.join(", ")); return null; }
+    j = await r.json();
+  } catch (e) { console.warn("SerpApi trends fetch failed", e.message); return null; }
   const rows = j.interest_over_time && j.interest_over_time.timeline_data;
   if (!rows || !rows.length) { console.warn("No trend data for", terms.join(", "), j.error || ""); return null; }
   // One series per query, in order: [anchor, ...terms].
@@ -65,15 +92,12 @@ for (const g of data.gifts) {
   const t = termOf(g);
   const res = result.get(t);
   if (!res || !g.trend) continue;
-  // Level 1 = searched as much as the anchor gift. log2 keeps a mega-brand from drowning out everything else.
-  const bonus = 4 * Math.log2(1 + res.level) + 2 * Math.max(-0.5, Math.min(2, res.momentum - 1));
+  const bonus = bonusOf(res);
   g.trend.search = { term: t, level: res.level, momentum: res.momentum, checked: NOW };
   g.trend.score = r2((g.trend.score || 0) + bonus);
   scored++;
 }
 // Rank within each category after the new scores.
-for (const cat of ["kids", "her", "him"]) {
-  data.gifts.filter((g) => g.category === cat).sort((a, b) => (b.trend?.score || 0) - (a.trend?.score || 0)).forEach((g, i) => { if (g.trend) g.trend.rank = i + 1; });
-}
+rankAll();
 writeFileSync(DATA, JSON.stringify(data, null, 1));
 console.log(`Search interest: ${calls} searches, ${result.size} phrases, ${scored} gifts scored.`);

@@ -151,9 +151,12 @@ async function verifyBestBuy(g) {
     const r = await fetch(`https://api.bestbuy.com/v1/products(${terms})?apiKey=${key}&format=json&show=sku,name,salePrice,url,onlineAvailability&pageSize=1`);
     const j = await r.json();
     const p = j.products && j.products[0];
-    if (p && p.onlineAvailability) {
+    // Only a listing that clearly names this product (pageSize=1 returns the best hit, not necessarily a match).
+    const want = words(g.name), have = new Set(words(p ? p.name : ""));
+    const match = want.length && want.filter((w) => have.has(w)).length / want.length >= 0.6;
+    if (p && p.onlineAvailability && match) {
       const o = g.offers.find((x) => x.retailer === "Best Buy") || (g.offers.push({ retailer: "Best Buy" }), g.offers[g.offers.length - 1]);
-      Object.assign(o, { url: p.url, price: p.salePrice, verified: true });
+      Object.assign(o, { url: p.url, price: p.salePrice, verified: true, checked: new Date().toISOString() });
       if (g.price == null) g.price = p.salePrice;
     }
   } catch (e) { console.warn("Best Buy lookup failed for", g.id, e.message); }
@@ -203,7 +206,7 @@ for (const g of gifts) {
   const old = prev[g.id].score || 0;
   const base = g.source === "seed" ? 1 : 0; // curated picks keep a floor
   const score = +(0.65 * (fresh * 10 + srcs.size * 2) + 0.35 * old + base).toFixed(2);
-  g.trend = { score, mentions: hits, sources: srcs.size, pins, lastSeen: hits ? new Date(NOW).toISOString() : prev[g.id].lastSeen || null };
+  g.trend = { score, mentions: hits, sources: srcs.size, pins, lastSeen: hits ? new Date(NOW).toISOString() : prev[g.id].lastSeen || null, ...(prev[g.id].search ? { search: prev[g.id].search } : {}) };
 }
 
 // Discover new products that many sources mention but we don't list yet.

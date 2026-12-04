@@ -11,21 +11,25 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { beautyTags, beautyBrand } from "./beauty-brands.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { serpapiStatus } from "./serpapi-status.mjs";
 
 const KEY = process.env.SERPAPI_KEY;
-if (!KEY) { console.log("SERPAPI_KEY not set; skipping shopping data."); process.exit(0); }
+const STATUS = await serpapiStatus(KEY);
+// No SerpApi (no key, plan ended, month used up): leave gifts.json exactly as it is. Nothing expires, so the
+// category pages keep their gifts; price-history.mjs then stops treating the old prices as fresh.
+if (!STATUS.ok) { console.log(`SerpApi unavailable (${STATUS.reason}); skipping shopping data, keeping current gifts.`); process.exit(0); }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(root, "data", "gifts.json");
 const CFG = JSON.parse(readFileSync(join(root, "data", "shopping.json"), "utf8"));
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 const NOW = new Date().toISOString();
-let calls = 0;
+let calls = 0, okCalls = 0, failStreak = 0;
 
 // Daily budget = searches left this month / days left, minus what search-interest needs and a safety reserve.
 // The account endpoint doesn't count as a search. Falls back to maxCallsPerRun if it can't be read.
 try {
-  const a = await (await fetch(`https://serpapi.com/account.json?api_key=${KEY}`)).json();
+  const a = STATUS.account || await (await fetch(`https://serpapi.com/account.json?api_key=${KEY}`)).json();
   const left = a.plan_searches_left ?? a.total_searches_left;
   if (Number.isFinite(left)) {
     const d = new Date(), daysLeft = Math.max(1, Math.ceil((Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - d) / 864e5));
@@ -43,14 +47,19 @@ const STORE_MAP = [
 const storeOf = (src) => { for (const [re, n] of STORE_MAP) if (re.test(src || "")) return n; return null; };
 
 async function shopping(q) {
-  if (calls >= CFG.maxCallsPerRun) return [];
+  // Five failures in a row means SerpApi is down for us today (key revoked mid-run, quota hit): stop searching.
+  if (calls >= CFG.maxCallsPerRun || failStreak >= 5) return [];
   calls++;
   const u = new URL("https://serpapi.com/search.json");
   u.search = new URLSearchParams({ engine: "google_shopping", q, gl: CFG.country || "us", hl: "en", api_key: KEY }).toString();
-  const r = await fetch(u);
-  if (!r.ok) { console.warn("SerpApi", r.status, q); return []; }
-  const j = await r.json();
-  return j.shopping_results || [];
+  try {
+    const r = await fetch(u);
+    if (!r.ok) { failStreak++; console.warn("SerpApi", r.status, q); return []; }
+    const j = await r.json();
+    if (j.error && !/hasn't returned any results/i.test(j.error)) { failStreak++; console.warn("SerpApi", j.error, q); return []; }
+    failStreak = 0; okCalls++;
+    return j.shopping_results || [];
+  } catch (e) { failStreak++; console.warn("SerpApi fetch failed", e.message, q); return []; }
 }
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -245,6 +254,8 @@ for (const g of [...data.gifts]) {
 // Expire discovered items that have dropped out for a while.
 // Seasonal-lane items stay until their occasion has passed (CFG.laneUntil), so occasion pages don't empty out.
 const laneLive = (g) => g.lane && (CFG.laneUntil || {})[g.lane] && Date.now() < Date.parse((CFG.laneUntil || {})[g.lane]);
-data.gifts = data.gifts.filter((g) => g.source !== "shopping" || laneLive(g) || (Date.now() - Date.parse(g.trend.lastSeen || g.trend.added)) < CFG.expireDays * 864e5);
+// Only when today's searches actually worked: a day of failed searches must not empty the pages.
+if (okCalls === 0) console.warn("No SerpApi search succeeded today; not expiring any gifts.");
+else data.gifts = data.gifts.filter((g) => g.source !== "shopping" || laneLive(g) || (Date.now() - Date.parse(g.trend.lastSeen || g.trend.added)) < CFG.expireDays * 864e5);
 writeFileSync(DATA, JSON.stringify(data, null, 1));
-console.log(`Shopping data: ${calls} searches used.`);
+console.log(`Shopping data: ${calls} searches used (${okCalls} succeeded).`);

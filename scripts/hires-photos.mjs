@@ -13,8 +13,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { serpapiStatus } from "./serpapi-status.mjs";
 const KEY = process.env.SERPAPI_KEY;
-if (!KEY) { console.log("SERPAPI_KEY not set; skipping sharper photos."); process.exit(0); }
+{ const st = await serpapiStatus(KEY); if (!st.ok) { console.log(`SerpApi unavailable (${st.reason}); skipping sharper photos, keeping current ones.`); process.exit(0); } }
 const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || "").split("=")[1] || d;
 const DRY = process.argv.includes("--dry");
 const LIMIT = +arg("limit", 60);
@@ -82,18 +83,22 @@ function bigWalmart(u) {
 async function walmart(q) {
   const u = new URL("https://serpapi.com/search.json");
   u.search = new URLSearchParams({ engine: "walmart", query: q, api_key: KEY }).toString();
-  const r = await fetch(u);
-  if (!r.ok) { console.warn("SerpApi walmart", r.status, q); return null; }
-  const j = await r.json();
-  return j.organic_results || [];
+  try {
+    const r = await fetch(u);
+    if (!r.ok) { console.warn("SerpApi walmart", r.status, q); return null; }
+    const j = await r.json();
+    return j.organic_results || [];
+  } catch (e) { console.warn("SerpApi walmart fetch failed", e.message); return null; }
 }
 
 async function serp(params) {
   const u = new URL("https://serpapi.com/search.json");
   u.search = new URLSearchParams({ ...params, api_key: KEY }).toString();
-  const r = await fetch(u);
-  if (!r.ok) { console.warn("SerpApi", params.engine, r.status); return null; }
-  return r.json();
+  try {
+    const r = await fetch(u);
+    if (!r.ok) { console.warn("SerpApi", params.engine, r.status); return null; }
+    return await r.json();
+  } catch (e) { console.warn("SerpApi fetch failed", e.message); return null; }
 }
 // Width x height of a JPEG, PNG or WebP, read from its header.
 async function dims(url) {
