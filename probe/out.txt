@@ -41,53 +41,26 @@ Disallow: /_comments/
 Disallow: /bookmarks/
 Disallow: /drafts/
 ---
-✗ news-hot-toys: HTTP 429
-✗ news-kids-gifts: HTTP 429
-✗ news-gifts-her: HTTP 429
-✗ news-gifts-him: fetch failed
-✗ news-viral-gifts: HTTP 429
+✓ news-kids: 19 items
+✗ news-her: fetch failed
+✗ news-him: fetch failed
+✗ news-bestsellers: fetch failed
+✗ news-social-commerce: fetch failed
 ✓ toy-insider: 10 items
 ✓ google-trends-us: 10 items
-✗ news-bestsellers: HTTP 429
-✗ news-amazon-top: fetch failed
-✗ news-tech-gifts: fetch failed
-✗ news-beauty-gifts: HTTP 429
-✗ news-ca-gifts: HTTP 429
-✗ news-unique-her: HTTP 429
-✗ news-unique-him: HTTP 429
-✗ news-unique-kids: HTTP 429
 ✓ coolmaterial: 16 items
 ✓ gadgetflow: 20 items
 ✓ yankodesign: 16 items
-✓ news-tiktok-shop: 0 items
-✓ news-tiktok-made-me-buy: 4 items
-✗ news-whatnot: HTTP 429
 ✓ tubefilter-whatnot: 0 items
 ✓ buzzfeed-shopping: 48 items
-Scored 201 gifts from 124 items across 7 sources; 0 candidates.
----
-GDELT 429 giggle max elmo
-GDELT 429 bluey heeler house
-GDELT 429 play doh kitchen
-GDELT 429 paw patrol megasaurus
-GDELT 429 magna tiles undersea
-GDELT fetch failed cheery lane house fetch failed
-GDELT 429 kpop demon hunters doll
-GDELT 429 derpy tiger furby
-GDELT 429 gui gui slime
-GDELT 429 primal hatch
-GDELT 429 lego roller coaster
-GDELT is refusing us today; stopping.
-News buzz: 3 terms checked today, 3 cached, 0 gifts scored from news.
+Scored 201 gifts from 139 items across 7 sources; 0 candidates.
 ---
 Wikipedia: 40 lookups, 10 articles mapped, 10 view series fetched, 12 gifts scored.
 ---
-furreal-gabby-the-grow-roar-tiger {"term":"furreal tiger","n7":0,"momentum":1,"checked":"2026-12-04T03:22:40.395Z"} {}
 play-doh-super-sizzlin-kitchen-playset {} {"title":"Play-Doh","own":false,"views7":362,"momentum":1.18}
 paw-patrol-the-dino-movie-megasaurus-dino-vehicle {} {"title":"Spin Master","own":false,"views7":280,"momentum":0.97}
 cheery-lane-modular-play-house-figures {} {"title":"Melissa & Doug","own":false,"views7":67,"momentum":0.95}
-tonies-cuddle-minnie-mouse-audio-plush {"term":"tonies minnie","n7":0,"momentum":1,"checked":"2026-12-04T03:22:40.395Z"} {"title":"Tonies","own":false,"views7":124,"momentum":1.12}
-pokemon-pikachu-puppetronic-interactive-plush {"term":"puppetronic pikachu","n7":0,"momentum":1,"checked":"2026-12-04T03:22:40.395Z"} {}
+tonies-cuddle-minnie-mouse-audio-plush {} {"title":"Tonies","own":false,"views7":124,"momentum":1.12}
 kpop-demon-hunters-huntr-x-zoey-singing-doll {} {"title":"KPop Demon Hunters","own":true,"views7":4985,"momentum":0.94}
 lego-city-lava-land-roller-coaster-park-60501 {} {"title":"Lego","own":false,"views7":1923,"momentum":1.17}
 lego-star-wars-smart-play-throne-room-duel-a-wing {} {"title":"Lego Star Wars","own":true,"views7":174,"momentum":1.05}
