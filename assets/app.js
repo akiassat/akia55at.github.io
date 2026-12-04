@@ -492,7 +492,8 @@
     }).catch(function (err) {
       console.error(err);
       var el = document.getElementById("list") || document.getElementById("hot") || document.getElementById("pdp");
-      if (el) el.innerHTML = '<div class="empty">Could not load gifts right now. Please refresh.</div>';
+      // Keep the pre-rendered cards if they are there; only show the error on an empty page.
+      if (el && !el.querySelector(".card, .prose")) el.innerHTML = '<div class="empty">Could not load gifts right now. Please refresh.</div>';
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
