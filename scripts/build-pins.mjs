@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { pinHTML } from "./pins.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Pin design (one of PIN_VARIANTS in pins.mjs). Ali picks the look.
+// Pin design (one of PIN_VARIANTS in pins.mjs). the owner picks the look.
 const STYLE = process.env.PIN_STYLE || JSON.parse(readFileSync(join(root, "data", "site.json"), "utf8")).pinStyle;
 if (!STYLE) { console.log("No pin design chosen yet (data/site.json pinStyle); skipping pins."); process.exit(0); }
 

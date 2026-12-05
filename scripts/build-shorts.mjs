@@ -42,14 +42,14 @@ const usable = guides.map((gd) => ({ ...gd, items: gd.ids.map((id) => byId.get(i
 const day = Math.floor(Date.now() / 86400000);
 const pick = slugs.length ? usable.filter((gd) => slugs.includes(gd.slug))
   : Array.from({ length: Math.min(N, usable.length) }, (_, i) => usable[(day * N + i) % usable.length]);
-// Focus topics (data/site.json focusGuides; Ali 2026-11-30: K-beauty / clean beauty): every other day the first
+// Focus topics (data/site.json focusGuides; owner 2026-11-30: K-beauty / clean beauty): every other day the first
 // Short comes from a focus guide that has enough gifts, rotating through them.
 const focus = usable.filter((gd) => (site.focusGuides || []).includes(gd.slug));
 if (!slugs.length && focus.length && pick.length && day % 2 === 0) pick[0] = focus[Math.floor(day / 2) % focus.length];
 
 // Prices in Shorts. A verified drop (g.deal) is one store's sale price next to that store's own "was" price, so
 // when we show the drop we show that store's sale price, never the typical price (which can be higher than "was":
-// Ali caught "$150 crossed out, $168" on 2026-11-30). Without a real drop we show the typical price alone.
+// We caught "$150 crossed out, $168" on 2026-11-30). Without a real drop we show the typical price alone.
 const shownDeal = (g) => (g.deal && g.deal.pct >= 10 && g.deal.now && g.deal.was > g.deal.now * 1.05 ? g.deal : null);
 const priceOf = (g) => { const d = shownDeal(g); return d ? d.now : g.price; };
 // ---------- shared page frame ----------
@@ -245,13 +245,13 @@ ${tags.map((t) => "#" + t).join(" ")}`;
 };
 
 // ---------- voiceover ----------
-// Kokoro (KOKORO_MODEL + KOKORO_VOICES, natural voice; Ali 2026-11-30: "way more human") or Piper (PIPER_MODEL, older fallback).
+// Kokoro (KOKORO_MODEL + KOKORO_VOICES, natural voice; owner 2026-11-30: "way more human") or Piper (PIPER_MODEL, older fallback).
 // Without either (or if TTS fails) the Short stays silent apart from the music bed.
 const ELEVEN = process.env.ELEVENLABS_API_KEY || "";   // paid, most human voice; takes priority when the secret is set
 const KOKORO = process.env.KOKORO_MODEL && existsSync(process.env.KOKORO_MODEL) && process.env.KOKORO_VOICES && existsSync(process.env.KOKORO_VOICES);
 const VOICE = ELEVEN ? "elevenlabs" : process.env.TTS_ENGINE === "chatterbox" ? "chatterbox" : KOKORO ? process.env.KOKORO_MODEL : process.env.PIPER_MODEL && existsSync(process.env.PIPER_MODEL) ? process.env.PIPER_MODEL : "";
 // Kokoro voice per day so the channel doesn't sound like one synthetic narrator on repeat (all warm American voices).
-const VOICES = (process.env.KOKORO_VOICE || "af_heart").split(",");   // Kokoro's best-rated voice only (Ali: others sounded robotic)
+const VOICES = (process.env.KOKORO_VOICE || "af_heart").split(",");   // Kokoro's best-rated voice only (owner: others sounded robotic)
 const sayUsd = (p) => `${Math.round(p)} dollars`;
 const sayName = (g) => shortName(g).replace(/…$/, "").replace(/\bIII\b/g, "3").replace(/\bII\b/g, "2").replace(/\bUGG\b/g, "Ugg").replace(/\bCOSRX\b/gi, "Cos R X").replace(/(\d+)\s?GB\b/g, "$1 gigabyte").replace(/(\d+)\s?oz\b/gi, "$1 ounce").replace(/\b([A-Z]{2,})\b/g, (w) => (/^(LEGO|NASA)$/.test(w) ? w : w.length <= 3 ? w.split("").join(" ") : w[0] + w.slice(1).toLowerCase())).replace(/&/g, "and").replace(/\boz\b/gi, "ounce").replace(/\bpk\b/gi, "pack").replace(/\s*\(.*?\)/g, "");
 const sayTopic = (gd) => gd.h1.replace(/^Best /, "").replace(/^Gifts for your /, "gifts for your ").replace(/^./, (c) => c.toLowerCase());
@@ -313,7 +313,7 @@ if (process.env.VIDEO_FAKE_IMAGE) {
   const img = readFileSync(process.env.VIDEO_FAKE_IMAGE);
   await tab.route(/gstatic\.com|googleusercontent\.com/, (r) => r.fulfill({ status: 200, contentType: "image/png", body: img }));
 }
-// "mix" (Ali's pick, 2026-11-29): Guess the price, with every third Short a Ranked countdown.
+// "mix" (owner's pick, 2026-11-29): Guess the price, with every third Short a Ranked countdown.
 let jobs = STYLES[0] === "mix" ? pick.map((gd, i) => [gd, (day * N + i) % 3 === 2 ? "ranked" : "guess"])
   : pick.flatMap((gd) => STYLES.map((st) => [gd, st]));
 // Sundays (US Eastern): the day's Short is a longer Top 10 across every category, built from the same ranking.

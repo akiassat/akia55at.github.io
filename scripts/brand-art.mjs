@@ -1,4 +1,4 @@
-// Social profile art (YouTube + X) in three looks for Ali to choose from.
+// Social profile art (YouTube + X) in three looks for the owner to choose from.
 // Usage: node scripts/brand-art.mjs <outDir>  -> <look>-avatar.png (800x800), <look>-yt-banner.png (2560x1440),
 //        <look>-x-header.png (1500x500), plus <look>-preview.png showing all three together.
 import { mkdirSync } from "node:fs";
