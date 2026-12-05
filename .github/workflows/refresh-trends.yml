@@ -146,7 +146,7 @@ jobs:
         continue-on-error: true
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
-          KIT_ALERTS_LIVE: ${{ vars.KIT_ALERTS_LIVE || '1' }}  # Ali approved the dark style 2026-11-29; set repo variable KIT_ALERTS_LIVE=0 to pause
+          KIT_ALERTS_LIVE: ${{ vars.KIT_ALERTS_LIVE || '1' }}  # owner approved the dark style 2026-11-29; set repo variable KIT_ALERTS_LIVE=0 to pause
           ALERT_STYLE: ${{ vars.ALERT_STYLE || 'dark' }}
         run: node scripts/price-alerts.mjs
       - name: Commit updated data

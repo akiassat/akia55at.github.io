@@ -1,4 +1,4 @@
-// Brand lists for the beauty niche on the Women page (Ali, 2026-11-30 and 2026-12-01).
+// Brand lists for the beauty niche on the Women page (owner, 2026-11-30 and 2026-12-01).
 // A gift counts as K-beauty or clean beauty only when its brand is on these lists. Search queries like
 // "korean skincare gift set" also return US brands (The Ordinary, Bubble...), so query tags alone are not trusted.
 // "Clean" is each brand's own positioning; the site never claims a formula is safe or non-toxic.

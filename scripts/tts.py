@@ -2,10 +2,10 @@
 stdin: JSON {"model": path, "voices": path?, "voice": name?, "out": dir, "cues": [{"id": "c0", "text": "..."}]}
 stdout: JSON {"c0": seconds, ...}.
 
-Engines: Chatterbox when "engine" is "chatterbox" (free, most natural open-source voice; Ali 2026-11-30 "stay free"),
+Engines: Chatterbox when "engine" is "chatterbox" (free, most natural open-source voice; the owner 2026-11-30 "stay free"),
 ElevenLabs when "eleven_key" is given (ELEVENLABS_API_KEY), else (picked from the model file):
 - Kokoro (kokoro-v1.0.onnx + voices-v1.0.bin, Apache-2.0): natural, human-sounding narration.
-  Ali asked for a far less robotic voice on 2026-11-30, so this is the default in the workflows.
+  the owner asked for a far less robotic voice on 2026-11-30, so this is the default in the workflows.
 - Piper (*.onnx with a .onnx.json next to it): the older, more robotic fallback.
 Exits non-zero if the engine or model is missing, and build-shorts.mjs then renders a silent video."""
 import json, sys, wave, os
