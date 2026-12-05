@@ -48,6 +48,8 @@ const STORE_MAP = [
   [/etsy/i, "Etsy"], [/ulta/i, "Ulta"], [/sephora/i, "Sephora"], [/nordstrom/i, "Nordstrom"]
 ];
 const storeOf = (src) => { for (const [re, n] of STORE_MAP) if (re.test(src || "")) return n; return null; };
+const squash = (t) => String(t || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+const brandSite = (g, src) => { const b = squash(g.brand), s = squash(src); return b.length >= 3 && s.length >= 3 && (s === b || s.startsWith(b) || (s.length >= 6 && b.startsWith(s))); };
 
 async function shopping(q) {
   // Five failures in a row means SerpApi is down for us today (key revoked mid-run, quota hit): stop searching.
@@ -102,7 +104,9 @@ function applyResults(g, results) {
   if (g.source !== "shopping") results = results.filter((r) => relevant(g, r));
   if (!results.length) console.log(`No matching listing for ${g.id} (${total} results; first: ${(arguments[1] || [])[0]?.title || "-"})`);
   for (const r of results.slice(0, 12)) {
-    const store = storeOf(r.source);
+    // The brand's own web store counts too ("Gentleman Jon" selling the Gentleman Jon kit): a real store price,
+    // shown as "Brand site", so a gift sold mainly by its maker can still get a checked price.
+    const store = storeOf(r.source) || (brandSite(g, r.source) ? "Brand site" : null);
     if (r.extracted_price) prices.push(r.extracted_price);
     if (!store) continue;
     // A store listing at a wildly different price is usually an accessory, a refill or a bundle: don't link it.
@@ -255,7 +259,11 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
 // 2) Enrichment: refresh the gifts checked longest ago (or never), within budget.
 // Every gift, oldest check first, so prices (and price-drop alerts) stay as fresh as the budget allows.
 // Gifts whose photo was never checked against its listing title go first, then the oldest check.
-const queue = data.gifts.slice().sort((a, b) => (a.imageChecked ? 1 : 0) - (b.imageChecked ? 1 : 0) || (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
+// Ahead of both: gifts Google already shows in search (Search Console impressions) that still lack a store price
+// we checked, at most once every 2 days. Without that price their page stays noindex (build-pages qualifies()).
+const unpriced = (g) => (g.trend?.gsc?.impressions || 0) > 0 && !(g.offers || []).some((o) => o.verified && o.price != null)
+  && !(g.shoppingChecked && Date.now() - Date.parse(g.shoppingChecked) < 2 * 864e5);
+const queue = data.gifts.slice().sort((a, b) => (unpriced(a) ? 0 : 1) - (unpriced(b) ? 0 : 1) || (a.imageChecked ? 1 : 0) - (b.imageChecked ? 1 : 0) || (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
 for (const g of queue) {
   if (calls >= CFG.maxCallsPerRun) break;
   const res = await shopping(g.search_query || g.brand + " " + g.name);
