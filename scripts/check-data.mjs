@@ -1,7 +1,7 @@
 // Daily data-quality gate, run after price-history and before build-pages. It removes what should never be
 // published and logs what needs a look, so one bad search result can't reach the homepage again
 // (2026-12-02: a listing titled "Package - Microsoft - XBOX..." became the No. 1 kids gift "Package").
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,7 +9,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(root, "data", "gifts.json");
 const data = JSON.parse(readFileSync(FILE, "utf8"));
 const words = (t) => (t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2);
-const dropped = [], warn = [];
+const HIST_FILE = join(root, "data", "price-history.json");
+const dropped = [], warn = [], badPrice = [];
 
 // Tidy names that carried a store's or brand's tag from a listing title:
 // "Lola Blankets Weighted Blanket Nordstrom", "Premier Comfort Bedding Cozy Plush Throw Blanket Premier Comfort".
@@ -23,6 +24,27 @@ for (const g of data.gifts) {
   }
   if (n !== g.name && n.split(/\s+/).length >= 2) { tidied.push(`${g.name} -> ${n}`); g.name = n; }
 }
+
+// Hand-checked corrections (data/gift-edits.json): a written description in place of the auto-generated rating
+// line, plus fixes for names, brands and categories that a listing title got wrong. The rating isn't lost: it
+// moves to g.rating, which the gift page still shows. Applied every day, so the daily data rebuild can't undo them.
+const EDITS_FILE = join(root, "data", "gift-edits.json");
+const EDITS = existsSync(EDITS_FILE) ? JSON.parse(readFileSync(EDITS_FILE, "utf8")).gifts || {} : {};
+const GENERIC_BLURB = /^(A top-rated pick right now|A less-expected find that shoppers rate|A Korean skincare favorite that shoppers rate|From a popular clean-beauty brand, rated|Popping up across)/;
+const RATING = /([0-5](?:\.\d)?)★ (?:across|from) ([\d,]+) reviews/;
+let edited = 0, written = 0;
+data.gifts = data.gifts.filter((g) => {
+  const e = EDITS[g.id];
+  if (!e) return true;
+  if (e.drop) { dropped.push(`${g.id} (${e.drop})`); return false; }
+  for (const k of ["name", "brand", "category", "search_query"]) if (e[k] && g[k] !== e[k]) { g[k] = e[k]; edited++; }
+  if (e.blurb && g.blurb !== e.blurb && (!g.blurb || GENERIC_BLURB.test(g.blurb))) {
+    const m = RATING.exec(g.blurb || "");
+    if (m) g.rating = { stars: +m[1], reviews: +m[2].replace(/,/g, "") };
+    g.blurb = e.blurb; written++;
+  }
+  return true;
+});
 
 data.gifts = data.gifts.filter((g) => {
   const name = String(g.name || "").trim();
@@ -43,10 +65,23 @@ for (const g of data.gifts) {
   }
   // Headline price far from every store price we hold.
   const ps = (g.offers || []).map((o) => o.price).filter((p) => p != null);
+  // A four-figure price that no store backs up is a misread listing (2026-12-05: a $49 lip set showed "~$6,642").
+  // Show no price rather than a wrong one; the next store check fills it in, and its history rows go too.
+  if (g.source !== "seed" && g.price > 1000 && !ps.some((p) => p >= g.price * 0.6 && p <= g.price * 1.6)) {
+    warn.push(`price ${g.price} removed for ${g.id}: no store price backs it up`);
+    badPrice.push(g.id); g.price = null; g.basePrice = null; delete g.deal;
+    continue;
+  }
   if (g.price && ps.length && ps.every((p) => p < g.price * 0.6 || p > g.price * 1.6)) warn.push(`price ${g.price} far from stores (${ps.join(", ")}) for ${g.id}`);
 }
 
 writeFileSync(FILE, JSON.stringify(data, null, 1));
+if (badPrice.length && existsSync(HIST_FILE)) {
+  const hist = JSON.parse(readFileSync(HIST_FILE, "utf8"));
+  for (const id of badPrice) if (hist.items && hist.items[id]) hist.items[id] = hist.items[id].filter((r) => r[1] <= 1000);
+  writeFileSync(HIST_FILE, JSON.stringify(hist));
+}
+if (edited || written) console.log(`Hand edits: ${written} description(s) written, ${edited} name/brand/category fix(es).`);
 if (tidied.length) console.log(`Tidied ${tidied.length} name(s): ${tidied.join("; ")}`);
 console.log(`Data check: removed ${dropped.length} gift(s)${dropped.length ? ": " + dropped.join(", ") : ""}`);
 for (const w of warn) console.log("::warning::" + w);

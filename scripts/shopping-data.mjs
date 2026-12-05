@@ -230,11 +230,18 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
     }
     if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
     if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
+    // The listing title too: name cleanup can drop the "Men's" or "Big Kids" that says who it's for
+    // (2026-12-05: Harry's Men's shave gel listed under women, Columbia Men's shoes under kids).
+    const who = String(r.title || "");
+    if (category === "her" && /\b(men'?s|mens)\b/i.test(who) && !/\bwomen'?s\b/i.test(who)) continue;
+    if (category === "kids" && /\b(men'?s|mens|women'?s|womens)\b/i.test(who)) continue;
+    if (category !== "kids" && /\b(big kids|little kids|toddlers?)\b|\bkids'/i.test(who)) continue;
     const g = {
       id: "shop-" + slug(name), category, name, brand: (bt && beautyBrand(name)) || brandOf(name), price: Math.round(r.extracted_price), basePrice: Math.round(r.extracted_price), ages: null,
       tags: bt ? ["trending", ...new Set([...(laneTags || []).filter((t) => t !== "kbeauty" && t !== "clean-beauty"), ...bt])] : lane ? ["trending", ...(laneTags || [])] : novel ? ["trending", "unique"] : budget ? ["trending", "budget", "stocking-stuffer"] : ["trending"],
       ...(lane ? { lane } : {}),
       blurb: bt ? (bt.includes("kbeauty") ? `A Korean skincare favorite that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `From a popular clean-beauty brand, rated ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.`) : novel ? `A less-expected find that shoppers rate ${r.rating}★ across ${Number(r.reviews).toLocaleString("en-US")} reviews.` : `A top-rated pick right now: ${r.rating}★ from ${Number(r.reviews).toLocaleString("en-US")} reviews.`,
+      rating: { stars: r.rating, reviews: Number(r.reviews) },
       retailer: storeOf(r.source) || "Amazon", search_query: name, source: "shopping",
       trend: { score: 4 + Math.log10(r.reviews + 1), mentions: 0, sources: 1, isNew: true, added: NOW, since: NOW, lastSeen: NOW, history: [] }
     };
