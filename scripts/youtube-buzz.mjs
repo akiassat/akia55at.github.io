@@ -17,7 +17,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(root, "data", "gifts.json"), HIST = join(root, "data", "youtube-history.json");
 const KEY = process.env.YOUTUBE_API_KEY, TOKEN = process.env.GOOGLE_TOKEN;
 if (!KEY && !TOKEN) { console.log("YouTube: no YOUTUBE_API_KEY or GOOGLE_TOKEN, skipping."); process.exit(0); }
-const LIMIT = Number((process.argv.find((a) => a.startsWith("--limit=")) || "").split("=")[1]) || 80;
+const LIMIT_ARG = (process.argv.find((a) => a.startsWith("--limit=")) || "").split("=")[1];
+const LIMIT = LIMIT_ARG !== undefined && Number.isFinite(+LIMIT_ARG) ? +LIMIT_ARG : 80; // --limit=0 = re-apply readings only
 const DAY = 864e5, NOW = new Date(), TODAY = NOW.toISOString().slice(0, 10);
 const r2 = (x) => Math.round(x * 100) / 100;
 const age = (iso) => (iso ? (Date.now() - Date.parse(iso)) / DAY : Infinity);
