@@ -11,6 +11,19 @@ const data = JSON.parse(readFileSync(FILE, "utf8"));
 const words = (t) => (t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2);
 const dropped = [], warn = [];
 
+// Tidy names that carried a store's or brand's tag from a listing title:
+// "Lola Blankets Weighted Blanket Nordstrom", "Premier Comfort Bedding Cozy Plush Throw Blanket Premier Comfort".
+const STORE_TAIL = /\s+(?:at\s+)?(?:Nordstrom|Walmart|Target|Amazon|Ulta(?: Beauty)?|Sephora|Best Buy|Macy'?s|Kohl'?s|Costco)$/i;
+const tidied = [];
+for (const g of data.gifts) {
+  let n = String(g.name || "").trim().replace(STORE_TAIL, "");
+  const w = n.split(/\s+/);
+  for (let k = 3; k >= 1; k--) {
+    if (w.length > k + 2 && w.slice(0, k).join(" ").toLowerCase() === w.slice(-k).join(" ").toLowerCase()) { n = w.slice(0, -k).join(" "); break; }
+  }
+  if (n !== g.name && n.split(/\s+/).length >= 2) { tidied.push(`${g.name} -> ${n}`); g.name = n; }
+}
+
 data.gifts = data.gifts.filter((g) => {
   const name = String(g.name || "").trim();
   // A product name has at least two words, doesn't end in a stray letter ("Zebra F") and isn't just the brand.
@@ -34,5 +47,6 @@ for (const g of data.gifts) {
 }
 
 writeFileSync(FILE, JSON.stringify(data, null, 1));
+if (tidied.length) console.log(`Tidied ${tidied.length} name(s): ${tidied.join("; ")}`);
 console.log(`Data check: removed ${dropped.length} gift(s)${dropped.length ? ": " + dropped.join(", ") : ""}`);
 for (const w of warn) console.log("::warning::" + w);

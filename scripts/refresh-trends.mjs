@@ -241,10 +241,16 @@ for (const g of gifts) {
     for (const [name, re] of RETAILER_RE) if (re.test(d.raw)) seenAt[name] = (seenAt[name] || 0) + 1;
   }
   g.seenAt = seenAt;
-  const old = prev[g.id].score || 0;
+  const p = prev[g.id];
   const base = g.source === "seed" ? 1 : 0; // curated picks keep a floor
-  const score = +(0.65 * (fresh * 10 + srcs.size * 2) + 0.35 * old + base).toFixed(2);
-  g.trend = { score, mentions: hits, sources: srcs.size, pins, lastSeen: hits ? new Date(NOW).toISOString() : prev[g.id].lastSeen || null, ...(prev[g.id].search ? { search: prev[g.id].search } : {}) };
+  // Only the feed part is blended with yesterday's. Blending the whole score used to carry yesterday's search,
+  // Wikipedia and YouTube bonuses forward on top of today's (each bonus counted ~1.5x, more on days with extra runs).
+  const feed = +(0.65 * (fresh * 10 + srcs.size * 2) + 0.35 * (p.feed ?? 0)).toFixed(2);
+  const score = +(feed + base).toFixed(2);
+  // Keep what later steps own (their readings, the day an item arrived); they re-add their bonuses each run.
+  const keep = {};
+  for (const k of ["search", "youtube", "gsc", "added", "since", "history"]) if (p[k] !== undefined) keep[k] = p[k];
+  g.trend = { score, feed, mentions: hits, sources: srcs.size, pins, lastSeen: hits ? new Date(NOW).toISOString() : p.lastSeen || null, ...keep };
 }
 
 // Discover new products that many sources mention but we don't list yet.

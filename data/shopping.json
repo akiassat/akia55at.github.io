@@ -1,12 +1,12 @@
 {
- "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The daily budget is set from the plan's remaining searches (see the script); maxCallsPerRun is only the fallback. planEndsOn: the SerpApi plan is cancelled and ends around this date, so the remaining searches are used up by then.",
+ "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The daily budget is set from the plan's remaining searches (see the script); maxCallsPerRun is only the fallback. planEndsOn: the SerpApi plan is cancelled and ends around this date, so the remaining searches are used up by then. Budget: shopping gets (left / days left) minus reserveForTrends (search-interest incl. backfill), reserveForPhotos and reservePerDay. expireDays 35 (was 21) so discovered gifts don't drop out in the last week before Christmas.",
  "country": "us",
  "planEndsOn": "2026-12-24",
  "maxCallsPerRun": 50,
  "minReviews": 300,
  "minRating": 4.4,
  "maxNewPerCategory": 8,
- "expireDays": 21,
+ "expireDays": 35,
  "useProductPhotos": true,
  "discoveryQueries": [
   {
@@ -488,8 +488,8 @@
  "novelMinReviews": 80,
  "novelExtraPerCategory": 4,
  "maxCallsCap": 140,
- "reserveForTrends": 40,
- "reservePerDay": 8,
+ "reserveForTrends": 52,
+ "reservePerDay": 4,
  "budgetExtraPerCategory": 6,
  "budgetMaxPrice": 25,
  "laneCaps": {
@@ -505,5 +505,6 @@
   "grandparent": "2026-12-26",
   "teen": "2026-12-26",
   "kbeauty": "2027-12-31"
- }
+ },
+ "reserveForPhotos": 12
 }

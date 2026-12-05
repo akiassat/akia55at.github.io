@@ -24,7 +24,9 @@ const NOW = new Date().toISOString();
 const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
 const r2 = (x) => Math.round(x * 100) / 100;
 // Level 1 = searched as much as the anchor gift. log2 keeps a mega-brand from drowning out everything else.
-const bonusOf = (res) => 4 * Math.log2(1 + res.level) + 2 * Math.max(-0.5, Math.min(2, res.momentum - 1));
+// Momentum counts in full only once a term has real volume: at a few percent of the anchor the weekly numbers
+// are mostly 0s and 1s, so "up 5x" there is noise (it was lifting near-zero toys to the top of Kids).
+const bonusOf = (res) => 4 * Math.log2(1 + res.level) + 2 * Math.max(-0.5, Math.min(2, res.momentum - 1)) * Math.min(1, Math.sqrt(res.level / 0.25));
 const rankAll = () => {
   for (const cat of ["kids", "her", "him"]) {
     data.gifts.filter((g) => g.category === cat).sort((a, b) => (b.trend?.score || 0) - (a.trend?.score || 0)).forEach((g, i) => { if (g.trend) g.trend.rank = i + 1; });
