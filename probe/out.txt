@@ -1,0 +1,80 @@
+BEFORE
+== her
+1 31.64 feed=undefined s=23.87/1.47 w=1.05  Kindle 6-Inch
+2 20.44 feed=undefined    COSRX All About Snail Kit
+3 19.14 feed=undefined s=3.51/2.29 w=1.09  Apple Watch Series 12
+4 18.08 feed=undefined s=3.32/2.13 w=0.98  Skylight Calendar 2
+5 14.07 feed=undefined s=1.99/1.86   FlexStyle Air Styling & Drying System
+6 13.84 feed=undefined s=1.5/2.33   Nodpod Weighted Sleep Mask
+7 13.14 feed=undefined s=0.06/2.96   Lola Blankets Weighted Blanket Nordstrom
+8 11.71 feed=undefined s=0.52/1.54   Summer Fridays Lip Butter Balm
+9 10.84 feed=undefined s=1.38/1.49   Dreamer Blanket
+10 10.78 feed=undefined s=1/1.98 w=1.08  Ember Mug 3
+== him
+1 35.05 feed=undefined s=24.71/2.5   Oura Ring 4
+2 27.3 feed=undefined s=16.56/1.06   Nintendo Switch 2
+3 26.58 feed=undefined s=2.87/1.97   Ray-Ban Meta Wayfarer (Gen 2) Smart Glasses
+4 18.56 feed=undefined s=3.94/1.88   Meta Quest 3 512GB
+5 17.65 feed=undefined s=4.54/1.3 w=0.95  AirTag 4-Pack
+6 17.01 feed=undefined s=3.48/2.08 w=1.38  UGG Men's Tasman II
+7 12.89 feed=undefined s=2.02/1.47 w=1.01  QuietComfort Headphones
+8 12.42 feed=undefined s=0.06/1.14   CS-8 Digital Video Camera
+9 10.49 feed=undefined s=0.67/2.37   Slushi Frozen Drink Maker
+10 10.37 feed=undefined s=1.09/1.7 w=1.12  Rambler 20 oz Tumbler
+== kids
+1 18.49 feed=undefined s=0.87/2.18   Camp Snap 201 Screen-Free Digital Camera
+2 16.92 feed=undefined s=0.24/2.16 w=1.08  LEGO Star Wars SMART Play: Throne Room Duel &
+3 13.52 feed=undefined s=0.84/17.68 w=1.58  The Crunchinator by Mark Rober
+4 13.05 feed=undefined s=0.31/5.12 w=0.94  KPop Demon Hunters HUNTR/X Zoey Singing Doll
+5 11.59 feed=undefined s=0.63/2.09   GUI GUI Mega Slime Haul
+6 8.95 feed=undefined s=0.23/1.22   Mega Bloks First Builders Big Building Bag
+7 8.64 feed=undefined s=0.11/5.05   Primal Hatch Megalodon Hatching Shark Egg
+8 8.49 feed=undefined s=0.08/6.14 w=1.18  Play-Doh Super Sizzlin' Kitchen Playset
+9 8.37 feed=undefined s=0.08/3.74   furReal Gabby the Grow & Roar Tiger
+10 8.22 feed=undefined s=0.06/4.86   Bluey Light and Surprise Heeler House
+✓ tubefilter-whatnot: 0 items
+✓ buzzfeed-shopping: 48 items
+Scored 204 gifts from 139 items across 7 sources; 0 candidates.
+SerpApi unavailable (SERPAPI_KEY not set); reused the last search reading for 161 gifts.
+YouTube: 40/40 gifts checked; 40 gifts have a reading.
+Search Console: 57 queries, 31 pages, 11 gift pages with impressions, 1 opportunities.
+Wikipedia: 60 lookups, 57 articles mapped, 57 view series fetched, 66 gifts scored.
+Tidied 2 name(s): Lola Blankets Weighted Blanket Nordstrom -> Lola Blankets Weighted Blanket; Premier Comfort Bedding Cozy Plush Throw Blanket Premier Comfort -> Premier Comfort Bedding Cozy Plush Throw Blanket
+Data check: removed 0 gift(s)
+AFTER
+== her
+1 20.6 feed=0 s=23.87/1.47 w=1.05 yt=3/3/1 Kindle 6-Inch
+2 15.21 feed=5.19 s=1.5/2.33  yt=11/26/1.6 Nodpod Weighted Sleep Mask
+3 13.66 feed=0 s=3.32/2.13 w=0.98 yt=11/15/2.29 Skylight Calendar 2
+4 12.35 feed=0 s=3.51/2.29 w=1.09 yt=14/24/0.88 Apple Watch Series 12
+5 9.08 feed=0 s=1/1.47 w=1.05 yt=10/18/2.97 Goddess Eau de Parfum
+6 9.06 feed=0 s=1.99/1.86  yt=12/12/1 FlexStyle Air Styling & Drying System
+7 7.27 feed=5.01 s=0.06/2.96  yt=0/0/1 Lola Blankets Weighted Blanket
+8 7.2 feed=0 s=1.38/1.49  yt=40/40/1 Dreamer Blanket
+9 7.01 feed=0 s=1/1.98 w=1.08 yt=10/11/1 Ember Mug 3
+10 6.67 feed=0 s=1/1.36  yt=6/15/1.58 Loop Quiet 2 Ear Plugs
+== him
+1 22.75 feed=0 s=24.71/2.5  yt=9/9/1 Oura Ring 4
+2 18.1 feed=0 s=16.56/1.06 w=0.8 yt=32/32/1 Nintendo Switch 2
+3 17.83 feed=6.64 s=2.87/1.97 w=1.32 yt=19/19/1 Ray-Ban Meta Wayfarer (Gen 2) Smart Glasses
+4 14.41 feed=0 s=4.54/1.3 w=0.95 yt=9/14/2.9 AirTag 4-Pack
+5 12.3 feed=0 s=3.94/1.88 w=1.17 yt=20/20/1 Meta Quest 3 512GB
+6 10.32 feed=0 s=3.48/2.08 w=1.38 yt=1/10/0.49 UGG Men's Tasman II
+7 9.6 feed=7.71 s=0.12/2 w=1.08 yt=3/10/0.57 JBL Grip Portable Bluetooth Speaker
+8 9.58 feed=0 s=1.69/1.42 w=1.03 yt=6/7/6.11 Christian Dior Sauvage Eau de Toilette
+9 8.36 feed=0 s=2.02/1.47 w=1.01 yt=31/31/1 QuietComfort Headphones
+10 7.43 feed=6.5 s=0.06/1.14 w=0.93 yt=5/23/0.4 CS-8 Digital Video Camera
+== kids
+1 18.1 feed=13.96 s=0.24/2.16 w=1.08 yt=0/1/0.7 LEGO Star Wars SMART Play: Throne Room Duel &
+2 16.1 feed=6.73 s=0.84/17.68 w=1.58 yt=5/20/1.08 The Crunchinator by Mark Rober
+3 15.43 feed=13.67 s=0.23/1.22  yt=2/8/1.07 Mega Bloks First Builders Big Building Bag
+4 14.1 feed=7.13 s=0.87/2.18  yt=0/0/1 Camp Snap 201 Screen-Free Digital Camera
+5 10.69 feed=7.71 s=0.36/1.58 w=1.08 yt=5/5/1 JBL Flip 7 Bluetooth Portable Waterproof Spea
+6 10.43 feed=7.64 s=0.06/4.86  yt=0/3/0.43 Peekimo Interactive Pet Charm
+7 7.72 feed=7.71   yt=12/12/1 Marshall Emberton III Portable Bluetooth Spea
+8 6.13 feed=0 s=0.31/5.12 w=0.94 yt=1/11/0.45 KPop Demon Hunters HUNTR/X Zoey Singing Doll
+9 5.99 feed=0 s=0.63/2.09  yt=4/29/0.53 GUI GUI Mega Slime Haul
+10 5.6 feed=0 s=0.6/1.73  yt=19/19/1 Tamagotchi Paradise
+run 2 (same day, should be stable):
+101 with youtube after rerun
+top scores [ 22.98, 22.75, 20.6, 20.21, 20.15 ]
