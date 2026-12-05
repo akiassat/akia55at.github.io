@@ -217,6 +217,20 @@ const longDay = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { 
 const shipOf = (carrier, re) => SHIP.find((x) => x.carrier === carrier && re.test(x.svc));
 const SHIP_ANSWER = [["USPS", /Ground Advantage/, "USPS Ground Advantage"], ["USPS", /^Priority Mail$/, "USPS Priority Mail"], ["UPS", /Next Day Air/, "UPS Next Day Air"], ["FedEx", /Overnight/, "FedEx Overnight"]]
   .map(([c, re, label]) => { const x = shipOf(c, re); return x ? `${label}: ${longDay(x.d)}` : ""; }).filter(Boolean).join(". ") + ".";
+const lastOf = (carrier, re) => { const x = shipOf(carrier, re); return x ? longDay(x.d) : "?"; };
+const SHIP_NOTE = {
+  USPS: "USPS dates are for delivery by Christmas Day in the contiguous US. Ground Advantage covers most boxes and First-Class Mail covers cards and letters. Ship to Alaska and Hawaii about a day earlier.",
+  UPS: "UPS dates are for delivery by Thursday, December 24. UPS Ground has no single cutoff because transit time depends on the distance, so check the UPS time-in-transit tool for your ZIP codes.",
+  FedEx: "FedEx dates are for delivery by Thursday, December 24. FedEx Ground and Home Delivery deadlines depend on how many transit days your route takes, so they are listed by transit time."
+};
+const SHIP_FAQ = [
+  ["What is the last day to ship for Christmas 2026?", `USPS Ground Advantage: ${lastOf("USPS", /Ground Advantage/)}. USPS Priority Mail: ${lastOf("USPS", /^Priority Mail$/)}. Priority Mail Express: ${lastOf("USPS", /Express/)}. UPS Next Day Air and FedEx Overnight: ${lastOf("UPS", /Next Day Air/)}.`],
+  ["What is the last day to mail Christmas packages with USPS?", `${lastOf("USPS", /Ground Advantage/)} for USPS Ground Advantage and First-Class Mail, ${lastOf("USPS", /^Priority Mail$/)} for Priority Mail and ${lastOf("USPS", /Express/)} for Priority Mail Express, for delivery by December 25 in the contiguous US.`],
+  ["What is the last day to ship UPS for Christmas?", `UPS 3 Day Select: ${lastOf("UPS", /3 Day/)}. UPS 2nd Day Air: ${lastOf("UPS", /2nd Day/)}. UPS Next Day Air: ${lastOf("UPS", /Next Day Air/)}. UPS Ground depends on the route.`],
+  ["What is the last day to ship FedEx for Christmas?", `FedEx Ground Economy: ${lastOf("FedEx", /Ground Economy/)}. FedEx Express Saver: ${lastOf("FedEx", /Express Saver/)}. FedEx 2Day: ${lastOf("FedEx", /^2Day/)}. FedEx Overnight: ${lastOf("FedEx", /Overnight/)}.`],
+  ["Do these dates apply to online orders?", "They are the dates a package has to be handed to the carrier. Stores usually need one to three days to pack an order, so order a few days before the date shown."],
+  ["Do USPS, UPS and FedEx deliver on Christmas Day?", "No. All three are closed on December 25, so a package that misses its deadline arrives after Christmas. A digital gift or an e-gift card is the safest backup."]
+];
 const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(NOW_ET)) / 864e5);
 const PROMO = NOW_ET <= "2026-12-02" && DEALS >= 4
   ? `<a class="promo" href="guides/cyber-monday-gift-deals/"><b>Cyber Monday</b><span>${DEALS} trending gifts with verified price drops</span><i>See the deals →</i></a>`
@@ -310,11 +324,9 @@ const pages = {
 </div>`
   }),
   "christmas-shipping-deadlines.html": layout({
-    file: "christmas-shipping-deadlines.html", page: "static", title: `Christmas shipping deadlines 2026: USPS, UPS and FedEx | ${SITE}`,
-    desc: `The last days to ship for Christmas 2026 with USPS, UPS and FedEx, in one table. Plus what to do if you miss them.`,
-    head: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
-      { "@type": "Question", name: `What is the last day to ship for Christmas 2026?`, acceptedAnswer: { "@type": "Answer", text: "USPS Ground Advantage: Thursday, December 17. USPS Priority Mail: Friday, December 18. Priority Mail Express: Saturday, December 19. UPS Next Day Air and FedEx overnight: Wednesday, December 23." } },
-      { "@type": "Question", name: "Do these dates apply to online orders?", acceptedAnswer: { "@type": "Answer", text: "They are the dates a package has to be handed to the carrier. Stores usually need one to three days to pack an order, so order a few days before the date shown." } }] }).replace(/</g, "\\u003c")}</script>`,
+    file: "christmas-shipping-deadlines.html", page: "static", title: `Christmas shipping deadlines 2026: last day to ship USPS, UPS, FedEx | ${SITE}`,
+    desc: `The last day to ship for Christmas 2026: USPS Ground Advantage Dec 17, Priority Mail Dec 18, UPS and FedEx overnight Dec 23. Every carrier deadline in one table.`,
+    head: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: SHIP_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }).replace(/</g, "\\u003c")}</script>`,
     ld: [{ ...collection("Christmas shipping deadlines 2026", "/christmas-shipping-deadlines.html", "The last days to ship for Christmas 2026 with USPS, UPS and FedEx."), "@type": "WebPage" }],
     body: `<div class="page-head prose"><h1>Christmas shipping deadlines 2026</h1><p>The last day each carrier can take a package and still deliver it in time for Christmas, contiguous US. Stores need time to pack orders too, so order two or three days before the date in the table.</p>${(() => {
       const next = SHIP.find((x) => x.d >= NOW_ET);
@@ -326,6 +338,11 @@ const pages = {
 ${SHIP.map((x) => `<tr${x.d < NOW_ET ? ' class="past"' : ""}><td>${shipDay(x.d)}</td><td>${x.carrier}</td><td>${escH(x.svc)}</td></tr>`).join("\n")}
 </tbody></table>
 <p>USPS dates are for delivery by December 25. UPS and FedEx dates are for delivery by December 24. Alaska, Hawaii and US territories need about a day earlier with USPS. Carriers don't guarantee these dates, and all three are closed on Christmas Day. UPS Ground depends on the route; check the UPS time-in-transit tool.</p>
+${["USPS", "UPS", "FedEx"].map((c) => `<h2>${c} Christmas shipping deadlines 2026</h2>
+<ul>${SHIP.filter((x) => x.carrier === c).map((x) => `<li${x.d < NOW_ET ? ' class="past"' : ""}><b>${longDay(x.d)}</b>: ${c} ${escH(x.svc)}</li>`).join("")}</ul>
+<p>${escH(SHIP_NOTE[c])}</p>`).join("\n")}
+<h2>Quick answers</h2>
+${SHIP_FAQ.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 <h2>Missed the deadline?</h2>
 <p>Pick something you can get locally or send digitally. Our <a href="guides/last-minute-gifts/">last-minute gifts</a> guide lists trending picks that big stores usually stock for same-day pickup. <a href="digital-gifts.html">Digital gifts and e-gift cards</a> arrive by email, even on Christmas Eve.</p>
 <h2>Still shopping?</h2>
