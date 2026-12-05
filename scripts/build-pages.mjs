@@ -1089,7 +1089,8 @@ function giftWriteup(g, label) {
   else if (g.source === "shopping") why.push(`It surfaced through shopping trend data, where it is one of the best-reviewed options people are buying right now.`);
   else why.push(`It keeps showing up on this season's ${g.category === "kids" ? "hot-toy lists and parent gift guides" : "gift guides"}, and we track it daily to see whether the buzz is rising or fading.`);
   if (t.pins) why.push(`It also showed up in ${t.pins} recent Pinterest pin${t.pins > 1 ? "s" : ""} from major gift and lifestyle accounts.`);
-  if (g.source === "shopping" && /★/.test(g.blurb || "")) why.push(g.blurb.replace(/^A top-rated pick right now: /, "Shoppers rate it ").replace(/\.$/, "") + ".");
+  if (g.rating && g.rating.reviews) why.push(`Shoppers rate it ${g.rating.stars}★ across ${g.rating.reviews.toLocaleString("en-US")} reviews.`);
+  else if (g.source === "shopping" && /★/.test(g.blurb || "")) why.push(g.blurb.replace(/^A top-rated pick right now: /, "Shoppers rate it ").replace(/\.$/, "") + ".");
   const fits = [...new Set(tags.map((x) => TAG_FOR[x]).filter(Boolean))].slice(0, 3);
   const whoS = g.category === "kids"
     ? `It is a gift for kids${g.ages ? `, best for ages ${g.ages.replace("-", " to ")}` : ""}.`
