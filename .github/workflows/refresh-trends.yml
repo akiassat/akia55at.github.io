@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: node scripts/hires-photos.mjs --limit=130
+        run: node scripts/hires-photos.mjs --limit=6   # ~12 searches; shares the SerpApi budget (see data/shopping.json)
       - name: Search interest (Google Trends via SerpApi)
         continue-on-error: true
         env:

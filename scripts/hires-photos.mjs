@@ -142,7 +142,9 @@ async function googlePhoto(g, q, ref) {
 }
 
 const decode = (t) => String(t || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const due = (g) => !g.imageHi || !g.imageHiChecked || (Date.now() - Date.parse(g.imageHiChecked)) / 864e5 > RECHECK_DAYS;
+// A gift we already tried and couldn't match waits a week before the next try (it used to be retried every day,
+// ~55 wasted searches a day); upgraded photos are re-checked monthly.
+const due = (g) => !g.imageHiChecked || (Date.now() - Date.parse(g.imageHiChecked)) / 864e5 > (g.imageHi ? RECHECK_DAYS : 7);
 const queue = data.gifts
   .filter((g) => (ONLY ? ONLY.has(g.id) : due(g)) && g.category !== "experience")
   .sort((a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0))

@@ -35,8 +35,9 @@ try {
     // Spread what's left over the days until the plan ends: month end, or CFG.planEndsOn if sooner (plan cancelled).
     const d = new Date(), end = Math.min(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1), CFG.planEndsOn ? Date.parse(CFG.planEndsOn) : Infinity);
     const daysLeft = Math.max(1, Math.ceil((end - d) / 864e5));
-    const daily = Math.floor(left / daysLeft) - (CFG.reserveForTrends ?? 40) - (CFG.reservePerDay ?? 8);
-    CFG.maxCallsPerRun = Math.max(20, Math.min(CFG.maxCallsCap ?? 140, daily));
+    // Every SerpApi step shares this: search-interest (daily readings + 12-month backfill) and the photo step.
+    const daily = Math.floor(left / daysLeft) - (CFG.reserveForTrends ?? 52) - (CFG.reserveForPhotos ?? 12) - (CFG.reservePerDay ?? 4);
+    CFG.maxCallsPerRun = Math.max(10, Math.min(CFG.maxCallsCap ?? 140, daily));
     console.log(`SerpApi: ${left} searches left this month (${a.this_month_usage ?? "?"} used), ${daysLeft} days left -> ${CFG.maxCallsPerRun} shopping searches today.`);
   }
 } catch (e) { console.warn("SerpApi account check failed; using maxCallsPerRun", CFG.maxCallsPerRun); }
@@ -216,7 +217,17 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
     if (lane ? (perLane[lane + ":" + category] || 0) >= ((CFG.laneCaps || {})[lane] || 6)
       : budget ? perBudget[category] >= (CFG.budgetExtraPerCategory || 6) || r.extracted_price > (CFG.budgetMaxPrice || 25)
       : novel ? perNovel[category] >= (CFG.novelExtraPerCategory || 4) : perCat[category] >= CFG.maxNewPerCategory) continue;
-    if (known.some((k) => k.includes(low) || low.includes(k.trim()) || sameProduct(k, low))) continue;
+    if (known.some((k) => k.includes(low) || low.includes(k.trim()) || sameProduct(k, low))) {
+      // Still near the top of a gift search: it's still trending, so it shouldn't expire. (Before, lastSeen was only
+      // set on the day an item was found, so every discovered gift expired expireDays later even while trending.)
+      const twin = data.gifts.find((x) => {
+        if (x.source !== "shopping" || !x.trend) return false;
+        const k = `${x.brand || ""} ${x.name}`.toLowerCase(), n = x.name.toLowerCase();
+        return k.includes(low) || low.includes(n) || sameProduct(k, low);
+      });
+      if (twin && twin.trend) twin.trend.lastSeen = NOW;
+      continue;
+    }
     if (category === "him" && /\b(women'?s?|ladies|womens|mom|girls?)\b/i.test(name)) continue;
     if (category === "her" && /\b(men'?s|mens|boys?|dad)\b/i.test(name)) continue;
     const g = {
