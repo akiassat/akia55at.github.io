@@ -26,7 +26,7 @@ window.GIFTPULSE_CONFIG = {
   // into affiliate links automatically. Paste the script URL they give you here.
   autoAffiliateScript: "",   // e.g. "https://s.skimresources.com/js/123456X789.skimlinks.js"
 
-  // Price-drop email sign-up (Ali's pick: design B). Paste the Kit (kit.com) form URL, e.g.
+  // Price-drop email sign-up (the owner's pick: design B). Paste the Kit (kit.com) form URL, e.g.
   // "https://app.kit.com/forms/1234567/subscriptions". Empty = the sign-up box stays hidden (preview with ?preview=signup).
   newsletterForm: "https://app.kit.com/forms/10260108/subscriptions",
 

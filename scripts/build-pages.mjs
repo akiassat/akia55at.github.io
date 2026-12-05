@@ -95,7 +95,7 @@ function fitDesc(d) {
   const s = d.slice(0, 160), dot = s.lastIndexOf(". ");
   return dot >= 90 ? s.slice(0, dot + 1) : s.slice(0, s.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…";
 }
-// FTC-style disclosure, kept short and quiet (Ali, 2026-12-01): placed under the page title and its intro line
+// FTC-style disclosure, kept short and quiet (the owner, 2026-12-01): placed under the page title and its intro line
 // (still before any product link) instead of above everything.
 const AFF_NOTE = `<p class="aff-note">Links may earn us a commission, at no cost to you. <a href="disclosure.html">Learn more</a></p>`;
 function withAffNote(body) {
@@ -627,7 +627,7 @@ const HIST = existsSync(join(root, "data", "price-history.json")) ? JSON.parse(r
 // and prices from at least two stores. Until then it is noindex,follow and left out of the sitemap
 // (Google's thin-affiliate and scaled-content policies; see the growth strategy report).
 const priceStores = (g) => new Set((g.offers || []).filter((o) => o.price != null).map((o) => o.retailer)).size;
-// Also indexable sooner (Ali, 2026-12-02: waiting 14 days missed the December peak): a gift with its own written
+// Also indexable sooner (the owner, 2026-12-02: waiting 14 days missed the December peak): a gift with its own written
 // description (not the generic "A top-rated pick right now: 4.6★..." line), a real photo and at least one
 // store price we checked ourselves. Generic-blurb gifts stay noindex until they get a real description.
 const GENERIC_BLURB = /^(A top-rated pick right now|A less-expected find that shoppers rate|A Korean skincare favorite that shoppers rate|From a popular clean-beauty brand, rated|Popping up across)/;
@@ -668,7 +668,7 @@ const TAG_RULES = [
   ["kitchen", /dutch oven|kettle|\bmug\b|skillet|cookware|blender|espresso|coffee|le creuset/i],
   ["home", /dutch oven|le creuset|candle|lamp|throw\b|blanket/i],
   ["beauty", /laneige|lip|serum|skincare|makeup|moistur|sheet mask/i],
-  // K-beauty and clean beauty (Ali, 2026-11-30: focus some content here). Brand lists, not claims about formulas.
+  // K-beauty and clean beauty (the owner, 2026-11-30: focus some content here). Brand lists, not claims about formulas.
   ["kbeauty", KBEAUTY],
   ["clean-beauty", CLEAN],
   ["fragrance", /eau de|parfum|cologne|perfume|sauvage/i],
@@ -885,7 +885,7 @@ const GUIDES = [
     intro: "Trending gifts for mom: cozy upgrades, home favorites and little luxuries she would never buy herself." },
   { slug: "gifts-for-dad", h1: "Gifts for dad", cat: "him", tags: ["outdoors", "kitchen", "fitness", "grooming", "travel", "entertaining"],
     intro: "Trending gifts for dad: grilling and kitchen gear, fitness upgrades and everyday carry he will use for years." },
-  // Beauty focus (Ali, 2026-11-30): K-beauty and clean beauty, fed by the kbeauty lane in data/shopping.json.
+  // Beauty focus (the owner, 2026-11-30): K-beauty and clean beauty, fed by the kbeauty lane in data/shopping.json.
   { slug: "korean-skincare-gifts", h1: "Korean skincare gifts", cats: ["her", "him"], tags: ["kbeauty"],
     desc: "Korean skincare gifts people are buying right now: Laneige, COSRX, Beauty of Joseon and more. {n} picks with today's prices, updated daily.",
     intro: "K-beauty gifts that feel like a treat: lip masks, sheet masks, serums and full routine sets from the Korean brands people are searching for right now. Ranked every morning from searches and gift-guide mentions, with today's prices.",
@@ -981,7 +981,7 @@ const liveGuides = GUIDES.filter((gd) => !(gd.until && NOW_ET > gd.until))
   .map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4 || gd.keep);
 const thin = (gd) => gd.items.length < 4;
 writeFileSync(join(root, "index.html"), pages["index.html"].replace("<!--PERSONS-->", shopByPerson(new Set(liveGuides.filter((gd) => !thin(gd)).map((gd) => gd.slug)))));
-// Women page niche (Ali, 2026-12-01): a clean and Korean beauty edit above the main list, fed by the kbeauty lane.
+// Women page niche (the owner, 2026-12-01): a clean and Korean beauty edit above the main list, fed by the kbeauty lane.
 function beautyEdit(live) {
   // Only gifts with a store price we confirmed in the last 7 days, shown with that store, so every price here is checkable.
   const storePrice = (g) => (g.offers || []).filter((o) => o.verified && o.price && o.checked && Date.now() - Date.parse(o.checked) < 7 * 864e5).sort((a, b) => a.price - b.price)[0];

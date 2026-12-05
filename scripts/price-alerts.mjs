@@ -1,4 +1,4 @@
-// Price-drop alert emails through Kit (Ali's rule, 2026-11-29): send only when a trending gift NEWLY falls
+// Price-drop alert emails through Kit (the owner's rule, 2026-11-29): send only when a trending gift NEWLY falls
 // at least 10% under its usual price, and never more than 2 emails in any 7 days.
 //
 //   node scripts/price-alerts.mjs --preview          # write email previews (both styles) to previews/, send nothing

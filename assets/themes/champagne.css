@@ -8,7 +8,7 @@
 .hero h1 em,.statement em{background:linear-gradient(100deg,#8c6a35,#c9a35f 50%,#8c6a35);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
 .logo i{background:radial-gradient(circle at 35% 30%,#f3e2bf,#b08a4e 60%,#7d5f30);box-shadow:0 0 14px rgba(176,138,78,.45)}
 
-/* Soft Glow buttons (Ali's pick, 2026-11-29): soft pills, champagne-gold glow on the chosen option,
+/* Soft Glow buttons (the owner's pick, 2026-11-29): soft pills, champagne-gold glow on the chosen option,
    gold gradient on primary buttons, slow sheen on the homepage picker's main button. */
 .chip{border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);color:color-mix(in srgb,var(--ink) 82%,transparent);font-weight:500;transition:all .35s var(--ease)}
 .chip:hover{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:color-mix(in srgb,var(--ink) 14%,transparent)}
