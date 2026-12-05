@@ -1,6 +1,6 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-05T01:12:12.786Z",
+ "updated": "2026-12-05T11:17:50.688Z",
  "range": [
   "2026-11-05",
   "2026-12-04"
@@ -40,6 +40,13 @@
    "impressions": 119,
    "ctr": 0,
    "position": 26.41
+  },
+  {
+   "date": "2026-12-03",
+   "clicks": 0,
+   "impressions": 49,
+   "ctr": 0,
+   "position": 35.59
   }
  ],
  "queries": [
@@ -58,11 +65,18 @@
    "position": 59.5
   },
   {
+   "q": "best christmas card messages",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
    "q": "best gifts for him under 100",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 95.5
+   "position": 93.67
   },
   {
    "q": "best gifts for men 2026 under $100",
@@ -100,6 +114,20 @@
    "position": 78
   },
   {
+   "q": "best self care stocking stuffers",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 46
+  },
+  {
+   "q": "christmas card messages",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
    "q": "christmas shipping deadlines",
    "clicks": 0,
    "impressions": 4,
@@ -130,16 +158,16 @@
   {
    "q": "fort builder lakeshore",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 7,
    "ctr": 0,
-   "position": 21.6
+   "position": 20.43
   },
   {
    "q": "gentleman jon deluxe wet shave kit",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 4,
    "ctr": 0,
-   "position": 17.5
+   "position": 18.25
   },
   {
    "q": "gift for her $50",
@@ -207,9 +235,9 @@
   {
    "q": "gifts for him under $100",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 94.5
+   "position": 93.33
   },
   {
    "q": "gifts for women under $50",
@@ -261,6 +289,20 @@
    "position": 58.5
   },
   {
+   "q": "good secret santa gifts $25",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 67
+  },
+  {
+   "q": "great gifts for guys under $50",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 52
+  },
+  {
    "q": "guaranteed christmas delivery",
    "clicks": 0,
    "impressions": 1,
@@ -305,16 +347,16 @@
   {
    "q": "lakeshore ultimate fort builder",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 35
+   "position": 24.5
   },
   {
    "q": "laneige icons to go set",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 51.5
+   "position": 48.33
   },
   {
    "q": "last day to mail christmas packages",
@@ -326,16 +368,23 @@
   {
    "q": "last day to ship for christmas",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 74
+   "position": 69.67
+  },
+  {
+   "q": "last day to ship ups ground for christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 72
   },
   {
    "q": "luxury gift ideas for women 2026",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 84
+   "position": 80.5
   },
   {
    "q": "melissa & doug super smile dentist play set",
@@ -366,11 +415,25 @@
    "position": 38
   },
   {
+   "q": "play doh super sizzlin kitchen",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 34
+  },
+  {
    "q": "play doh super sizzlin kitchen playset",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 44
+  },
+  {
+   "q": "play-doh sizzlin' kitchen",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 42
   },
   {
    "q": "play-doh sizzling fun kitchen playset",
@@ -387,11 +450,32 @@
    "position": 43
   },
   {
+   "q": "pokemon pikachu puppetronic preorder",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 45
+  },
+  {
    "q": "presents for her under 50",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 79
+  },
+  {
+   "q": "secret santa gifts under $25",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 64
+  },
+  {
+   "q": "ship by date for christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 64
   },
   {
    "q": "shipping dates",
@@ -408,6 +492,20 @@
    "position": 48
   },
   {
+   "q": "sleep gifts",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 67
+  },
+  {
+   "q": "trending gifts for girlfriend",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 19
+  },
+  {
    "q": "under $100 gift ideas",
    "clicks": 0,
    "impressions": 4,
@@ -422,11 +520,18 @@
    "position": 70
   },
   {
-   "q": "usps christmas shipping deadlines",
+   "q": "ups christmas shipping dates",
    "clicks": 0,
    "impressions": 2,
    "ctr": 0,
-   "position": 49
+   "position": 68
+  },
+  {
+   "q": "usps christmas shipping deadlines",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 54
   },
   {
    "q": "when to ship for christmas delivery",
@@ -447,9 +552,9 @@
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-under-50/",
    "clicks": 1,
-   "impressions": 24,
+   "impressions": 25,
    "ctr": 0.04,
-   "position": 50.17
+   "position": 48.64
   },
   {
    "page": "https://hotgiftlist.com/",
@@ -468,16 +573,16 @@
   {
    "page": "https://hotgiftlist.com/christmas-card-messages.html",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 3,
    "ctr": 0,
-   "position": 4
+   "position": 25.33
   },
   {
    "page": "https://hotgiftlist.com/christmas-shipping-deadlines.html",
    "clicks": 0,
-   "impressions": 138,
+   "impressions": 144,
    "ctr": 0,
-   "position": 16.01
+   "position": 18.1
   },
   {
    "page": "https://hotgiftlist.com/gift/bluey-light-and-surprise-heeler-house/",
@@ -494,6 +599,13 @@
    "position": 10
   },
   {
+   "page": "https://hotgiftlist.com/gift/chompsaw-with-inventor-s-workbook/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
    "page": "https://hotgiftlist.com/gift/orivell-mini-bud-vase-magnets-10-pack/",
    "clicks": 0,
    "impressions": 2,
@@ -503,44 +615,51 @@
   {
    "page": "https://hotgiftlist.com/gift/play-doh-super-sizzlin-kitchen-playset/",
    "clicks": 0,
-   "impressions": 6,
+   "impressions": 8,
    "ctr": 0,
-   "position": 45.33
+   "position": 43.5
   },
   {
    "page": "https://hotgiftlist.com/gift/pokemon-pikachu-puppetronic-interactive-plush/",
    "clicks": 0,
-   "impressions": 3,
+   "impressions": 4,
    "ctr": 0,
-   "position": 49
+   "position": 48
+  },
+  {
+   "page": "https://hotgiftlist.com/gift/shop-blissy-silk-pillowcase/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
   },
   {
    "page": "https://hotgiftlist.com/gift/shop-gentleman-jon-deluxe-wet-shave-kit-includes-8-items-safety-r/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 5,
    "ctr": 0,
-   "position": 17.5
+   "position": 16
   },
   {
    "page": "https://hotgiftlist.com/gift/shop-hume-band-2-0/",
    "clicks": 0,
-   "impressions": 6,
+   "impressions": 9,
    "ctr": 0,
-   "position": 6.67
+   "position": 7
   },
   {
    "page": "https://hotgiftlist.com/gift/shop-lakeshore-ultimate-fort-builder/",
    "clicks": 0,
-   "impressions": 9,
+   "impressions": 12,
    "ctr": 0,
-   "position": 19.44
+   "position": 18.67
   },
   {
    "page": "https://hotgiftlist.com/gift/shop-laneige-icons-to-go-set/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 51.5
+   "position": 48.33
   },
   {
    "page": "https://hotgiftlist.com/gift/shop-melissa-doug-super-smile-dentist-play-set/",
@@ -548,6 +667,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 59
+  },
+  {
+   "page": "https://hotgiftlist.com/gift/shop-smush-mart-squishy-banana-toy/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 43.5
   },
   {
    "page": "https://hotgiftlist.com/gift/the-crunchinator-by-mark-rober/",
@@ -559,9 +685,9 @@
   {
    "page": "https://hotgiftlist.com/guides/",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 6,
    "ctr": 0,
-   "position": 6.75
+   "position": 7.17
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-coworkers/",
@@ -571,18 +697,25 @@
    "position": 41.5
   },
   {
+   "page": "https://hotgiftlist.com/guides/gifts-for-girlfriend/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 19
+  },
+  {
    "page": "https://hotgiftlist.com/guides/gifts-for-him-under-100/",
    "clicks": 0,
-   "impressions": 33,
+   "impressions": 39,
    "ctr": 0,
-   "position": 47.91
+   "position": 49.54
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-him-under-50/",
    "clicks": 0,
-   "impressions": 18,
+   "impressions": 22,
    "ctr": 0,
-   "position": 28.89
+   "position": 27.36
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-kids-under-25/",
@@ -601,9 +734,9 @@
   {
    "page": "https://hotgiftlist.com/guides/gifts-under-100/",
    "clicks": 0,
-   "impressions": 9,
+   "impressions": 10,
    "ctr": 0,
-   "position": 51.78
+   "position": 51.3
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-under-50/",
@@ -615,23 +748,30 @@
   {
    "page": "https://hotgiftlist.com/guides/luxury-gifts-for-her/",
    "clicks": 0,
-   "impressions": 6,
+   "impressions": 7,
    "ctr": 0,
-   "position": 20.67
+   "position": 28.71
+  },
+  {
+   "page": "https://hotgiftlist.com/guides/secret-santa-gifts-under-25/",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 50.33
   },
   {
    "page": "https://hotgiftlist.com/guides/sleep-gifts/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 3,
    "ctr": 0,
-   "position": 6
+   "position": 26.33
   },
   {
    "page": "https://hotgiftlist.com/guides/stocking-stuffers-for-adults/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 3,
    "ctr": 0,
-   "position": 8
+   "position": 21.67
   },
   {
    "page": "https://hotgiftlist.com/guides/tech-gifts-for-her/",
@@ -657,18 +797,18 @@
   {
    "page": "https://hotgiftlist.com/guides/white-elephant-gifts/",
    "clicks": 0,
-   "impressions": 3,
+   "impressions": 4,
    "ctr": 0,
-   "position": 10.67
+   "position": 10.75
   }
  ],
  "opportunities": [
   {
    "q": "fort builder lakeshore",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 7,
    "ctr": 0,
-   "position": 21.6
+   "position": 20.43
   }
  ]
 }
