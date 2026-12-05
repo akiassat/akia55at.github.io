@@ -45,6 +45,18 @@ if (existsSync(FEED)) {
   for (const it of feed.items.filter((i) => i.variant)) {
     const out = join(root, "pins", "v", `${it.guid}.jpg`);
     if (existsSync(out)) continue;
+    if (it.gift) {
+      const g = byId.get(it.slug);
+      const img = g && g.image;
+      if (!img || !/^https:/.test(img)) continue;
+      await page.setContent(pinHTML("gift", { item: { ...g, image: img }, who: it.who }), { waitUntil: "networkidle", timeout: 30000 }).catch(() => {});
+      await page.evaluate(() => document.fonts.ready);
+      const bad = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).length);
+      if (bad) { console.warn(`gift pin ${it.guid}: photo failed, skipped`); continue; }
+      writeFileSync(out, await page.screenshot({ type: "jpeg", quality: 84 }));
+      v++;
+      continue;
+    }
     const gd = guides.find((x) => x.slug === (it.tool ? it.from : it.slug));
     if (!gd) continue;
     let items = gd.ids.map((id) => byId.get(id)).filter((g) => g && g.image && /^https:/.test(g.image));

@@ -10,7 +10,8 @@ import { BOARD, boardFor, boardSlug } from "./pin-boards.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://hotgiftlist.com";
-const PER_DAY = Number(process.env.PIN_FEED_PER_DAY || 5);   // pins added per day across all boards
+const PER_DAY = Number(process.env.PIN_FEED_PER_DAY || 8);   // guide pins added per day across all boards
+const GIFT_PER_DAY = Number(process.env.PIN_GIFT_PER_DAY || 6); // single-gift pins per day (2 her, 2 him, 2 kids), each gift at most once in 21 days
 const KEEP_DAYS = 10;                                        // items stay in the feed this long
 const STATE = join(root, "data", "pin-feed.json");
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : { items: [], last: {}, boardCursor: 0 };
@@ -97,15 +98,18 @@ const TOOLS = [
 ];
 
 if (!state.items.some((i) => i.date === today)) {
-  const boards = Object.keys(BOARD);
-  const ready = guides.filter((g) => existsSync(join(root, "pins", `${g.slug}.jpg`)) && boardFor(g.slug));
+  // Boards that have never had a pin go first, so a newly added board's feed is never empty.
+  const fresh = Object.keys(BOARD).filter((b) => !state.items.some((i) => i.board === b));
+  const boards = [...fresh, ...Object.keys(BOARD).filter((b) => !fresh.includes(b))];
+  // Valentine's guides wait until January.
+  const ready = guides.filter((g) => existsSync(join(root, "pins", `${g.slug}.jpg`)) && boardFor(g.slug) && !(/valentine|galentine/.test(g.slug) && today < `${YEAR + (now.getUTCMonth() === 11 ? 1 : 0)}-01-02`));
   let added = 0;
   for (let k = 0; k < boards.length && added < PER_DAY; k++) {
-    const board = boards[(state.boardCursor + k) % boards.length];
+    const board = k < fresh.length ? boards[k] : boards[fresh.length + ((state.boardCursor + k - fresh.length) % (boards.length - fresh.length))];
     // The guide on this board that went out longest ago (never first).
     // Guides pinned in the last 4 days (or already scheduled ahead) sit out.
     const rest = new Date(now.getTime() - 4 * 864e5).toISOString().slice(0, 10);
-    const pick = ready.filter((g) => boardFor(g.slug) === board && !((state.last[g.slug] || "") > rest)).sort((a, b) => (state.last[a.slug] || "").localeCompare(state.last[b.slug] || ""))[0];
+    const pick = ready.filter((g) => boardFor(g.slug) === board && (k < fresh.length || !((state.last[g.slug] || "") > rest))).sort((a, b) => (state.last[a.slug] || "").localeCompare(state.last[b.slug] || ""))[0];
     if (!pick) continue;
     const names = pick.ids.map((id) => gifts.get(id)).filter(Boolean).slice(0, 3).map((g) => short(g.name));
     const v = dayNum + added;
@@ -121,6 +125,45 @@ if (!state.items.some((i) => i.date === today)) {
     added++;
   }
   state.boardCursor = (state.boardCursor + added) % boards.length;
+  // Single-gift pins: today's best-ranked gifts with a real photo and a built gift page, rotating categories.
+  state.giftLast = state.giftLast || {};
+  const giftRest = new Date(now.getTime() - 21 * 864e5).toISOString().slice(0, 10);
+  const WHO = { her: "her", him: "him", kids: "kids" };
+  const GIFT_BOARDS = { her: ["Gift Ideas for Her", "Christmas Gifts for Women"], him: ["Gift Ideas for Him", "Christmas Gifts for Men"], kids: ["Gift Ideas for Kids"] };
+  const pool = {};
+  for (const g of gifts.values()) {
+    const img = g.image;   // imageHi is the source label of a full-size photo, not a URL
+    if (!WHO[g.category] || !img || !/^https:/.test(img) || /encrypted-tbn/.test(img)) continue;
+    if (!existsSync(join(root, "gift", g.id, "index.html")) || (state.giftLast[g.id] || "") > giftRest) continue;
+    (pool[g.category] = pool[g.category] || []).push(g);
+  }
+  for (const c of Object.keys(pool)) pool[c].sort((a, b) => ((b.trend && b.trend.score) || 0) - ((a.trend && a.trend.score) || 0));
+  const GT = [
+    (g, w) => `${short(g.name)}: a trending gift for ${w} (${YEAR})`,
+    (g, w) => `Gift idea for ${w}: ${short(g.name)}`,
+    (g, w) => `${short(g.name)}, one of the most-wanted gifts for ${w} right now`,
+    (g, w) => `Christmas gift idea for ${w}: ${short(g.name)}${g.price != null ? ` (about $${Math.round(g.price)})` : ""}`
+  ];
+  let gAdded = 0;
+  for (let r = 0; gAdded < GIFT_PER_DAY && r < GIFT_PER_DAY; r++) {
+    for (const c of ["her", "him", "kids"]) {
+      if (gAdded >= GIFT_PER_DAY) break;
+      const g = (pool[c] || []).shift();
+      if (!g) continue;
+      state.giftN = (state.giftN || 0) + 1;
+      const bs = GIFT_BOARDS[c];
+      const board = bs[state.giftN % bs.length];
+      const price = g.price != null ? ` About $${Math.round(g.price)} today.` : "";
+      state.items.push({
+        guid: `gift-${g.id}-${today}`.slice(0, 120), date: today, board, slug: g.id, gift: true, variant: "gift", url: `/gift/${g.id}/`, who: WHO[c],
+        title: GT[state.giftN % GT.length](g, WHO[c]).slice(0, 100),
+        desc: `${(g.blurb || "").trim()}${price} See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site.`.slice(0, 500)
+      });
+      state.giftLast[g.id] = today;
+      gAdded++;
+    }
+  }
+  console.log(`Added ${gAdded} gift pin(s)`);
   // Party-season tools get at most one extra pin a day, each tool resting 4+ days between pins.
   const rest = new Date(now.getTime() - 4 * 864e5).toISOString().slice(0, 10);
   const tool = TOOLS.filter((t) => today <= t.until && boardFor(t.slug) && !((state.last[t.slug] || "") > rest))
@@ -149,8 +192,8 @@ writeFileSync(STATE, JSON.stringify(state, null, 1));
 mkdirSync(join(root, "pins", "feeds"), { recursive: true });
 for (const board of Object.keys(BOARD)) {
   const items = state.items.filter((i) => i.board === board).sort((a, b) => b.date.localeCompare(a.date));
-  // A tool pin has no guide image to fall back on, so it waits until its own image exists.
-  const xml = items.filter((i) => !i.tool || existsSync(join(root, "pins", "v", `${i.guid}.jpg`))).map((i) => {
+  // Tool and gift pins have no guide image to fall back on, so they wait until their own image exists.
+  const xml = items.filter((i) => !(i.tool || i.gift) || existsSync(join(root, "pins", "v", `${i.guid}.jpg`))).map((i) => {
     const own = join(root, "pins", "v", `${i.guid}.jpg`);
     const file = existsSync(own) ? own : join(root, "pins", `${i.slug}.jpg`);
     const img = existsSync(own) ? `${ORIGIN}/pins/v/${i.guid}.jpg` : `${ORIGIN}/pins/${i.slug}.jpg?d=${i.date.replace(/-/g, "")}`;

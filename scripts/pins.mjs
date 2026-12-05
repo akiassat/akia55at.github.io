@@ -93,6 +93,22 @@ h1{font-size:64px;margin:18px 0 14px;display:-webkit-box;-webkit-line-clamp:2;-w
 ${items.length > 2 ? `<div class="also">Also trending: ${esc(items.slice(1, 3).map((g) => g.name.split(" - ")[0].slice(0, 38)).join(" · "))}</div>` : ""}
 <div class="f"><b>hotgiftlist.com</b><span>See the full list</span></div></div>`,
 
+  // G: Gift. One product, large on white, with who it's for, its price and a one-line reason.
+  gift: ({ item, who = "everyone" }) => `<style>${BASE}
+body{background:#fbf8f3;color:#211b16;display:flex;flex-direction:column}
+.img{height:930px;border-radius:0 0 46px 46px;box-shadow:0 24px 60px rgba(60,40,20,.10)}
+.img img{max-width:78%;max-height:82%}
+.c{padding:48px 70px 54px;display:flex;flex-direction:column;flex:1}
+.k{font-size:21px;letter-spacing:.28em;text-transform:uppercase;color:#b08a4e;font-weight:600}
+h1{font-size:62px;margin:18px 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b{font-size:29px;line-height:1.38;color:#5f554b;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:#6f6458}.f b{color:#211b16}
+.p{background:#211b16;color:#f3dfb8;font-weight:700;font-size:28px;padding:10px 22px;border-radius:999px}</style>
+<div class="img ph"><img src="${esc(item.image)}"></div>
+<div class="c"><div class="k">Trending gift for ${esc(who)}</div><h1>${esc(item.name)}</h1>
+${item.blurb ? `<div class="b">${esc(item.blurb)}</div>` : ""}
+<div class="f"><b>hotgiftlist.com</b>${item.price != null ? `<span class="p">About ${price(item.price)}</span>` : "<span>See today's price</span>"}</div></div>`,
+
   // F: Tool. For the free party tools (Secret Santa draw, white elephant helper): three steps, then a gift-photo strip.
   tool: ({ title, sub, items, steps = [], badge = "Free tool" }) => `<style>${BASE}
 body{background:radial-gradient(900px 700px at 80% 10%,rgba(214,180,124,.26),transparent 60%),#16120e;color:#f6efe3;padding:84px 70px 64px;display:flex;flex-direction:column}
