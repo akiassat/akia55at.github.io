@@ -318,7 +318,7 @@
     }
     update();
     var cd = document.getElementById("countdown"), d = daysToXmas();
-    if (cd && d > 0 && d < 60) cd.innerHTML = '<span class="dot"></span>' + d + " days until Christmas. The best gifts sell out first.";
+    if (cd && d > 0 && d < 60) cd.innerHTML = '<span class="dot"></span>' + d + ' days until Christmas.<span class="cd-x"> The best gifts sell out first.</span>';
     else if (cd) cd.remove();
     var pr = document.getElementById("proof");
     if (pr) pr.innerHTML = "<span><b>" + data.gifts.length + "</b> trending gifts</span><span><b>" + (data.feeds || 10) + "</b> sources scanned daily</span><span>Updated <b>" + esc(fmtDate(data.updated)) + "</b></span>";
