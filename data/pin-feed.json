@@ -622,18 +622,189 @@
    ],
    "title": "Help your Secret Santa: send your likes, sizes and no-gos",
    "desc": "Organizing Secret Santa? Have everyone fill in this free wish list after the draw so nobody ends up with another mug. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-under-100-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Tech Gift Ideas",
+   "slug": "gifts-under-100",
+   "variant": "ranked",
+   "rank": 2,
+   "title": "Best gifts under $100 (updated Dec 7)",
+   "desc": "Stuck on what to get? Start with Mega Bloks First Builders, The Crunchinator by Mark Rober, Xbox Wireless Controller. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "stocking-stuffers-for-adults-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Stocking Stuffer Ideas",
+   "slug": "stocking-stuffers-for-adults",
+   "variant": "hero",
+   "rank": 3,
+   "title": "Stocking stuffers for adults 2026: today's top 10",
+   "desc": "Fresh ranking for 2026: Loop Quiet 2 Ear Plugs, Lip Sleeping Mask Gift Set, Murdoku Murder Mystery Logic Puzzles, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-sister-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Christmas Gifts for Women",
+   "slug": "gifts-for-sister",
+   "variant": "gallery",
+   "rank": 1,
+   "title": "Gifts for your sister: what people want right now",
+   "desc": "Today's top picks: Kindle 6-Inch, Skylight Calendar 2, Goddess Eau de Parfum. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-brother-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Christmas Gifts for Men",
+   "slug": "gifts-for-brother",
+   "variant": "budget",
+   "rank": 2,
+   "title": "Gifts for your brother, ranked by what's trending",
+   "desc": "Nintendo Switch 2, Oura Ring 4, AirTag 4-Pack lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "fragrance-gifts-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Her",
+   "slug": "fragrance-gifts",
+   "variant": "spotlight",
+   "rank": 3,
+   "title": "Trending now: best fragrance gifts",
+   "desc": "Stuck on what to get? Start with Goddess Eau de Parfum, Santal 33 Eau de Parfum, Jean Paul Gaultier Le Male Elixir. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "birthday-gifts-for-him-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Him",
+   "slug": "birthday-gifts-for-him",
+   "variant": "ranked",
+   "rank": 1,
+   "title": "Birthday gifts for him (updated Dec 7)",
+   "desc": "Fresh ranking for 2026: Nintendo Switch 2, Oura Ring 4, AirTag 4-Pack, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-teens-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Kids",
+   "slug": "gifts-for-teens",
+   "variant": "hero",
+   "rank": 2,
+   "title": "Gifts for teens 2026: today's top 6",
+   "desc": "Today's top picks: Xbox Wireless Controller, Fujifilm Instax Mini 12 Instant, JBL Flip 7 Bluetooth Portable. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-under-50-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gifts Under $50",
+   "slug": "gifts-under-50",
+   "variant": "gallery",
+   "rank": 3,
+   "title": "Best gifts under $50: what people want right now",
+   "desc": "Mega Bloks First Builders, The Crunchinator by Mark Rober, Peekimo Interactive Pet Charm lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-hydrojug-traveler-tumbler-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Christmas Gifts for Women",
+   "slug": "shop-hydrojug-traveler-tumbler",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-hydrojug-traveler-tumbler/",
+   "who": "her",
+   "title": "Gift idea for her: HydroJug Traveler Tumbler",
+   "desc": "A 20 oz insulated stainless steel tumbler with a flip straw and carry handle, a smaller size that's easy to keep on a desk all day. About $44 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-meta-quest-3-512gb-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Him",
+   "slug": "meta-quest-3-512gb",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/meta-quest-3-512gb/",
+   "who": "him",
+   "title": "Meta Quest 3 512GB, one of the most-wanted gifts for him right now",
+   "desc": "A mixed-reality headset for immersive gaming, fitness and movies in one device. About $600 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-microsoft-wireless-controller-xbox-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Kids",
+   "slug": "shop-microsoft-wireless-controller-xbox",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-microsoft-wireless-controller-xbox/",
+   "who": "kids",
+   "title": "Christmas gift idea for kids: Xbox Wireless Controller (about $65)",
+   "desc": "The official Xbox Wireless Controller in Carbon Black, which works with Xbox Series X|S, Xbox One and Windows PCs, a welcome extra for multiplayer nights. About $65 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-flexstyle-air-styling-drying-system-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Her",
+   "slug": "flexstyle-air-styling-drying-system",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/flexstyle-air-styling-drying-system/",
+   "who": "her",
+   "title": "FlexStyle Air Styling & Drying: a trending gift for her (2026)",
+   "desc": "A multi-styler that dries, curls and smooths, delivering salon results for less than the pricier rivals. About $270 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-le-male-elixir-gift-set-by-jean-paul-gaultier-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Christmas Gifts for Men",
+   "slug": "shop-le-male-elixir-gift-set-by-jean-paul-gaultier",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-le-male-elixir-gift-set-by-jean-paul-gaultier/",
+   "who": "him",
+   "title": "Gift idea for him: Jean Paul Gaultier Le Male Elixir",
+   "desc": "Le Male Elixir is a warmer, sweeter take on Jean Paul Gaultier's classic Le Male, here in a 4.2 oz parfum gift set. About $100 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-needoh-nice-cube-2026-12-07",
+   "date": "2026-12-07",
+   "board": "Gift Ideas for Kids",
+   "slug": "needoh-nice-cube",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/needoh-nice-cube/",
+   "who": "kids",
+   "title": "NeeDoh Nice Cube, one of the most-wanted gifts for kids right now",
+   "desc": "A squishy, ice-cube-shaped stress toy from the NeeDoh line that kids collect and trade. About $20 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "white-elephant-game-2026-12-07",
+   "date": "2026-12-07",
+   "board": "White Elephant Gift Ideas",
+   "slug": "white-elephant-game",
+   "variant": "tool",
+   "tool": true,
+   "url": "/white-elephant-game.html",
+   "from": "gifts-under-50",
+   "pinTitle": "White elephant made easy",
+   "sub": "Simple rules and a free helper for your phone.",
+   "steps": [
+    "Random turn order",
+    "Track steals and locked gifts",
+    "Final swap for player one"
+   ],
+   "title": "White elephant gift exchange: rules that end the arguments",
+   "desc": "Hosting a white elephant gift exchange? Get the rules, a free steal tracker and trending gift ideas under $50 that people actually fight over. We may earn a commission from links on our site."
   }
  ],
  "last": {
   "gifts-under-25": "2026-12-03",
-  "gifts-under-100": "2026-12-03",
+  "gifts-under-100": "2026-12-07",
   "gifts-for-her-under-50": "2026-12-03",
   "luxury-gifts-for-him": "2026-12-04",
   "stocking-stuffers": "2026-12-05",
   "cozy-gifts": "2026-12-04",
   "games-gifts": "2026-12-04",
   "gifts-for-dad": "2026-12-04",
-  "gifts-under-50": "2026-12-01",
+  "gifts-under-50": "2026-12-07",
   "tech-gifts": "2026-12-05",
   "luxury-gifts-for-her": "2026-12-01",
   "tech-gifts-for-him": "2026-12-05",
@@ -657,11 +828,11 @@
   "gifts-for-kids-under-50": "2026-12-05",
   "stem-toys": "2026-12-05",
   "interactive-toys": "2026-12-05",
-  "fragrance-gifts": "2026-11-29",
+  "fragrance-gifts": "2026-12-07",
   "gifts-for-him-under-50": "2026-12-03",
   "outdoor-gifts": "2026-12-03",
   "gifts-for-coworkers": "2026-12-04",
-  "stocking-stuffers-for-adults": "2026-11-30",
+  "stocking-stuffers-for-adults": "2026-12-07",
   "gifts-for-her-who-has-everything": "2026-11-30",
   "gifts-for-him-who-has-everything": "2026-11-30",
   "stocking-stuffers-for-kids": "2026-12-01",
@@ -670,9 +841,9 @@
   "secret-santa-gifts-under-25": "2026-12-05",
   "secret-santa-generator": "2026-12-05",
   "birthday-gifts-for-her": "2026-12-02",
-  "birthday-gifts-for-him": "2026-12-02",
+  "birthday-gifts-for-him": "2026-12-07",
   "secret-santa-wish-list": "2026-12-06",
-  "white-elephant-game": "2026-12-03",
+  "white-elephant-game": "2026-12-07",
   "gifts-for-wife": "2026-12-05",
   "gifts-for-husband": "2026-12-05",
   "korean-skincare-gifts": "2026-12-05",
@@ -680,13 +851,16 @@
   "gifts-for-boyfriend": "2026-12-06",
   "clean-beauty-gifts": "2026-12-06",
   "hottest-toys-2026": "2026-12-06",
-  "gifts-for-teachers": "2026-12-06"
+  "gifts-for-teachers": "2026-12-06",
+  "gifts-for-sister": "2026-12-07",
+  "gifts-for-brother": "2026-12-07",
+  "gifts-for-teens": "2026-12-07"
  },
- "boardCursor": 11,
+ "boardCursor": 7,
  "toolN": {
   "secret-santa-generator": 2,
   "secret-santa-wish-list": 2,
-  "white-elephant-game": 1
+  "white-elephant-game": 2
  },
  "giftLast": {
   "apple-watch-series-12": "2026-12-05",
@@ -700,7 +874,13 @@
   "shop-jbl-flip-7-bluetooth-portable-waterproof-speaker": "2026-12-06",
   "goddess-eau-de-parfum": "2026-12-06",
   "airtag-4-pack": "2026-12-06",
-  "shop-marshall-emberton-iii-portable-bluetooth-speaker": "2026-12-06"
+  "shop-marshall-emberton-iii-portable-bluetooth-speaker": "2026-12-06",
+  "shop-hydrojug-traveler-tumbler": "2026-12-07",
+  "meta-quest-3-512gb": "2026-12-07",
+  "shop-microsoft-wireless-controller-xbox": "2026-12-07",
+  "flexstyle-air-styling-drying-system": "2026-12-07",
+  "shop-le-male-elixir-gift-set-by-jean-paul-gaultier": "2026-12-07",
+  "needoh-nice-cube": "2026-12-07"
  },
- "giftN": 12
+ "giftN": 18
 }

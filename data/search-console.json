@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-06T11:13:44.543Z",
+ "updated": "2026-12-07T11:30:04.915Z",
  "range": [
-  "2026-11-06",
-  "2026-12-05"
+  "2026-11-07",
+  "2026-12-06"
  ],
  "totals": [
   {
@@ -54,6 +54,13 @@
    "impressions": 62,
    "ctr": 0,
    "position": 48.68
+  },
+  {
+   "date": "2026-12-05",
+   "clicks": 0,
+   "impressions": 79,
+   "ctr": 0,
+   "position": 53.91
   }
  ],
  "queries": [
@@ -63,6 +70,13 @@
    "impressions": 2,
    "ctr": 0,
    "position": 85
+  },
+  {
+   "q": "$100 gifts for guys",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 82
   },
   {
    "q": "$50 gift for men",
@@ -102,9 +116,23 @@
   {
    "q": "best gifts for him under 100",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 5,
    "ctr": 0,
-   "position": 92.25
+   "position": 93.2
+  },
+  {
+   "q": "best gifts for husband",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 58
+  },
+  {
+   "q": "best gifts for men 2025 under $50",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 89
   },
   {
    "q": "best gifts for men 2026 under $100",
@@ -119,6 +147,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 100
+  },
+  {
+   "q": "best gifts for women 2025 under $50",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 84
   },
   {
    "q": "best gifts for women under $50",
@@ -163,11 +198,25 @@
    "position": 94
   },
   {
+   "q": "birthday gift for her",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 17
+  },
+  {
    "q": "birthday gift her",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 39
+  },
+  {
+   "q": "birthday gifts for her",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 43
   },
   {
    "q": "bluey light and surprise heeler house",
@@ -182,6 +231,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 61
+  },
+  {
+   "q": "christmas shipping cutoff",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 93
   },
   {
    "q": "christmas shipping deadlines",
@@ -247,6 +303,13 @@
    "position": 81
   },
   {
+   "q": "gift for her birthday",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 17
+  },
+  {
    "q": "gift for toddlers",
    "clicks": 0,
    "impressions": 1,
@@ -254,11 +317,39 @@
    "position": 77
   },
   {
+   "q": "gift ideas for coworkers",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 69
+  },
+  {
+   "q": "gift ideas for her $50",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 86
+  },
+  {
+   "q": "gift ideas for men under $100",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 77.5
+  },
+  {
    "q": "gift ideas under 100",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 58
+  },
+  {
+   "q": "gift ideas under 100 dollars",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 55.6
   },
   {
    "q": "gifts $50 for her",
@@ -289,6 +380,13 @@
    "position": 18
   },
   {
+   "q": "gifts for guys around $100",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 69.5
+  },
+  {
    "q": "gifts for guys under $50",
    "clicks": 0,
    "impressions": 2,
@@ -312,9 +410,9 @@
   {
    "q": "gifts for him under $100",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 5,
    "ctr": 0,
-   "position": 96.75
+   "position": 96.4
   },
   {
    "q": "gifts for men who have everything 2026",
@@ -380,11 +478,32 @@
    "position": 58.5
   },
   {
+   "q": "girlfriend gift guide",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 74
+  },
+  {
+   "q": "gitfs under 100",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
    "q": "good secret santa gifts $25",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 67
+  },
+  {
+   "q": "good secret santa gifts for $25",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
   },
   {
    "q": "great gifts for guys under $50",
@@ -396,7 +515,7 @@
   {
    "q": "guaranteed christmas delivery",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
    "position": 78
   },
@@ -431,9 +550,9 @@
   {
    "q": "hot gifts",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 4,
    "ctr": 0,
-   "position": 7
+   "position": 22.75
   },
   {
    "q": "interactive pokemon plush",
@@ -471,6 +590,13 @@
    "position": 48.33
   },
   {
+   "q": "last day for shipping before christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 70
+  },
+  {
    "q": "last day to mail christmas packages",
    "clicks": 0,
    "impressions": 2,
@@ -485,6 +611,13 @@
    "position": 62
   },
   {
+   "q": "last day to order for christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 89
+  },
+  {
    "q": "last day to send packages for christmas",
    "clicks": 0,
    "impressions": 2,
@@ -492,11 +625,18 @@
    "position": 68.5
   },
   {
+   "q": "last day to ship before christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 88
+  },
+  {
    "q": "last day to ship for christmas",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 5,
    "ctr": 0,
-   "position": 70.5
+   "position": 68.2
   },
   {
    "q": "last day to ship ups for christmas 2025",
@@ -513,11 +653,32 @@
    "position": 72
   },
   {
-   "q": "luxury gift ideas for women 2026",
+   "q": "last shipping day before christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 90
+  },
+  {
+   "q": "last shipping day for christmas 2025",
    "clicks": 0,
    "impressions": 3,
    "ctr": 0,
-   "position": 79
+   "position": 86
+  },
+  {
+   "q": "luxury gift ideas for women 2026",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 77.5
+  },
+  {
+   "q": "mail deadlines for christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 69
   },
   {
    "q": "melissa & doug super smile dentist play set",
@@ -564,16 +725,16 @@
   {
    "q": "play doh super sizzlin kitchen",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 43
+   "position": 48.67
   },
   {
    "q": "play doh super sizzlin kitchen playset",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 3,
    "ctr": 0,
-   "position": 44
+   "position": 42.33
   },
   {
    "q": "play-doh sizzlin' kitchen",
@@ -597,6 +758,13 @@
    "position": 43.5
   },
   {
+   "q": "playdoh sizzling kitchen",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 52.5
+  },
+  {
    "q": "pokemon pikachu puppetronic preorder",
    "clicks": 0,
    "impressions": 1,
@@ -618,6 +786,13 @@
    "position": 79
   },
   {
+   "q": "presents under 100 dollars",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 59
+  },
+  {
    "q": "secret santa gifts under $25",
    "clicks": 0,
    "impressions": 1,
@@ -627,9 +802,9 @@
   {
    "q": "ship by date for christmas",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 64
+   "position": 63.5
   },
   {
    "q": "shipping dates",
@@ -704,9 +879,37 @@
   {
    "q": "usps christmas shipping deadlines",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 5,
    "ctr": 0,
-   "position": 56
+   "position": 57
+  },
+  {
+   "q": "valentines day gifts for him",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 28
+  },
+  {
+   "q": "valentines gifts for him",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 73.67
+  },
+  {
+   "q": "what do you get a woman who has everything",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 48
+  },
+  {
+   "q": "what to buy my husband for christmas",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 50
   },
   {
    "q": "what to get husband for christmas",
@@ -714,6 +917,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 53
+  },
+  {
+   "q": "what to get the woman who has everything",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 74
   },
   {
    "q": "when is the last day to ship usps for christmas",
@@ -725,9 +935,9 @@
   {
    "q": "when to ship for christmas delivery",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 67.5
+   "position": 72.67
   },
   {
    "q": "xmas mailing deadlines",
@@ -741,16 +951,16 @@
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-under-50/",
    "clicks": 1,
-   "impressions": 26,
-   "ctr": 0.04,
-   "position": 50.38
+   "impressions": 30,
+   "ctr": 0.03,
+   "position": 52.77
   },
   {
    "page": "https://hotgiftlist.com/",
    "clicks": 0,
-   "impressions": 3,
+   "impressions": 5,
    "ctr": 0,
-   "position": 7.33
+   "position": 19
   },
   {
    "page": "https://hotgiftlist.com/about.html",
@@ -769,16 +979,16 @@
   {
    "page": "https://hotgiftlist.com/christmas-shipping-deadlines.html",
    "clicks": 0,
-   "impressions": 157,
+   "impressions": 176,
    "ctr": 0,
-   "position": 21.81
+   "position": 26.68
   },
   {
    "page": "https://hotgiftlist.com/gift/bluey-light-and-surprise-heeler-house/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 6,
    "ctr": 0,
-   "position": 20.6
+   "position": 19
   },
   {
    "page": "https://hotgiftlist.com/gift/camp-snap-201-screen-free-digital-camera/",
@@ -797,16 +1007,16 @@
   {
    "page": "https://hotgiftlist.com/gift/orivell-mini-bud-vase-magnets-10-pack/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 5.5
+   "position": 7.33
   },
   {
    "page": "https://hotgiftlist.com/gift/play-doh-super-sizzlin-kitchen-playset/",
    "clicks": 0,
-   "impressions": 15,
+   "impressions": 23,
    "ctr": 0,
-   "position": 44.53
+   "position": 43.39
   },
   {
    "page": "https://hotgiftlist.com/gift/pokemon-pikachu-puppetronic-interactive-plush/",
@@ -867,23 +1077,23 @@
   {
    "page": "https://hotgiftlist.com/gift/the-crunchinator-by-mark-rober/",
    "clicks": 0,
-   "impressions": 3,
+   "impressions": 4,
    "ctr": 0,
-   "position": 5.33
+   "position": 5.5
   },
   {
    "page": "https://hotgiftlist.com/guides/",
    "clicks": 0,
-   "impressions": 7,
+   "impressions": 9,
    "ctr": 0,
-   "position": 7
+   "position": 7.33
   },
   {
    "page": "https://hotgiftlist.com/guides/birthday-gifts-for-her/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 5,
    "ctr": 0,
-   "position": 25.5
+   "position": 25.6
   },
   {
    "page": "https://hotgiftlist.com/guides/galentines-day-gifts/",
@@ -895,37 +1105,37 @@
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-coworkers/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 41.5
+   "position": 50.67
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-girlfriend/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 9,
    "ctr": 0,
-   "position": 35.4
+   "position": 39.44
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-who-has-everything/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 3,
    "ctr": 0,
-   "position": 76
+   "position": 66
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-him-under-100/",
    "clicks": 0,
-   "impressions": 44,
+   "impressions": 54,
    "ctr": 0,
-   "position": 49.18
+   "position": 51.22
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-him-under-50/",
    "clicks": 0,
-   "impressions": 23,
+   "impressions": 26,
    "ctr": 0,
-   "position": 29.43
+   "position": 30.31
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-him-who-has-everything/",
@@ -937,9 +1147,9 @@
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-husband/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 5,
    "ctr": 0,
-   "position": 62.5
+   "position": 60.2
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-kids-under-25/",
@@ -958,9 +1168,9 @@
   {
    "page": "https://hotgiftlist.com/guides/gifts-under-100/",
    "clicks": 0,
-   "impressions": 11,
+   "impressions": 18,
    "ctr": 0,
-   "position": 47.45
+   "position": 51.22
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-under-50/",
@@ -972,16 +1182,16 @@
   {
    "page": "https://hotgiftlist.com/guides/luxury-gifts-for-her/",
    "clicks": 0,
-   "impressions": 8,
+   "impressions": 10,
    "ctr": 0,
-   "position": 34.63
+   "position": 35.5
   },
   {
    "page": "https://hotgiftlist.com/guides/secret-santa-gifts-under-25/",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 5,
    "ctr": 0,
-   "position": 39
+   "position": 43.8
   },
   {
    "page": "https://hotgiftlist.com/guides/sleep-gifts/",
@@ -1014,9 +1224,9 @@
   {
    "page": "https://hotgiftlist.com/guides/valentines-day-gifts-for-him/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 6,
    "ctr": 0,
-   "position": 50.5
+   "position": 58.33
   },
   {
    "page": "https://hotgiftlist.com/guides/white-elephant-gifts/",
@@ -1028,9 +1238,9 @@
   {
    "page": "https://hotgiftlist.com/secret-santa-wish-list.html",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 177
+   "position": 159
   }
  ],
  "opportunities": [
