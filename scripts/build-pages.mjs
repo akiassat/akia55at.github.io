@@ -41,7 +41,7 @@ const staticCards = (gifts, n = 40, sort = true) => (sort ? gifts.slice().sort(b
 // Home sections, picked the way app.js renderHome does: each section skips gifts already shown above it.
 const HOME0 = (() => {
   const all = DATA0.gifts.slice().sort(byTrend0), shown = new Set();
-  const take = (list, n) => { const out = list.filter((g) => !shown.has(g.id)).slice(0, n); out.forEach((g) => shown.add(g.id)); return out.map(staticCard).join("\n"); };
+  const take = (list, n) => { const out = list.filter((g) => !shown.has(g.id)).slice(0, n); out.forEach((g) => shown.add(g.id)); return out.map((g) => staticCard(g)).join("\n"); };
   const hot = all.slice(0, 8).map((g, i) => { shown.add(g.id); return staticCard(g, i); }).join("\n");
   const out = { hot };
   for (const c of ["kids", "her", "him"]) out[c] = take(all.filter((g) => g.category === c), 4);
@@ -181,11 +181,11 @@ ${kids ? `<label>Age<select name="age"><option value="">All ages</option><option
 <div class="ad-slot" data-slot="list-top"></div>
 <div class="grid" id="list">${staticCards(DATA0.gifts.filter((g) => !cat || g.category === cat))}</div>`;
 
-const listPage = (file, cat, h1, sub, kids = false, seoTitle = "") => layout({
+const listPage = (file, cat, h1, sub, kids = false, seoTitle = "", metaDesc = "") => layout({
   file, page: "list", cat,
   title: `${seoTitle ? seoTitle.replace("{n}", DATA0.gifts.filter((g) => !cat || g.category === cat).length) : h1} | ${SITE}`,
-  desc: sub,
-  ld: [crumbs([[h1, "/" + file]]), collection(h1, "/" + file, sub)],
+  desc: metaDesc || sub,
+  ld: [crumbs([[h1, "/" + file]]), collection(h1, "/" + file, metaDesc || sub)],
   body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for women", him: "for men" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${cat === "her" ? "<!--BEAUTY-->" : ""}${filters(kids, cat)}`
 });
 
@@ -295,17 +295,18 @@ const pages = {
 <section><div class="sec-head"><h2>Top gifts for kids</h2><a href="kids.html">All kids gifts</a></div><div class="grid" id="top-kids">${HOME0["kids"]}</div></section>
 <section><div class="sec-head"><h2>Great gifts under $25</h2><a href="all.html?max=25">See all</a></div><div class="grid" id="under25">${HOME0.under25}</div></section>`
   }),
-  "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true, `Hottest gifts for kids (${Y0}): {n} trending toys by age and budget`),
+  "kids.html": listPage("kids.html", "kids", "Hot gifts for kids", "The toys and gifts kids are begging for this season, filtered by age and budget.", true, `Hottest gifts for kids (${Y0}): {n} trending toys by age and budget`, "The toys and gifts kids are asking for this season, from toddlers to teens, ranked every morning from gift guides and search trends. Filter by age and budget."),
   "her.html": listPage("her.html", "her", "Hot gifts for women", "Trending gifts for the women on your list, whether she's your wife, mom, sister or best friend: cozy splurges, Korean and clean beauty, and more.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for women (${Y0}): {n} trending ideas for her`),
   "him.html": listPage("him.html", "him", "Hot gifts for men", "Trending gifts for the men on your list, whether he's your husband, dad, brother or boyfriend: gear, gadgets and things he'll actually use.", false, `${SEASON_WORD ? "Christmas gifts" : "Best gifts"} for men (${Y0}): {n} trending ideas for him`),
-  "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest.", false, `All trending gifts (${Y0}): the {n} most-wanted gifts, ranked daily`),
+  "all.html": listPage("all.html", "", "All trending gifts", "Every pick in one place. Filter by budget, sort by what's hottest.", false, `All trending gifts (${Y0}): the {n} most-wanted gifts, ranked daily`, "Every trending gift we track for women, men, kids and teens in one list, ranked every morning by buzz across gift guides, shopping data and search trends."),
   "gift.html": layout({
     file: "gift.html", page: "gift", title: `Gift | ${SITE}`, robots: "noindex,follow",
     body: `<div id="pdp"><div class="empty">Loading…</div></div>`
   }),
   "about.html": layout({
     file: "about.html", page: "static", title: `How we pick and rank gifts | ${SITE}`,
-    desc: "How HotGiftList finds trending gifts, ranks them, checks prices every day and makes money.",
+    desc: "How HotGiftList finds trending gifts, ranks them from gift guides, shopping data and search trends, checks store prices every day, and how the site makes money.",
+    ld: [crumbs([["How we pick", "/about.html"]]), { "@context": "https://schema.org", "@type": "AboutPage", name: "How we pick and rank gifts", url: `${ORIGIN}/about.html`, publisher: { "@id": `${ORIGIN}/#org` } }],
     body: `<div class="page-head prose"><h1>How we pick</h1><p>${SITE} is a gift finder, not a store. Here is exactly how a gift gets on the list, how it is ranked, and how we check prices.</p></div>
 <div class="prose">
 <h2>1. Finding gifts</h2>
@@ -1031,7 +1032,18 @@ for (const gd of liveGuides) {
   const title = gd.seasonal && SEASON_WORD
     ? `${gd.h1.replace(/^Gifts for your /, "Gifts for ")}: ${n} trending ${SEASON_WORD.trim()} gift ideas (${gd.year || YEAR}) | ${SITE}`
     : `${gd.h1} (${gd.year || YEAR}): ${n} trending picks | ${SITE}`;
-  const desc = escH(gd.desc ? gd.desc.replace("{n}", n) : `${gd.intro.split(". ")[0].replace(/\.$/, "")}. ${n} picks, updated daily.`.slice(0, 300));
+  // Meta description: "<Guide>: N trending picks, updated daily." plus as many whole intro sentences as fit in ~160
+  // characters (word-trimmed only when not even one fits). An intro that repeats the title ("Trending gifts for mom: ...")
+  // drops that lead-in.
+  const introFit = (() => {
+    const head = `${gd.h1}: ${n} trending picks, updated daily.`;
+    let intro = gd.intro.replace(/^Trending [^:.]{3,60}:\s*/, "");
+    intro = intro.charAt(0).toUpperCase() + intro.slice(1);
+    let out = head;
+    for (const sn of intro.split(/(?<=[.!?])\s+/)) { if ((out + " " + sn).length > 160) break; out += " " + sn; }
+    return out === head ? fitDesc(head + " " + intro) : out;
+  })();
+  const desc = escH(gd.desc ? gd.desc.replace("{n}", n) : introFit.slice(0, 300));
   const others = liveGuides.filter((o) => o.slug !== gd.slug)
     .sort((a, b) => ((b.cat || "") === (gd.cat || "") ? 1 : 0) - ((a.cat || "") === (gd.cat || "") ? 1 : 0)).slice(0, 10);
   const attrs = ` data-guide="${gd.slug}"`;
@@ -1209,6 +1221,9 @@ mkdirSync(join(root, "guides"), { recursive: true });
 writeFileSync(join(root, "guides", "index.html"), layout({
   file: "", page: "static", path: "/guides/", title: `Gift guides (${YEAR}): trending gifts by budget, person and age | ${SITE}`,
   desc: "Every HotGiftList gift guide in one place: by budget, by person (women, men, mom, dad, teens), for kids by age, and by interest. Updated daily from live trend data.",
+  ld: [crumbs([["Gift guides", "/guides/"]]), collection("Gift guides", "/guides/", "Every HotGiftList gift guide in one place, rebuilt daily from live trend data."),
+    { "@context": "https://schema.org", "@type": "ItemList", name: "Gift guides",
+      itemListElement: liveGuides.map((gd, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/guides/${gd.slug}/`, name: gd.h1 })) }],
   body: `<div class="page-head prose"><h1>Gift guides</h1><p>Every guide is rebuilt daily from live trend data, so the rankings always reflect what people want right now.</p></div>
 <div class="prose"><ul>
 ${liveGuides.map((gd) => `<li><a href="guides/${gd.slug}/">${escH(gd.h1)}</a> (${gd.items.length} picks)</li>`).join("\n")}
