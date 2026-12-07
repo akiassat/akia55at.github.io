@@ -67,6 +67,12 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
         run: node scripts/youtube-buzz.mjs
+      - name: Channel stats for the weekly report (YouTube channel totals; free YouTube Data API)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/channel-stats.mjs
       - name: Search Console (what people searched before seeing our pages; history for the model)
         continue-on-error: true
         env:
