@@ -1228,11 +1228,16 @@ mkdirSync(join(root, "guides"), { recursive: true });
     : /valentine|galentine|birthday|anniversary|last-minute|deals|cyber/.test(gd.slug) ? "occasion" : "interest";
   const GROUPS = [["budget", "By budget"], ["person", "By person"], ["kids", "Kids and teens"], ["occasion", "By occasion"], ["interest", "By interest"]];
   const shown = liveGuides.filter((gd) => !thin(gd));
+  // Each tile pictures one of its guide's top 12 gifts, skipping photos already used higher on the page,
+  // so the page doesn't show the same product a dozen times.
+  const usedPhotos = new Set();
   const tile = (gd) => {
-    const top = gd.items.find((g) => imageFor0(g)) || gd.items[0];
+    const withPhoto = gd.items.slice(0, 12).filter((g) => imageFor0(g));
+    const top = withPhoto.find((g) => !usedPhotos.has(imageFor0(g))) || withPhoto[0];
     const src = top && imageFor0(top);
-    const art = src ? `<img src="${escH(src)}" alt="" width="300" height="225" loading="lazy" decoding="async" data-seed="${escH(gd.slug)}" data-pal="${escH(gd.cat || "all")}" ${FALLBACK}>` : `<canvas data-gen="g-${escH(gd.slug)}" data-pal="${escH(gd.cat || "all")}"></canvas>`;
-    return `<a class="gtile" href="guides/${gd.slug}/"><span class="ph">${art}</span><b>${escH(gd.h1)}</b><span>${gd.items.length} picks${top ? ` · No. 1: ${escH(top.name)}` : ""}</span></a>`;
+    if (src) usedPhotos.add(src);
+    const art = src ? `<img src="${escH(src)}" alt="${escH(top.name)}" width="300" height="225" loading="lazy" decoding="async" data-seed="${escH(gd.slug)}" data-pal="${escH(gd.cat || "all")}" ${FALLBACK}>` : `<canvas data-gen="g-${escH(gd.slug)}" data-pal="${escH(gd.cat || "all")}"></canvas>`;
+    return `<a class="gtile" href="guides/${gd.slug}/"><span class="ph">${art}</span><b>${escH(gd.h1)}</b><span>${gd.items.length} trending picks</span></a>`;
   };
   writeFileSync(join(root, "guides", "index.html"), layout({
     file: "", page: "static", path: "/guides/", title: `Gift guides (${YEAR}): trending gifts by budget, person and age | ${SITE}`,
