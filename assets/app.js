@@ -442,7 +442,6 @@
       '<div class="hl reveal"><div class="k">Trend</div><div class="v">' + (r ? "#" + r : "Rising") + '</div><p><span class="status ' + st.cls + '">' + sparkline(g, 70, 18) + esc(st.label) + "</span> " + esc(proofLine) + "</p></div>" +
       '<div class="hl reveal"><div class="k">Available at</div><div class="v">' + offers.length + " store" + (offers.length > 1 ? "s" : "") + "</div><p>" + esc(offers.map(function (o) { return o.retailer; }).join(", ")) + ".</p></div>" +
       "</section>" +
-      '<p class="statement reveal">The gift they\'ve been <em>hinting at</em>. Without the guesswork.</p>' +
       '<section class="wtb reveal" id="where"><h2>Where to buy.</h2><p class="lead">Same gift, different stores. Check price and delivery, then grab it before it sells out.</p><div class="stores">' +
       offers.map(function (o, i) {
         return '<div class="store' + (i === 0 ? " best" : "") + '">' + (i === 0 ? '<span class="pill">Start here</span>' : '<span class="pill">Also available</span>') +

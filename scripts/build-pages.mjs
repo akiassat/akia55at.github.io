@@ -186,7 +186,7 @@ const listPage = (file, cat, h1, sub, kids = false, seoTitle = "", metaDesc = ""
   title: `${seoTitle ? seoTitle.replace("{n}", DATA0.gifts.filter((g) => !cat || g.category === cat).length) : h1} | ${SITE}`,
   desc: metaDesc || sub,
   ld: [crumbs([[h1, "/" + file]]), collection(h1, "/" + file, metaDesc || sub)],
-  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for women", him: "for men" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${cat === "her" ? "<!--BEAUTY-->" : ""}${filters(kids, cat)}`
+  body: `<div class="page-head"><canvas class="gen" data-aurora="${cat || "all"}" data-seed="${file}"></canvas><h1>${h1}</h1><p>${sub}</p>${quickAnswer(DATA0.gifts.filter((g) => !cat || g.category === cat), { kids: "for kids", her: "for women", him: "for men" }[cat] || "overall")}<div class="updated" data-updated><span class="dot"></span>Live trend tracking · Updated ${UPDATED}</div></div>${filters(kids, cat)}${cat === "her" ? "<!--BEAUTY-->" : ""}`
 });
 
 // Seasonal promo bar, rebuilt every morning: Cyber Monday deals through Dec 2 (only with 4+ verified deals),
@@ -1216,19 +1216,34 @@ ${giftWriteup(g, label)}`
 }
 
 
-// Guides index.
+// Guides index: photo tiles grouped by budget, person, kids, occasion and interest (the owner approved, 2026-12-07).
+// Each tile shows the guide's current number-one gift photo, so the page changes with the trends.
 mkdirSync(join(root, "guides"), { recursive: true });
-writeFileSync(join(root, "guides", "index.html"), layout({
-  file: "", page: "static", path: "/guides/", title: `Gift guides (${YEAR}): trending gifts by budget, person and age | ${SITE}`,
-  desc: "Every HotGiftList gift guide in one place: by budget, by person (women, men, mom, dad, teens), for kids by age, and by interest. Updated daily from live trend data.",
-  ld: [crumbs([["Gift guides", "/guides/"]]), collection("Gift guides", "/guides/", "Every HotGiftList gift guide in one place, rebuilt daily from live trend data."),
-    { "@context": "https://schema.org", "@type": "ItemList", name: "Gift guides",
-      itemListElement: liveGuides.map((gd, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/guides/${gd.slug}/`, name: gd.h1 })) }],
-  body: `<div class="page-head prose"><h1>Gift guides</h1><p>Every guide is rebuilt daily from live trend data, so the rankings always reflect what people want right now.</p></div>
-<div class="prose"><ul>
-${liveGuides.map((gd) => `<li><a href="guides/${gd.slug}/">${escH(gd.h1)}</a> (${gd.items.length} picks)</li>`).join("\n")}
-</ul></div>`
-}));
+{
+  const personSlugs = new Set(PERSONS.map(([slug]) => slug));
+  const groupOf = (gd) =>
+    /under-\d+|stocking-stuffers|secret-santa-gifts|white-elephant/.test(gd.slug) && !/^gifts-for-kids/.test(gd.slug) ? "budget"
+    : personSlugs.has(gd.slug) && !/toddlers|teens/.test(gd.slug) || /gifts-for-(her|him)-who|for-(wife|husband|girlfriend|boyfriend)/.test(gd.slug) ? "person"
+    : gd.cat === "kids" || /kids|toddlers|teens|toys|stem/.test(gd.slug) ? "kids"
+    : /valentine|galentine|birthday|anniversary|last-minute|deals|cyber/.test(gd.slug) ? "occasion" : "interest";
+  const GROUPS = [["budget", "By budget"], ["person", "By person"], ["kids", "Kids and teens"], ["occasion", "By occasion"], ["interest", "By interest"]];
+  const shown = liveGuides.filter((gd) => !thin(gd));
+  const tile = (gd) => {
+    const top = gd.items.find((g) => imageFor0(g)) || gd.items[0];
+    const src = top && imageFor0(top);
+    const art = src ? `<img src="${escH(src)}" alt="" width="300" height="225" loading="lazy" decoding="async" data-seed="${escH(gd.slug)}" data-pal="${escH(gd.cat || "all")}" ${FALLBACK}>` : `<canvas data-gen="g-${escH(gd.slug)}" data-pal="${escH(gd.cat || "all")}"></canvas>`;
+    return `<a class="gtile" href="guides/${gd.slug}/"><span class="ph">${art}</span><b>${escH(gd.h1)}</b><span>${gd.items.length} picks${top ? ` · No. 1: ${escH(top.name)}` : ""}</span></a>`;
+  };
+  writeFileSync(join(root, "guides", "index.html"), layout({
+    file: "", page: "static", path: "/guides/", title: `Gift guides (${YEAR}): trending gifts by budget, person and age | ${SITE}`,
+    desc: "Every HotGiftList gift guide in one place: by budget, by person (women, men, mom, dad, teens), for kids by age, and by interest. Updated daily from live trend data.",
+    ld: [crumbs([["Gift guides", "/guides/"]]), collection("Gift guides", "/guides/", "Every HotGiftList gift guide in one place, rebuilt daily from live trend data."),
+      { "@context": "https://schema.org", "@type": "ItemList", name: "Gift guides",
+        itemListElement: shown.map((gd, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/guides/${gd.slug}/`, name: gd.h1 })) }],
+    body: `<div class="page-head"><canvas class="gen" data-aurora="all" data-seed="guides"></canvas><h1>Gift guides</h1><p>Every guide is rebuilt daily from live trend data, so the rankings always reflect what people want right now.</p></div>
+${GROUPS.map(([key, label]) => { const list = shown.filter((gd) => groupOf(gd) === key); return list.length ? `<section class="gguides"><div class="sec-head"><h2>${label}</h2></div><div class="gtiles">${list.map(tile).join("\n")}</div></section>` : ""; }).join("\n")}`
+  }));
+}
 console.log("Wrote", liveGuides.length, "guides:", liveGuides.map((g) => g.slug + "=" + g.items.length).join(" "));
 
 // Trend Index: the full daily ranking as a table plus a CSV, so people and AI answers can cite our numbers.
