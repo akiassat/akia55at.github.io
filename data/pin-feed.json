@@ -1,30 +1,6 @@
 {
  "items": [
   {
-   "guid": "fragrance-gifts-2026-11-29",
-   "date": "2026-11-29",
-   "board": "Gift Ideas for Her",
-   "slug": "fragrance-gifts",
-   "title": "Best fragrance gifts: what people want right now",
-   "desc": "Stuck on what to get? Start with Christian Dior Sauvage, Goddess Eau de Parfum, Coach 6.7 oz Eau de Toilette Spray. Every pick has today's price and where to buy it."
-  },
-  {
-   "guid": "gifts-for-him-under-50-2026-11-29",
-   "date": "2026-11-29",
-   "board": "Gift Ideas for Him",
-   "slug": "gifts-for-him-under-50",
-   "title": "Gifts for him under $50, ranked by what's trending",
-   "desc": "Fresh ranking for 2026: Rambler 20 oz Tumbler, Murdoku Murder Mystery Logic Puzzles, Coach 6.7 oz Eau de Toilette Spray, and more. Updated daily, so the list moves when trends do."
-  },
-  {
-   "guid": "outdoor-gifts-2026-11-29",
-   "date": "2026-11-29",
-   "board": "Gifts for Dad",
-   "slug": "outdoor-gifts",
-   "title": "Trending now: gifts for outdoor lovers",
-   "desc": "Today's top picks: Rambler 20 oz Tumbler, Rambler French Press, FreeSip 32 oz Insulated Water Bottle. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each."
-  },
-  {
    "guid": "gifts-for-coworkers-2026-11-30",
    "date": "2026-11-30",
    "board": "Gifts Under $50",
@@ -1116,31 +1092,202 @@
    ],
    "title": "Office or family Secret Santa? Draw names free online",
    "desc": "Draw Secret Santa names online for free. Add your group, keep couples apart, set a budget and send each person a private link. No sign-up or email needed, plus gift ideas under your budget. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "tech-gifts-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Tech Gift Ideas",
+   "slug": "tech-gifts",
+   "variant": "spotlight",
+   "rank": 2,
+   "title": "Best tech gifts, ranked by what's trending",
+   "desc": "Camp Snap 201 Screen-Free Digital, Oura Ring 4, Kindle 6-Inch lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "secret-santa-gifts-under-25-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Secret Santa Gift Ideas",
+   "slug": "secret-santa-gifts-under-25",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Trending now: secret Santa gifts under $25",
+   "desc": "Stuck on what to get? Start with COSRX All About Snail Kit, Laneige Lip Glowy Balm, Better Homes & Gardens Black Metal. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "white-elephant-gifts-2026-12-10",
+   "date": "2026-12-10",
+   "board": "White Elephant Gift Ideas",
+   "slug": "white-elephant-gifts",
+   "variant": "hero",
+   "rank": 1,
+   "title": "White elephant gift ideas (updated Dec 10)",
+   "desc": "Fresh ranking for 2026: Vibe Beam 2 Noise Cancelling Earbuds, COSRX All About Snail Kit, Nano Power Bank, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "stocking-stuffers-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Stocking Stuffer Ideas",
+   "slug": "stocking-stuffers",
+   "variant": "gallery",
+   "rank": 2,
+   "title": "Best stocking stuffers 2026: today's top 10",
+   "desc": "Today's top picks: Nano Power Bank, Laneige Lip Glowy Balm, Rambler 20 oz Tumbler. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "luxury-gifts-for-her-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Christmas Gifts for Women",
+   "slug": "luxury-gifts-for-her",
+   "variant": "budget",
+   "rank": 3,
+   "title": "Luxury gifts for her: what people want right now",
+   "desc": "Apple Watch Series 12, Skylight Calendar 2, FlexStyle Air Styling & Drying lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "luxury-gifts-for-him-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Christmas Gifts for Men",
+   "slug": "luxury-gifts-for-him",
+   "variant": "spotlight",
+   "rank": 1,
+   "title": "Luxury gifts for him, ranked by what's trending",
+   "desc": "Stuck on what to get? Start with Oura Ring 4, Nintendo Switch 2, Ray-Ban Meta Wayfarer Smart Glasses. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-her-under-50-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Gift Ideas for Her",
+   "slug": "gifts-for-her-under-50",
+   "variant": "ranked",
+   "rank": 2,
+   "title": "Trending now: gifts for her under $50",
+   "desc": "Fresh ranking for 2026: COSRX All About Snail Kit, LEGO Botanicals Orchid, Laneige Lip Glowy Balm, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-him-under-100-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Gift Ideas for Him",
+   "slug": "gifts-for-him-under-100",
+   "variant": "hero",
+   "rank": 3,
+   "title": "Gifts for him under $100 (updated Dec 10)",
+   "desc": "Today's top picks: Vibe Beam 2 Noise Cancelling Earbuds, Xiaomi UltraThin Magnetic Power Bank, Nano Power Bank. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-cosrx-all-about-snail-kit-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Christmas Gifts for Women",
+   "slug": "shop-cosrx-all-about-snail-kit",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-cosrx-all-about-snail-kit/",
+   "who": "her",
+   "title": "Christmas gift idea for her: COSRX All About Snail Kit (about $18)",
+   "desc": "A four-step COSRX starter kit built around the brand's well-known snail mucin, a gentle way to try a K-beauty routine. About $18 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-nano-power-bank-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Gift Ideas for Him",
+   "slug": "nano-power-bank",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/nano-power-bank/",
+   "who": "him",
+   "title": "Nano Power Bank: a trending gift for him (2026)",
+   "desc": "A tiny charger with a built-in connector that rescues a dying phone anywhere. About $40 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-sennheiser-momentum-4-wireless-headphones-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Gift Ideas for Kids",
+   "slug": "shop-sennheiser-momentum-4-wireless-headphones",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-sennheiser-momentum-4-wireless-headphones/",
+   "who": "kids",
+   "title": "Gift idea for kids: Sennheiser MOMENTUM 4 Wireless",
+   "desc": "Sennheiser's Momentum 4 pairs adaptive noise cancellation with up to 60 hours of battery life, a serious upgrade for a music lover. About $180 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-filtered-showerhead-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Gift Ideas for Her",
+   "slug": "filtered-showerhead",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/filtered-showerhead/",
+   "who": "her",
+   "title": "Filtered Showerhead, one of the most-wanted gifts for her right now",
+   "desc": "A filtering showerhead praised for softer hair and skin, a viral bathroom upgrade. About $105 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-versace-eros-men-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Christmas Gifts for Men",
+   "slug": "shop-versace-eros-men",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-versace-eros-men/",
+   "who": "him",
+   "title": "Christmas gift idea for him: Versace Eros Eau de Toilette (about $50)",
+   "desc": "Versace's Eros is a fresh, sweet scent built around mint, green apple and vanilla, in a 3.4 oz bottle. About $50 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-melissa-doug-super-smile-dentist-play-set-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Gift Ideas for Kids",
+   "slug": "shop-melissa-doug-super-smile-dentist-play-set",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-melissa-doug-super-smile-dentist-play-set/",
+   "who": "kids",
+   "title": "Melissa & Doug Super Smile Dentist: a trending gift for kids (2026)",
+   "desc": "A pretend dentist kit with tools and a set of teeth, perfect for role play and making real check-ups less scary. About $24 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "secret-santa-wish-list-2026-12-10",
+   "date": "2026-12-10",
+   "board": "Secret Santa Gift Ideas",
+   "slug": "secret-santa-wish-list",
+   "variant": "tool",
+   "tool": true,
+   "url": "/secret-santa-wish-list.html",
+   "from": "gifts-under-25",
+   "pinTitle": "Secret Santa wish list",
+   "sub": "Tell your Santa what you'd love. One free link.",
+   "steps": [
+    "Fill in likes and sizes",
+    "Add your no-gos",
+    "Send one link to your Santa"
+   ],
+   "title": "Free Secret Santa wish list template, shareable in one link",
+   "desc": "A free Secret Santa questionnaire: fill in your likes, sizes and no-gos, then send one link to your Santa. Comes with trending gift ideas that match. We may earn a commission from links on our site."
   }
  ],
  "last": {
   "gifts-under-25": "2026-12-08",
   "gifts-under-100": "2026-12-07",
-  "gifts-for-her-under-50": "2026-12-03",
-  "luxury-gifts-for-him": "2026-12-04",
-  "stocking-stuffers": "2026-12-05",
+  "gifts-for-her-under-50": "2026-12-10",
+  "luxury-gifts-for-him": "2026-12-10",
+  "stocking-stuffers": "2026-12-10",
   "cozy-gifts": "2026-12-04",
   "games-gifts": "2026-12-04",
   "gifts-for-dad": "2026-12-09",
   "gifts-under-50": "2026-12-07",
-  "tech-gifts": "2026-12-05",
-  "luxury-gifts-for-her": "2026-12-01",
+  "tech-gifts": "2026-12-10",
+  "luxury-gifts-for-her": "2026-12-10",
   "tech-gifts-for-him": "2026-12-05",
   "home-gifts": "2026-12-06",
   "gifts-for-kids-ages-3-5": "2026-12-08",
-  "white-elephant-gifts": "2026-12-05",
+  "white-elephant-gifts": "2026-12-10",
   "gifts-for-gamers": "2026-12-06",
   "beauty-gifts-for-her": "2026-12-08",
   "fitness-gifts": "2026-12-06",
   "self-care-gifts": "2026-12-08",
   "gifts-for-kids-ages-6-8": "2026-12-09",
   "gifts-for-her-under-100": "2026-12-03",
-  "gifts-for-him-under-100": "2026-12-03",
+  "gifts-for-him-under-100": "2026-12-10",
   "kitchen-gifts": "2026-12-09",
   "gifts-for-kids-ages-9-12": "2026-12-04",
   "tech-gifts-for-her": "2026-12-04",
@@ -1161,11 +1308,11 @@
   "stocking-stuffers-for-kids": "2026-12-08",
   "valentines-day-gifts-for-her": "2026-12-01",
   "valentines-day-gifts-for-him": "2026-12-01",
-  "secret-santa-gifts-under-25": "2026-12-05",
+  "secret-santa-gifts-under-25": "2026-12-10",
   "secret-santa-generator": "2026-12-09",
   "birthday-gifts-for-her": "2026-12-09",
   "birthday-gifts-for-him": "2026-12-07",
-  "secret-santa-wish-list": "2026-12-06",
+  "secret-santa-wish-list": "2026-12-10",
   "white-elephant-game": "2026-12-07",
   "gifts-for-wife": "2026-12-05",
   "gifts-for-husband": "2026-12-05",
@@ -1181,10 +1328,10 @@
   "gifts-for-grandma": "2026-12-08",
   "gifts-for-grandpa": "2026-12-08"
  },
- "boardCursor": 11,
+ "boardCursor": 7,
  "toolN": {
   "secret-santa-generator": 3,
-  "secret-santa-wish-list": 2,
+  "secret-santa-wish-list": 3,
   "white-elephant-game": 2
  },
  "giftLast": {
@@ -1217,7 +1364,13 @@
   "tamagotchi-paradise": "2026-12-09",
   "sparkling-tennis-bracelet": "2026-12-09",
   "koda-12-gas-pizza-oven": "2026-12-09",
-  "gui-gui-mega-slime-haul": "2026-12-09"
+  "gui-gui-mega-slime-haul": "2026-12-09",
+  "shop-cosrx-all-about-snail-kit": "2026-12-10",
+  "nano-power-bank": "2026-12-10",
+  "shop-sennheiser-momentum-4-wireless-headphones": "2026-12-10",
+  "filtered-showerhead": "2026-12-10",
+  "shop-versace-eros-men": "2026-12-10",
+  "shop-melissa-doug-super-smile-dentist-play-set": "2026-12-10"
  },
- "giftN": 30
+ "giftN": 36
 }
