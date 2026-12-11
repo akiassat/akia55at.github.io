@@ -153,7 +153,7 @@ ${page === "static" ? body : withAffNote(body)}
 <div class="cols">
 <div><b>${SITE}</b><br>Hot gifts, tracked daily.</div>
 <div><b>Shop</b><a href="her.html">Women</a><a href="him.html">Men</a><a href="kids.html">Kids</a><a href="guides/gifts-for-teens/">Teens</a><a href="all.html">All gifts</a><a href="digital-gifts.html">Last-minute e-gifts</a></div>
-<div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a></div>
+<div><b>Budget</b><a href="guides/gifts-under-25/">Under $25</a><a href="guides/gifts-under-50/">Under $50</a><a href="guides/gifts-under-100/">Under $100</a><a href="christmas-shipping-deadlines.html">Shipping deadlines</a><a href="last-day-to-order-christmas.html">Last day to order</a></div>
 <div><b>About</b><a href="guides/">Gift guides</a><a href="trend-index/">Trend Index</a><a href="about.html">How we pick</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="list.html">Your gift list</a></div>
 <div><b>Christmas tools</b><a href="secret-santa-generator.html">Secret Santa generator</a><a href="secret-santa-wish-list.html">Secret Santa questionnaire</a><a href="white-elephant-game.html">White elephant game</a><a href="christmas-card-messages.html">Christmas card messages</a><a href="christmas-gift-list.html">Gift list planner</a></div>
 </div>
@@ -338,6 +338,7 @@ const pages = {
 <table class="ship"><thead><tr><th>Ship by</th><th>Carrier</th><th>Service</th></tr></thead><tbody>
 ${SHIP.map((x) => `<tr${x.d < NOW_ET ? ' class="past"' : ""}><td>${shipDay(x.d)}</td><td>${x.carrier}</td><td>${escH(x.svc)}</td></tr>`).join("\n")}
 </tbody></table>
+<p>Ordering from a store instead? See the <a href="last-day-to-order-christmas.html">last day to order for Christmas</a> at Amazon, Walmart, Target, Best Buy and Sephora.</p>
 <p>USPS dates are for delivery by December 25. UPS and FedEx dates are for delivery by December 24. Alaska, Hawaii and US territories need about a day earlier with USPS. Carriers don't guarantee these dates, and all three are closed on Christmas Day. UPS Ground depends on the route; check the UPS time-in-transit tool.</p>
 ${["USPS", "UPS", "FedEx"].map((c) => `<h2>${c} Christmas shipping deadlines 2026</h2>
 <ul>${SHIP.filter((x) => x.carrier === c).map((x) => `<li${x.d < NOW_ET ? ' class="past"' : ""}><b>${longDay(x.d)}</b>: ${c} ${escH(x.svc)}</li>`).join("")}</ul>
@@ -350,6 +351,63 @@ ${SHIP_FAQ.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
 <p>Start with <a href="guides/stocking-stuffers/">stocking stuffers</a>, <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> or the <a href="all.html">full list</a>, re-ranked every morning.</p>
 <p class="note">Sources: published 2026 holiday schedules from USPS, UPS and FedEx. Last checked ${UPDATED}.</p></div>`
   }),
+  "last-day-to-order-christmas.html": (() => {
+    // Store order-by dates for Christmas 2026. Only dates a store published itself are listed; every fact below was
+    // read on the store's own page on 2026-12-11 (URLs in STORE_SRC). Stores that published no date say so.
+    const STORES = [
+      { store: "Target", by: "Thu, Dec 24, 6 p.m. local", what: "Order Pickup and Drive Up, same day",
+        note: "Same-Day Delivery on Dec 24: order by 3 p.m. local time for the 5 to 7 p.m. window. Target has not published a cutoff for 2-day or standard shipping." },
+      { store: "Sephora", by: "Tue, Dec 22, 6 a.m. ET", what: "Standard shipping, delivery by Dec 24",
+        note: "2-Day Shipping: Tue, Dec 22, 9 a.m. ET. 1-Day Shipping: Wed, Dec 23, 9 a.m. ET." },
+      { store: "Walmart", by: "No guaranteed date", what: "Delivery",
+        note: "Walmart says it does not guarantee delivery by Friday, December 25, 2026. Check the estimated delivery date at checkout." },
+      { store: "Amazon", by: "Not published", what: "Delivery",
+        note: "Amazon has not posted a 2026 order-by date. Each item shows its own delivery date at checkout, and that is the date to go by." },
+      { store: "Best Buy", by: "Not published", what: "Delivery and pickup",
+        note: "Best Buy offers next-day delivery in nearly every metro area, plus curbside and in-store pickup." }
+    ];
+    const STORE_SRC = [
+      ["Target holiday shopping fact sheet", "https://corporate.target.com/press/fact-sheet/2026/11/holiday-shopping-information"],
+      ["Target last-minute shopping fact sheet", "https://corporate.target.com/press/fact-sheet/2026/12/last-minute-holiday-shopping"],
+      ["Sephora shipping information", "https://www.sephora.com/beauty/shipping-information"],
+      ["Walmart: when to order for delivery before Christmas 2026", "https://corporate.walmart.com/askwalmart/when-should-i-order-from-walmart-for-delivery-before-christmas-2026"],
+      ["Walmart holiday 2026 store hours", "https://corporate.walmart.com/askwalmart/what-are-walmarts-holiday-2026-store-hours"],
+      ["Best Buy 2026 holiday preview", "https://corporate.bestbuy.com/2026/holiday-preview/"]
+    ];
+    const FAQ = [
+      ["What is the last day to order for Christmas 2026?", `It depends on the store. Sephora standard shipping: Tuesday, December 22 (6 a.m. ET). Target Order Pickup and Drive Up: 6 p.m. local time on Thursday, December 24. Walmart doesn't guarantee delivery by December 25, and Amazon and Best Buy haven't published order-by dates, so check the delivery date at checkout. If you're mailing a gift yourself, USPS Ground Advantage closes ${lastOf("USPS", /Ground Advantage/)}.`],
+      ["What is the last day to order from Amazon for Christmas 2026?", "Amazon hasn't published a 2026 order-by date. Every item shows its own delivery date at checkout; if that date is before December 25, it's the one to go by. Amazon doesn't deliver on Christmas Day."],
+      ["Does Walmart guarantee delivery by Christmas 2026?", "No. Walmart says it does not guarantee delivery by Friday, December 25, 2026, and asks shoppers to check the estimated delivery date when they order. Walmart stores close at 6 p.m. on Christmas Eve."],
+      ["What is the last day to order from Target for Christmas?", "For Order Pickup and Drive Up, order before 6 p.m. local time on December 24 to collect it the same day. For Same-Day Delivery on December 24, order by 3 p.m. local time. Target hasn't published a cutoff for standard shipping."],
+      ["What time do Walmart and Target close on Christmas Eve 2026?", "Walmart stores close at 6 p.m. and Target stores close by 8 p.m. local time on Thursday, December 24. Both are closed on Christmas Day. Hours can vary by location."],
+      ["What if I missed every deadline?", "Pick up in store on Christmas Eve, or send a digital gift or e-gift card, which arrives by email in minutes and can be scheduled for Christmas morning."]
+    ];
+    const done = NOW_ET > "2026-12-24";
+    return layout({
+      file: "last-day-to-order-christmas.html", page: "static",
+      title: `Last day to order for Christmas 2026: Amazon, Walmart, Target, Sephora | ${SITE}`,
+      desc: "When to order from Target, Sephora, Walmart, Amazon and Best Buy for Christmas 2026, plus Christmas Eve pickup cutoffs and store hours. Only dates the stores published.",
+      head: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }).replace(/</g, "\\u003c")}</script>`,
+      ld: [{ ...collection("Last day to order for Christmas 2026", "/last-day-to-order-christmas.html", "Store order-by dates, Christmas Eve pickup cutoffs and store hours for Christmas 2026."), "@type": "WebPage" }],
+      body: `<div class="page-head prose"><h1>Last day to order for Christmas 2026</h1><p>When to order from the big stores so the gift arrives in time, plus the Christmas Eve pickup cutoffs and store hours. We only list a date when the store published it. Where a store hasn't, we say so.</p>${done
+        ? `<p class="answer">The 2026 order-by dates have passed. A <a href="digital-gifts.html">digital gift</a> still arrives by email in minutes.</p>`
+        : `<p class="answer">The short answer: Sephora standard shipping, order by Tuesday, December 22 (6 a.m. ET). Target Order Pickup and Drive Up, order by 6 p.m. local time on December 24. Walmart doesn't guarantee delivery by Christmas, and Amazon and Best Buy haven't published dates, so trust the delivery date shown at checkout. Checked ${UPDATED}.</p>`}</div><div class="prose">
+<table class="ship"><thead><tr><th>Store</th><th>Order by</th><th>For</th></tr></thead><tbody>
+${STORES.map((s) => `<tr><td>${s.store}</td><td>${escH(s.by)}</td><td>${escH(s.what)}</td></tr>`).join("\n")}
+</tbody></table>
+<p>Mailing a gift yourself? The carrier dates are different: USPS Ground Advantage closes ${lastOf("USPS", /Ground Advantage/)} and UPS Next Day Air ${lastOf("UPS", /Next Day Air/)}. See all <a href="christmas-shipping-deadlines.html">Christmas shipping deadlines</a>.</p>
+${STORES.map((s) => `<h2>${s.store} Christmas order deadline 2026</h2>
+<p><b>${escH(s.by)}</b> (${escH(s.what)}). ${escH(s.note)}</p>`).join("\n")}
+<h2>Christmas Eve store hours 2026</h2>
+<ul><li><b>Walmart</b>: stores close at 6 p.m. on Thursday, December 24, and are closed on Christmas Day.</li><li><b>Target</b>: all stores close by 8 p.m. local time on December 24, and are closed on Christmas Day. Order Pickup and Drive Up orders placed before 6 p.m. are ready the same day.</li></ul>
+<p>Hours can vary by location, so check your local store before you go.</p>
+<h2>Quick answers</h2>
+${FAQ.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
+<h2>Missed every deadline?</h2>
+<p>Our <a href="guides/last-minute-gifts/">last-minute gifts</a> guide lists trending picks that big stores usually stock for pickup. <a href="digital-gifts.html">Digital gifts and e-gift cards</a> arrive by email, even on Christmas Eve. Or browse the <a href="all.html">full list</a>, re-ranked every morning.</p>
+<p class="note">Sources, each read on the store's own page: ${STORE_SRC.map(([n, u]) => `<a href="${u}" rel="noopener" target="_blank">${escH(n)}</a>`).join(", ")}. Stores can change their dates, and the delivery date shown at checkout is the final word. Last checked ${UPDATED}.</p></div>`
+    });
+  })(),
   "digital-gifts.html": (() => {
     // Hand-picked e-gifts. Every link was checked to load on 2026-11-29; Skimlinks adds affiliate tracking where a program exists.
     const SECTIONS = [
@@ -1287,7 +1345,7 @@ ${rows.map(({ rank, g, t }) => `<tr><td>${rank}</td><td><a href="gift/${g.id}/">
 
 // Sitemap + robots for search engines.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/secret-santa-wish-list.html", "/christmas-card-messages.html", "/white-elephant-game.html", "/trend-index/"]
+const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.html", "/contact.html", "/christmas-shipping-deadlines.html", "/last-day-to-order-christmas.html", "/christmas-gift-list.html", "/digital-gifts.html", "/secret-santa-generator.html", "/secret-santa-wish-list.html", "/christmas-card-messages.html", "/white-elephant-game.html", "/trend-index/"]
   .map((u) => ({ u, p: u === "/" ? "1.0" : "0.8" }))
   .concat([{ u: "/guides/", p: "0.8" }], liveGuides.filter((gd) => !thin(gd)).map((gd) => ({ u: `/guides/${gd.slug}/`, p: "0.8" })))
   .concat(data.gifts.filter(qualifies).map((g) => ({ u: `/gift/${g.id}/`, p: "0.6" })));
