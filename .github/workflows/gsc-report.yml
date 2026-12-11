@@ -1,0 +1,33 @@
+name: Search Console report
+# On demand: prints which pages Google showed each day (impressions, clicks, position). Read-only, writes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back"
+        default: "21"
+permissions:
+  contents: read
+  id-token: write   # keyless sign-in to Google; no stored keys
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sign in to Google without keys (read-only Search Console)
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/324095482909/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: hgl-actions@hotgiftlist-data.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+      - name: Pages by day
+        env:
+          GOOGLE_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/gsc-report.mjs --days=${{ inputs.days }}
