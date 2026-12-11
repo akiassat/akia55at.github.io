@@ -1,46 +1,6 @@
 {
  "items": [
   {
-   "guid": "gifts-for-coworkers-2026-11-30",
-   "date": "2026-11-30",
-   "board": "Gifts Under $50",
-   "slug": "gifts-for-coworkers",
-   "variant": "spotlight",
-   "rank": 1,
-   "title": "Gifts for coworkers, ranked by what's trending",
-   "desc": "Fresh ranking for 2026: Rambler 20 oz Tumbler, Loop Quiet 2 Ear Plugs, Murdoku Murder Mystery Logic Puzzles, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "stocking-stuffers-for-adults-2026-11-30",
-   "date": "2026-11-30",
-   "board": "Stocking Stuffer Ideas",
-   "slug": "stocking-stuffers-for-adults",
-   "variant": "ranked",
-   "rank": 2,
-   "title": "Trending now: stocking stuffers for adults",
-   "desc": "Today's top picks: Loop Quiet 2 Ear Plugs, Murdoku Murder Mystery Logic Puzzles, Lip Sleeping Mask Gift Set. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "gifts-for-her-who-has-everything-2026-11-30",
-   "date": "2026-11-30",
-   "board": "Gift Ideas for Her",
-   "slug": "gifts-for-her-who-has-everything",
-   "variant": "hero",
-   "rank": 3,
-   "title": "Gifts for her who has everything (updated Nov 29)",
-   "desc": "Skylight Calendar 2, Nodpod Weighted Sleep Mask, Lola Blankets Weighted Blanket lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "gifts-for-him-who-has-everything-2026-11-30",
-   "date": "2026-11-30",
-   "board": "Gift Ideas for Him",
-   "slug": "gifts-for-him-who-has-everything",
-   "variant": "gallery",
-   "rank": 1,
-   "title": "Gifts for him who has everything 2026: today's top 8",
-   "desc": "Stuck on what to get? Start with Slushi Frozen Drink Maker, Hume Band 2.0, Murdoku Murder Mystery Logic Puzzles. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
-  },
-  {
    "guid": "stocking-stuffers-for-kids-2026-12-01",
    "date": "2026-12-01",
    "board": "Stocking Stuffer Ideas",
@@ -1263,6 +1223,177 @@
    ],
    "title": "Free Secret Santa wish list template, shareable in one link",
    "desc": "A free Secret Santa questionnaire: fill in your likes, sizes and no-gos, then send one link to your Santa. Comes with trending gift ideas that match. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "games-gifts-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gift Ideas for Kids",
+   "slug": "games-gifts",
+   "variant": "gallery",
+   "rank": 3,
+   "title": "Trending now: best games to gift",
+   "desc": "Stuck on what to get? Start with Nintendo Switch 2, Meta Quest 3 512GB, Murdoku Murder Mystery Logic Puzzles. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-teachers-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gifts Under $50",
+   "slug": "gifts-for-teachers",
+   "variant": "budget",
+   "rank": 1,
+   "title": "Gifts for teachers (updated Dec 11)",
+   "desc": "Fresh ranking for 2026: Anthropologie Bistro Monogram Mug, Natural Life Folk Mug, Libbey Kona Glass Coffee Mugs, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "cozy-gifts-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gifts for Mom",
+   "slug": "cozy-gifts",
+   "variant": "spotlight",
+   "rank": 2,
+   "title": "Cozy gifts 2026: today's top 10",
+   "desc": "Today's top picks: Women's Bamboo Stretch-Knit Long, The Crunchinator by Mark Rober, UGG Men's Tasman II. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-gamers-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Tech Gift Ideas",
+   "slug": "gifts-for-gamers",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Gifts for gamers: what people want right now",
+   "desc": "Nintendo Switch 2, Meta Quest 3 512GB, Murdoku Murder Mystery Logic Puzzles lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "stocking-stuffers-for-adults-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Stocking Stuffer Ideas",
+   "slug": "stocking-stuffers-for-adults",
+   "variant": "hero",
+   "rank": 1,
+   "title": "Stocking stuffers for adults, ranked by what's trending",
+   "desc": "Stuck on what to get? Start with COSRX All About Snail Kit, Murdoku Murder Mystery Logic Puzzles, Loop Quiet 2 Ear Plugs. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-wife-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Christmas Gifts for Women",
+   "slug": "gifts-for-wife",
+   "variant": "gallery",
+   "rank": 2,
+   "title": "Trending now: gifts for your wife",
+   "desc": "Fresh ranking for 2026: Women's Bamboo Stretch-Knit Long, Goddess Eau de Parfum, COSRX All About Snail Kit, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-husband-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Christmas Gifts for Men",
+   "slug": "gifts-for-husband",
+   "variant": "budget",
+   "rank": 3,
+   "title": "Gifts for your husband (updated Dec 11)",
+   "desc": "Today's top picks: Nintendo Switch 2, Oura Ring 4, Meta Quest 3 512GB. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-her-under-100-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gift Ideas for Her",
+   "slug": "gifts-for-her-under-100",
+   "variant": "spotlight",
+   "rank": 1,
+   "title": "Gifts for her under $100 2026: today's top 10",
+   "desc": "COSRX All About Snail Kit, Yves Saint Laurent Libre, Ember Mug 3 lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-quencher-h2-0-flowstate-tumbler-40-oz-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Christmas Gifts for Women",
+   "slug": "quencher-h2-0-flowstate-tumbler-40-oz",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/quencher-h2-0-flowstate-tumbler-40-oz/",
+   "who": "her",
+   "title": "Gift idea for her: Quencher H2.0 FlowState Tumbler",
+   "desc": "The tumbler that sparked a craze, still a go-to gift in new seasonal colors. About $45 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-murdoku-murder-mystery-logic-puzzles-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gift Ideas for Him",
+   "slug": "murdoku-murder-mystery-logic-puzzles",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/murdoku-murder-mystery-logic-puzzles/",
+   "who": "him",
+   "title": "Murdoku Murder Mystery Logic Puzzles, one of the most-wanted gifts for him right now",
+   "desc": "A puzzle book that mixes Sudoku-style grids with whodunit clues, 80 mysteries to crack. About $11 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-magic-jellykins-surprise-plush-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gift Ideas for Kids",
+   "slug": "magic-jellykins-surprise-plush",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/magic-jellykins-surprise-plush/",
+   "who": "kids",
+   "title": "Christmas gift idea for kids: Magic Jellykins Surprise Plush (about $10)",
+   "desc": "Add water to the jar, shake, and a squishy plush friend appears; a blind-box surprise on this year's hot-toy lists. About $10 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-bio-collagen-real-deep-mask-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gift Ideas for Her",
+   "slug": "bio-collagen-real-deep-mask",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/bio-collagen-real-deep-mask/",
+   "who": "her",
+   "title": "Bio-Collagen Real Deep Mask: a trending gift for her (2026)",
+   "desc": "The viral overnight hydrogel mask that leaves skin glassy, beloved across K-beauty TikTok. About $22 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-christian-dior-sauvage-eau-de-toilette-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Christmas Gifts for Men",
+   "slug": "shop-christian-dior-sauvage-eau-de-toilette",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-christian-dior-sauvage-eau-de-toilette/",
+   "who": "him",
+   "title": "Gift idea for him: Christian Dior Sauvage",
+   "desc": "Dior's best-selling Sauvage, a fresh, spicy everyday scent that's a go-to fragrance gift for men. About $115 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-bartholomew-bear-jellycat-2026-12-11",
+   "date": "2026-12-11",
+   "board": "Gift Ideas for Kids",
+   "slug": "shop-bartholomew-bear-jellycat",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-bartholomew-bear-jellycat/",
+   "who": "kids",
+   "title": "Bartholomew Bear Jellycat, one of the most-wanted gifts for kids right now",
+   "desc": "Jellycat's famously soft brown bear, a cuddly classic that works for babies and grown-ups alike. About $60 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "white-elephant-game-2026-12-11",
+   "date": "2026-12-11",
+   "board": "White Elephant Gift Ideas",
+   "slug": "white-elephant-game",
+   "variant": "tool",
+   "tool": true,
+   "url": "/white-elephant-game.html",
+   "from": "gifts-under-50",
+   "pinTitle": "White elephant made easy",
+   "sub": "Simple rules and a free helper for your phone.",
+   "steps": [
+    "Random turn order",
+    "Track steals and locked gifts",
+    "Final swap for player one"
+   ],
+   "title": "Hosting white elephant? Use this free turn and steal tracker",
+   "desc": "White elephant rules in plain English, plus a free helper that picks the turn order, counts steals and locks gifts. Works on any phone, no sign-up. We may earn a commission from links on our site."
   }
  ],
  "last": {
@@ -1271,8 +1402,8 @@
   "gifts-for-her-under-50": "2026-12-10",
   "luxury-gifts-for-him": "2026-12-10",
   "stocking-stuffers": "2026-12-10",
-  "cozy-gifts": "2026-12-04",
-  "games-gifts": "2026-12-04",
+  "cozy-gifts": "2026-12-11",
+  "games-gifts": "2026-12-11",
   "gifts-for-dad": "2026-12-09",
   "gifts-under-50": "2026-12-07",
   "tech-gifts": "2026-12-10",
@@ -1281,12 +1412,12 @@
   "home-gifts": "2026-12-06",
   "gifts-for-kids-ages-3-5": "2026-12-08",
   "white-elephant-gifts": "2026-12-10",
-  "gifts-for-gamers": "2026-12-06",
+  "gifts-for-gamers": "2026-12-11",
   "beauty-gifts-for-her": "2026-12-08",
   "fitness-gifts": "2026-12-06",
   "self-care-gifts": "2026-12-08",
   "gifts-for-kids-ages-6-8": "2026-12-09",
-  "gifts-for-her-under-100": "2026-12-03",
+  "gifts-for-her-under-100": "2026-12-11",
   "gifts-for-him-under-100": "2026-12-10",
   "kitchen-gifts": "2026-12-09",
   "gifts-for-kids-ages-9-12": "2026-12-04",
@@ -1302,7 +1433,7 @@
   "gifts-for-him-under-50": "2026-12-09",
   "outdoor-gifts": "2026-12-08",
   "gifts-for-coworkers": "2026-12-09",
-  "stocking-stuffers-for-adults": "2026-12-07",
+  "stocking-stuffers-for-adults": "2026-12-11",
   "gifts-for-her-who-has-everything": "2026-12-09",
   "gifts-for-him-who-has-everything": "2026-12-09",
   "stocking-stuffers-for-kids": "2026-12-08",
@@ -1313,26 +1444,26 @@
   "birthday-gifts-for-her": "2026-12-09",
   "birthday-gifts-for-him": "2026-12-07",
   "secret-santa-wish-list": "2026-12-10",
-  "white-elephant-game": "2026-12-07",
-  "gifts-for-wife": "2026-12-05",
-  "gifts-for-husband": "2026-12-05",
+  "white-elephant-game": "2026-12-11",
+  "gifts-for-wife": "2026-12-11",
+  "gifts-for-husband": "2026-12-11",
   "korean-skincare-gifts": "2026-12-05",
   "gifts-for-girlfriend": "2026-12-06",
   "gifts-for-boyfriend": "2026-12-06",
   "clean-beauty-gifts": "2026-12-06",
   "hottest-toys-2026": "2026-12-06",
-  "gifts-for-teachers": "2026-12-06",
+  "gifts-for-teachers": "2026-12-11",
   "gifts-for-sister": "2026-12-07",
   "gifts-for-brother": "2026-12-07",
   "gifts-for-teens": "2026-12-07",
   "gifts-for-grandma": "2026-12-08",
   "gifts-for-grandpa": "2026-12-08"
  },
- "boardCursor": 7,
+ "boardCursor": 3,
  "toolN": {
   "secret-santa-generator": 3,
   "secret-santa-wish-list": 3,
-  "white-elephant-game": 2
+  "white-elephant-game": 3
  },
  "giftLast": {
   "apple-watch-series-12": "2026-12-05",
@@ -1370,7 +1501,13 @@
   "shop-sennheiser-momentum-4-wireless-headphones": "2026-12-10",
   "filtered-showerhead": "2026-12-10",
   "shop-versace-eros-men": "2026-12-10",
-  "shop-melissa-doug-super-smile-dentist-play-set": "2026-12-10"
+  "shop-melissa-doug-super-smile-dentist-play-set": "2026-12-10",
+  "quencher-h2-0-flowstate-tumbler-40-oz": "2026-12-11",
+  "murdoku-murder-mystery-logic-puzzles": "2026-12-11",
+  "magic-jellykins-surprise-plush": "2026-12-11",
+  "bio-collagen-real-deep-mask": "2026-12-11",
+  "shop-christian-dior-sauvage-eau-de-toilette": "2026-12-11",
+  "shop-bartholomew-bear-jellycat": "2026-12-11"
  },
- "giftN": 36
+ "giftN": 42
 }
