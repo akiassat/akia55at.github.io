@@ -1,65 +1,6 @@
 {
  "items": [
   {
-   "guid": "stocking-stuffers-for-kids-2026-12-01",
-   "date": "2026-12-01",
-   "board": "Stocking Stuffer Ideas",
-   "slug": "stocking-stuffers-for-kids",
-   "variant": "gallery",
-   "rank": 2,
-   "title": "Trending now: stocking stuffers for kids",
-   "desc": "Today's top picks: Furby KPop Demon Hunters Derpy, Magic Jellykins Surprise Plush, Crayola Crayons. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "valentines-day-gifts-for-her-2026-12-01",
-   "date": "2026-12-01",
-   "board": "Gift Ideas for Her",
-   "slug": "valentines-day-gifts-for-her",
-   "variant": "budget",
-   "rank": 3,
-   "title": "Valentine's Day gifts for her (updated Dec 1)",
-   "desc": "FlexStyle Air Styling & Drying, DreamModal Reverie Long-Long Pajama, Dreamer Blanket lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "valentines-day-gifts-for-him-2026-12-01",
-   "date": "2026-12-01",
-   "board": "Gift Ideas for Him",
-   "slug": "valentines-day-gifts-for-him",
-   "variant": "spotlight",
-   "rank": 1,
-   "title": "Valentine's Day gifts for him 2026: today's top 10",
-   "desc": "Stuck on what to get? Start with UGG Men's Tasman II, QuietComfort Headphones, Christian Dior Sauvage. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "secret-santa-gifts-under-25-2026-12-01",
-   "date": "2026-12-01",
-   "board": "Gifts Under $50",
-   "slug": "secret-santa-gifts-under-25",
-   "variant": "ranked",
-   "rank": 2,
-   "title": "Secret Santa gifts under $25: what people want right now",
-   "desc": "Fresh ranking for 2026: Loop Quiet 2 Ear Plugs, Murdoku Murder Mystery Logic Puzzles, Summer Fridays Lip Butter Balm, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "secret-santa-generator-2026-12-01",
-   "date": "2026-12-01",
-   "board": "Gifts Under $50",
-   "slug": "secret-santa-generator",
-   "variant": "tool",
-   "tool": true,
-   "url": "/secret-santa-generator.html",
-   "from": "gifts-under-25",
-   "pinTitle": "Secret Santa generator",
-   "sub": "Draw names online in a minute. Free and private.",
-   "steps": [
-    "Add everyone's names",
-    "Keep couples apart",
-    "Send each person a private link"
-   ],
-   "title": "Secret Santa name draw with private links, no sign-up",
-   "desc": "No hat, no spreadsheet: this free Secret Santa generator draws names, keeps partners apart and gives everyone a private link to see who they got. Works for family, friends and the office. We may earn a commission from links on our site."
-  },
-  {
    "guid": "birthday-gifts-for-her-2026-12-02",
    "date": "2026-12-02",
    "board": "Gift Ideas for Her",
@@ -1394,6 +1335,158 @@
    ],
    "title": "Hosting white elephant? Use this free turn and steal tracker",
    "desc": "White elephant rules in plain English, plus a free helper that picks the turn order, counts steals and locks gifts. Works on any phone, no sign-up. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-girlfriend-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Christmas Gifts for Women",
+   "slug": "gifts-for-girlfriend",
+   "variant": "ranked",
+   "rank": 1,
+   "title": "Gifts for your girlfriend (updated Dec 12)",
+   "desc": "Fresh ranking for 2026: Kindle 6-Inch, Women's Bamboo Stretch-Knit Long, COSRX All About Snail Kit, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-boyfriend-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Christmas Gifts for Men",
+   "slug": "gifts-for-boyfriend",
+   "variant": "hero",
+   "rank": 2,
+   "title": "Gifts for your boyfriend 2026: today's top 10",
+   "desc": "Today's top picks: Nintendo Switch 2, Oura Ring 4, Meta Quest 3 512GB. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "tech-gifts-for-her-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Her",
+   "slug": "tech-gifts-for-her",
+   "variant": "gallery",
+   "rank": 3,
+   "title": "Tech gifts for her: what people want right now",
+   "desc": "Kindle 6-Inch, Apple Watch Series 12, Skylight Calendar 2 lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "tech-gifts-for-him-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Him",
+   "slug": "tech-gifts-for-him",
+   "variant": "budget",
+   "rank": 1,
+   "title": "Tech gifts for him, ranked by what's trending",
+   "desc": "Stuck on what to get? Start with Nintendo Switch 2, Oura Ring 4, Meta Quest 3 512GB. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-kids-ages-9-12-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Kids",
+   "slug": "gifts-for-kids-ages-9-12",
+   "variant": "spotlight",
+   "rank": 2,
+   "title": "Trending now: best gifts for kids ages 9 to 12",
+   "desc": "Fresh ranking for 2026: Camp Snap 201 Screen-Free Digital, The Crunchinator by Mark Rober, LEGO Star Wars SMART Play: Throne, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-under-50-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gifts Under $50",
+   "slug": "gifts-under-50",
+   "variant": "ranked",
+   "rank": 3,
+   "title": "Best gifts under $50 (updated Dec 12)",
+   "desc": "Today's top picks: COSRX All About Snail Kit, KPop Demon Hunters Furblets, KPop Demon Hunters HUNTR/X Zoey. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "sleep-gifts-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gifts for Mom",
+   "slug": "sleep-gifts",
+   "variant": "hero",
+   "rank": 1,
+   "title": "Gifts for better sleep 2026: today's top 10",
+   "desc": "Women's Bamboo Stretch-Knit Long, Nodpod Weighted Sleep Mask, Lip Sleeping Mask Gift Set lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "outdoor-gifts-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gifts for Dad",
+   "slug": "outdoor-gifts",
+   "variant": "gallery",
+   "rank": 2,
+   "title": "Gifts for outdoor lovers: what people want right now",
+   "desc": "Stuck on what to get? Start with Forerunner 165 GPS Running, Rambler 20 oz Tumbler, FreeSip 32 oz Insulated Water Bottle. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-better-homes-gardens-black-metal-candle-holder-lantern-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Christmas Gifts for Women",
+   "slug": "shop-better-homes-gardens-black-metal-candle-holder-lantern",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-better-homes-gardens-black-metal-candle-holder-lantern/",
+   "who": "her",
+   "title": "Christmas gift idea for her: Better Homes & Gardens Black Metal (about $19)",
+   "desc": "An 18-inch black metal candle lantern, an affordable way to add warm light to a porch, mantel or dining table. About $19 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-forerunner-165-gps-running-smartwatch-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Him",
+   "slug": "forerunner-165-gps-running-smartwatch",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/forerunner-165-gps-running-smartwatch/",
+   "who": "him",
+   "title": "Forerunner 165 GPS Running: a trending gift for him (2026)",
+   "desc": "A bright AMOLED running watch with training guidance at a price that undercuts pricier models. About $240 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-card-game-uno-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Kids",
+   "slug": "shop-card-game-uno",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-card-game-uno/",
+   "who": "kids",
+   "title": "Gift idea for kids: UNO Card Game",
+   "desc": "The classic match-the-color card game for 2 to 10 players, quick to learn and easy to pull out at every family gathering. About $7 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-carver-mat-digital-picture-frame-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Her",
+   "slug": "carver-mat-digital-picture-frame",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/carver-mat-digital-picture-frame/",
+   "who": "her",
+   "title": "Carver Mat Digital Picture Frame, one of the most-wanted gifts for her right now",
+   "desc": "A Wi-Fi photo frame family can load remotely, turning shared memories into an ever-changing display. About $179 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-quietcomfort-headphones-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Christmas Gifts for Men",
+   "slug": "quietcomfort-headphones",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/quietcomfort-headphones/",
+   "who": "him",
+   "title": "Christmas gift idea for him: QuietComfort Headphones (about $239)",
+   "desc": "Top-tier noise cancelling and all-day comfort for commuting, flying or focusing. About $239 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-melissa-doug-vroom-zoom-interactive-dashboard-2026-12-12",
+   "date": "2026-12-12",
+   "board": "Gift Ideas for Kids",
+   "slug": "shop-melissa-doug-vroom-zoom-interactive-dashboard",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-melissa-doug-vroom-zoom-interactive-dashboard/",
+   "who": "kids",
+   "title": "Melissa & Doug Vroom & Zoom: a trending gift for kids (2026)",
+   "desc": "A pretend driving dashboard with a working wheel, horn, signals and sounds, so little kids can drive like a grown-up. About $38 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
   }
  ],
  "last": {
@@ -1405,10 +1498,10 @@
   "cozy-gifts": "2026-12-11",
   "games-gifts": "2026-12-11",
   "gifts-for-dad": "2026-12-09",
-  "gifts-under-50": "2026-12-07",
+  "gifts-under-50": "2026-12-12",
   "tech-gifts": "2026-12-10",
   "luxury-gifts-for-her": "2026-12-10",
-  "tech-gifts-for-him": "2026-12-05",
+  "tech-gifts-for-him": "2026-12-12",
   "home-gifts": "2026-12-06",
   "gifts-for-kids-ages-3-5": "2026-12-08",
   "white-elephant-gifts": "2026-12-10",
@@ -1420,9 +1513,9 @@
   "gifts-for-her-under-100": "2026-12-11",
   "gifts-for-him-under-100": "2026-12-10",
   "kitchen-gifts": "2026-12-09",
-  "gifts-for-kids-ages-9-12": "2026-12-04",
-  "tech-gifts-for-her": "2026-12-04",
-  "sleep-gifts": "2026-12-04",
+  "gifts-for-kids-ages-9-12": "2026-12-12",
+  "tech-gifts-for-her": "2026-12-12",
+  "sleep-gifts": "2026-12-12",
   "gifts-for-toddlers": "2026-12-04",
   "gifts-for-mom": "2026-12-04",
   "gifts-for-kids-under-25": "2026-12-05",
@@ -1431,7 +1524,7 @@
   "interactive-toys": "2026-12-05",
   "fragrance-gifts": "2026-12-07",
   "gifts-for-him-under-50": "2026-12-09",
-  "outdoor-gifts": "2026-12-08",
+  "outdoor-gifts": "2026-12-12",
   "gifts-for-coworkers": "2026-12-09",
   "stocking-stuffers-for-adults": "2026-12-11",
   "gifts-for-her-who-has-everything": "2026-12-09",
@@ -1448,8 +1541,8 @@
   "gifts-for-wife": "2026-12-11",
   "gifts-for-husband": "2026-12-11",
   "korean-skincare-gifts": "2026-12-05",
-  "gifts-for-girlfriend": "2026-12-06",
-  "gifts-for-boyfriend": "2026-12-06",
+  "gifts-for-girlfriend": "2026-12-12",
+  "gifts-for-boyfriend": "2026-12-12",
   "clean-beauty-gifts": "2026-12-06",
   "hottest-toys-2026": "2026-12-06",
   "gifts-for-teachers": "2026-12-11",
@@ -1459,7 +1552,7 @@
   "gifts-for-grandma": "2026-12-08",
   "gifts-for-grandpa": "2026-12-08"
  },
- "boardCursor": 3,
+ "boardCursor": 11,
  "toolN": {
   "secret-santa-generator": 3,
   "secret-santa-wish-list": 3,
@@ -1507,7 +1600,13 @@
   "magic-jellykins-surprise-plush": "2026-12-11",
   "bio-collagen-real-deep-mask": "2026-12-11",
   "shop-christian-dior-sauvage-eau-de-toilette": "2026-12-11",
-  "shop-bartholomew-bear-jellycat": "2026-12-11"
+  "shop-bartholomew-bear-jellycat": "2026-12-11",
+  "shop-better-homes-gardens-black-metal-candle-holder-lantern": "2026-12-12",
+  "forerunner-165-gps-running-smartwatch": "2026-12-12",
+  "shop-card-game-uno": "2026-12-12",
+  "carver-mat-digital-picture-frame": "2026-12-12",
+  "quietcomfort-headphones": "2026-12-12",
+  "shop-melissa-doug-vroom-zoom-interactive-dashboard": "2026-12-12"
  },
- "giftN": 42
+ "giftN": 48
 }
