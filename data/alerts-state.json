@@ -3,7 +3,8 @@
   "2026-11-29T19:38:47.945Z",
   "2026-11-30T00:56:54.827Z",
   "2026-12-07T11:38:12.326Z",
-  "2026-12-09T12:07:03.940Z"
+  "2026-12-09T12:07:03.940Z",
+  "2026-12-14T12:21:41.263Z"
  ],
  "alerted": {
   "sparkling-tennis-bracelet": {
@@ -57,6 +58,22 @@
   "magna-tiles-undersea-adventure-58-piece-set": {
    "price": 59,
    "at": "2026-12-09T12:07:03.940Z"
+  },
+  "chompsaw-with-inventor-s-workbook": {
+   "price": 234,
+   "at": "2026-12-14T12:21:41.263Z"
+  },
+  "portable-humidifier-2-0": {
+   "price": 139,
+   "at": "2026-12-14T12:21:41.263Z"
+  },
+  "carver-mat-digital-picture-frame": {
+   "price": 149,
+   "at": "2026-12-14T12:21:41.263Z"
+  },
+  "custom-box-subscription": {
+   "price": 149,
+   "at": "2026-12-14T12:21:41.263Z"
   }
  }
 }

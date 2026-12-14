@@ -1,75 +1,6 @@
 {
  "items": [
   {
-   "guid": "outdoor-gifts-2026-12-03",
-   "date": "2026-12-03",
-   "board": "Gifts for Dad",
-   "slug": "outdoor-gifts",
-   "variant": "budget",
-   "rank": 1,
-   "title": "Gifts for outdoor lovers 2026: today's top 5",
-   "desc": "Stuck on what to get? Start with Rambler 20 oz Tumbler, Rambler French Press, FreeSip 32 oz Insulated Water Bottle. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "gifts-under-100-2026-12-03",
-   "date": "2026-12-03",
-   "board": "Tech Gift Ideas",
-   "slug": "gifts-under-100",
-   "variant": "spotlight",
-   "rank": 2,
-   "title": "Best gifts under $100: what people want right now",
-   "desc": "Fresh ranking for 2026: KPop Demon Hunters HUNTR/X Zoey, UGG Men's Tasman II, Camp Snap 201 Screen-Free Digital, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "gifts-for-her-under-50-2026-12-03",
-   "date": "2026-12-03",
-   "board": "Gift Ideas for Her",
-   "slug": "gifts-for-her-under-50",
-   "variant": "ranked",
-   "rank": 3,
-   "title": "Gifts for her under $50, ranked by what's trending",
-   "desc": "Today's top picks: Nodpod Weighted Sleep Mask, Loop Quiet 2 Ear Plugs, COSRX All About Snail Kit. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "gifts-for-him-under-50-2026-12-03",
-   "date": "2026-12-03",
-   "board": "Gift Ideas for Him",
-   "slug": "gifts-for-him-under-50",
-   "variant": "hero",
-   "rank": 1,
-   "title": "Trending now: gifts for him under $50",
-   "desc": "Rambler 20 oz Tumbler, Murdoku Murder Mystery Logic Puzzles, Nano Power Bank lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "gifts-under-25-2026-12-03",
-   "date": "2026-12-03",
-   "board": "Gifts Under $50",
-   "slug": "gifts-under-25",
-   "variant": "gallery",
-   "rank": 2,
-   "title": "Best gifts under $25 (updated Dec 3)",
-   "desc": "Stuck on what to get? Start with Furby KPop Demon Hunters Derpy, KPop Demon Hunters Furblets, Mega Bloks First Builders. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
-  },
-  {
-   "guid": "white-elephant-game-2026-12-03",
-   "date": "2026-12-03",
-   "board": "Gifts Under $50",
-   "slug": "white-elephant-game",
-   "variant": "tool",
-   "tool": true,
-   "url": "/white-elephant-game.html",
-   "from": "gifts-under-50",
-   "pinTitle": "White elephant made easy",
-   "sub": "Simple rules and a free helper for your phone.",
-   "steps": [
-    "Random turn order",
-    "Track steals and locked gifts",
-    "Final swap for player one"
-   ],
-   "title": "How to play white elephant, plus a free steal tracker",
-   "desc": "Settle the steal rules before the party: a simple white elephant guide with a free game helper for turn order, steal limits and the final swap. We may earn a commission from links on our site."
-  },
-  {
    "guid": "luxury-gifts-for-him-2026-12-04",
    "date": "2026-12-04",
    "board": "Gift Ideas for Him",
@@ -1619,6 +1550,177 @@
    ],
    "title": "Free Secret Santa generator: draw names online (2026)",
    "desc": "No hat, no spreadsheet: this free Secret Santa generator draws names, keeps partners apart and gives everyone a private link to see who they got. Works for family, friends and the office. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-kids-under-25-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gift Ideas for Kids",
+   "slug": "gifts-for-kids-under-25",
+   "variant": "hero",
+   "rank": 3,
+   "title": "Best gifts for kids under $25: what people want right now",
+   "desc": "Mega Bloks First Builders, KPop Demon Hunters Furblets, Furby KPop Demon Hunters Derpy lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-coworkers-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gifts Under $50",
+   "slug": "gifts-for-coworkers",
+   "variant": "gallery",
+   "rank": 1,
+   "title": "Gifts for coworkers, ranked by what's trending",
+   "desc": "Stuck on what to get? Start with COSRX All About Snail Kit, LEGO Botanicals Orchid, Laneige Lip Glowy Balm. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-mom-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gifts for Mom",
+   "slug": "gifts-for-mom",
+   "variant": "budget",
+   "rank": 2,
+   "title": "Trending now: gifts for mom",
+   "desc": "Fresh ranking for 2026: Women's Bamboo Stretch-Knit Long, LEGO Botanicals Orchid, Lip Sleeping Mask Gift Set, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gifts-for-dad-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gifts for Dad",
+   "slug": "gifts-for-dad",
+   "variant": "spotlight",
+   "rank": 3,
+   "title": "Gifts for dad (updated Dec 14)",
+   "desc": "Today's top picks: Oura Ring 4, Meta Quest 3 512GB, AirTag 4-Pack. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "tech-gifts-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Tech Gift Ideas",
+   "slug": "tech-gifts",
+   "variant": "ranked",
+   "rank": 1,
+   "title": "Best tech gifts 2026: today's top 10",
+   "desc": "Xiaomi UltraThin Magnetic Power Bank, Kindle 6-Inch, Nintendo Switch 2 lead the list today. We re-rank every morning from what people are actually searching for and buying. Christmas gift ideas 2026. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "secret-santa-gifts-under-25-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Secret Santa Gift Ideas",
+   "slug": "secret-santa-gifts-under-25",
+   "variant": "hero",
+   "rank": 2,
+   "title": "Secret Santa gifts under $25: what people want right now",
+   "desc": "Stuck on what to get? Start with COSRX All About Snail Kit, LEGO Botanicals Orchid, Laneige Lip Glowy Balm. Every pick has today's price and where to buy it. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "white-elephant-gifts-2026-12-14",
+   "date": "2026-12-14",
+   "board": "White Elephant Gift Ideas",
+   "slug": "white-elephant-gifts",
+   "variant": "gallery",
+   "rank": 3,
+   "title": "White elephant gift ideas, ranked by what's trending",
+   "desc": "Fresh ranking for 2026: Nano Power Bank, COSRX All About Snail Kit, LEGO Botanicals Orchid, and more. Updated daily, so the list moves when trends do. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "stocking-stuffers-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Stocking Stuffer Ideas",
+   "slug": "stocking-stuffers",
+   "variant": "budget",
+   "rank": 1,
+   "title": "Trending now: best stocking stuffers",
+   "desc": "Today's top picks: Nano Power Bank, Furby KPop Demon Hunters Derpy, Laneige Lip Glowy Balm. Ranked by daily trend data from gift guides, bestseller lists and search, with prices and stores for each. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-e-l-f-melting-glow-reviver-lip-balm-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Christmas Gifts for Women",
+   "slug": "shop-e-l-f-melting-glow-reviver-lip-balm",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-e-l-f-melting-glow-reviver-lip-balm/",
+   "who": "her",
+   "title": "Christmas gift idea for her: e.l.f. Glow Reviver Melting Lip Balm (about $9)",
+   "desc": "e.l.f.'s Glow Reviver lip balm in Strawberry Shortcake melts on with a glossy, tinted finish, a cheap and cheerful stocking stuffer. About $9 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-libbey-kona-glass-coffee-mugs-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gift Ideas for Him",
+   "slug": "shop-libbey-kona-glass-coffee-mugs",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-libbey-kona-glass-coffee-mugs/",
+   "who": "him",
+   "title": "Libbey Kona Glass Coffee Mugs: a trending gift for him (2026)",
+   "desc": "A set of six 16 oz clear glass coffee mugs from Libbey, sturdy enough for every day and clear enough to show off a layered latte. About $35 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-furreal-gabby-the-grow-roar-tiger-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gift Ideas for Kids",
+   "slug": "furreal-gabby-the-grow-roar-tiger",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/furreal-gabby-the-grow-roar-tiger/",
+   "who": "kids",
+   "title": "Gift idea for kids: furReal Gabby the Grow & Roar Tiger",
+   "desc": "An interactive tiger cub that reacts, roars and grows with play, making it a top pick on 2026 hot-toy lists. About $124 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-bistro-electric-tea-kettle-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gift Ideas for Her",
+   "slug": "bistro-electric-tea-kettle",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/bistro-electric-tea-kettle/",
+   "who": "her",
+   "title": "Bistro Electric Tea Kettle, one of the most-wanted gifts for her right now",
+   "desc": "A pretty, fast-boiling kettle that upgrades the daily tea or pour-over ritual for little money. About $40 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-shop-jbl-grip-portable-bluetooth-speaker-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Christmas Gifts for Men",
+   "slug": "shop-jbl-grip-portable-bluetooth-speaker",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/shop-jbl-grip-portable-bluetooth-speaker/",
+   "who": "him",
+   "title": "Christmas gift idea for him: JBL Grip Portable Bluetooth Speaker (about $54)",
+   "desc": "A compact Bluetooth speaker with a grippy build, small enough for a bag or bike and loud enough for a room. About $54 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "gift-kanoodle-fan-edition-20th-anniversary-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Gift Ideas for Kids",
+   "slug": "kanoodle-fan-edition-20th-anniversary",
+   "gift": true,
+   "variant": "gift",
+   "url": "/gift/kanoodle-fan-edition-20th-anniversary/",
+   "who": "kids",
+   "title": "Kanoodle Fan Edition 20th: a trending gift for kids (2026)",
+   "desc": "The pocket brain-teaser marks two decades with fan-designed puzzles, a cheap stocking stuffer that lasts. About $10 today. See why it's trending and where to buy it on HotGiftList. We may earn a commission from links on our site."
+  },
+  {
+   "guid": "secret-santa-wish-list-2026-12-14",
+   "date": "2026-12-14",
+   "board": "Secret Santa Gift Ideas",
+   "slug": "secret-santa-wish-list",
+   "variant": "tool",
+   "tool": true,
+   "url": "/secret-santa-wish-list.html",
+   "from": "gifts-under-25",
+   "pinTitle": "Secret Santa wish list",
+   "sub": "Tell your Santa what you'd love. One free link.",
+   "steps": [
+    "Fill in likes and sizes",
+    "Add your no-gos",
+    "Send one link to your Santa"
+   ],
+   "title": "Secret Santa questionnaire: a free wish list to send (2026)",
+   "desc": "Make Secret Santa easy for everyone. Answer a few quick questions (favorite snacks, sizes, hobbies, hard no's) and share your wish list with one link. We may earn a commission from links on our site."
   }
  ],
  "last": {
@@ -1626,17 +1728,17 @@
   "gifts-under-100": "2026-12-13",
   "gifts-for-her-under-50": "2026-12-10",
   "luxury-gifts-for-him": "2026-12-10",
-  "stocking-stuffers": "2026-12-10",
+  "stocking-stuffers": "2026-12-14",
   "cozy-gifts": "2026-12-11",
   "games-gifts": "2026-12-11",
-  "gifts-for-dad": "2026-12-09",
+  "gifts-for-dad": "2026-12-14",
   "gifts-under-50": "2026-12-12",
-  "tech-gifts": "2026-12-10",
+  "tech-gifts": "2026-12-14",
   "luxury-gifts-for-her": "2026-12-10",
   "tech-gifts-for-him": "2026-12-12",
   "home-gifts": "2026-12-06",
   "gifts-for-kids-ages-3-5": "2026-12-08",
-  "white-elephant-gifts": "2026-12-10",
+  "white-elephant-gifts": "2026-12-14",
   "gifts-for-gamers": "2026-12-11",
   "beauty-gifts-for-her": "2026-12-08",
   "fitness-gifts": "2026-12-13",
@@ -1649,26 +1751,26 @@
   "tech-gifts-for-her": "2026-12-12",
   "sleep-gifts": "2026-12-12",
   "gifts-for-toddlers": "2026-12-13",
-  "gifts-for-mom": "2026-12-04",
-  "gifts-for-kids-under-25": "2026-12-05",
+  "gifts-for-mom": "2026-12-14",
+  "gifts-for-kids-under-25": "2026-12-14",
   "gifts-for-kids-under-50": "2026-12-05",
   "stem-toys": "2026-12-05",
   "interactive-toys": "2026-12-05",
   "fragrance-gifts": "2026-12-07",
   "gifts-for-him-under-50": "2026-12-09",
   "outdoor-gifts": "2026-12-12",
-  "gifts-for-coworkers": "2026-12-09",
+  "gifts-for-coworkers": "2026-12-14",
   "stocking-stuffers-for-adults": "2026-12-11",
   "gifts-for-her-who-has-everything": "2026-12-09",
   "gifts-for-him-who-has-everything": "2026-12-09",
   "stocking-stuffers-for-kids": "2026-12-13",
   "valentines-day-gifts-for-her": "2026-12-01",
   "valentines-day-gifts-for-him": "2026-12-01",
-  "secret-santa-gifts-under-25": "2026-12-10",
+  "secret-santa-gifts-under-25": "2026-12-14",
   "secret-santa-generator": "2026-12-13",
   "birthday-gifts-for-her": "2026-12-09",
   "birthday-gifts-for-him": "2026-12-07",
-  "secret-santa-wish-list": "2026-12-10",
+  "secret-santa-wish-list": "2026-12-14",
   "white-elephant-game": "2026-12-11",
   "gifts-for-wife": "2026-12-11",
   "gifts-for-husband": "2026-12-11",
@@ -1684,10 +1786,10 @@
   "gifts-for-grandma": "2026-12-08",
   "gifts-for-grandpa": "2026-12-08"
  },
- "boardCursor": 7,
+ "boardCursor": 3,
  "toolN": {
   "secret-santa-generator": 4,
-  "secret-santa-wish-list": 3,
+  "secret-santa-wish-list": 4,
   "white-elephant-game": 3
  },
  "giftLast": {
@@ -1744,7 +1846,13 @@
   "primal-hatch-megalodon-hatching-shark-egg": "2026-12-13",
   "women-s-scuffette-ii-slipper": "2026-12-13",
   "shop-coach-6-7-oz-eau-de-toilette-spray-for-men": "2026-12-13",
-  "lego-city-lava-land-roller-coaster-park-60501": "2026-12-13"
+  "lego-city-lava-land-roller-coaster-park-60501": "2026-12-13",
+  "shop-e-l-f-melting-glow-reviver-lip-balm": "2026-12-14",
+  "shop-libbey-kona-glass-coffee-mugs": "2026-12-14",
+  "furreal-gabby-the-grow-roar-tiger": "2026-12-14",
+  "bistro-electric-tea-kettle": "2026-12-14",
+  "shop-jbl-grip-portable-bluetooth-speaker": "2026-12-14",
+  "kanoodle-fan-edition-20th-anniversary": "2026-12-14"
  },
- "giftN": 54
+ "giftN": 60
 }
