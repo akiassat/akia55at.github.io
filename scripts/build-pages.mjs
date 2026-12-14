@@ -86,7 +86,12 @@ const nav = [
 
 // Cache-busting: asset URLs carry a short hash of the file, so a deploy reaches returning visitors at once.
 const ver = (f) => createHash("md5").update(readFileSync(join(root, "assets", f))).digest("hex").slice(0, 8);
-const V = { css: ver("style.css"), js: ver("app.js"), cfg: ver("config.js") };
+const V = { css: ver("style.css"), js: ver("app.js"), cfg: ver("config.js"), theme: ver(`themes/${THEME}.css`), gen: ver("gen.js") };
+// One font request, in the page head: the Rosé theme's serif headlines (Fraunces) load with Inter instead of through
+// an @import inside the theme file (a second, late request), and Inter Tight is only fetched by themes that use it.
+const FONT_FAMILIES = THEME === "rose"
+  ? "family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700"
+  : "family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700";
 // Search results cut titles around 60 characters and descriptions around 160, so long ones lose the brand suffix
 // and get trimmed at a sentence (or word) boundary instead of mid-phrase.
 const fitTitle = (t) => (t.length > 62 && t.endsWith(` | ${SITE}`) ? t.slice(0, -(SITE.length + 3)) : t);
@@ -135,10 +140,10 @@ function layout({ file, title, desc = DESC, page, cat = "", body, path, id = "",
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d9798f'/><stop offset='.5' stop-color='%23c8a26b'/><stop offset='1' stop-color='%235b74c9'/></linearGradient></defs><circle cx='50' cy='50' r='44' fill='url(%23g)'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONT_FAMILIES}&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=${V.css}">
 <script src="assets/config.js?v=${V.cfg}" defer></script>
-<link rel="stylesheet" id="theme-css" href="assets/themes/${THEME}.css">
+<link rel="stylesheet" id="theme-css" href="assets/themes/${THEME}.css?v=${V.theme}">
 <script>(function(){var t=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1];if(t)document.getElementById("theme-css").href="assets/themes/"+t+".css"})()</script>
 </head>
 <body data-page="${page}" data-cat="${cat}"${id ? ` data-id="${id}"` : ""}${attrs}>
@@ -159,7 +164,7 @@ ${page === "static" ? body : withAffNote(body)}
 </div>
 <p class="disclosure">${SITE} may earn a commission from retailers when you buy through our links, at no extra cost to you. Prices are approximate and can change; the retailer's price at checkout is final. © <span id="yr"></span> ${SITE}.</p>
 </div></footer>
-<script src="assets/gen.js" defer></script>
+<script src="assets/gen.js?v=${V.gen}" defer></script>
 <script src="assets/app.js?v=${V.js}" defer></script>
 <script async src="https://s.skimresources.com/js/313858X1802618.skimlinks.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "127c8d9bb86a45178ebc5e3b1299d1d2"}'></script>
@@ -179,6 +184,7 @@ ${kids ? `<label>Age<select name="age"><option value="">All ages</option><option
 <div class="chips" id="bands"><button class="chip" data-max="">Any budget</button><button class="chip" data-max="25">Under $25</button><button class="chip" data-max="50">Under $50</button><button class="chip" data-max="100">Under $100</button><button class="chip" data-max="200+">Splurge</button></div>
 <div class="chips" id="chips"></div>
 <div class="ad-slot" data-slot="list-top"></div>
+<h2 class="vh">Gifts</h2>
 <div class="grid" id="list">${staticCards(DATA0.gifts.filter((g) => !cat || g.category === cat))}</div>`;
 
 const listPage = (file, cat, h1, sub, kids = false, seoTitle = "", metaDesc = "") => layout({
@@ -456,7 +462,7 @@ ${faq.map(([q, a]) => `<h3>${escH(q)}</h3><p>${escH(a)}</p>`).join("\n")}
     body: `<div class="page-head prose"><h1>Christmas gift list planner</h1><p>Write down who you're buying for, the idea, and the budget. Tick it off when it's bought. The running total keeps you on budget. Your list saves in this browser, and it prints cleanly on one page.</p>
 <p class="answer" id="welcome" hidden>You're subscribed. We'll email you when a trending gift really drops in price, at most twice a week. Meanwhile, here's your gift list planner.</p></div>
 <div class="prose planner-wrap">
-<table class="planner"><thead><tr><th>Who</th><th>Gift idea</th><th class="num">Budget</th><th class="chk">Bought</th><th class="del"></th></tr></thead><tbody id="planner"></tbody></table>
+<table class="planner"><thead><tr><th>Who</th><th>Gift idea</th><th class="num">Budget</th><th class="chk">Bought</th><th class="del"><span class="vh">Remove</span></th></tr></thead><tbody id="planner"></tbody></table>
 <p class="planner-bar"><button type="button" class="link-btn" id="pl-add">+ Add a person</button> <span id="pl-total" class="pl-total"></span> <button type="button" class="btn" id="pl-print">Print list</button></p>
 <h2>Stuck on an idea?</h2>
 <p>Every list below is re-ranked each morning from what people are searching for and buying: <a href="guides/gifts-for-mom/">gifts for mom</a>, <a href="guides/gifts-for-dad/">gifts for dad</a>, <a href="guides/hottest-toys-2026/">hottest toys of 2026</a>, <a href="guides/stocking-stuffers/">stocking stuffers</a>, <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> and <a href="guides/gifts-for-coworkers/">gifts for coworkers</a>. Save ideas with the heart and they collect in <a href="list.html">your gift list</a>.</p>
@@ -695,6 +701,19 @@ console.log("Wrote", Object.keys(pages).length, "pages");
 // Pages for gifts that drop off the list are left in place; app.js shows "That gift moved on" for them,
 // and they are no longer listed in the sitemap.
 const data = JSON.parse(readFileSync(join(root, "data", "gifts.json"), "utf8"));
+// The browser copy of the gift list: only the fields the site's scripts read, without indentation. gifts.json keeps
+// every pipeline field (model signals, photo audit trail, check dates) and had grown to ~400 KB; every page loads this.
+{
+  const DROP = ["imageHi", "imageLow", "imageTitle", "imageChecked", "imageHiChecked", "shoppingChecked", "basePrice", "source", "rating"];
+  const DROP_TREND = ["youtube", "wiki", "gsc", "lastSeen"];
+  const slim = data.gifts.map((g) => {
+    const o = { ...g };
+    for (const k of DROP) delete o[k];
+    if (g.trend) { o.trend = { ...g.trend }; for (const k of DROP_TREND) delete o.trend[k]; }
+    return o;
+  });
+  writeFileSync(join(root, "data", "site-gifts.json"), JSON.stringify({ updated: data.updated, feeds: data.feeds, gifts: slim }));
+}
 // Similar gifts from scripts/similar.mjs (embedding model); empty if it has not run.
 const SIMILAR = (() => { try { return JSON.parse(readFileSync(join(root, "data", "similar.json"), "utf8")); } catch { return {}; } })();
 // Daily price checks (scripts/price-history.mjs): [[date, price, lowestStorePrice, storesWithPrice], ...]
@@ -1137,6 +1156,7 @@ for (const gd of liveGuides) {
     head: `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>`,
     body: `<div class="page-head"><canvas class="gen" data-aurora="${gd.cat || "all"}" data-seed="${gd.slug}"></canvas><h1>${escH(gd.h1)}</h1><p>${escH(gd.intro)}</p>${quickAnswer(gd.items, "in this guide")}${gd.deal ? `<p class="answer">Biggest drops right now: ${gd.items.slice().sort((a, b) => b.deal.pct - a.deal.pct).slice(0, 3).map((g) => `${escH(g.name)} (about ${usd(g.deal.now)}${g.deal.store ? ` at ${escH(g.deal.store)}` : ""}, ${g.deal.basis === "store" ? "marked down from" : "usually about"} ${usd(g.deal.was)}, ${g.deal.pct}% off)`).join("; ")}.</p>` : ""}${emptyNote}<div class="updated" data-updated><span class="dot"></span>Updated ${UPDATED} from live trend data</div>${pin ? `<a class="link-btn pin-save" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${ORIGIN}/guides/${gd.slug}/`)}&media=${encodeURIComponent(pin)}&description=${encodeURIComponent(`${gd.h1} (${gd.year || YEAR}): ${n} trending picks, updated daily`)}">Save to Pinterest</a>` : ""}</div>
 ${gd.stock ? stockTable(gd.items) : ""}<div class="ad-slot" data-slot="list-top"></div>
+<h2 class="vh">The picks</h2>
 <div class="grid" id="list" data-ids="${gd.items.map((g) => g.id).join(",")}">
 ${staticCards(gd.items, gd.items.length, false)}
 </div>
@@ -1266,7 +1286,7 @@ for (const g of data.gifts) {
 <h1>${name}</h1>
 ${imageFor0(g) ? `<p class="pdp-photo">${mediaH(g, 1)}</p>` : ""}
 <p>${escH(blurb)}</p>
-${price ? `<p>Price: about ${price}</p>` : ""}
+${price ? `<p>Price: about $${Math.round(g.price)}</p>` : ""}
 ${stores.length ? `<p>Available at: ${stores.map(escH).join(", ")}</p>` : ""}
 </article></div>
 ${giftWriteup(g, label)}`

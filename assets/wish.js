@@ -68,7 +68,7 @@
       '<p>More ideas: <a href="guides/secret-santa-gifts-under-25/">Secret Santa gifts under $25</a> · <a href="guides/stocking-stuffers-for-adults/">Stocking stuffers for adults</a> · <a href="guides/gifts-for-coworkers/">Gifts for coworkers</a></p>';
     el.hidden = false;
   }
-  fetch("data/gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { GIFTS = d.gifts || []; if (pending) showGifts(pending); }).catch(function () {});
+  fetch("data/site-gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { GIFTS = d.gifts || []; if (pending) showGifts(pending); }).catch(function () {});
 
   // ---- create the link ----
   var out = document.getElementById("wl-out"), err = document.getElementById("wl-err");

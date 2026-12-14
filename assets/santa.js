@@ -136,7 +136,7 @@
       render();
     }
   });
-  fetch("data/gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { GIFTS = d.gifts || []; pick(); }).catch(function () {});
+  fetch("data/site-gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { GIFTS = d.gifts || []; pick(); }).catch(function () {});
 
   // --- reveal view for a private link ---
   var m = location.hash.match(/^#s=([A-Za-z0-9_-]+)/), p = m && dec(m[1]);

@@ -208,11 +208,26 @@ const prev = Object.fromEntries(gifts.map((g) => [g.id, g.trend || {}]));
 
 let ok = 0;
 const docs = []; // {text, raw, date, category, sourceId}
+// Last good read of each feed. GDELT answers HTTP 429 to GitHub's shared runner IPs most mornings (4 of its 5 feeds
+// failed on Dec 10-13), and a missing feed used to drop its mentions from that day's scores, so rankings wobbled
+// with the rate limit. A failed feed now reuses its last good items for up to FEED_CACHE_DAYS.
+const FEED_CACHE = join(root, "data", "feed-cache.json"), FEED_CACHE_DAYS = 5;
+const feedCache = (() => { try { return JSON.parse(readFileSync(FEED_CACHE, "utf8")); } catch { return {}; } })();
 for (const src of SOURCES.feeds) {
   // Feeds marked enabled:false wait on the publisher's permission (e.g. Pinterest only admits allowlisted bots).
   if (src.enabled === false) continue;
   try {
-    const items = parseFeed(await fetchFeed(src)).filter((i) => NOW - i.date < SOURCES.windowDays * DAY);
+    let items;
+    try {
+      items = parseFeed(await fetchFeed(src));
+      if (!fixturesDir && items.length) feedCache[src.id] = { fetched: new Date(NOW).toISOString(), items: items.slice(0, 150).map((i) => ({ title: i.title, body: i.body.slice(0, 600), date: i.date })) };
+    } catch (e) {
+      const c = feedCache[src.id];
+      if (fixturesDir || !c || NOW - Date.parse(c.fetched) > FEED_CACHE_DAYS * DAY) throw e;
+      console.warn(`~ ${src.id}: ${e.message}; using its last good read from ${c.fetched.slice(0, 10)}`);
+      items = c.items;
+    }
+    items = items.filter((i) => NOW - i.date < SOURCES.windowDays * DAY);
     if (items.length) ok++;
     for (const it of items) {
       const raw = it.title + ". " + it.body;
@@ -222,6 +237,11 @@ for (const src of SOURCES.feeds) {
   } catch (e) {
     console.warn(`✗ ${src.id}: ${e.message}`);
   }
+}
+
+if (!fixturesDir) {
+  for (const id of Object.keys(feedCache)) if (NOW - Date.parse(feedCache[id].fetched) > FEED_CACHE_DAYS * DAY) delete feedCache[id];
+  writeFileSync(FEED_CACHE, JSON.stringify(feedCache) + "\n");
 }
 
 if (!docs.length) {

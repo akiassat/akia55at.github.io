@@ -81,8 +81,9 @@ vids.slice(0, SLOTS.length).forEach((f, i) => {
   if (x) plan.push({ channel: x, dueAt: SLOTS[i], url, text: section(txt, "X POST") });
   // Older caption files have no Instagram section: reuse the YouTube description without its link.
   const igText = section(txt, "INSTAGRAM CAPTION") || `${section(txt, "YOUTUBE TITLE")}\n\n${section(txt, "YOUTUBE DESCRIPTION").replace(/Prices are approximate[\s\S]*?https:\/\/\S+/, "Full list with prices and stores at hotgiftlist.com")}`;
-  // Explicit Reel cover (the Short's finished hook frame, written by build-shorts.mjs) so the grid never shows a blank tile.
-  if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText, cover: urls[f.replace(/\.mp4$/, "-cover.jpg")] || "" });
+  // No custom cover: Buffer refuses video thumbnailUrl for every network (Dec 2026: "social networks do not accept
+  // custom video thumbnail images"), which cost a refused call each day. The Short's first frame is the finished hook.
+  if (ig) plan.push({ channel: ig, dueAt: SLOTS[i], url, text: igText });
 });
 // BUFFER_ONLY=instagram (comma list) limits a manual run to some channels, e.g. one connected mid-day.
 const only = (process.env.BUFFER_ONLY || "").split(",").map((x) => x.trim()).filter(Boolean);
