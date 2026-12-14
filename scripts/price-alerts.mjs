@@ -79,7 +79,7 @@ const html = `<div style="display:none;max-height:0;overflow:hidden">${esc(previ
   </td></tr>
   <tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${fresh.map(row).join("")}</table></td></tr>
   <tr><td style="padding:14px 24px 30px;font-family:${font}">
-   <a href="${ORIGIN}/guides/cyber-monday-gift-deals/?utm_source=kit&utm_medium=email&utm_campaign=price-drop" style="color:${T.accent};font-size:14px;font-weight:600;text-decoration:none">See every gift under its usual price &rarr;</a>
+   <a href="${ORIGIN}/guides/gift-deals/?utm_source=kit&utm_medium=email&utm_campaign=price-drop" style="color:${T.accent};font-size:14px;font-weight:600;text-decoration:none">See every gift under its usual price &rarr;</a>
    <p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:${T.muted}">You're getting this because you asked for price-drop alerts on hotgiftlist.com. We only email when a trending gift really drops, at most twice a week. Prices are approximate and come from major retailers.</p>
   </td></tr>
  </table>

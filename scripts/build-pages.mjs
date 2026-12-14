@@ -233,7 +233,7 @@ const SHIP_FAQ = [
 ];
 const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(NOW_ET)) / 864e5);
 const PROMO = NOW_ET <= "2026-12-02" && DEALS >= 4
-  ? `<a class="promo" href="guides/cyber-monday-gift-deals/"><b>Cyber Monday</b><span>${DEALS} trending gifts with verified price drops</span><i>See the deals →</i></a>`
+  ? `<a class="promo" href="guides/gift-deals/"><b>Cyber Monday</b><span>${DEALS} trending gifts with verified price drops</span><i>See the deals →</i></a>`
   : NOW_ET <= "2026-12-19" && nextShip
   ? `<a class="promo" href="christmas-shipping-deadlines.html"><b>Christmas shipping</b><span>${daysTo(nextShip.d) === 0 ? "Today" : daysTo(nextShip.d) === 1 ? "Tomorrow" : `${shipDay(nextShip.d)}`} is the last day for USPS ${nextShip.svc.split(" and ")[0]}</span><i>All deadlines →</i></a>`
   : NOW_ET >= "2026-12-20" && NOW_ET <= "2026-12-24"
@@ -708,7 +708,14 @@ const priceStores = (g) => new Set((g.offers || []).filter((o) => o.price != nul
 // store price we checked ourselves. Generic-blurb gifts stay noindex until they get a real description.
 const GENERIC_BLURB = /^(A top-rated pick right now|A less-expected find that shoppers rate|A Korean skincare favorite that shoppers rate|From a popular clean-beauty brand, rated|Popping up across)/;
 const checkedPrice = (g) => (g.offers || []).some((o) => o.verified && o.price != null);
-const qualifies = (g) => ((HIST[g.id] || []).length >= 14 && priceStores(g) >= 2)
+// URLs already listed in the sitemap on an earlier day (data/lastmod.json, written at the end of this script).
+const LASTMOD = join(root, "data", "lastmod.json");
+let lastmods = {}; try { lastmods = JSON.parse(readFileSync(LASTMOD, "utf8")); } catch {}
+// Once a live gift page has been offered to search engines it stays indexable: flipping it back to noindex
+// when a blurb or a checked price lapses for a day makes Search Console report "Excluded by 'noindex' tag"
+// for a URL it found in our sitemap (Search Console email, 2026-12-13).
+const qualifies = (g) => !!lastmods[`/gift/${g.id}/`]
+  || ((HIST[g.id] || []).length >= 14 && priceStores(g) >= 2)
   || (!!g.blurb && !GENERIC_BLURB.test(g.blurb) && /^https:/.test(g.image || "") && g.price != null && checkedPrice(g));
 function priceHistory(g) {
   const h = (HIST[g.id] || []).slice(-90);
@@ -1048,14 +1055,16 @@ const stockTable = (items) => {
 ${rows}
 </tbody></table></div><p class="note">Checked ${UPDATED} from Google Shopping listings. Hot toys sell out fast and prices change during the day, so check the store before you go.</p></section>`;
 };
-// A seasonal guide past its "until" date becomes a redirect to its evergreen replacement.
+// A seasonal guide past its "until" date becomes a redirect (no noindex, see the gift stubs below) to its evergreen replacement.
 for (const gd of GUIDES.filter((x) => x.until && NOW_ET > x.until && x.moved)) {
   mkdirSync(join(root, "guides", gd.slug), { recursive: true });
-  writeFileSync(join(root, "guides", gd.slug, "index.html"), `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${ORIGIN}/guides/${gd.moved}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=/guides/${gd.moved}/"><p><a href="/guides/${gd.moved}/">This guide has moved.</a></p>`);
+  writeFileSync(join(root, "guides", gd.slug, "index.html"), `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${ORIGIN}/guides/${gd.moved}/"><meta http-equiv="refresh" content="0; url=/guides/${gd.moved}/"><p><a href="/guides/${gd.moved}/">This guide has moved.</a></p>`);
 }
 const liveGuides = GUIDES.filter((gd) => !(gd.until && NOW_ET > gd.until))
   .map((gd) => ({ ...gd, items: guideMatch(gd).slice(0, gd.limit || 999) })).filter((gd) => gd.items.length >= 4 || gd.keep);
-const thin = (gd) => gd.items.length < 4;
+// A guide with under 4 gifts is noindex, unless it was already in the sitemap and still has 2+: a guide that dips
+// for a day stays indexable rather than flipping to noindex under a URL search engines already know.
+const thin = (gd) => gd.items.length < (lastmods[`/guides/${gd.slug}/`] ? 2 : 4);
 writeFileSync(join(root, "index.html"), pages["index.html"].replace("<!--PERSONS-->", shopByPerson(new Set(liveGuides.filter((gd) => !thin(gd)).map((gd) => gd.slug)))));
 // Women page niche (the owner, 2026-12-01): a clean and Korean beauty edit above the main list, fed by the kbeauty lane.
 function beautyEdit(live) {
@@ -1266,11 +1275,13 @@ ${giftWriteup(g, label)}`
   writeFileSync(join(root, "gift", g.id, "index.html"), html);
 }
 // Gifts that dropped out of the data (expired, or removed as junk) keep no stale page: their old URL becomes a
-// noindex redirect to the full list, so search engines and old links don't land on outdated prices.
+// redirect to the full list, so search engines and old links don't land on outdated prices. No noindex tag on these
+// stubs: Google reads an instant meta refresh as a permanent redirect and drops the old URL; a noindex on top made
+// Search Console report them as "Excluded by 'noindex' tag" instead (2026-12-13).
 {
   const live = new Set(DATA0.gifts.map((g) => g.id));
   for (const id of readdirSync(join(root, "gift"), { withFileTypes: true }).filter((d) => d.isDirectory() && !live.has(d.name)).map((d) => d.name))
-    writeFileSync(join(root, "gift", id, "index.html"), `<!doctype html><meta charset="utf-8"><title>No longer tracked</title><link rel="canonical" href="${ORIGIN}/all.html"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=/all.html"><p>This gift is no longer in our trending list. <a href="/all.html">See today's trending gifts</a>.</p>`);
+    writeFileSync(join(root, "gift", id, "index.html"), `<!doctype html><meta charset="utf-8"><title>No longer tracked</title><link rel="canonical" href="${ORIGIN}/all.html"><meta http-equiv="refresh" content="0; url=/all.html"><p>This gift is no longer in our trending list. <a href="/all.html">See today's trending gifts</a>.</p>`);
 }
 
 
@@ -1352,8 +1363,6 @@ const urls = ["/", "/kids.html", "/her.html", "/him.html", "/all.html", "/about.
 // Honest <lastmod>: Google only trusts lastmod when it is accurate, so a page's date moves only when its visible
 // text changes (scripts, styles, asset hashes and numbers such as dates and prices are ignored). data/lastmod.json
 // keeps each page's text hash and the day it last changed.
-const LASTMOD = join(root, "data", "lastmod.json");
-let lastmods = {}; try { lastmods = JSON.parse(readFileSync(LASTMOD, "utf8")); } catch {}
 function lastmodOf(u) {
   let html = ""; try { html = readFileSync(join(root, u.endsWith("/") ? u.slice(1) + "index.html" : u.slice(1)), "utf8"); } catch { return today; }
   const main = (html.match(/<main[\s\S]*<\/main>/) || [html])[0];
