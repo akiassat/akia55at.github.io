@@ -114,7 +114,9 @@
     var ids = getList();
     Array.prototype.forEach.call(document.querySelectorAll("[data-save]"), function (b) {
       var on = ids.indexOf(b.getAttribute("data-save")) >= 0;
-      b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Remove from" : "Save to") + " your gift list");
+      b.setAttribute("aria-pressed", on);
+      // The inline "Save to my list" button keeps its visible text as its name (aria-pressed says whether it is saved).
+      if (!b.classList.contains("save-inline")) b.setAttribute("aria-label", (on ? "Remove from" : "Save to") + " your gift list");
     });
     var pill = document.getElementById("mylist-pill");
     if (!pill && ids.length && document.body.getAttribute("data-page") !== "mylist") {
@@ -485,7 +487,7 @@
     trackClicks(); autoAffiliate(); hydrate(document);
     if (page === "static") { initAds(); return; }
     Promise.all([
-      fetch("data/gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+      fetch("data/site-gifts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
       fetch("data/images.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       var data = res[0]; IMAGES = res[1] || {};

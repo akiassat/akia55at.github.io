@@ -468,3 +468,5 @@ a.chip{display:inline-flex;align-items:center;padding:9px 16px;text-decoration:n
 .gtile b{font-family:var(--display);font-size:1.12rem;line-height:1.2;font-weight:700}
 .gtile span:last-child{color:var(--muted);font-size:.84rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:640px){.gtiles{grid-template-columns:1fr 1fr;gap:10px}.gtile{padding:8px 8px 12px}.gtile b{font-size:.98rem}}
+/* Visually hidden, still read by screen readers (section headings, table headers). */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

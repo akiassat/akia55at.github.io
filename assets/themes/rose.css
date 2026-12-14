@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap");
+/* Fonts (Fraunces + Inter) load from the page head (scripts/build-pages.mjs), not an @import, so they arrive with the first request. */
 /* Rosé (proposal, v2 less pink): warm ivory background, espresso-plum ink, terracotta rose-gold accent, editorial serif headlines.
    Light in every OS mode (the stacked :root beats the dark-mode block in style.css). */
 :root,:root:root:root{color-scheme:light;
-  --bg:#fbf6f0;--surface:#fffcf8;--surface-2:#f3e8de;--ink:#2a1d1b;--muted:#7f6c64;--line:rgba(42,29,27,.10);
-  --brand:#a9503f;--brand-ink:#fff8f2;--accent:#b45c45;--her:#bf5f4c;--him:#5c6b78;--kids:#cf8a3e;--up:#2e9d6b;--down:#c8463d;
+  --bg:#fbf6f0;--surface:#fffcf8;--surface-2:#f3e8de;--ink:#2a1d1b;--muted:#735f57;--line:rgba(42,29,27,.10);
+  --brand:#a9503f;--brand-ink:#fff8f2;--accent:#b45c45;--her:#bf5f4c;--him:#5c6b78;--kids:#cf8a3e;--up:#237a52;--down:#c8463d;
   --shadow:0 1px 2px rgba(80,45,30,.05),0 14px 44px rgba(140,80,50,.10);
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --gen-1:#f6d2b8;--gen-2:#f3e3c8;--gen-3:#fbefe2;--gen-4:#e8bfa4;--gen-5:#dfe3d0;--gen-base:#fbf4ec;
