@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { serpapiStatus, ageDays } from "./serpapi-status.mjs";
+import { serpapiStatus, todaysBudget, ageDays } from "./serpapi-status.mjs";
 const KEY = process.env.SERPAPI_KEY;
 const STATUS = await serpapiStatus(KEY);
 
@@ -19,7 +19,11 @@ const DATA = join(root, "data", "gifts.json");
 const CFG = JSON.parse(readFileSync(join(root, "data", "trend-terms.json"), "utf8"));
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 const ANCHOR = CFG.anchor || "ember mug";
-const MAX_CALLS = CFG.maxCalls || 40;
+// Today's share of the SerpApi budget (serpapiBudget, same settings as the shopping step). None on a lean budget
+// (the free plan): then the last readings are reused below, as on a day without SerpApi.
+const SHOP = JSON.parse(readFileSync(join(root, "data", "shopping.json"), "utf8"));
+const BUDGET = todaysBudget(STATUS, { trendsMax: CFG.maxCalls || 40, ...SHOP });
+const MAX_CALLS = BUDGET ? BUDGET.trends : CFG.maxCalls || 40;
 const NOW = new Date().toISOString();
 const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -34,7 +38,7 @@ const rankAll = () => {
 };
 // No SerpApi today: reuse each gift's last search reading (up to 7 days old) so the ranking doesn't collapse
 // into ties overnight. Older readings are dropped, so stale demand doesn't steer the list for long.
-if (!STATUS.ok) {
+if (!STATUS.ok || MAX_CALLS <= 0) {
   let reused = 0;
   for (const g of data.gifts) {
     const s = g.trend && g.trend.search;
@@ -45,7 +49,7 @@ if (!STATUS.ok) {
   }
   rankAll();
   writeFileSync(DATA, JSON.stringify(data, null, 1));
-  console.log(`SerpApi unavailable (${STATUS.reason}); reused the last search reading for ${reused} gifts.`);
+  console.log(`${STATUS.ok ? "No SerpApi searches for search interest today (lean budget: price checks only)" : `SerpApi unavailable (${STATUS.reason})`}; reused the last search reading for ${reused} gifts.`);
   process.exit(0);
 }
 
