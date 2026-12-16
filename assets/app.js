@@ -423,6 +423,9 @@
         var ov = function (x) { return (x.tags || []).filter(function (t) { return (g.tags || []).indexOf(t) > -1; }).length; };
         return ov(b) - ov(a) || trendScore(b) - trendScore(a);
       }).filter(function (x) { return related.indexOf(x) < 0; })).slice(0, 4);
+    // A store's price shows only while our last check of it is under 14 days old (the same rule as the Product
+    // data): an older number may be long gone, so the tile then just links to the store.
+    var fresh = function (o) { return !o.checked || Date.now() - Date.parse(o.checked) < 14 * 864e5; };
     var storeNote = function (o, i) {
       if (i === 0) return o.seen ? "Where the buzz is pointing. Check here first." : "Our pick to check first.";
       return o.seen ? "Recent gift coverage linked to this store." : "Compare price and delivery date.";
@@ -447,7 +450,7 @@
       '<section class="wtb reveal" id="where"><h2>Where to buy.</h2><p class="lead">Same gift, different stores. Check price and delivery, then grab it before it sells out.</p><div class="stores">' +
       offers.map(function (o, i) {
         return '<div class="store' + (i === 0 ? " best" : "") + '">' + (i === 0 ? '<span class="pill">Start here</span>' : '<span class="pill">Also available</span>') +
-          '<span class="nm">' + esc(o.retailer) + "</span>" + (o.price ? "<b>$" + Math.round(o.price) + "</b>" : "") +
+          '<span class="nm">' + esc(o.retailer) + "</span>" + (o.price && fresh(o) ? "<b>$" + Math.round(o.price) + "</b>" : "") +
           '<span class="note">' + storeNote(o, i) + "</span>" + storeLink(g, o, "btn", "Check " + esc(o.retailer === "Brand site" ? "price" : o.retailer)) + "</div>";
       }).join("") + '</div><p class="fineprint">We may earn a small commission if you buy through these links. It never costs you more, and it never changes what ranks.</p></section>' +
       '<section class="related reveal"><h2>They might also love.</h2><p class="lead">More trending gifts for ' + esc(who) + '.</p><div class="grid">' + related.map(card).join("") + "</div></section>";

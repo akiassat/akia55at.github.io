@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { beautyTags, beautyBrand } from "./beauty-brands.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { serpapiStatus } from "./serpapi-status.mjs";
+import { serpapiStatus, serpapiBudget, saveBudget } from "./serpapi-status.mjs";
 
 const KEY = process.env.SERPAPI_KEY;
 const STATUS = await serpapiStatus(KEY);
@@ -26,21 +26,20 @@ const data = JSON.parse(readFileSync(DATA, "utf8"));
 const NOW = new Date().toISOString();
 let calls = 0, okCalls = 0, failStreak = 0;
 
-// Daily budget = searches left this month / days left, minus what search-interest needs and a safety reserve.
-// The account endpoint doesn't count as a search. Falls back to maxCallsPerRun if it can't be read.
-try {
-  const a = STATUS.account || await (await fetch(`https://serpapi.com/account.json?api_key=${KEY}`)).json();
-  const left = a.plan_searches_left ?? a.total_searches_left;
+// Today's budget: the searches left, spread over the days until the plan ends or resets, minus what search-interest
+// and the photo step need (serpapiBudget in serpapi-status.mjs). The account endpoint doesn't count as a search.
+// Falls back to maxCallsPerRun if it can't be read.
+let BUDGET = null;
+{
+  const a = STATUS.account || {};
+  const left = a.plan_searches_left ?? a.total_searches_left ?? STATUS.left;
   if (Number.isFinite(left)) {
-    // Spread what's left over the days until the plan ends: month end, or CFG.planEndsOn if sooner (plan cancelled).
-    const d = new Date(), end = Math.min(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1), CFG.planEndsOn ? Date.parse(CFG.planEndsOn) : Infinity);
-    const daysLeft = Math.max(1, Math.ceil((end - d) / 864e5));
-    // Every SerpApi step shares this: search-interest (daily readings + 12-month backfill) and the photo step.
-    const daily = Math.floor(left / daysLeft) - (CFG.reserveForTrends ?? 52) - (CFG.reserveForPhotos ?? 12) - (CFG.reservePerDay ?? 4);
-    CFG.maxCallsPerRun = Math.max(10, Math.min(CFG.maxCallsCap ?? 140, daily));
-    console.log(`SerpApi: ${left} searches left this month (${a.this_month_usage ?? "?"} used), ${daysLeft} days left -> ${CFG.maxCallsPerRun} shopping searches today.`);
-  }
-} catch (e) { console.warn("SerpApi account check failed; using maxCallsPerRun", CFG.maxCallsPerRun); }
+    BUDGET = serpapiBudget(left, CFG, new Date(), a.searches_per_month);
+    CFG.maxCallsPerRun = BUDGET.shopping;
+    saveBudget(BUDGET);
+    console.log(`SerpApi: ${left} searches left (${a.this_month_usage ?? "?"} used this month), ${BUDGET.daysLeft} day(s) to spread them over -> ${BUDGET.daily} today: ${BUDGET.shopping} shopping (${BUDGET.discovery} discovery), ${BUDGET.trends} search interest, ${BUDGET.photos} photos${BUDGET.lean ? " (lean: price checks only)" : ""}.`);
+  } else console.warn("SerpApi account check gave no searches-left number; using maxCallsPerRun", CFG.maxCallsPerRun);
+}
 
 // Stores we know how to link to (and monetize). Shopping "source" names are mapped onto these.
 const STORE_MAP = [
@@ -122,7 +121,12 @@ function applyResults(g, results) {
   }
   g.offers = [...offers.values()].slice(0, 6);
   dropOddOffers(g);
-  const p = median(storePrices.length ? storePrices : prices.slice(0, 8));
+  // Headline price: the median of today's big-store prices. With no big store in today's results, stay with the store
+  // prices we checked before instead of the median of every listing: when a toy sells out, the listings left are
+  // resellers asking far more (2026-12-07: FurReal tiger went to ~$124 while Walmart had it at $59.99).
+  // Only a gift no big store has ever priced falls back to all listings.
+  const onFile = (g.offers || []).filter((o) => o.verified && o.price != null).map((o) => o.price);
+  const p = median(storePrices.length ? storePrices : onFile.length ? onFile : prices.slice(0, 8));
   if (g.basePrice == null && g.price != null) g.basePrice = g.price;
   // Guard: ignore a shopping price that is wildly off the usual price (usually an accessory, a bundle or a pricier model).
   if (p && (g.basePrice == null || (p >= g.basePrice * 0.5 && p <= g.basePrice * 2))) g.price = Math.round(p);
@@ -196,9 +200,9 @@ data.gifts.forEach((g) => { if (g.source === "shopping" && (g.tags || []).includ
 // so occasion pages have real inventory weeks before the occasion.
 const perLane = {};
 data.gifts.forEach((g) => { if (g.source === "shopping" && g.lane) { const k = g.lane + ":" + g.category; perLane[k] = (perLane[k] || 0) + 1; } });
-// Discovery gets at most 60% of today's searches so price checks (enrichment) always run. Under-filled lanes
+// Discovery gets a few searches a day (BUDGET.discovery; none on a lean budget) so price checks get the rest. Under-filled lanes
 // (fewer than half their cap) go first; the rest rotate daily so queries late in the list still run.
-const discCap = Math.ceil(CFG.maxCallsPerRun * 0.6);
+const discCap = BUDGET ? BUDGET.discovery : Math.ceil(CFG.maxCallsPerRun * 0.6);
 const dayN = Math.floor(Date.now() / 864e5);
 const underFilled = (x) => x.lane && (perLane[x.lane + ":" + x.category] || 0) < ((CFG.laneCaps || {})[x.lane] || 6) / 2;
 const rest = CFG.discoveryQueries.filter((x) => !underFilled(x));
@@ -259,11 +263,19 @@ for (const { q, category, novel, budget, lane, tags: laneTags } of discovery) {
 // 2) Enrichment: refresh the gifts checked longest ago (or never), within budget.
 // Every gift, oldest check first, so prices (and price-drop alerts) stay as fresh as the budget allows.
 // Gifts whose photo was never checked against its listing title go first, then the oldest check.
-// Ahead of both: gifts Google already shows in search (Search Console impressions) that still lack a store price
-// we checked, at most once every 2 days. Without that price their page stays noindex (build-pages qualifies()).
-const unpriced = (g) => (g.trend?.gsc?.impressions || 0) > 0 && !(g.offers || []).some((o) => o.verified && o.price != null)
-  && !(g.shoppingChecked && Date.now() - Date.parse(g.shoppingChecked) < 2 * 864e5);
-const queue = data.gifts.slice().sort((a, b) => (unpriced(a) ? 0 : 1) - (unpriced(b) ? 0 : 1) || (a.imageChecked ? 1 : 0) - (b.imageChecked ? 1 : 0) || (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
+// Ahead of both, at most once every 2 days each:
+//  - a headline price that every store price we checked disagrees with (more than 25% off all of them);
+//  - gifts Google already shows in search (Search Console impressions) that still lack a store price we checked.
+//    Without that price their page stays noindex (build-pages qualifies()).
+// On a lean budget (the free plan) the gifts people can see go first: ones Google shows, then each category's top 24.
+const recent = (g) => g.shoppingChecked && Date.now() - Date.parse(g.shoppingChecked) < 2 * 864e5;
+const disagrees = (g) => { const ps = (g.offers || []).filter((o) => o.verified && o.price != null).map((o) => o.price);
+  return g.price != null && ps.length > 0 && ps.every((x) => x < g.price * 0.75 || x > g.price * 1.33) && !recent(g); };
+const unpriced = (g) => (g.trend?.gsc?.impressions || 0) > 0 && !(g.offers || []).some((o) => o.verified && o.price != null) && !recent(g);
+const seen = (g) => !BUDGET?.lean || (g.trend?.gsc?.impressions || 0) > 0 || (g.trend?.rank || 99) <= 24;
+const queue = data.gifts.slice().sort((a, b) => (disagrees(a) ? 0 : 1) - (disagrees(b) ? 0 : 1) || (unpriced(a) ? 0 : 1) - (unpriced(b) ? 0 : 1)
+  || (seen(a) ? 0 : 1) - (seen(b) ? 0 : 1) || (a.imageChecked ? 1 : 0) - (b.imageChecked ? 1 : 0) || (a.shoppingChecked || "").localeCompare(b.shoppingChecked || ""));
+console.log(`Price checks first: ${data.gifts.filter(disagrees).length} headline price(s) no store agrees with, ${data.gifts.filter(unpriced).length} gift(s) Google shows without a store price.`);
 for (const g of queue) {
   if (calls >= CFG.maxCallsPerRun) break;
   const res = await shopping(g.search_query || g.brand + " " + g.name);
@@ -283,7 +295,9 @@ for (const g of [...data.gifts]) {
 // Seasonal-lane items stay until their occasion has passed (CFG.laneUntil), so occasion pages don't empty out.
 const laneLive = (g) => g.lane && (CFG.laneUntil || {})[g.lane] && Date.now() < Date.parse((CFG.laneUntil || {})[g.lane]);
 // Only when today's searches actually worked: a day of failed searches must not empty the pages.
+// And only on days discovery ran: on a lean budget nothing re-finds the trending gifts, so none may expire.
 if (okCalls === 0) console.warn("No SerpApi search succeeded today; not expiring any gifts.");
+else if (!discovery.length) console.log("No discovery searches today (lean SerpApi budget); not expiring any gifts.");
 else data.gifts = data.gifts.filter((g) => g.source !== "shopping" || laneLive(g) || (Date.now() - Date.parse(g.trend.lastSeen || g.trend.added)) < CFG.expireDays * 864e5);
 writeFileSync(DATA, JSON.stringify(data, null, 1));
 console.log(`Shopping data: ${calls} searches used (${okCalls} succeeded).`);
