@@ -117,7 +117,7 @@
   "shop-card-game-uno",
   "pokemon-pikachu-puppetronic-interactive-plush",
   "nba-wall-game",
-  "stickerbox-sticker-printer"
+  "lego-city-lava-land-roller-coaster-park-60501"
  ],
  "lego-star-wars-smart-play-throne-room-duel-a-wing": [
   "cheery-lane-modular-play-house-figures",
@@ -169,8 +169,8 @@
  ],
  "kanoodle-fan-edition-20th-anniversary": [
   "pokemon-tcg-30th-celebration-elite-trainer-box",
-  "stickerbox-sticker-printer",
   "disney-lorcana-tcg-collection-starter-set-rapunzel-edition",
+  "stickerbox-sticker-printer",
   "shop-crayola-crayons",
   "the-crunchinator-by-mark-rober",
   "shop-card-game-uno"
@@ -234,10 +234,10 @@
  "women-s-scuffette-ii-slipper": [
   "shop-ugg-men-s-tasman-ii",
   "women-s-gripper-house-socks",
+  "shop-sharpie-accent-highlighters",
   "flexstyle-air-styling-drying-system",
   "dreamer-blanket",
-  "shop-tatcha-the-starter-ritual-set-ultra-hydrating-for-dry-skin",
-  "women-s-bamboo-stretch-knit-long-sleeve-pajama-set"
+  "shop-tatcha-the-starter-ritual-set-ultra-hydrating-for-dry-skin"
  ],
  "lego-botanicals-orchid": [
   "orivell-mini-bud-vase-magnets-10-pack",
@@ -261,7 +261,7 @@
   "women-s-bamboo-stretch-knit-long-sleeve-pajama-set",
   "dreammodal-reverie-long-long-pajama-set",
   "shop-dunlop-primetone-standard-grip",
-  "shop-premier-comfort-bedding-cozy-plush-throw-blanket-premier-com"
+  "shop-sharpie-accent-highlighters"
  ],
  "ember-mug-3": [
   "portable-humidifier-2-0",
@@ -273,11 +273,11 @@
  ],
  "kindle-6-inch": [
   "shop-aluratek-10-ips-lcd-wi",
+  "shop-sharpie-accent-highlighters",
   "orivell-mini-bud-vase-magnets-10-pack",
   "apple-watch-series-12",
   "carver-mat-digital-picture-frame",
-  "nebula-capsule-3-portable-projector",
-  "classic-laptop-backpack"
+  "nebula-capsule-3-portable-projector"
  ],
  "portable-humidifier-2-0": [
   "filtered-showerhead",
@@ -634,9 +634,9 @@
   "shop-laneige-lip-glowy-balm",
   "shop-laneige-4-pack-lip-sleeping-masks",
   "lip-sleeping-mask-gift-set",
+  "shop-sharpie-accent-highlighters",
   "shop-garden-tea-tray-gift",
-  "shop-almost-perfect-metro-crossbody",
-  "shop-lanc-me-la-vie-est-belle-eau-de-parfum-gift-set"
+  "shop-almost-perfect-metro-crossbody"
  ],
  "shop-christian-dior-sauvage-eau-de-toilette": [
   "shop-coach-6-7-oz-eau-de-toilette-spray-for-men",
@@ -940,8 +940,8 @@
  ],
  "shop-stacy-adams-men-s-tinsley-wingtip": [
   "oura-ring-4",
-  "shop-james-avery-forged-link-charm-bracelet-womens",
   "gazelle-indoor-shoes",
+  "shop-james-avery-forged-link-charm-bracelet-womens",
   "shop-nike-men-s-dunk-high-retro",
   "women-s-gripper-house-socks",
   "sparkling-tennis-bracelet"
@@ -1288,8 +1288,8 @@
   "shop-hot-wheels-5-pack",
   "kanoodle-fan-edition-20th-anniversary",
   "shop-hershey-s-miniatures-assorted-chocolate-candy-share-pack",
-  "stickerbox-sticker-printer",
-  "chompsaw-with-inventor-s-workbook"
+  "chompsaw-with-inventor-s-workbook",
+  "stickerbox-sticker-printer"
  ],
  "shop-hot-wheels-5-pack": [
   "shop-crayola-crayons",
@@ -1605,5 +1605,13 @@
   "shop-lakeshore-ultimate-fort-builder",
   "tamagotchi-paradise",
   "shop-card-game-uno"
+ ],
+ "shop-sharpie-accent-highlighters": [
+  "kindle-6-inch",
+  "women-s-gripper-house-socks",
+  "shop-laneige-icons-to-go-set",
+  "shop-blissy-silk-pillowcase",
+  "women-s-scuffette-ii-slipper",
+  "ember-mug-3"
  ]
 }
