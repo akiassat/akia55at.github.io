@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-19T10:52:51.910Z",
+ "updated": "2026-12-20T10:54:46.963Z",
  "range": [
-  "2026-11-19",
-  "2026-12-18"
+  "2026-11-20",
+  "2026-12-19"
  ],
  "totals": [
   {
@@ -145,6 +145,13 @@
    "impressions": 5,
    "ctr": 0,
    "position": 64.4
+  },
+  {
+   "date": "2026-12-18",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 81.56
   }
  ],
  "queries": [
@@ -522,9 +529,9 @@
   {
    "q": "birthday gifts for her",
    "clicks": 0,
-   "impressions": 18,
+   "impressions": 22,
    "ctr": 0,
-   "position": 37.39
+   "position": 44.64
   },
   {
    "q": "birthday gifts her",
@@ -1579,9 +1586,9 @@
   {
    "q": "last day to ship for christmas",
    "clicks": 0,
-   "impressions": 20,
+   "impressions": 21,
    "ctr": 0,
-   "position": 75.55
+   "position": 76.38
   },
   {
    "q": "last day to ship for christmas 2026",
@@ -1624,6 +1631,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 88
+  },
+  {
+   "q": "last minute gifts",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 89
   },
   {
    "q": "last shipping day before christmas",
@@ -2354,6 +2368,13 @@
    "position": 79
   },
   {
+   "q": "when is the last day to ship packages for christmas",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 91.5
+  },
+  {
    "q": "when is the last day to ship usps for christmas",
    "clicks": 0,
    "impressions": 1,
@@ -2421,9 +2442,9 @@
   {
    "page": "https://hotgiftlist.com/guides/birthday-gifts-for-her/",
    "clicks": 1,
-   "impressions": 52,
+   "impressions": 56,
    "ctr": 0.02,
-   "position": 40.23
+   "position": 42.88
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-under-100/",
@@ -2470,9 +2491,9 @@
   {
    "page": "https://hotgiftlist.com/",
    "clicks": 0,
-   "impressions": 14,
+   "impressions": 15,
    "ctr": 0,
-   "position": 18.93
+   "position": 21.67
   },
   {
    "page": "https://hotgiftlist.com/about.html",
@@ -2505,9 +2526,9 @@
   {
    "page": "https://hotgiftlist.com/christmas-shipping-deadlines.html",
    "clicks": 0,
-   "impressions": 339,
+   "impressions": 342,
    "ctr": 0,
-   "position": 38.12
+   "position": 38.6
   },
   {
    "page": "https://hotgiftlist.com/contact.html",
@@ -2834,9 +2855,9 @@
   {
    "page": "https://hotgiftlist.com/guides/last-minute-gifts/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 6,
    "ctr": 0,
-   "position": 10
+   "position": 23.17
   },
   {
    "page": "https://hotgiftlist.com/guides/outdoor-gifts/",
