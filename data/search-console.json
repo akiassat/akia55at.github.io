@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-20T10:54:46.963Z",
+ "updated": "2026-12-21T11:12:26.300Z",
  "range": [
-  "2026-11-20",
-  "2026-12-19"
+  "2026-11-21",
+  "2026-12-20"
  ],
  "totals": [
   {
@@ -152,6 +152,13 @@
    "impressions": 9,
    "ctr": 0,
    "position": 81.56
+  },
+  {
+   "date": "2026-12-19",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 73.2
   }
  ],
  "queries": [
@@ -352,6 +359,13 @@
    "position": 97
   },
   {
+   "q": "best gift games",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 44
+  },
+  {
    "q": "best gifts for her under $50",
    "clicks": 0,
    "impressions": 1,
@@ -529,9 +543,9 @@
   {
    "q": "birthday gifts for her",
    "clicks": 0,
-   "impressions": 22,
+   "impressions": 24,
    "ctr": 0,
-   "position": 44.64
+   "position": 47.04
   },
   {
    "q": "birthday gifts her",
@@ -1586,9 +1600,9 @@
   {
    "q": "last day to ship for christmas",
    "clicks": 0,
-   "impressions": 21,
+   "impressions": 22,
    "ctr": 0,
-   "position": 76.38
+   "position": 77.14
   },
   {
    "q": "last day to ship for christmas 2026",
@@ -1635,9 +1649,9 @@
   {
    "q": "last minute gifts",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 89
+   "position": 85.5
   },
   {
    "q": "last shipping day before christmas",
@@ -2442,9 +2456,9 @@
   {
    "page": "https://hotgiftlist.com/guides/birthday-gifts-for-her/",
    "clicks": 1,
-   "impressions": 56,
+   "impressions": 58,
    "ctr": 0.02,
-   "position": 42.88
+   "position": 43.93
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-under-100/",
@@ -2526,9 +2540,9 @@
   {
    "page": "https://hotgiftlist.com/christmas-shipping-deadlines.html",
    "clicks": 0,
-   "impressions": 342,
+   "impressions": 343,
    "ctr": 0,
-   "position": 38.6
+   "position": 38.76
   },
   {
    "page": "https://hotgiftlist.com/contact.html",
@@ -2729,9 +2743,9 @@
   {
    "page": "https://hotgiftlist.com/guides/games-gifts/",
    "clicks": 0,
-   "impressions": 18,
+   "impressions": 19,
    "ctr": 0,
-   "position": 13.5
+   "position": 15.11
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-brother/",
@@ -2855,9 +2869,9 @@
   {
    "page": "https://hotgiftlist.com/guides/last-minute-gifts/",
    "clicks": 0,
-   "impressions": 6,
+   "impressions": 7,
    "ctr": 0,
-   "position": 23.17
+   "position": 31.57
   },
   {
    "page": "https://hotgiftlist.com/guides/outdoor-gifts/",
