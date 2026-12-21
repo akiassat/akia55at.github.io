@@ -13,12 +13,18 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { serpapiStatus } from "./serpapi-status.mjs";
+import { serpapiStatus, todaysBudget } from "./serpapi-status.mjs";
 const KEY = process.env.SERPAPI_KEY;
-{ const st = await serpapiStatus(KEY); if (!st.ok) { console.log(`SerpApi unavailable (${st.reason}); skipping sharper photos, keeping current ones.`); process.exit(0); } }
+const ST = await serpapiStatus(KEY);
+if (!ST.ok) { console.log(`SerpApi unavailable (${ST.reason}); skipping sharper photos, keeping current ones.`); process.exit(0); }
 const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || "").split("=")[1] || d;
 const DRY = process.argv.includes("--dry");
-const LIMIT = +arg("limit", 60);
+// --limit caps the gifts looked up; today's share of the SerpApi budget (serpapiBudget) caps it further when known.
+// A gift can take two searches (Walmart, then Google's product page), so the share is halved, rounded up.
+const SHOP = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "data", "shopping.json"), "utf8"));
+const SHARE = process.argv.some((a) => a.startsWith("--ids=")) ? null : todaysBudget(ST, SHOP)?.photos ?? null;
+const LIMIT = SHARE == null ? +arg("limit", 60) : Math.min(+arg("limit", 60), Math.ceil(SHARE / 2));
+if (LIMIT <= 0) { console.log("No SerpApi searches for photos today (lean budget: price checks only); keeping current photos."); process.exit(0); }
 const ONLY = arg("ids", "") ? new Set(arg("ids", "").split(",")) : null;
 const RECHECK_DAYS = 30;
 

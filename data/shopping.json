@@ -1,7 +1,12 @@
 {
- "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The daily budget is set from the plan's remaining searches (see the script); maxCallsPerRun is only the fallback. planEndsOn: the SerpApi plan is cancelled and ends around this date, so the remaining searches are used up by then. Budget: shopping gets (left / days left) minus reserveForTrends (search-interest incl. backfill), reserveForPhotos and reservePerDay. expireDays 35 (was 21) so discovered gifts don't drop out in the last week before Christmas.",
+ "_note": "Settings for scripts/shopping-data.mjs (SerpApi Google Shopping). The day's SerpApi budget comes from serpapiBudget() in scripts/serpapi-status.mjs: searches left, spread evenly until planEndsOn (the cancelled paid plan's end), then until the next monthly reset on resetDay (the free plan's 250 a month, if the account falls back to it). A full day gives search interest up to trendsMax, photos up to photosMax, reservePerDay spare, and shopping the rest (capped at maxCallsCap), of which discovery takes at most discoveryMax so price checks get most. Under leanBelow searches a day, or on a plan under 1000 a month, every search goes to price checks. maxCallsPerRun is only the fallback when the account can't be read. expireDays 35 (was 21) so discovered gifts don't drop out in the last week before Christmas; nothing expires on a day without discovery.",
  "country": "us",
  "planEndsOn": "2026-12-24",
+ "resetDay": 25,
+ "leanBelow": 40,
+ "trendsMax": 40,
+ "photosMax": 6,
+ "discoveryMax": 6,
  "maxCallsPerRun": 50,
  "minReviews": 300,
  "minRating": 4.4,
@@ -488,8 +493,7 @@
  "novelMinReviews": 80,
  "novelExtraPerCategory": 4,
  "maxCallsCap": 140,
- "reserveForTrends": 52,
- "reservePerDay": 4,
+ "reservePerDay": 2,
  "budgetExtraPerCategory": 6,
  "budgetMaxPrice": 25,
  "laneCaps": {
@@ -505,6 +509,5 @@
   "grandparent": "2026-12-26",
   "teen": "2026-12-26",
   "kbeauty": "2027-12-31"
- },
- "reserveForPhotos": 12
+ }
 }
