@@ -5,7 +5,8 @@
   "2026-12-07T11:38:12.326Z",
   "2026-12-09T12:07:03.940Z",
   "2026-12-14T12:21:41.263Z",
-  "2026-12-17T11:10:43.970Z"
+  "2026-12-17T11:10:43.970Z",
+  "2026-12-22T11:14:55.948Z"
  ],
  "alerted": {
   "sparkling-tennis-bracelet": {
@@ -95,6 +96,26 @@
   "shop-melissa-doug-super-smile-dentist-play-set": {
    "price": 24,
    "at": "2026-12-17T11:10:43.970Z"
+  },
+  "orivell-mini-bud-vase-magnets-10-pack": {
+   "price": 13,
+   "at": "2026-12-22T11:14:55.948Z"
+  },
+  "shop-fat-brain-teeter-popper": {
+   "price": 50,
+   "at": "2026-12-22T11:14:55.948Z"
+  },
+  "gazelle-indoor-shoes": {
+   "price": 98,
+   "at": "2026-12-22T11:14:55.948Z"
+  },
+  "cheery-lane-modular-play-house-figures": {
+   "price": 31,
+   "at": "2026-12-22T11:14:55.948Z"
+  },
+  "shop-anthropologie-bistro-monogram-mug": {
+   "price": 10,
+   "at": "2026-12-22T11:14:55.948Z"
   }
  }
 }
