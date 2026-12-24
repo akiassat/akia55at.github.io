@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-23T11:07:22.650Z",
+ "updated": "2026-12-24T11:09:06.496Z",
  "range": [
-  "2026-11-23",
-  "2026-12-22"
+  "2026-11-24",
+  "2026-12-23"
  ],
  "totals": [
   {
@@ -173,6 +173,13 @@
    "impressions": 2,
    "ctr": 0,
    "position": 75
+  },
+  {
+   "date": "2026-12-22",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 93
   }
  ],
  "queries": [
@@ -1614,9 +1621,9 @@
   {
    "q": "last day to ship for christmas",
    "clicks": 0,
-   "impressions": 23,
+   "impressions": 24,
    "ctr": 0,
-   "position": 78.09
+   "position": 78.71
   },
   {
    "q": "last day to ship for christmas 2026",
@@ -2561,9 +2568,9 @@
   {
    "page": "https://hotgiftlist.com/christmas-shipping-deadlines.html",
    "clicks": 0,
-   "impressions": 344,
+   "impressions": 345,
    "ctr": 0,
-   "position": 38.93
+   "position": 39.09
   },
   {
    "page": "https://hotgiftlist.com/contact.html",

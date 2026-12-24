@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:58:37.091Z",
+ "updated": "2026-12-24T11:04:48.807Z",
  "sources": 8,
  "gifts": [
   {
@@ -18,7 +18,7 @@
    "search_query": "Tickle Me Elmo Giggle Max 18 inch",
    "source": "seed",
    "trend": {
-    "score": 2.79,
+    "score": 4.94,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -31,12 +31,12 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 0,
-     "videos30": 0,
-     "views": 0,
-     "momentum": 1,
+     "videos7": 1,
+     "videos30": 1,
+     "views": 55,
+     "momentum": 2.43,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 18
    },
@@ -80,8 +80,8 @@
    "search_query": "Bluey Light and Surprise Heeler House",
    "source": "seed",
    "trend": {
-    "score": 0.18,
-    "feed": 0.01,
+    "score": 0.9,
+    "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -105,7 +105,7 @@
      "impressions": 8,
      "ctr": 0,
      "position": 25.75,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 28
    },
@@ -155,7 +155,7 @@
    "search_query": "furReal Gabby the Grow and Roar Tiger",
    "source": "seed",
    "trend": {
-    "score": 3.33,
+    "score": 2.86,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -168,12 +168,12 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 3,
+     "videos7": 0,
      "videos30": 14,
-     "views": 25206,
-     "momentum": 0.91,
+     "views": 26230,
+     "momentum": 0.14,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 13
    },
@@ -221,7 +221,7 @@
    "search_query": "Play-Doh Super Sizzlin Kitchen Playset",
    "source": "seed",
    "trend": {
-    "score": 4.27,
+    "score": 4.26,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -246,14 +246,14 @@
      "impressions": 30,
      "ctr": 0,
      "position": 39.67,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 22,
     "wiki": {
      "title": "Play-Doh",
      "own": false,
-     "views7": 316,
-     "momentum": 0.9
+     "views7": 310,
+     "momentum": 0.88
     }
    },
    "offers": [
@@ -300,7 +300,7 @@
    "search_query": "PAW Patrol Dino Movie Megasaurus Dino Vehicle",
    "source": "seed",
    "trend": {
-    "score": 1.04,
+    "score": 1.35,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -313,18 +313,18 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
-     "videos30": 17,
-     "views": 105090,
-     "momentum": 0.31,
+     "videos7": 4,
+     "videos30": 21,
+     "views": 155049,
+     "momentum": 0.8,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 32,
     "wiki": {
      "title": "Spin Master",
      "own": false,
-     "views7": 256,
+     "views7": 257,
      "momentum": 0.94
     }
    },
@@ -446,7 +446,7 @@
    "search_query": "Melissa & Doug Cheery Lane Modular Play House",
    "source": "seed",
    "trend": {
-    "score": 1.55,
+    "score": 0.85,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -471,7 +471,7 @@
      "title": "Melissa & Doug",
      "own": false,
      "views7": 76,
-     "momentum": 0.96
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -520,7 +520,7 @@
    "search_query": "Tonies Cuddle Minnie Mouse",
    "source": "seed",
    "trend": {
-    "score": 1.29,
+    "score": 1.34,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -544,8 +544,8 @@
     "wiki": {
      "title": "Tonies",
      "own": false,
-     "views7": 99,
-     "momentum": 0.9
+     "views7": 108,
+     "momentum": 0.99
     }
    },
    "offers": [
@@ -620,7 +620,7 @@
      "impressions": 4,
      "ctr": 0,
      "position": 48,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 19
    },
@@ -667,7 +667,7 @@
    "search_query": "KPop Demon Hunters Zoey singing doll Mattel",
    "source": "seed",
    "trend": {
-    "score": 1.94,
+    "score": 2.01,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -681,18 +681,18 @@
     },
     "youtube": {
      "videos7": 1,
-     "videos30": 4,
-     "views": 46403,
-     "momentum": 1.05,
+     "videos30": 9,
+     "views": 304963,
+     "momentum": 0.54,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 27,
     "wiki": {
      "title": "KPop Demon Hunters",
      "own": true,
-     "views7": 3829,
-     "momentum": 0.85
+     "views7": 3857,
+     "momentum": 0.86
     }
    },
    "offers": [
@@ -806,7 +806,7 @@
    "search_query": "GUI GUI Mega Slime Haul",
    "source": "seed",
    "trend": {
-    "score": 3.75,
+    "score": 3.68,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -875,7 +875,7 @@
    "search_query": "Primal Hatch Megalodon Hatching Shark Egg",
    "source": "seed",
    "trend": {
-    "score": 0.9,
+    "score": 1.18,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -940,7 +940,7 @@
    "search_query": "LEGO City Lava Land Roller Coaster Park 60501",
    "source": "seed",
    "trend": {
-    "score": 0.57,
+    "score": 0.1,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -955,17 +955,17 @@
     "youtube": {
      "videos7": 0,
      "videos30": 6,
-     "views": 26264,
+     "views": 27089,
      "momentum": 0.28,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 35,
     "wiki": {
      "title": "Lego",
      "own": false,
-     "views7": 1843,
-     "momentum": 0.9
+     "views7": 1831,
+     "momentum": 0.89
     }
    },
    "offers": [
@@ -1012,7 +1012,7 @@
    "search_query": "Pokemon TCG 30th Celebration Elite Trainer Box",
    "source": "seed",
    "trend": {
-    "score": 2.38,
+    "score": 2.33,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1086,8 +1086,8 @@
    "search_query": "LEGO Star Wars SMART Play Throne Room Duel A-Wing",
    "source": "seed",
    "trend": {
-    "score": 2.64,
-    "feed": 0.14,
+    "score": 4.17,
+    "feed": 0.05,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1099,18 +1099,18 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
-     "videos30": 2,
-     "views": 1058,
-     "momentum": 1.69,
+     "videos7": 2,
+     "videos30": 4,
+     "views": 1427,
+     "momentum": 2.06,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 29,
     "wiki": {
      "title": "Lego Star Wars",
      "own": true,
-     "views7": 168,
+     "views7": 166,
      "momentum": 0.98
     }
    },
@@ -1158,7 +1158,7 @@
    "search_query": "Disney Lorcana Collection Starter Set Rapunzel",
    "source": "seed",
    "trend": {
-    "score": 0.84,
+    "score": 0.87,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1182,8 +1182,8 @@
     "wiki": {
      "title": "Ravensburger",
      "own": false,
-     "views7": 101,
-     "momentum": 1
+     "views7": 108,
+     "momentum": 1.06
     }
    },
    "offers": [
@@ -1211,10 +1211,10 @@
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSmpuISP5o1uuMZPwrmJsL3Evo29ibcsMoIyDj8Gi-GemT5-hrK8Jibx5LMOo0kNjDeHY2Apms_VzWOCdkl0n0U_Ik5dkK2_BArUXpFvAUEYGdCycmtV84m",
    "imageHi": "google",
    "deal": {
-    "was": 49,
+    "was": 45,
     "now": 40,
     "basis": "history",
-    "pct": 18
+    "pct": 11
    }
   },
   {
@@ -1234,7 +1234,7 @@
    "search_query": "ChompSaw kid safe cardboard saw",
    "source": "seed",
    "trend": {
-    "score": 3.16,
+    "score": 5.31,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1249,17 +1249,17 @@
     "youtube": {
      "videos7": 1,
      "videos30": 1,
-     "views": 0,
+     "views": 1,
      "momentum": 2.43,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "gsc": {
      "clicks": 0,
      "impressions": 2,
      "ctr": 0,
      "position": 3.5,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 36
    },
@@ -1310,7 +1310,7 @@
    "search_query": "CrunchLabs Crunchinator Mark Rober",
    "source": "seed",
    "trend": {
-    "score": 1.7,
+    "score": 3.04,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1323,26 +1323,26 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 4,
-     "videos30": 17,
-     "views": 9451,
-     "momentum": 1.01,
+     "videos7": 7,
+     "videos30": 19,
+     "views": 10115,
+     "momentum": 1.77,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "gsc": {
      "clicks": 0,
      "impressions": 11,
      "ctr": 0,
      "position": 6.09,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 25,
     "wiki": {
      "title": "CrunchLabs",
      "own": false,
-     "views7": 100,
-     "momentum": 0.62
+     "views7": 104,
+     "momentum": 0.67
     }
    },
    "offers": [
@@ -1374,10 +1374,9 @@
    "imageHi": "google",
    "deal": {
     "was": 35,
-    "now": 26.24,
-    "basis": "store",
-    "store": "Walmart",
-    "pct": 25
+    "now": 26,
+    "basis": "history",
+    "pct": 26
    }
   },
   {
@@ -1397,8 +1396,8 @@
    "search_query": "Camp Snap 201 screen free camera",
    "source": "seed",
    "trend": {
-    "score": 7.97,
-    "feed": 4.11,
+    "score": 5.3,
+    "feed": 1.44,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -1422,9 +1421,9 @@
      "impressions": 2,
      "ctr": 0,
      "position": 10.5,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 4
+    "rank": 6
    },
    "offers": [
     {
@@ -1468,7 +1467,7 @@
    "search_query": "MrBeast The Ultimate Game board game",
    "source": "seed",
    "trend": {
-    "score": 6.88,
+    "score": 8.53,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1481,14 +1480,14 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 7,
-     "videos30": 11,
-     "views": 45043,
-     "momentum": 4.02,
+     "videos7": 4,
+     "videos30": 10,
+     "views": 42012,
+     "momentum": 1.86,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 10
+    "rank": 8
    },
    "offers": [
     {
@@ -1552,9 +1551,9 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 9
+    "rank": 7
    },
    "offers": [
     {
@@ -1566,15 +1565,25 @@
      "seen": 0,
      "price": 9.99,
      "verified": true,
-     "checked": "2026-11-30T11:24:42.777Z",
-     "was": 13
+     "checked": "2026-12-24T11:08:36.643Z"
     },
     {
      "retailer": "Target",
-     "seen": 0
+     "seen": 0,
+     "was": 22,
+     "price": 19.99,
+     "verified": true,
+     "checked": "2026-12-24T11:08:36.643Z"
+    },
+    {
+     "retailer": "Brand site",
+     "seen": 0,
+     "price": 16.99,
+     "verified": true,
+     "checked": "2026-12-24T11:08:36.643Z"
     }
    ],
-   "shoppingChecked": "2026-12-21T11:06:32.706Z",
+   "shoppingChecked": "2026-12-24T11:08:36.643Z",
    "basePrice": 15,
    "image": "https://i5.walmartimages.com/seo/Educational-Insights-Kanoodle-Fan-Edition-20th-Anniversary-Cyan-Brain-Teaser-Puzzle-for-Ages-7-and-up_1acfde81-1a39-40b3-b115-b9b33cf7b7bf.f1e81ee85a67d830ed85204a1f7a830a.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
@@ -1601,7 +1610,7 @@
    "search_query": "Board tabletop game console 24 inch",
    "source": "seed",
    "trend": {
-    "score": 1,
+    "score": 3.15,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1614,12 +1623,12 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 0,
-     "videos30": 0,
-     "views": 0,
-     "momentum": 1,
+     "videos7": 1,
+     "videos30": 1,
+     "views": 102,
+     "momentum": 2.43,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 42
    },
@@ -1662,7 +1671,7 @@
    "search_query": "NBA wall basketball game",
    "source": "seed",
    "trend": {
-    "score": 2.01,
+    "score": 1.7,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1726,7 +1735,7 @@
    "search_query": "Apple Watch Series 12 GPS 42mm aluminum",
    "source": "seed",
    "trend": {
-    "score": 7.26,
+    "score": 7.45,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1751,13 +1760,13 @@
      "impressions": 20,
      "ctr": 0,
      "position": 9.4,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 4,
     "wiki": {
      "title": "Apple Watch",
      "own": true,
-     "views7": 604,
+     "views7": 600,
      "momentum": 0.81
     }
    },
@@ -1827,7 +1836,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 28
+    "rank": 26
    },
    "offers": [
     {
@@ -1863,7 +1872,7 @@
    "search_query": "Bodum Bistro electric water kettle",
    "source": "seed",
    "trend": {
-    "score": 0.94,
+    "score": 0.18,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1876,19 +1885,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
+     "videos7": 0,
      "videos30": 2,
-     "views": 7,
-     "momentum": 0.53,
+     "views": 8,
+     "momentum": 0.22,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 33,
+    "rank": 31,
     "wiki": {
      "title": "Bodum",
      "own": false,
-     "views7": 25,
-     "momentum": 0.91
+     "views7": 24,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -1938,7 +1947,7 @@
    "search_query": "Skylight Calendar 2",
    "source": "seed",
    "trend": {
-    "score": 8.96,
+    "score": 8.63,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -1963,7 +1972,7 @@
      "title": "Skylight (disambiguation)",
      "own": false,
      "views7": 1,
-     "momentum": 0.9
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -2024,7 +2033,7 @@
    "search_query": "Comfrt Dreamer Blanket",
    "source": "seed",
    "trend": {
-    "score": 4.13,
+    "score": 3.89,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2044,7 +2053,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 16
+    "rank": 15
    },
    "offers": [
     {
@@ -2093,7 +2102,7 @@
    "search_query": "UGG Women's Scuffette II slipper",
    "source": "seed",
    "trend": {
-    "score": 1.51,
+    "score": 1.52,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2113,12 +2122,12 @@
      "capped": false,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 30,
+    "rank": 28,
     "wiki": {
      "title": "UGG (brand)",
      "own": false,
-     "views7": 248,
-     "momentum": 0.9
+     "views7": 249,
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -2161,7 +2170,7 @@
    "search_query": "LEGO Botanicals Orchid",
    "source": "seed",
    "trend": {
-    "score": 3.21,
+    "score": 2.95,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2174,19 +2183,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 24,
-     "videos30": 32,
-     "views": 2836,
-     "momentum": 0.93,
+     "videos7": 18,
+     "videos30": 27,
+     "views": 4633,
+     "momentum": 0.77,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 18,
+    "rank": 17,
     "wiki": {
      "title": "Lego",
      "own": false,
-     "views7": 1843,
-     "momentum": 0.9
+     "views7": 1831,
+     "momentum": 0.89
     }
    },
    "offers": [
@@ -2207,13 +2216,6 @@
      "price": 42.99,
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z"
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 59.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
@@ -2242,7 +2244,7 @@
    "search_query": "Laneige Lip Sleeping Mask gift set",
    "source": "seed",
    "trend": {
-    "score": 9.95,
+    "score": 6.67,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2262,12 +2264,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 17,
+    "rank": 16,
     "wiki": {
      "title": "Laneige",
      "own": false,
-     "views7": 51,
-     "momentum": 0.88
+     "views7": 50,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -2289,13 +2291,6 @@
     {
      "retailer": "Nordstrom",
      "seen": 0
-    },
-    {
-     "retailer": "Walmart",
-     "seen": 0,
-     "price": 40.35,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQcI44Xf9f0yRbK2O7k02RHi91pOxoX-Po_QxIkzkubA70tWPm0MBd8DREoIIBBlOQRmoR0wYol5NFzVD1z_g1BRFaOj-QHwax6_32hyciGz5TxnQ-cytmGPkg",
@@ -2324,7 +2319,7 @@
    "search_query": "Bombas women's gripper slipper socks",
    "source": "seed",
    "trend": {
-    "score": -0.49,
+    "score": 0.16,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2344,12 +2339,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 42,
+    "rank": 39,
     "wiki": {
      "title": "Bombas",
      "own": false,
-     "views7": 94,
-     "momentum": 0.73
+     "views7": 88,
+     "momentum": 0.69
     }
    },
    "offers": [
@@ -2364,13 +2359,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 32.5,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQI4-bS3y8hyjfJJ7zhXwxSZTf1uwn4PVzTWc-vCEYFQUOYfWuziCX_7PXJNfoZLkrUnGETASUOpiO2gAzz8HgeAYlOei5HQe0gWEo8i3UqcJuHX82D6RppbPc",
@@ -2379,13 +2367,7 @@
    "basePrice": 33,
    "imageTitle": "Bombas Women's Grippy House Socks",
    "imageChecked": "2026-12-23T11:02:13.278Z",
-   "imageHiChecked": "2026-12-21T11:09:32.491Z",
-   "deal": {
-    "was": 40,
-    "now": 33,
-    "basis": "history",
-    "pct": 18
-   }
+   "imageHiChecked": "2026-12-21T11:09:32.491Z"
   },
   {
    "id": "ember-mug-3",
@@ -2403,7 +2385,7 @@
    "search_query": "Ember Mug temperature control smart mug",
    "source": "seed",
    "trend": {
-    "score": 6.86,
+    "score": 5.65,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2423,12 +2405,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 9,
+    "rank": 10,
     "wiki": {
      "title": "Ember (technology company)",
      "own": false,
-     "views7": 3,
-     "momentum": 1.03
+     "views7": 4,
+     "momentum": 1.08
     }
    },
    "offers": [
@@ -2483,7 +2465,7 @@
    "search_query": "Amazon Kindle 6 inch",
    "source": "seed",
    "trend": {
-    "score": 18.44,
+    "score": 18.1,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2507,8 +2489,8 @@
     "wiki": {
      "title": "Amazon Kindle",
      "own": true,
-     "views7": 581,
-     "momentum": 0.93
+     "views7": 578,
+     "momentum": 0.92
     }
    },
    "offers": [
@@ -2594,7 +2576,7 @@
      "capped": false,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 25
+    "rank": 23
    },
    "offers": [
     {
@@ -2647,7 +2629,7 @@
    "search_query": "Loop Quiet 2 ear plugs",
    "source": "seed",
    "trend": {
-    "score": 4.67,
+    "score": 4.38,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2672,9 +2654,9 @@
      "impressions": 1,
      "ctr": 0,
      "position": 10,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 15
+    "rank": 13
    },
    "offers": [
     {
@@ -2715,7 +2697,7 @@
    "search_query": "Hatch Restore 3",
    "source": "seed",
    "trend": {
-    "score": 1.67,
+    "score": 1.69,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2728,19 +2710,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 18,
-     "videos30": 18,
-     "views": 1581,
+     "videos7": 16,
+     "videos30": 16,
+     "views": 634,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 34,
+    "rank": 32,
     "wiki": {
      "title": "Hatch (e-commerce company)",
      "own": false,
      "views7": 1,
-     "momentum": 0.95
+     "momentum": 0.96
     }
    },
    "offers": [
@@ -2759,13 +2741,6 @@
     {
      "retailer": "Target",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 169.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
@@ -2794,7 +2769,7 @@
    "search_query": "Sol de Janeiro Jet Set",
    "source": "seed",
    "trend": {
-    "score": 7.01,
+    "score": 4.34,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2814,12 +2789,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 22,
+    "rank": 21,
     "wiki": {
      "title": "Sol de Janeiro",
      "own": false,
-     "views7": 73,
-     "momentum": 0.91
+     "views7": 70,
+     "momentum": 0.88
     }
    },
    "offers": [
@@ -2847,13 +2822,6 @@
      "price": 34,
      "verified": true,
      "checked": "2026-11-30T22:34:05.361Z"
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 34,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQYa9OWNIwyWjTGXyY2ckJKpKyJKWHINNhKgz1F0xyQkXyytvlK2T0aDxfli7BLqG1Q3vvtNkixfBhztIMY1FpO3u4sB-FVm6Hh_rD-D68UZEmX9Y6PDmJPWA",
@@ -2881,7 +2849,7 @@
    "source": "seed",
    "trend": {
     "score": 4.7,
-    "feed": 0.03,
+    "feed": 0.01,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -2893,14 +2861,14 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 16,
-     "videos30": 16,
-     "views": 8816,
+     "videos7": 19,
+     "videos30": 19,
+     "views": 903,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 14
+    "rank": 12
    },
    "offers": [
     {
@@ -2922,13 +2890,6 @@
     {
      "retailer": "Nordstrom",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 19,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Biodance-Bio-Collagen-Real-Deep-Mask-4-ct-2-Pack_afb72cb7-2529-4a72-b472-49da453d4767.0f8336a64fa749e9895b4761ab127326.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -2957,7 +2918,7 @@
    "search_query": "Stanley Quencher H2.0 FlowState Tumbler 40 oz",
    "source": "seed",
    "trend": {
-    "score": 5,
+    "score": 5.02,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -2970,19 +2931,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 7,
-     "videos30": 8,
-     "views": 188,
-     "momentum": 3.83,
+     "videos7": 6,
+     "videos30": 6,
+     "views": 222,
+     "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 29,
+    "rank": 27,
     "wiki": {
      "title": "Stanley (drinkware company)",
      "own": false,
-     "views7": 216,
-     "momentum": 0.88
+     "views7": 225,
+     "momentum": 0.92
     }
    },
    "offers": [
@@ -3025,8 +2986,8 @@
    "search_query": "Le Creuset Signature Round Dutch Oven 3.5 qt",
    "source": "seed",
    "trend": {
-    "score": 5.27,
-    "feed": 1.67,
+    "score": 4.19,
+    "feed": 0.58,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -3043,14 +3004,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 10,
+    "rank": 14,
     "wiki": {
      "title": "Le Creuset",
      "own": false,
-     "views7": 130,
-     "momentum": 0.92
+     "views7": 133,
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -3093,8 +3054,8 @@
    "search_query": "Shark FlexStyle Air Styling Drying System",
    "source": "seed",
    "trend": {
-    "score": 5.88,
-    "feed": 1,
+    "score": 5.14,
+    "feed": 0.35,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -3113,7 +3074,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 6
+    "rank": 9
    },
    "offers": [
     {
@@ -3137,14 +3098,6 @@
     {
      "retailer": "Target",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 300,
-     "price": 169.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "basePrice": 199,
@@ -3155,13 +3108,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTcBmXpge7V2LBHtV_LCkeMWfW12xFQf5eq2d_Xru24RQ0M3g8Gch-_ICzgseVizwdlQZeUzoiRhTu85c0Yh2eaSRzIA_J1s-Q8KVwdeSZ2g9PAPjSqRB9O",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 235,
-    "now": 180,
-    "basis": "history",
-    "pct": 23
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "sparkling-tennis-bracelet",
@@ -3179,7 +3126,7 @@
    "search_query": "Pandora Sparkling Tennis Bracelet",
    "source": "seed",
    "trend": {
-    "score": 3.15,
+    "score": 2.45,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -3192,19 +3139,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
+     "videos7": 0,
      "videos30": 2,
-     "views": 585,
-     "momentum": 1.69,
+     "views": 644,
+     "momentum": 0.53,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 26,
+    "rank": 24,
     "wiki": {
      "title": "Pandora (service)",
      "own": false,
-     "views7": 126,
-     "momentum": 0.81
+     "views7": 124,
+     "momentum": 0.8
     }
    },
    "offers": [
@@ -3215,14 +3162,6 @@
     {
      "retailer": "Amazon",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 140,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z",
-     "was": 200
     }
    ],
    "basePrice": 133,
@@ -3233,14 +3172,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRJkkE43cHCHIrXe8WAJm4NCCWlUQBmuHjnayxGe2n6E2H0qY5V6aGfnAet7JfPhEpHOQ3qZFAeQQJxziUI0YKU2fEkITbsyovbpm2dmcIXa1-1faV4xQjI",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 200,
-    "now": 140,
-    "basis": "store",
-    "store": "Brand site",
-    "pct": 30
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "carver-mat-digital-picture-frame",
@@ -3279,7 +3211,7 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 24,
+    "rank": 22,
     "wiki": {
      "title": "Aura (identity management company)",
      "own": false,
@@ -3312,14 +3244,6 @@
      "seen": 0,
      "was": 180,
      "price": 149.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 229,
-     "price": 209,
      "verified": true,
      "checked": "2026-12-23T11:02:13.278Z"
     }
@@ -3358,7 +3282,7 @@
    "search_query": "Jolie filtered showerhead",
    "source": "seed",
    "trend": {
-    "score": 2.28,
+    "score": 2.02,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -3372,13 +3296,13 @@
     },
     "youtube": {
      "videos7": 8,
-     "videos30": 22,
-     "views": 5797,
-     "momentum": 1,
+     "videos30": 21,
+     "views": 6654,
+     "momentum": 0.75,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 27
+    "rank": 25
    },
    "offers": [
     {
@@ -3431,7 +3355,7 @@
    "search_query": "Burberry Goddess Eau de Parfum",
    "source": "seed",
    "trend": {
-    "score": 11.69,
+    "score": 8.6,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -3451,11 +3375,11 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 7,
+    "rank": 8,
     "wiki": {
      "title": "Burberry",
      "own": false,
-     "views7": 363,
+     "views7": 361,
      "momentum": 0.9
     }
    },
@@ -3533,7 +3457,7 @@
      "capped": false,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 37
+    "rank": 34
    },
    "offers": [
     {
@@ -3543,13 +3467,6 @@
     {
      "retailer": "Amazon",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 164,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "basePrice": 131,
@@ -3578,7 +3495,7 @@
    "search_query": "Hoka Ora Recovery Slide 3",
    "source": "seed",
    "trend": {
-    "score": 9.5,
+    "score": 6.51,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -3598,12 +3515,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 19,
+    "rank": 18,
     "wiki": {
      "title": "Hoka",
      "own": false,
-     "views7": 481,
-     "momentum": 0.98
+     "views7": 483,
+     "momentum": 0.99
     }
    },
    "offers": [
@@ -3646,7 +3563,7 @@
    "search_query": "Apple AirTag 4 pack",
    "source": "seed",
    "trend": {
-    "score": 11.1,
+    "score": 11.07,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -3666,12 +3583,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 4,
+    "rank": 6,
     "wiki": {
      "title": "Apple Inc.",
      "own": false,
-     "views7": 3867,
-     "momentum": 0.84
+     "views7": 3726,
+     "momentum": 0.8
     }
    },
    "offers": [
@@ -3741,12 +3658,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 14,
+    "rank": 13,
     "wiki": {
      "title": "Le Labo",
      "own": false,
-     "views7": 99,
-     "momentum": 0.79
+     "views7": 103,
+     "momentum": 0.82
     }
    },
    "offers": [
@@ -3785,7 +3702,7 @@
    "category": "him",
    "name": "QuietComfort Headphones",
    "brand": "Bose",
-   "price": 229,
+   "price": 189,
    "ages": null,
    "tags": [
     "tech",
@@ -3821,14 +3738,14 @@
      "impressions": 2,
      "ctr": 0,
      "position": 10,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 15,
+    "rank": 14,
     "wiki": {
      "title": "Bose (brand)",
      "own": false,
-     "views7": 305,
-     "momentum": 0.8
+     "views7": 320,
+     "momentum": 0.85
     }
    },
    "offers": [
@@ -3839,16 +3756,18 @@
     {
      "retailer": "Best Buy",
      "seen": 0,
-     "price": 384.95,
+     "price": 189,
      "verified": true,
-     "checked": "2026-12-21T11:06:32.706Z"
+     "checked": "2026-12-24T11:08:36.643Z",
+     "was": 359
     },
     {
      "retailer": "Walmart",
      "seen": 0,
-     "price": 149,
+     "price": 155,
      "verified": true,
-     "checked": "2026-11-29T19:30:10.214Z"
+     "checked": "2026-12-24T11:08:36.643Z",
+     "was": 169
     },
     {
      "retailer": "Target",
@@ -3862,12 +3781,18 @@
    "basePrice": 199,
    "image": "https://i5.walmartimages.com/seo/Bose-QuietComfort-Wireless-Earbuds-Noise-Cancelling-Bluetooth-Headphones-Black_cce036ec-9156-4762-b491-cbffc90401a2.26b0464c3a4a1e7661e43c86f97a9828.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-12-21T11:06:32.706Z",
+   "shoppingChecked": "2026-12-24T11:08:36.643Z",
    "imageTitle": "Bose QuietComfort Earbuds, Wireless Noise Cancelling Earbuds, Black",
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRGVbi7EYsgymMU0MynNnnnR1BMqvzNecJZX02LMppyXOIf9q0eK4KZBgf3YDvCA_OwlF_PFDnKCA4cUwKlD5scbpKXe7PYYGR9cNVwU8erMph-bYsXPW4bGA",
-   "imageHi": "walmart"
+   "imageHi": "walmart",
+   "deal": {
+    "was": 239,
+    "now": 189,
+    "basis": "history",
+    "pct": 21
+   }
   },
   {
    "id": "nano-power-bank",
@@ -3905,12 +3830,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 35,
+    "rank": 33,
     "wiki": {
      "title": "Anker",
      "own": false,
-     "views7": 328,
-     "momentum": 0.71
+     "views7": 327,
+     "momentum": 0.72
     }
    },
    "offers": [
@@ -3989,12 +3914,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 33,
+    "rank": 31,
     "wiki": {
      "title": "Anker",
      "own": false,
-     "views7": 328,
-     "momentum": 0.71
+     "views7": 327,
+     "momentum": 0.72
     }
    },
    "offers": [
@@ -4051,8 +3976,8 @@
    "search_query": "Owala FreeSip 32 oz",
    "source": "seed",
    "trend": {
-    "score": 2.73,
-    "feed": 0.22,
+    "score": 2.59,
+    "feed": 0.08,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -4071,7 +3996,7 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 25
+    "rank": 26
    },
    "offers": [
     {
@@ -4117,7 +4042,7 @@
    "search_query": "Ninja Slushi frozen drink maker",
    "source": "seed",
    "trend": {
-    "score": 3.26,
+    "score": 3.31,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4130,14 +4055,14 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 6,
-     "videos30": 6,
-     "views": 198,
+     "videos7": 8,
+     "videos30": 8,
+     "views": 2519,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 21
+    "rank": 20
    },
    "offers": [
     {
@@ -4186,8 +4111,8 @@
    "search_query": "YETI Rambler French Press",
    "source": "seed",
    "trend": {
-    "score": 4.03,
-    "feed": 0.13,
+    "score": 4.95,
+    "feed": 0.05,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -4201,17 +4126,17 @@
     "youtube": {
      "videos7": 1,
      "videos30": 2,
-     "views": 338,
+     "views": 380,
      "momentum": 1.69,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 22,
+    "rank": 21,
     "wiki": {
      "title": "Yeti (disambiguation)",
      "own": false,
-     "views7": 13,
-     "momentum": 0.97
+     "views7": 12,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -4254,7 +4179,7 @@
    "search_query": "Theragun Mini 3rd generation",
    "source": "seed",
    "trend": {
-    "score": 3.3,
+    "score": 2.77,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4269,12 +4194,12 @@
     "youtube": {
      "videos7": 3,
      "videos30": 7,
-     "views": 536,
-     "momentum": 1.01,
+     "views": 541,
+     "momentum": 0.64,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 20
+    "rank": 19
    },
    "offers": [
     {
@@ -4328,8 +4253,8 @@
    "search_query": "Garmin Forerunner 165",
    "source": "seed",
    "trend": {
-    "score": 2.59,
-    "feed": 0.01,
+    "score": 2.47,
+    "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -4352,8 +4277,8 @@
     "wiki": {
      "title": "Garmin Forerunner",
      "own": true,
-     "views7": 93,
-     "momentum": 0.75
+     "views7": 88,
+     "momentum": 0.72
     }
    },
    "offers": [
@@ -4407,7 +4332,7 @@
    "search_query": "Oura Ring 4",
    "source": "seed",
    "trend": {
-    "score": 16.39,
+    "score": 16.37,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4476,7 +4401,7 @@
    "search_query": "lululemon Steady State crew",
    "source": "seed",
    "trend": {
-    "score": -0.07,
+    "score": 0.35,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4496,11 +4421,11 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 41,
+    "rank": 39,
     "wiki": {
      "title": "Lululemon",
      "own": false,
-     "views7": 786,
+     "views7": 780,
      "momentum": 0.54
     }
    },
@@ -4540,7 +4465,7 @@
    "search_query": "Carhartt classic laptop backpack",
    "source": "seed",
    "trend": {
-    "score": 4.8,
+    "score": 3.19,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4560,12 +4485,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 36,
+    "rank": 34,
     "wiki": {
      "title": "Carhartt",
      "own": false,
-     "views7": 402,
-     "momentum": 0.94
+     "views7": 390,
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -4604,7 +4529,7 @@
    "search_query": "adidas Gazelle Indoor shoes",
    "source": "seed",
    "trend": {
-    "score": 3.29,
+    "score": 3.89,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4618,18 +4543,18 @@
     },
     "youtube": {
      "videos7": 8,
-     "videos30": 27,
-     "views": 11243,
-     "momentum": 1.34,
+     "videos30": 28,
+     "views": 12156,
+     "momentum": 1.28,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 24,
+    "rank": 22,
     "wiki": {
      "title": "Adidas Gazelle",
      "own": true,
      "views7": 20,
-     "momentum": 0.88
+     "momentum": 0.89
     }
    },
    "offers": [
@@ -4671,12 +4596,12 @@
    "search_query": "Camp Snap CS-8 video camera",
    "source": "seed",
    "trend": {
-    "score": 10.31,
-    "feed": 9.54,
+    "score": 10.05,
+    "feed": 9.72,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "search": {
      "term": "camp snap video camera",
      "level": 0,
@@ -4684,12 +4609,12 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 4,
-     "videos30": 16,
-     "views": 7161,
-     "momentum": 0.77,
+     "videos7": 3,
+     "videos30": 14,
+     "views": 6846,
+     "momentum": 0.63,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 5
    },
@@ -4741,8 +4666,8 @@
    "search_query": "Nintendo Switch 2 console",
    "source": "seed",
    "trend": {
-    "score": 17.75,
-    "feed": 0.01,
+    "score": 16.94,
+    "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -4765,8 +4690,8 @@
     "wiki": {
      "title": "Nintendo Switch 2",
      "own": true,
-     "views7": 2486,
-     "momentum": 0.8
+     "views7": 2515,
+     "momentum": 0.82
     }
    },
    "offers": [
@@ -4817,7 +4742,7 @@
    "category": "him",
    "name": "Meta Quest 3 512GB",
    "brand": "Meta",
-   "price": 550,
+   "price": 665,
    "ages": null,
    "tags": [
     "tech",
@@ -4829,7 +4754,7 @@
    "search_query": "Meta Quest 3 512GB",
    "source": "seed",
    "trend": {
-    "score": 12.18,
+    "score": 11.93,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4849,12 +4774,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 3,
+    "rank": 4,
     "wiki": {
      "title": "Meta Quest",
      "own": true,
-     "views7": 164,
-     "momentum": 0.92
+     "views7": 158,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -4876,13 +4801,6 @@
     {
      "retailer": "Target",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 549.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "basePrice": 499,
@@ -4911,7 +4829,7 @@
    "search_query": "JBL Vibe Beam 2",
    "source": "seed",
    "trend": {
-    "score": 1.49,
+    "score": 1.48,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -4935,8 +4853,8 @@
     "wiki": {
      "title": "JBL",
      "own": false,
-     "views7": 424,
-     "momentum": 0.91
+     "views7": 422,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -4995,7 +4913,7 @@
    "search_query": "Ooni Koda 12 gas pizza oven",
    "source": "seed",
    "trend": {
-    "score": 1.14,
+    "score": 1.15,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5020,7 +4938,7 @@
      "title": "Ooni (company)",
      "own": false,
      "views7": 27,
-     "momentum": 0.9
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -5066,8 +4984,8 @@
    "search_query": "Ray-Ban Meta Wayfarer Gen 2 smart glasses",
    "source": "seed",
    "trend": {
-    "score": 7.94,
-    "feed": 0.04,
+    "score": 7.78,
+    "feed": 0.01,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -5086,12 +5004,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 7,
+    "rank": 8,
     "wiki": {
      "title": "Meta smart glasses",
      "own": true,
-     "views7": 340,
-     "momentum": 0.95
+     "views7": 343,
+     "momentum": 0.96
     }
    },
    "offers": [
@@ -5131,7 +5049,7 @@
    "category": "him",
    "name": "Custom Box Subscription",
    "brand": "ButcherBox",
-   "price": 179,
+   "price": 129,
    "ages": null,
    "tags": [
     "food",
@@ -5142,7 +5060,7 @@
    "search_query": "ButcherBox gift",
    "source": "seed",
    "trend": {
-    "score": 2.2,
+    "score": 1.75,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5160,14 +5078,14 @@
      "views": 12,
      "momentum": 0.7,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 26,
+    "rank": 24,
     "wiki": {
      "title": "ButcherBox (company)",
      "own": false,
      "views7": 7,
-     "momentum": 0.92
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -5185,20 +5103,19 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 179,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "basePrice": 99,
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTGrQTTv65bjLnNGx07L_7t_F53J0DkTk9L40nOXnGMpndigKb_GmIQetQkveQcqq8Q5HzBClW04YKjmClJ41hCBRNkRHost887Tk_Q_UeR56oqUDs9EdbjAw",
    "credit": "Target",
-   "imageHiChecked": "2026-12-23T11:04:39.071Z"
+   "imageHiChecked": "2026-12-23T11:04:39.071Z",
+   "deal": {
+    "was": 179,
+    "now": 129,
+    "basis": "history",
+    "pct": 28
+   }
   },
   {
    "id": "the-original-cashmere-crewneck-sweater",
@@ -5216,7 +5133,7 @@
    "search_query": "NAADAM men's cashmere crewneck sweater",
    "source": "seed",
    "trend": {
-    "score": 2.33,
+    "score": 1.63,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5229,14 +5146,14 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
+     "videos7": 0,
      "videos30": 2,
-     "views": 48,
-     "momentum": 1.69,
+     "views": 58,
+     "momentum": 0.53,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 37
+    "rank": 35
    },
    "offers": [
     {
@@ -5246,13 +5163,6 @@
     {
      "retailer": "Nordstrom",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 158,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "basePrice": 98,
@@ -5281,7 +5191,7 @@
    "search_query": "YETI Rambler 20 oz tumbler",
    "source": "seed",
    "trend": {
-    "score": 5.5,
+    "score": 4.82,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5301,12 +5211,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 12,
+    "rank": 11,
     "wiki": {
      "title": "Yeti (disambiguation)",
      "own": false,
-     "views7": 13,
-     "momentum": 0.97
+     "views7": 12,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -5412,7 +5322,7 @@
    "search_query": "Bartholomew Bear Jellycat",
    "source": "shopping",
    "trend": {
-    "score": 1.31,
+    "score": 1.78,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5425,19 +5335,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 8,
-     "videos30": 12,
-     "views": 8668,
-     "momentum": 1.04,
+     "videos7": 10,
+     "videos30": 13,
+     "views": 5891,
+     "momentum": 1.24,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 33,
     "wiki": {
      "title": "Jellycat",
      "own": false,
-     "views7": 336,
-     "momentum": 0.94
+     "views7": 341,
+     "momentum": 0.95
     }
    },
    "offers": [
@@ -5479,7 +5389,7 @@
    "search_query": "Tapple Game",
    "source": "shopping",
    "trend": {
-    "score": 2.34,
+    "score": 2.3,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5492,12 +5402,12 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 17,
+     "videos7": 10,
      "videos30": 45,
-     "views": 39673,
-     "momentum": 1.04,
+     "views": 97316,
+     "momentum": 0.63,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 24
    },
@@ -5568,7 +5478,7 @@
      "impressions": 19,
      "ctr": 0,
      "position": 19.63,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 49
    },
@@ -5591,13 +5501,6 @@
      "verified": true,
      "checked": "2026-12-23T11:02:13.278Z",
      "was": 200
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 69.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTVyu7IJZnQpL_Kkw0x1poUnX6WCsVed8LhdQQfRER1E0w5k0_nWLVvMv1b5ecD5Ej4hhoP5i1PICjvbkqz6hNvrVdHfE597CNKTdPZIn4fXRthkF0HeN-4aSk",
@@ -5625,7 +5528,7 @@
    "search_query": "Melissa & Doug Super Smile Dentist Play Set",
    "source": "shopping",
    "trend": {
-    "score": 0.06,
+    "score": -0.7,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5638,26 +5541,26 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
-     "videos30": 6,
-     "views": 1361,
-     "momentum": 0.77,
+     "videos7": 0,
+     "videos30": 4,
+     "views": 113,
+     "momentum": 0.37,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "gsc": {
      "clicks": 0,
      "impressions": 1,
      "ctr": 0,
      "position": 59,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 46,
     "wiki": {
      "title": "Melissa & Doug",
      "own": false,
      "views7": 76,
-     "momentum": 0.96
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -5754,11 +5657,18 @@
      "verified": true,
      "checked": "2026-11-30T17:27:25.281Z",
      "was": 40
+    },
+    {
+     "retailer": "Brand site",
+     "seen": 0,
+     "price": 49.95,
+     "verified": true,
+     "checked": "2026-12-24T11:08:36.643Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Fat-Brain-Toys-Teeter-Popper-28-Durable-Plastic-Kids-Balance-Board-Pink_cbb5a7ff-fb8e-4e8f-b387-ad81ba2b2ad1.a132ffe1864ab3e0e8fd9065e3255241.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
    "credit": "Walmart",
-   "shoppingChecked": "2026-12-21T11:06:32.706Z",
+   "shoppingChecked": "2026-12-24T11:08:36.643Z",
    "basePrice": 50,
    "imageTitle": "Fat Brain Toys Teeter Popper 28'' Durable Plastic Kids Balance Board, Pink",
    "imageChecked": "2026-11-30T17:32:19.457Z",
@@ -5781,8 +5691,8 @@
    "search_query": "Le Creuset Oval Dutch Oven",
    "source": "shopping",
    "trend": {
-    "score": 2.26,
-    "feed": 1.67,
+    "score": 1.18,
+    "feed": 0.58,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -5801,12 +5711,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 23,
+    "rank": 35,
     "wiki": {
      "title": "Le Creuset",
      "own": false,
-     "views7": 130,
-     "momentum": 0.92
+     "views7": 133,
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -5821,13 +5731,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 560,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRdZCB1HBjaYWf-fboWBwm1AJ8GR55Y9MYvMvdRUmBP2cqUj9N_A3NzM9i6I3Hikz5-Tr6E_vCL2kYkZwEPrD_OYRQyhEgZ_HpxF1bqwmxoZbFvpzDy10BX9A",
@@ -5845,7 +5748,7 @@
    "category": "her",
    "name": "LANEIGE Icons To Go Set",
    "brand": "LANEIGE",
-   "price": 27,
+   "price": 20,
    "ages": null,
    "tags": [
     "trending"
@@ -5855,7 +5758,7 @@
    "search_query": "LANEIGE Icons To Go Set",
    "source": "shopping",
    "trend": {
-    "score": 0.32,
+    "score": 1.05,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5880,14 +5783,14 @@
      "impressions": 10,
      "ctr": 0,
      "position": 42.7,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 41,
+    "rank": 38,
     "wiki": {
      "title": "Laneige",
      "own": false,
-     "views7": 51,
-     "momentum": 0.88
+     "views7": 50,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -5906,13 +5809,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Sephora",
-     "seen": 0,
-     "price": 25.44,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
@@ -5940,7 +5836,7 @@
    "search_query": "Christian Dior Sauvage Eau de Toilette",
    "source": "shopping",
    "trend": {
-    "score": 6.42,
+    "score": 6.4,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -5964,8 +5860,8 @@
     "wiki": {
      "title": "Dior",
      "own": false,
-     "views7": 549,
-     "momentum": 0.73
+     "views7": 535,
+     "momentum": 0.72
     }
    },
    "offers": [
@@ -5981,20 +5877,6 @@
      "retailer": "Walmart",
      "seen": 0,
      "price": 169.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Sephora",
-     "seen": 0,
-     "price": 115,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Ulta",
-     "seen": 0,
-     "price": 113,
      "verified": true,
      "checked": "2026-12-23T11:02:13.278Z"
     }
@@ -6024,7 +5906,7 @@
    "search_query": "UGG Men's Tasman II",
    "source": "shopping",
    "trend": {
-    "score": 11.2,
+    "score": 9.15,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6044,12 +5926,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 6,
+    "rank": 7,
     "wiki": {
      "title": "UGG (brand)",
      "own": false,
-     "views7": 248,
-     "momentum": 0.9
+     "views7": 249,
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -6095,12 +5977,12 @@
    "search_query": "JBL Grip Portable Bluetooth Speaker",
    "source": "shopping",
    "trend": {
-    "score": 8.44,
-    "feed": 7.03,
-    "mentions": 1,
-    "sources": 1,
+    "score": 16.44,
+    "feed": 15.34,
+    "mentions": 2,
+    "sources": 2,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "search": {
      "term": "jbl grip",
      "level": 0.13,
@@ -6108,19 +5990,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 11,
-     "videos30": 13,
-     "views": 42912,
-     "momentum": 1.24,
+     "videos7": 9,
+     "videos30": 12,
+     "views": 49661,
+     "momentum": 0.54,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 8,
+    "rank": 3,
     "wiki": {
      "title": "JBL",
      "own": false,
-     "views7": 424,
-     "momentum": 0.91
+     "views7": 422,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -6143,14 +6025,6 @@
      "verified": true,
      "checked": "2026-12-23T11:02:13.278Z",
      "was": 100
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 100,
-     "price": 79.96,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/JBL-Grip-Compact-Bluetooth-speaker-with-bold-JBL-Pro-Sound-and-ambient-light-Black_d743f9d6-70bf-4cf7-a13e-04de6bd829d1.db60e643149ebca8f35e68855cea0352.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -6161,14 +6035,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSbxv-6WhCUcUpZk93LyZeygfYJHmYVoqPXuSC2OdLoJ1O3Ndn25YKPOxmWrQkEhfC3neqSsvPpFCAJCVCM5fg_7eXExjH79gCeq-8iGK6eIb1gd-E-7_kDiA",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 100,
-    "now": 69.95,
-    "basis": "store",
-    "store": "Walmart",
-    "pct": 30
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-hume-band-2-0",
@@ -6185,7 +6052,7 @@
    "search_query": "Hume Band 2.0",
    "source": "shopping",
    "trend": {
-    "score": 4.38,
+    "score": 4.28,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6210,9 +6077,9 @@
      "impressions": 18,
      "ctr": 0,
      "position": 9.83,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 18
+    "rank": 17
    },
    "offers": [
     {
@@ -6229,14 +6096,6 @@
      "price": 249.95,
      "verified": true,
      "checked": "2026-12-16T11:05:45.212Z"
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 356,
-     "price": 249,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Hume-Band-2-0_1b77158a-b64b-4f00-a6b1-4366cb034889.cf58056d3316a4e1b399fb99dc8fa827.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -6254,7 +6113,7 @@
    "category": "him",
    "name": "Logitech MX Keys Mini Wireless Keyboard",
    "brand": "Logitech",
-   "price": 111,
+   "price": 65,
    "ages": null,
    "tags": [
     "trending"
@@ -6264,8 +6123,8 @@
    "search_query": "Logitech MX Keys Mini Wireless Keyboard",
    "source": "shopping",
    "trend": {
-    "score": 2.83,
-    "feed": 1.05,
+    "score": 2.15,
+    "feed": 0.37,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -6284,12 +6143,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 31,
+    "rank": 37,
     "wiki": {
      "title": "Logitech",
      "own": false,
-     "views7": 284,
-     "momentum": 0.82
+     "views7": 279,
+     "momentum": 0.81
     }
    },
    "offers": [
@@ -6308,14 +6167,6 @@
      "retailer": "Walmart",
      "seen": 0,
      "price": 111.34,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 100,
-     "price": 79.99,
      "verified": true,
      "checked": "2026-12-23T11:02:13.278Z"
     }
@@ -6346,12 +6197,12 @@
    "search_query": "Mega Bloks First Builders Big Building Bag",
    "source": "shopping",
    "trend": {
-    "score": 9.72,
-    "feed": 8.73,
+    "score": 9.75,
+    "feed": 9.21,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "search": {
      "term": "mega bloks",
      "level": 0.21,
@@ -6359,21 +6210,21 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 2,
-     "videos30": 8,
-     "views": 4441,
-     "momentum": 1.07,
+     "videos7": 1,
+     "videos30": 7,
+     "views": 2037,
+     "momentum": 0.67,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "gsc": {
      "clicks": 0,
      "impressions": 1,
      "ctr": 0,
      "position": 7,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 1
+    "rank": 4
    },
    "offers": [
     {
@@ -6438,9 +6289,9 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 16
+    "rank": 15
    },
    "offers": [
     {
@@ -6484,7 +6335,7 @@
    "search_query": "Samsung Galaxy Watch Ultra2",
    "source": "shopping",
    "trend": {
-    "score": 0.95,
+    "score": 0.94,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6504,12 +6355,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 42,
+    "rank": 41,
     "wiki": {
      "title": "Samsung Galaxy Watch 9",
      "own": true,
-     "views7": 82,
-     "momentum": 0.93
+     "views7": 80,
+     "momentum": 0.92
     }
    },
    "offers": [
@@ -6524,14 +6375,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 700,
-     "price": 629.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Samsung-Galaxy-Watch-Ultra2-2026-North-American-Version-GPS-LTE-47mm-Brand-New-Rugged-Luxury-design-Fast-Charging-Energy-Score-Titanium-Silver-SM-L71_e9e65952-ec3c-4be3-8aca-123f7a1706b8.276f11be977e48804168f647b8d8471e.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -6541,14 +6384,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT_bml_FVxWWNpp7PcAVkxwxNIoNLu75OPLRttFPG689QtcGjPTL8aq38B_L3MPEeDS8iWPePu06JOLL7p3erC_xQtSHE8ii7aoZ272Esdlu0W-070rngXy",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 700,
-    "now": 629.99,
-    "basis": "store",
-    "store": "Brand site",
-    "pct": 10
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-blissy-silk-pillowcase",
@@ -6566,7 +6402,7 @@
    "search_query": "Blissy Silk Pillowcase",
    "source": "shopping",
    "trend": {
-    "score": 2.05,
+    "score": 0.24,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6591,9 +6427,9 @@
      "impressions": 2,
      "ctr": 0,
      "position": 10,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 53
+    "rank": 52
    },
    "offers": [
     {
@@ -6623,13 +6459,7 @@
    "imageChecked": "2026-11-30T11:29:42.939Z",
    "imageHiChecked": "2026-11-30T11:29:42.939Z",
    "imageLow": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQezy_mQRN2t3avXB95fSdEQmsDAas1-NWKxSOUcWuHCAf4EnqSJEnyLLjySmSBp4Y1t5RduKuDOW7BXclB3gw_zMU9cXUSVJfSpNUL-RXX",
-   "imageHi": "walmart",
-   "deal": {
-    "was": 80,
-    "now": 63,
-    "basis": "history",
-    "pct": 21
-   }
+   "imageHi": "walmart"
   },
   {
    "id": "shop-dyson-airwrap-i-d-multi",
@@ -6647,7 +6477,7 @@
    "search_query": "Dyson Airwrap i.d. Multi",
    "source": "shopping",
    "trend": {
-    "score": 1.22,
+    "score": 1.24,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6667,12 +6497,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 47,
+    "rank": 45,
     "wiki": {
      "title": "Dyson (company)",
      "own": false,
-     "views7": 431,
-     "momentum": 0.77
+     "views7": 449,
+     "momentum": 0.81
     }
    },
    "offers": [
@@ -6746,9 +6576,9 @@
      "impressions": 1,
      "ctr": 0,
      "position": 6,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 52
+    "rank": 51
    },
    "offers": [
     {
@@ -6789,7 +6619,7 @@
    "search_query": "Lancôme La Vie Est Belle Eau de Parfum Gift Set",
    "source": "shopping",
    "trend": {
-    "score": 6.12,
+    "score": 9.14,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6802,19 +6632,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 11,
-     "videos30": 12,
-     "views": 1397,
-     "momentum": 10.44,
+     "videos7": 13,
+     "videos30": 15,
+     "views": 1470,
+     "momentum": 9.44,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 19,
+    "rank": 18,
     "wiki": {
      "title": "Lancôme",
      "own": false,
-     "views7": 101,
-     "momentum": 0.89
+     "views7": 99,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -6866,7 +6696,7 @@
    "search_query": "Tissot Men's Chrono XL Classic Watch",
    "source": "shopping",
    "trend": {
-    "score": -0.22,
+    "score": -0.63,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6881,17 +6711,17 @@
     "youtube": {
      "videos7": 0,
      "videos30": 1,
-     "views": 994,
+     "views": 1015,
      "momentum": 0.7,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 48,
     "wiki": {
      "title": "Tissot",
      "own": false,
-     "views7": 227,
-     "momentum": 0.97
+     "views7": 232,
+     "momentum": 0.99
     }
    },
    "offers": [
@@ -6906,21 +6736,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Nordstrom",
-     "seen": 0,
-     "was": 325,
-     "price": 269.97,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 450,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
@@ -6937,7 +6752,7 @@
    "category": "her",
    "name": "Garden Tea Tray Gift Set",
    "brand": "",
-   "price": 43,
+   "price": 45,
    "basePrice": 45,
    "ages": null,
    "tags": [
@@ -6949,7 +6764,7 @@
    "search_query": "Garden Tea Tray Gift",
    "source": "shopping",
    "trend": {
-    "score": 4.34,
+    "score": 7.07,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -6964,12 +6779,12 @@
     "youtube": {
      "videos7": 1,
      "videos30": 1,
-     "views": 55842,
+     "views": 140346,
      "momentum": 2.43,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 31
+    "rank": 30
    },
    "offers": [
     {
@@ -6978,7 +6793,10 @@
     },
     {
      "retailer": "Target",
-     "seen": 0
+     "seen": 0,
+     "price": 44.95,
+     "verified": true,
+     "checked": "2026-12-24T11:08:36.643Z"
     },
     {
      "retailer": "Walmart",
@@ -6986,11 +6804,19 @@
      "price": 59.98,
      "verified": true,
      "checked": "2026-11-30T22:34:05.361Z"
+    },
+    {
+     "retailer": "Etsy",
+     "seen": 0,
+     "price": 42.25,
+     "verified": true,
+     "checked": "2026-12-24T11:08:36.643Z",
+     "was": 65
     }
    ],
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTAdQrgjt6frXZfH9VhE-RxnRnkn5-kPnIaT3MjKHD--J4dojA-zWe9PCSQkP12gUC7tHP3y_kH2C-FpURRWVnR-0LGC4UJko7a_tslSXLFCXBdXSLgsEveqQ",
    "credit": "World Market",
-   "shoppingChecked": "2026-12-21T11:06:32.706Z",
+   "shoppingChecked": "2026-12-24T11:08:36.643Z",
    "imageTitle": "11\" x 11\" x 5\" Garden Tea Gift Set by World Market",
    "imageChecked": "2026-12-02T03:09:55.724Z",
    "imageHiChecked": "2026-12-02T03:09:55.724Z",
@@ -7082,7 +6908,7 @@
    "search_query": "Melissa Doug Vroom Zoom Interactive Dashboard",
    "source": "shopping",
    "trend": {
-    "score": 1.97,
+    "score": 1.24,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7095,19 +6921,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 3,
-     "videos30": 6,
-     "views": 2765,
-     "momentum": 2.29,
+     "videos7": 0,
+     "videos30": 5,
+     "views": 1264,
+     "momentum": 0.32,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 51,
     "wiki": {
      "title": "Melissa & Doug",
      "own": false,
      "views7": 76,
-     "momentum": 0.96
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -7157,7 +6983,7 @@
    "search_query": "Joyfy 236 Pcs Glowing Marble Run with Motorized Elevator Construction ",
    "source": "shopping",
    "trend": {
-    "score": -1.32,
+    "score": -0.66,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7230,7 +7056,7 @@
    "search_query": "Smush Mart Squishy Banana Toy",
    "source": "shopping",
    "trend": {
-    "score": 3.6,
+    "score": 5.18,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7245,17 +7071,17 @@
     "youtube": {
      "videos7": 1,
      "videos30": 2,
-     "views": 112212,
+     "views": 115478,
      "momentum": 1.69,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "gsc": {
      "clicks": 0,
      "impressions": 2,
      "ctr": 0,
      "position": 43.5,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
     "rank": 23
    },
@@ -7372,7 +7198,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 2.47,
+    "score": 2.66,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7442,7 +7268,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 7.9,
+    "score": 6.36,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7514,7 +7340,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 3.41,
+    "score": 3.67,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7527,18 +7353,18 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 27,
-     "videos30": 27,
-     "views": 10469,
+     "videos7": 28,
+     "videos30": 28,
+     "views": 22505,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 12,
     "wiki": {
      "title": "Bandai",
      "own": false,
-     "views7": 312,
+     "views7": 306,
      "momentum": 0.92
     }
    },
@@ -7662,7 +7488,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 1.85,
+    "score": 0.55,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7687,7 +7513,7 @@
      "title": "Loom (disambiguation)",
      "own": false,
      "views7": 6,
-     "momentum": 0.96
+     "momentum": 0.97
     }
    },
    "offers": [
@@ -7737,7 +7563,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 2.65,
+    "score": 4.15,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7750,19 +7576,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 1,
-     "videos30": 6,
-     "views": 17299,
-     "momentum": 0.77,
+     "videos7": 4,
+     "videos30": 10,
+     "views": 18143,
+     "momentum": 1.86,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 17,
     "wiki": {
      "title": "VTech",
      "own": false,
-     "views7": 113,
-     "momentum": 0.89
+     "views7": 111,
+     "momentum": 0.88
     }
    },
    "offers": [
@@ -7813,7 +7639,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 5.82,
+    "score": 5.62,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7837,8 +7663,8 @@
     "wiki": {
      "title": "NeeDoh",
      "own": false,
-     "views7": 937,
-     "momentum": 1.21
+     "views7": 944,
+     "momentum": 1.2
     }
    },
    "offers": [
@@ -7914,9 +7740,9 @@
      "impressions": 9,
      "ctr": 0,
      "position": 8.78,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 43
+    "rank": 40
    },
    "offers": [
     {
@@ -7967,7 +7793,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 7.72,
+    "score": 7.53,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -7987,7 +7813,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 5
+    "rank": 7
    },
    "offers": [
     {
@@ -8032,7 +7858,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": -0.46,
+    "score": 0.27,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8052,7 +7878,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 44
+    "rank": 41
    },
    "offers": [
     {
@@ -8070,14 +7896,6 @@
     {
      "retailer": "Target",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 299,
-     "price": 239.2,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
@@ -8087,14 +7905,7 @@
    "imageChecked": "2026-11-30T17:32:19.457Z",
    "imageHiChecked": "2026-11-30T17:32:19.457Z",
    "imageLow": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS87HMf1muB9MlRuKXTnh9hBmsre3_4SkWrGtgDB4si5cnIIeMl6rwFRvKMWLDO2vjpwraUIOajE-JWeatS_hWaL1-XxbH2blqftSO8dvN2",
-   "imageHi": "google",
-   "deal": {
-    "was": 299,
-    "now": 239.2,
-    "basis": "store",
-    "store": "Brand site",
-    "pct": 20
-   }
+   "imageHi": "google"
   },
   {
    "id": "nori-cloud-garment-steamer",
@@ -8115,7 +7926,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 1.08,
+    "score": 1.05,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8135,12 +7946,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 40,
+    "rank": 36,
     "wiki": {
      "title": "Nori (company)",
      "own": false,
-     "views7": 3,
-     "momentum": 0.95
+     "views7": 2,
+     "momentum": 0.89
     }
    },
    "offers": [
@@ -8155,14 +7966,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 110.4,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z",
-     "was": 138
     }
    ],
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTtIKwFb2RlkleHAEeo48PUyuGBxYmFokuvUw7K4S-AheXrYZl3E7de8VZ_TTXKfr11Y3mFA2a5aXbHtVTr-31FdZXP5znB42FRRacO6H_zkvmGF29Lx3BT8llg",
@@ -8170,14 +7973,7 @@
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
    "imageTitle": "Nori Cloud Garment Steamer",
    "imageChecked": "2026-12-23T11:02:13.278Z",
-   "imageHiChecked": "2026-12-14T12:10:16.918Z",
-   "deal": {
-    "was": 138,
-    "now": 110.4,
-    "basis": "store",
-    "store": "Brand site",
-    "pct": 20
-   }
+   "imageHiChecked": "2026-12-14T12:10:16.918Z"
   },
   {
    "id": "buddha-board-water-painting-board",
@@ -8199,7 +7995,7 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 3.15,
+    "score": 3.23,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8214,12 +8010,12 @@
     "youtube": {
      "videos7": 1,
      "videos30": 4,
-     "views": 355,
+     "views": 379,
      "momentum": 1.05,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 20
+    "rank": 19
    },
    "offers": [
     {
@@ -8266,8 +8062,8 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 3.83,
-    "feed": 0.07,
+    "score": 3.15,
+    "feed": 0.02,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -8280,13 +8076,13 @@
     },
     "youtube": {
      "videos7": 0,
-     "videos30": 7,
-     "views": 43771,
-     "momentum": 0.15,
+     "videos30": 3,
+     "views": 7456,
+     "momentum": 0.21,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 17
+    "rank": 16
    },
    "offers": [
     {
@@ -8333,8 +8129,8 @@
    "source": "seed",
    "curated": "novel",
    "trend": {
-    "score": 0.51,
-    "feed": 0.01,
+    "score": 0.26,
+    "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -8346,18 +8142,18 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 3,
+     "videos7": 2,
      "videos30": 22,
-     "views": 17928,
-     "momentum": 0.57,
+     "views": 90351,
+     "momentum": 0.4,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 40,
     "wiki": {
      "title": "Xiaomi",
      "own": false,
-     "views7": 759,
+     "views7": 746,
      "momentum": 0.85
     }
    },
@@ -8415,7 +8211,7 @@
    "search_query": "Tea Forté SELECT Tea Chest in Gift Box",
    "source": "shopping",
    "trend": {
-    "score": -0.02,
+    "score": -0.08,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8439,8 +8235,8 @@
     "wiki": {
      "title": "Tea Forté",
      "own": false,
-     "views7": 18,
-     "momentum": 0.96
+     "views7": 15,
+     "momentum": 0.84
     }
    },
    "offers": [
@@ -8569,9 +8365,9 @@
      "impressions": 7,
      "ctr": 0,
      "position": 15.86,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 50
+    "rank": 49
    },
    "offers": [
     {
@@ -8613,8 +8409,8 @@
    "search_query": "Lola Blankets Weighted Blanket Nordstrom",
    "source": "shopping",
    "trend": {
-    "score": 1.19,
-    "feed": 0.61,
+    "score": 0.79,
+    "feed": 0.21,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -8633,7 +8429,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 39
+    "rank": 44
    },
    "offers": [
     {
@@ -8647,13 +8443,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 325,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTTLnWXR9NiQp86NElUsSOi0oRX8q0kZ0hZAJPhtI6e0cgzu7O_zWBL3-_U6PWpeOinjYdYFNZvh0w4jLGH84wasfkhVORv",
@@ -8692,7 +8481,7 @@
    "search_query": "Mars Dust Globe",
    "source": "shopping",
    "trend": {
-    "score": -0.06,
+    "score": -0.05,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8712,12 +8501,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 51,
+    "rank": 50,
     "wiki": {
      "title": "Mars Inc.",
      "own": false,
-     "views7": 991,
-     "momentum": 0.87
+     "views7": 1000,
+     "momentum": 0.89
     }
    },
    "offers": [
@@ -8767,7 +8556,7 @@
    "search_query": "Dunlop Primetone Standard Grip",
    "source": "shopping",
    "trend": {
-    "score": -0.03,
+    "score": -0.04,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8785,14 +8574,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 57,
     "wiki": {
      "title": "Dunlop (brands)",
      "own": false,
-     "views7": 52,
-     "momentum": 0.93
+     "views7": 50,
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -8845,7 +8634,7 @@
    "search_query": "Stacy Adams Men's Tinsley Wingtip",
    "source": "shopping",
    "trend": {
-    "score": -0.53,
+    "score": -0.09,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8869,8 +8658,8 @@
     "wiki": {
      "title": "Stacy Adams",
      "own": false,
-     "views7": 2,
-     "momentum": 0.94
+     "views7": 1,
+     "momentum": 0.92
     }
    },
    "offers": [
@@ -8917,7 +8706,7 @@
    "search_query": "New Balance 740",
    "source": "shopping",
    "trend": {
-    "score": 3.06,
+    "score": 4.66,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -8931,18 +8720,18 @@
     },
     "youtube": {
      "videos7": 8,
-     "videos30": 19,
-     "views": 10035,
-     "momentum": 1.48,
+     "videos30": 17,
+     "views": 8999,
+     "momentum": 1.96,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 28,
     "wiki": {
      "title": "New Balance",
      "own": false,
-     "views7": 472,
-     "momentum": 0.97
+     "views7": 487,
+     "momentum": 1.01
     }
    },
    "offers": [
@@ -8990,7 +8779,7 @@
    "search_query": "Arm Hammer Essentials Deodorant",
    "source": "shopping",
    "trend": {
-    "score": 1.31,
+    "score": 1.2,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9010,12 +8799,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 49,
+    "rank": 46,
     "wiki": {
      "title": "Arm & Hammer",
      "own": false,
-     "views7": 99,
-     "momentum": 0.84
+     "views7": 102,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -9069,7 +8858,7 @@
    "search_query": "Barbasol Soothing Aloe Thick Rich Shaving Cream",
    "source": "shopping",
    "trend": {
-    "score": -0.32,
+    "score": -0.36,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9089,12 +8878,12 @@
      "capped": false,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 52,
+    "rank": 51,
     "wiki": {
      "title": "Barbasol",
      "own": false,
-     "views7": 43,
-     "momentum": 1.25
+     "views7": 41,
+     "momentum": 1.18
     }
    },
    "offers": [
@@ -9163,14 +8952,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 53,
+    "rank": 52,
     "wiki": {
      "title": "The Zebra",
      "own": false,
      "views7": 6,
-     "momentum": 0.93
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -9224,7 +9013,7 @@
    "search_query": "Live Bearded Beard Oil",
    "source": "shopping",
    "trend": {
-    "score": -0.54,
+    "score": 0.15,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9244,7 +9033,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 43
+    "rank": 42
    },
    "offers": [
     {
@@ -9316,9 +9105,9 @@
      "impressions": 1,
      "ctr": 0,
      "position": 21,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 54
+    "rank": 53
    },
    "offers": [
     {
@@ -9368,7 +9157,7 @@
    "search_query": "Hershey's Miniatures Assorted Chocolate Candy Share Pack",
    "source": "shopping",
    "trend": {
-    "score": 0.22,
+    "score": 0.21,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9386,14 +9175,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 53,
     "wiki": {
      "title": "The Hershey Company",
      "own": false,
-     "views7": 2179,
-     "momentum": 1.44
+     "views7": 2150,
+     "momentum": 1.42
     }
    },
    "offers": [
@@ -9424,6 +9213,12 @@
    "rating": {
     "stars": 5,
     "reviews": 447
+   },
+   "deal": {
+    "was": 12,
+    "now": 10,
+    "basis": "history",
+    "pct": 17
    }
   },
   {
@@ -9444,7 +9239,7 @@
    "search_query": "Libre Yves Saint Laurent Eau de Parfum",
    "source": "shopping",
    "trend": {
-    "score": 5.19,
+    "score": 5.16,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9511,7 +9306,7 @@
    "search_query": "Viktor Rolf Flowerbomb Eau de Parfum",
    "source": "shopping",
    "trend": {
-    "score": 0.22,
+    "score": 0.21,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9535,8 +9330,8 @@
     "wiki": {
      "title": "Viktor & Rolf",
      "own": false,
-     "views7": 82,
-     "momentum": 1.34
+     "views7": 81,
+     "momentum": 1.32
     }
    },
    "offers": [
@@ -9594,12 +9389,12 @@
    "search_query": "FreeSip Water Bottle Owala Stainless Steel",
    "source": "shopping",
    "trend": {
-    "score": 8.06,
-    "feed": 7.38,
+    "score": 9.3,
+    "feed": 8.7,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "search": {
      "term": "owala freesip stainless",
      "level": 0.15,
@@ -9647,6 +9442,12 @@
    "rating": {
     "stars": 4.6,
     "reviews": 29000
+   },
+   "deal": {
+    "was": 56,
+    "now": 28,
+    "basis": "history",
+    "pct": 50
    }
   },
   {
@@ -9668,7 +9469,7 @@
    "search_query": "Lancome Miracle 5-piece fragrance set",
    "source": "shopping",
    "trend": {
-    "score": -0.05,
+    "score": -0.06,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9686,14 +9487,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 59,
     "wiki": {
      "title": "Lancôme",
      "own": false,
-     "views7": 101,
-     "momentum": 0.89
+     "views7": 99,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -9751,7 +9552,7 @@
    "search_query": "Creed Absolu Aventus eau de parfum",
    "source": "shopping",
    "trend": {
-    "score": 1.36,
+    "score": 1.58,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9764,19 +9565,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 11,
-     "videos30": 11,
-     "views": 13455,
+     "videos7": 13,
+     "videos30": 13,
+     "views": 14808,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 38,
+    "rank": 36,
     "wiki": {
      "title": "Creed & Company",
      "own": false,
      "views7": 2,
-     "momentum": 0.92
+     "momentum": 0.95
     }
    },
    "offers": [
@@ -9804,6 +9605,12 @@
    "rating": {
     "stars": 4.4,
     "reviews": 4800
+   },
+   "deal": {
+    "was": 680,
+    "now": 610,
+    "basis": "history",
+    "pct": 10
    }
   },
   {
@@ -9825,7 +9632,7 @@
    "search_query": "Le Male Elixir Gift Set by Jean Paul Gaultier",
    "source": "shopping",
    "trend": {
-    "score": 7.53,
+    "score": 7.5,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9908,7 +9715,7 @@
    "search_query": "Paco Rabanne 1 Million Men 3 Piece Gift Set",
    "source": "shopping",
    "trend": {
-    "score": 2.19,
+    "score": 2.18,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -9932,8 +9739,8 @@
     "wiki": {
      "title": "Rabanne (fashion house)",
      "own": false,
-     "views7": 43,
-     "momentum": 0.9
+     "views7": 42,
+     "momentum": 0.88
     }
    },
    "offers": [
@@ -10000,7 +9807,7 @@
    "search_query": "Yves Saint Laurent La Nuit de L'Homme Eau de Toilette Gift Set",
    "source": "shopping",
    "trend": {
-    "score": 5.81,
+    "score": 5.06,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10020,7 +9827,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 13
+    "rank": 12
    },
    "offers": [
     {
@@ -10071,7 +9878,7 @@
    "search_query": "HydroJug Traveler Tumbler",
    "source": "shopping",
    "trend": {
-    "score": 1.18,
+    "score": 1.08,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10091,7 +9898,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 45
+    "rank": 42
    },
    "offers": [
     {
@@ -10121,12 +9928,6 @@
    "rating": {
     "stars": 4.7,
     "reviews": 21000
-   },
-   "deal": {
-    "was": 44,
-    "now": 35,
-    "basis": "history",
-    "pct": 20
    }
   },
   {
@@ -10148,7 +9949,7 @@
    "search_query": "Better Homes & Gardens Black Metal Candle Holder Lantern",
    "source": "shopping",
    "trend": {
-    "score": -0.87,
+    "score": -0.17,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10168,7 +9969,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 50
+    "rank": 49
    },
    "offers": [
     {
@@ -10218,7 +10019,7 @@
    "search_query": "Microsoft Wireless Controller Xbox",
    "source": "shopping",
    "trend": {
-    "score": 3.32,
+    "score": 3.2,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10242,8 +10043,8 @@
     "wiki": {
      "title": "Xbox Wireless Controller",
      "own": true,
-     "views7": 154,
-     "momentum": 0.88
+     "views7": 151,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -10298,12 +10099,12 @@
    "search_query": "JBL Flip 7 Bluetooth Portable Waterproof Speaker",
    "source": "shopping",
    "trend": {
-    "score": 8.7,
-    "feed": 7.03,
-    "mentions": 1,
-    "sources": 1,
+    "score": 16.88,
+    "feed": 15.34,
+    "mentions": 2,
+    "sources": 2,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "search": {
      "term": "jbl flip 7",
      "level": 0.33,
@@ -10318,12 +10119,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 3,
+    "rank": 1,
     "wiki": {
      "title": "JBL",
      "own": false,
-     "views7": 424,
-     "momentum": 0.91
+     "views7": 422,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -10385,8 +10186,8 @@
    "search_query": "Fujifilm Instax Mini 12 Instant Camera",
    "source": "shopping",
    "trend": {
-    "score": 5.18,
-    "feed": 2.7,
+    "score": 3.33,
+    "feed": 0.94,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -10405,12 +10206,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 7,
+    "rank": 9,
     "wiki": {
      "title": "Instant camera",
      "own": true,
-     "views7": 168,
-     "momentum": 1.04
+     "views7": 164,
+     "momentum": 1.01
     }
    },
    "offers": [
@@ -10472,7 +10273,7 @@
    "search_query": "Harry's Foaming Shave Gel",
    "source": "shopping",
    "trend": {
-    "score": -1.47,
+    "score": -0.73,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10492,7 +10293,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 55
+    "rank": 54
    },
    "offers": [
     {
@@ -10545,7 +10346,7 @@
    "search_query": "Men's Bombas Merino Wool Blend Calf Socks",
    "source": "shopping",
    "trend": {
-    "score": 0.78,
+    "score": 1.38,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10560,17 +10361,17 @@
     "youtube": {
      "videos7": 2,
      "videos30": 6,
-     "views": 252,
+     "views": 360,
      "momentum": 1.41,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 47,
     "wiki": {
      "title": "Bombas",
      "own": false,
-     "views7": 94,
-     "momentum": 0.73
+     "views7": 88,
+     "momentum": 0.69
     }
    },
    "offers": [
@@ -10585,13 +10386,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 26.5,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRBf2wDks3OpNlG7XaaUvqiSE9yC0CAdc3BC8p7uTKg5rrz437zQeCyvthxcbEiETeNM2kz4FZvzd2U44pWMcV5OpWFOd1pnXv_455iXfSNmmpL3uZ6g41mRhI",
@@ -10612,7 +10406,7 @@
    "category": "her",
    "name": "Lovery Exotic Rose Spa Gift Basket",
    "brand": "Lovery",
-   "price": 47,
+   "price": 40,
    "basePrice": 48,
    "ages": null,
    "tags": [
@@ -10625,7 +10419,7 @@
    "search_query": "Lovery Exotic Rose Spa Gift Basket",
    "source": "shopping",
    "trend": {
-    "score": -0.45,
+    "score": -0.9,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10643,7 +10437,7 @@
      "views": 90,
      "momentum": 0.7,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 60
    },
@@ -10667,22 +10461,6 @@
      "verified": true,
      "checked": "2026-12-19T10:49:03.817Z",
      "was": 40
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "was": 78,
-     "price": 46.8,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Ulta",
-     "seen": 0,
-     "was": 52,
-     "price": 33.79,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "shoppingChecked": "2026-12-23T11:02:13.278Z",
@@ -10734,9 +10512,9 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 21
+    "rank": 20
    },
    "offers": [
     {
@@ -10750,13 +10528,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 449,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSD8NRZahqcTDjlEih0Qx9Nfu3bDAvDXpXXpteaXbCDOKeAb-2fp6SXVt08cWqQo-na6l6rg1YyYc0JfajU-xUTi_uw-RGkHqLWw7084KBMPmBz_46BSwK8IL8",
@@ -10790,7 +10561,7 @@
    "search_query": "Armani Stronger With You Intensely Eau de Parfum",
    "source": "shopping",
    "trend": {
-    "score": 2.04,
+    "score": 1.94,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10810,12 +10581,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 34,
+    "rank": 32,
     "wiki": {
      "title": "Armani",
      "own": false,
-     "views7": 364,
-     "momentum": 1.04
+     "views7": 357,
+     "momentum": 1.02
     }
    },
    "offers": [
@@ -10867,7 +10638,7 @@
    "search_query": "Versace Eros Men",
    "source": "shopping",
    "trend": {
-    "score": 1.21,
+    "score": 1.28,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -10880,19 +10651,19 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 21,
-     "videos30": 21,
-     "views": 7131,
+     "videos7": 26,
+     "videos30": 26,
+     "views": 6973,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 39,
+    "rank": 38,
     "wiki": {
      "title": "Versace",
      "own": false,
-     "views7": 497,
-     "momentum": 0.99
+     "views7": 469,
+     "momentum": 0.92
     }
    },
    "offers": [
@@ -11055,13 +10826,6 @@
     {
      "retailer": "Walmart",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 91,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT2RQEPi0YR7LTOgC03EpBziUBgZ1w7d_D4BWrhpVpPqHaLH62eD2r_HGWO8Q0T0Larv3uSEQkGV_o6-sho-dUNyXWBnWeLvpT_hOeHpWUsWzjgLl5wSoSGeqRp",
@@ -11113,7 +10877,7 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 63
    },
@@ -11164,10 +10928,10 @@
    "search_query": "Nike Court Vision Low Next Nature White Men's Shoes",
    "source": "shopping",
    "trend": {
-    "score": 5.29,
-    "feed": 4.65,
-    "mentions": 1,
-    "sources": 1,
+    "score": 2.29,
+    "feed": 1.63,
+    "mentions": 0,
+    "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-23T10:58:37.091Z",
     "search": {
@@ -11184,12 +10948,12 @@
      "capped": false,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 11,
+    "rank": 25,
     "wiki": {
      "title": "Nike, Inc.",
      "own": false,
-     "views7": 1586,
-     "momentum": 0.9
+     "views7": 1646,
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -11240,7 +11004,7 @@
    "search_query": "Nike Kids' Flex Runner 4 Shoes",
    "source": "shopping",
    "trend": {
-    "score": -0.51,
+    "score": -0.94,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -11254,18 +11018,18 @@
     },
     "youtube": {
      "videos7": 0,
-     "videos30": 2,
-     "views": 845,
-     "momentum": 0.53,
+     "videos30": 1,
+     "views": 157,
+     "momentum": 0.7,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 48,
     "wiki": {
      "title": "Nike, Inc.",
      "own": false,
-     "views7": 1586,
-     "momentum": 0.9
+     "views7": 1646,
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -11280,13 +11044,6 @@
     {
      "retailer": "Target",
      "seen": 0
-    },
-    {
-     "retailer": "Brand site",
-     "seen": 0,
-     "price": 45,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/Nike-Flex-Runner-4-Big-Kids-Slip-On-Running-Shoes-Color-Laser-Fuchsia-Size-7_23a46f2f-24ee-4030-a562-c71c1f47e21b.37bbb03e3681dfd2ebd34dccfd66e544.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -11320,7 +11077,7 @@
    "search_query": "James Avery Forged Link Charm Bracelet Womens",
    "source": "shopping",
    "trend": {
-    "score": 0.08,
+    "score": 0.05,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -11338,14 +11095,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 64,
     "wiki": {
      "title": "Avery Company",
      "own": false,
-     "views7": 14,
-     "momentum": 1.16
+     "views7": 13,
+     "momentum": 1.1
     }
    },
    "offers": [
@@ -11467,7 +11224,7 @@
    "search_query": "Columbia Men's Fairbanks Low",
    "source": "shopping",
    "trend": {
-    "score": 3.44,
+    "score": 2.69,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -11480,12 +11237,12 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 3,
+     "videos7": 0,
      "videos30": 3,
-     "views": 16,
-     "momentum": 5.29,
+     "views": 20,
+     "momentum": 0.43,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 44
    },
@@ -11534,12 +11291,12 @@
    "search_query": "Sennheiser MOMENTUM 4 Wireless Headphones",
    "source": "shopping",
    "trend": {
-    "score": 8.73,
-    "feed": 8.58,
+    "score": 8.56,
+    "feed": 8.35,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "search": {
      "term": "sennheiser momentum 4",
      "level": 0.15,
@@ -11547,18 +11304,18 @@
      "checked": "2026-12-23T11:04:49.322Z"
     },
     "youtube": {
-     "videos7": 13,
-     "videos30": 13,
-     "views": 464,
+     "videos7": 17,
+     "videos30": 17,
+     "views": 2930,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 2,
+    "rank": 5,
     "wiki": {
      "title": "Sennheiser",
      "own": false,
-     "views7": 165,
+     "views7": 164,
      "momentum": 0.81
     }
    },
@@ -11610,8 +11367,8 @@
    "search_query": "Laneige Lip Glowy Balm",
    "source": "shopping",
    "trend": {
-    "score": 2.2,
-    "feed": 0.21,
+    "score": 1.7,
+    "feed": 0.07,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -11630,12 +11387,12 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 32,
+    "rank": 33,
     "wiki": {
      "title": "Laneige",
      "own": false,
-     "views7": 51,
-     "momentum": 0.88
+     "views7": 50,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -11691,7 +11448,7 @@
    "search_query": "Balm Dotcom Glossier",
    "source": "shopping",
    "trend": {
-    "score": 3.38,
+    "score": 2.74,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -11711,12 +11468,12 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 46,
+    "rank": 43,
     "wiki": {
      "title": "Glossier",
      "own": false,
-     "views7": 38,
-     "momentum": 0.78
+     "views7": 39,
+     "momentum": 0.81
     }
    },
    "offers": [
@@ -11764,8 +11521,8 @@
    "search_query": "e.l.f Melting Glow Reviver Lip Balm",
    "source": "shopping",
    "trend": {
-    "score": 0.84,
-    "feed": 0.38,
+    "score": 0.59,
+    "feed": 0.13,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -11784,7 +11541,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 38
+    "rank": 37
    },
    "offers": [
     {
@@ -11855,7 +11612,7 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 65
    },
@@ -11905,10 +11662,10 @@
    "search_query": "Premier Comfort Bedding Cozy Plush Throw Blanket Premier Comfort",
    "source": "shopping",
    "trend": {
-    "score": 5.33,
-    "feed": 5.33,
-    "mentions": 1,
-    "sources": 1,
+    "score": 1.87,
+    "feed": 1.87,
+    "mentions": 0,
+    "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-23T10:58:37.091Z",
     "search": {
@@ -11925,7 +11682,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 8
+    "rank": 29
    },
    "offers": [
     {
@@ -11989,7 +11746,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 51
+    "rank": 50
    },
    "offers": [
     {
@@ -12020,13 +11777,6 @@
    "rating": {
     "stars": 4.4,
     "reviews": 826
-   },
-   "deal": {
-    "was": 100,
-    "now": 79.99,
-    "basis": "store",
-    "store": "Best Buy",
-    "pct": 20
    }
   },
   {
@@ -12047,8 +11797,8 @@
    "search_query": "Uncommon Goods Whiskey Making Kit",
    "source": "shopping",
    "trend": {
-    "score": -0.15,
-    "feed": 0.01,
+    "score": -0.19,
+    "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -12067,12 +11817,12 @@
      "capped": false,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 49,
+    "rank": 55,
     "wiki": {
      "title": "Uncommon Goods",
      "own": false,
-     "views7": 21,
-     "momentum": 0.68
+     "views7": 18,
+     "momentum": 0.62
     }
    },
    "offers": [
@@ -12120,7 +11870,7 @@
    "search_query": "Men's L.L.Bean Scotch Plaid Flannel Robe",
    "source": "shopping",
    "trend": {
-    "score": -0.17,
+    "score": -0.19,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -12132,14 +11882,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 56,
     "wiki": {
      "title": "L.L.Bean",
      "own": false,
-     "views7": 328,
-     "momentum": 0.65
+     "views7": 315,
+     "momentum": 0.62
     }
    },
    "offers": [
@@ -12187,21 +11937,21 @@
    "search_query": "Ototo Baby Nessie Tea Infuser",
    "source": "shopping",
    "trend": {
-    "score": 1.32,
-    "feed": 1.77,
+    "score": -0.53,
+    "feed": 0.62,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-22T10:58:32.282Z",
     "youtube": {
      "videos7": 0,
-     "videos30": 1,
-     "views": 4,
-     "momentum": 0.7,
+     "videos30": 2,
+     "views": 5,
+     "momentum": 0.53,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 32
+    "rank": 43
    },
    "offers": [
     {
@@ -12248,26 +11998,26 @@
    "search_query": "Crayola Crayons",
    "source": "shopping",
    "trend": {
-    "score": -0.02,
+    "score": 0.03,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-01T12:30:38.369Z",
     "youtube": {
-     "videos7": 4,
-     "videos30": 4,
-     "views": 478,
+     "videos7": 3,
+     "videos30": 3,
+     "views": 1412,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 54,
     "wiki": {
      "title": "Crayola",
      "own": false,
-     "views7": 226,
-     "momentum": 0.95
+     "views7": 230,
+     "momentum": 0.98
     }
    },
    "offers": [
@@ -12322,26 +12072,26 @@
    "search_query": "Hot Wheels 5 Pack",
    "source": "shopping",
    "trend": {
-    "score": 0,
+    "score": 0.15,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-08T11:15:35.723Z",
     "youtube": {
-     "videos7": 9,
-     "videos30": 9,
-     "views": 3540,
+     "videos7": 14,
+     "videos30": 14,
+     "views": 5615,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 55,
     "wiki": {
      "title": "Hot Wheels",
      "own": true,
-     "views7": 438,
-     "momentum": 0.93
+     "views7": 462,
+     "momentum": 0.98
     }
    },
    "offers": [
@@ -12395,26 +12145,26 @@
    "search_query": "Crayola 120 Crayons",
    "source": "shopping",
    "trend": {
-    "score": 2.52,
+    "score": 5.72,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-01T12:30:38.369Z",
     "youtube": {
-     "videos7": 9,
-     "videos30": 19,
-     "views": 10854,
-     "momentum": 2.59,
+     "videos7": 16,
+     "videos30": 25,
+     "views": 13968,
+     "momentum": 4.86,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 56,
     "wiki": {
      "title": "Crayola",
      "own": false,
-     "views7": 226,
-     "momentum": 0.95
+     "views7": 230,
+     "momentum": 0.98
     }
    },
    "offers": [
@@ -12465,7 +12215,7 @@
    "search_query": "Natural Life Folk Mug",
    "source": "shopping",
    "trend": {
-    "score": -0.01,
+    "score": 0,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -12477,14 +12227,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 57,
     "wiki": {
      "title": "Natural Life (magazine)",
      "own": false,
      "views7": 1,
-     "momentum": 0.99
+     "momentum": 1
     }
    },
    "offers": [
@@ -12533,7 +12283,7 @@
    "search_query": "Skylight Digital Photo Frame",
    "source": "shopping",
    "trend": {
-    "score": 0.58,
+    "score": 0.59,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -12552,7 +12302,7 @@
      "title": "Skylight (disambiguation)",
      "own": false,
      "views7": 1,
-     "momentum": 0.9
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -12604,8 +12354,8 @@
    "search_query": "Lodge Cast Iron Dutch Oven",
    "source": "shopping",
    "trend": {
-    "score": 1.59,
-    "feed": 1.67,
+    "score": 0.52,
+    "feed": 0.58,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -12618,12 +12368,12 @@
      "capped": true,
      "checked": "2026-12-22T11:06:25.823Z"
     },
-    "rank": 35,
+    "rank": 47,
     "wiki": {
      "title": "Lodge (company)",
      "own": false,
-     "views7": 28,
-     "momentum": 0.78
+     "views7": 29,
+     "momentum": 0.82
     }
    },
    "offers": [
@@ -12667,7 +12417,7 @@
    "search_query": "Nike Men's Dunk Low Retro",
    "source": "shopping",
    "trend": {
-    "score": -0.74,
+    "score": -0.72,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -12685,8 +12435,8 @@
     "wiki": {
      "title": "Nike, Inc.",
      "own": false,
-     "views7": 1586,
-     "momentum": 0.9
+     "views7": 1646,
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -12745,7 +12495,7 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 59
    },
@@ -12860,8 +12610,8 @@
    "search_query": "Bubble Super Cuties Trial Kit",
    "source": "shopping",
    "trend": {
-    "score": 1.64,
-    "feed": 1.64,
+    "score": 0.57,
+    "feed": 0.57,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -12872,16 +12622,16 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "gsc": {
      "clicks": 0,
      "impressions": 1,
      "ctr": 0,
      "position": 63,
-     "checked": "2026-12-23T11:07:22.650Z"
+     "checked": "2026-12-24T11:09:06.496Z"
     },
-    "rank": 36
+    "rank": 48
    },
    "offers": [
     {
@@ -12934,8 +12684,8 @@
    "search_query": "Sunday Riley Wake Up With Me Complete Morning Routine Kit",
    "source": "shopping",
    "trend": {
-    "score": 0.63,
-    "feed": 0.63,
+    "score": 0.22,
+    "feed": 0.22,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -12948,7 +12698,7 @@
      "capped": false,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 48
+    "rank": 53
    },
    "offers": [
     {
@@ -13024,14 +12774,14 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 68,
     "wiki": {
      "title": "Laneige",
      "own": false,
-     "views7": 51,
-     "momentum": 0.88
+     "views7": 50,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -13083,26 +12833,26 @@
    "search_query": "Carhartt Men's Fleece Hat",
    "source": "shopping",
    "trend": {
-    "score": 2.12,
+    "score": 2.11,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-01T17:54:04.412Z",
     "youtube": {
-     "videos7": 1,
-     "videos30": 1,
-     "views": 26,
-     "momentum": 2.43,
+     "videos7": 0,
+     "videos30": 0,
+     "views": 0,
+     "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 60,
     "wiki": {
      "title": "Carhartt",
      "own": false,
-     "views7": 402,
-     "momentum": 0.94
+     "views7": 390,
+     "momentum": 0.91
     }
    },
    "offers": [
@@ -13150,26 +12900,26 @@
    "search_query": "Card Game UNO",
    "source": "shopping",
    "trend": {
-    "score": 3.98,
+    "score": 4.47,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-12T11:24:15.745Z",
     "youtube": {
-     "videos7": 17,
-     "videos30": 20,
-     "views": 1278154,
-     "momentum": 3.15,
+     "videos7": 21,
+     "videos30": 21,
+     "views": 86106,
+     "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 57,
     "wiki": {
      "title": "Mattel",
      "own": false,
-     "views7": 805,
-     "momentum": 0.86
+     "views7": 814,
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -13290,21 +13040,21 @@
    "search_query": "COSRX All About Snail Kit",
    "source": "shopping",
    "trend": {
-    "score": 7.74,
-    "feed": 4.74,
+    "score": 10.52,
+    "feed": 6.48,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "youtube": {
-     "videos7": 2,
+     "videos7": 1,
      "videos30": 2,
      "views": 167,
-     "momentum": 3.86,
+     "momentum": 1.69,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 13
+    "rank": 6
    },
    "offers": [
     {
@@ -13360,7 +13110,7 @@
    "search_query": "Dr. Jart+ Cicapair Redness Rescue Regimen Kit with Centella Asiatica",
    "source": "shopping",
    "trend": {
-    "score": -0.47,
+    "score": -0.91,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -13372,14 +13122,14 @@
      "views": 4,
      "momentum": 0.7,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 70,
     "wiki": {
      "title": "Dr. Jart+",
      "own": false,
-     "views7": 13,
-     "momentum": 0.96
+     "views7": 14,
+     "momentum": 0.97
     }
    },
    "offers": [
@@ -13701,19 +13451,19 @@
    "search_query": "ILLIYOON Ceramide Ato Concentrate Cream",
    "source": "shopping",
    "trend": {
-    "score": 0,
+    "score": 0.01,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-02T05:21:45.603Z",
     "youtube": {
-     "videos7": 3,
-     "videos30": 3,
-     "views": 96,
+     "videos7": 9,
+     "videos30": 10,
+     "views": 456,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 75
    },
@@ -13769,7 +13519,7 @@
    "search_query": "Libbey Kona Glass Coffee Mugs",
    "source": "shopping",
    "trend": {
-    "score": 0,
+    "score": 0.03,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -13788,7 +13538,7 @@
      "title": "Libbey",
      "own": false,
      "views7": 1,
-     "momentum": 1
+     "momentum": 1.06
     }
    },
    "offers": [
@@ -13910,21 +13660,21 @@
    "search_query": "Tatcha The Starter Ritual Set Ultra Hydrating for Dry Skin",
    "source": "shopping",
    "trend": {
-    "score": 4.97,
-    "feed": 4.97,
+    "score": 6.49,
+    "feed": 6.49,
     "mentions": 1,
     "sources": 1,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "youtube": {
      "videos7": 0,
      "videos30": 0,
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
-    "rank": 12
+    "rank": 5
    },
    "offers": [
     {
@@ -14046,19 +13796,19 @@
    "search_query": "Lip Butter Balm Strawberry Soft Serve",
    "source": "shopping",
    "trend": {
-    "score": 3.28,
-    "feed": 0.21,
+    "score": 3.55,
+    "feed": 0.07,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
     "lastSeen": "2026-12-20T10:46:59.347Z",
     "youtube": {
-     "videos7": 4,
-     "videos30": 7,
-     "views": 15774,
-     "momentum": 2.91,
+     "videos7": 2,
+     "videos30": 8,
+     "views": 31592,
+     "momentum": 1.07,
      "capped": false,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 54
    },
@@ -14319,7 +14069,7 @@
    "search_query": "Drunk Elephant The Littles",
    "source": "shopping",
    "trend": {
-    "score": -0.5,
+    "score": -0.51,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -14338,7 +14088,7 @@
      "title": "Drunk Elephant",
      "own": false,
      "views7": 18,
-     "momentum": 0.89
+     "momentum": 0.87
     }
    },
    "offers": [
@@ -14394,8 +14144,8 @@
    "search_query": "Biodance Bio Collagen Real Deep Mask Pack 4ea Mask In Each Box",
    "source": "shopping",
    "trend": {
-    "score": 0.03,
-    "feed": 0.03,
+    "score": 0.01,
+    "feed": 0.01,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -14406,7 +14156,7 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 55
    },
@@ -14462,7 +14212,7 @@
    "search_query": "Le Creuset Mug",
    "source": "shopping",
    "trend": {
-    "score": -0.54,
+    "score": -0.53,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -14480,8 +14230,8 @@
     "wiki": {
      "title": "Le Creuset",
      "own": false,
-     "views7": 130,
-     "momentum": 0.92
+     "views7": 133,
+     "momentum": 0.94
     }
    },
    "offers": [
@@ -14529,12 +14279,12 @@
    "search_query": "Marshall Emberton III Portable Bluetooth Speaker",
    "source": "shopping",
    "trend": {
-    "score": 7.05,
-    "feed": 7.03,
-    "mentions": 1,
-    "sources": 1,
+    "score": 15.35,
+    "feed": 15.34,
+    "mentions": 2,
+    "sources": 2,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "youtube": {
      "videos7": 9,
      "videos30": 9,
@@ -14543,7 +14293,7 @@
      "capped": true,
      "checked": "2026-12-23T11:06:50.904Z"
     },
-    "rank": 5
+    "rank": 2
    },
    "offers": [
     {
@@ -14590,7 +14340,7 @@
    "search_query": "HARIBO GOLD BEARS",
    "source": "shopping",
    "trend": {
-    "score": 2.84,
+    "score": 6.71,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -14599,16 +14349,16 @@
     "youtube": {
      "videos7": 23,
      "videos30": 26,
-     "views": 66168,
-     "momentum": 2.65,
+     "views": 533361,
+     "momentum": 4.46,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "rank": 58,
     "wiki": {
      "title": "Haribo",
      "own": false,
-     "views7": 452,
+     "views7": 445,
      "momentum": 0.84
     }
    },
@@ -14681,7 +14431,7 @@
     "wiki": {
      "title": "IKEA",
      "own": false,
-     "views7": 1103,
+     "views7": 1097,
      "momentum": 0.88
     }
    },
@@ -14730,7 +14480,7 @@
    "search_query": "Anthropologie Bistro Monogram Mug",
    "source": "shopping",
    "trend": {
-    "score": -0.08,
+    "score": -0.09,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -14751,8 +14501,8 @@
     "wiki": {
      "title": "Anthropologie",
      "own": false,
-     "views7": 99,
-     "momentum": 0.84
+     "views7": 96,
+     "momentum": 0.82
     }
    },
    "offers": [
@@ -14877,7 +14627,7 @@
    "search_query": "COSRX Honey Glow Kit",
    "source": "shopping",
    "trend": {
-    "score": -0.7,
+    "score": -1.4,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -14886,10 +14636,10 @@
     "youtube": {
      "videos7": 0,
      "videos30": 2,
-     "views": 62,
+     "views": 64,
      "momentum": 0.53,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "added": "2026-12-09T11:57:12.071Z",
     "since": "2026-12-09T11:57:12.071Z",
@@ -14945,12 +14695,12 @@
    "search_query": "JBL Charge 6 Portable Bluetooth Speaker",
    "source": "shopping",
    "trend": {
-    "score": 7.01,
-    "feed": 7.03,
-    "mentions": 1,
-    "sources": 1,
+    "score": 15.3,
+    "feed": 15.34,
+    "mentions": 2,
+    "sources": 2,
     "pins": 0,
-    "lastSeen": "2026-12-23T10:58:37.091Z",
+    "lastSeen": "2026-12-24T11:04:48.807Z",
     "youtube": {
      "videos7": 8,
      "videos30": 8,
@@ -14962,12 +14712,12 @@
     "added": "2026-12-17T11:00:17.861Z",
     "since": "2026-12-17T11:00:17.861Z",
     "history": [],
-    "rank": 6,
+    "rank": 3,
     "wiki": {
      "title": "JBL",
      "own": false,
-     "views7": 424,
-     "momentum": 0.91
+     "views7": 422,
+     "momentum": 0.9
     }
    },
    "offers": [
@@ -14985,14 +14735,6 @@
     {
      "retailer": "Target",
      "seen": 0
-    },
-    {
-     "retailer": "Best Buy",
-     "seen": 0,
-     "was": 210,
-     "price": 146.95,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
     }
    ],
    "image": "https://i5.walmartimages.com/seo/JBL-Charge-6-Portable-waterproof-and-drop-proof-Bluetooth-speaker-Black_fd7e4902-8cf0-4c45-af4e-c9a9433daa0c.925849882c97e6a01bed731904d4a483.jpeg?odnHeight=1000&odnWidth=1000&odnBg=FFFFFF",
@@ -15026,8 +14768,8 @@
    "search_query": "Fujifilm Instax Mini 13 Instant Camera",
    "source": "shopping",
    "trend": {
-    "score": 5.2,
-    "feed": 2.7,
+    "score": 3.43,
+    "feed": 0.94,
     "mentions": 0,
     "sources": 0,
     "pins": 0,
@@ -15041,20 +14783,20 @@
     "youtube": {
      "videos7": 10,
      "videos30": 10,
-     "views": 5487,
+     "views": 1164,
      "momentum": 1,
      "capped": true,
-     "checked": "2026-12-22T11:06:25.823Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "added": "2026-12-17T11:00:17.861Z",
     "since": "2026-12-17T11:00:17.861Z",
     "history": [],
-    "rank": 8,
+    "rank": 10,
     "wiki": {
      "title": "Instant camera",
      "own": true,
-     "views7": 168,
-     "momentum": 1.04
+     "views7": 164,
+     "momentum": 1.01
     }
    },
    "offers": [
@@ -15074,13 +14816,6 @@
      "seen": 0,
      "was": 131,
      "price": 113.99,
-     "verified": true,
-     "checked": "2026-12-23T11:02:13.278Z"
-    },
-    {
-     "retailer": "Best Buy",
-     "seen": 0,
-     "price": 124.95,
      "verified": true,
      "checked": "2026-12-23T11:02:13.278Z"
     }
@@ -15123,7 +14858,7 @@
    "search_query": "Sharpie Accent Highlighters",
    "source": "shopping",
    "trend": {
-    "score": -0.08,
+    "score": -0.52,
     "feed": 0,
     "mentions": 0,
     "sources": 0,
@@ -15131,11 +14866,11 @@
     "lastSeen": "2026-12-18T10:59:20.285Z",
     "youtube": {
      "videos7": 0,
-     "videos30": 0,
-     "views": 0,
-     "momentum": 1,
+     "videos30": 1,
+     "views": 105,
+     "momentum": 0.7,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "added": "2026-12-18T10:59:20.285Z",
     "since": "2026-12-18T10:59:20.285Z",
@@ -15144,8 +14879,8 @@
     "wiki": {
      "title": "Sharpie (marker)",
      "own": false,
-     "views7": 72,
-     "momentum": 0.85
+     "views7": 73,
+     "momentum": 0.86
     }
    },
    "offers": [
@@ -15207,7 +14942,7 @@
      "views": 0,
      "momentum": 1,
      "capped": false,
-     "checked": "2026-12-21T11:11:55.497Z"
+     "checked": "2026-12-24T11:08:43.651Z"
     },
     "added": "2026-12-21T11:06:32.706Z",
     "since": "2026-12-21T11:06:32.706Z",
@@ -15216,8 +14951,8 @@
     "wiki": {
      "title": "Laneige",
      "own": false,
-     "views7": 51,
-     "momentum": 0.88
+     "views7": 50,
+     "momentum": 0.87
     }
    },
    "offers": [
