@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-24T11:09:06.496Z",
+ "updated": "2026-12-25T11:01:46.851Z",
  "range": [
-  "2026-11-24",
-  "2026-12-23"
+  "2026-11-25",
+  "2026-12-24"
  ],
  "totals": [
   {
@@ -180,6 +180,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 93
+  },
+  {
+   "date": "2026-12-23",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 75
   }
  ],
  "queries": [
@@ -571,9 +578,9 @@
   {
    "q": "birthday gifts her",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 47
+   "position": 59
   },
   {
    "q": "birthday gifts ideas for her",
@@ -1421,6 +1428,13 @@
    "impressions": 1,
    "ctr": 0,
    "position": 61
+  },
+  {
+   "q": "household gifts",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 79
   },
   {
    "q": "hume band 2 release date",
@@ -2484,9 +2498,9 @@
   {
    "page": "https://hotgiftlist.com/guides/birthday-gifts-for-her/",
    "clicks": 1,
-   "impressions": 63,
+   "impressions": 64,
    "ctr": 0.02,
-   "position": 46.22
+   "position": 46.61
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-under-100/",
@@ -2879,6 +2893,13 @@
    "impressions": 10,
    "ctr": 0,
    "position": 24.8
+  },
+  {
+   "page": "https://hotgiftlist.com/guides/home-gifts/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 79
   },
   {
    "page": "https://hotgiftlist.com/guides/hottest-toys-2026/",
