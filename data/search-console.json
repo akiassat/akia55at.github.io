@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-25T11:01:46.851Z",
+ "updated": "2026-12-26T10:51:40.367Z",
  "range": [
-  "2026-11-25",
-  "2026-12-24"
+  "2026-11-26",
+  "2026-12-25"
  ],
  "totals": [
   {
@@ -187,6 +187,13 @@
    "impressions": 2,
    "ctr": 0,
    "position": 75
+  },
+  {
+   "date": "2026-12-24",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 54
   }
  ],
  "queries": [
@@ -1423,6 +1430,13 @@
    "position": 20.25
   },
   {
+   "q": "hot present",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
    "q": "hottest gift",
    "clicks": 0,
    "impressions": 1,
@@ -2466,6 +2480,13 @@
    "position": 27
   },
   {
+   "q": "wild willies premium beard oil",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 47
+  },
+  {
    "q": "women's gifts under $50",
    "clicks": 0,
    "impressions": 1,
@@ -2547,9 +2568,9 @@
   {
    "page": "https://hotgiftlist.com/",
    "clicks": 0,
-   "impressions": 15,
+   "impressions": 16,
    "ctr": 0,
-   "position": 21.67
+   "position": 24.13
   },
   {
    "page": "https://hotgiftlist.com/about.html",
@@ -2729,9 +2750,9 @@
   {
    "page": "https://hotgiftlist.com/gift/shop-wild-willies-premium-beard-oil/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 21
+   "position": 34
   },
   {
    "page": "https://hotgiftlist.com/gift/the-crunchinator-by-mark-rober/",
