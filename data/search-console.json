@@ -1,9 +1,9 @@
 {
  "_note": "Google Search Console, last 30 days (lags 2-3 days). 'opportunities' = queries at positions 8-30 with impressions: candidates for new guides or gifts.",
- "updated": "2026-12-26T10:51:40.367Z",
+ "updated": "2026-12-27T10:54:05.018Z",
  "range": [
-  "2026-11-26",
-  "2026-12-25"
+  "2026-11-27",
+  "2026-12-26"
  ],
  "totals": [
   {
@@ -194,6 +194,13 @@
    "impressions": 2,
    "ctr": 0,
    "position": 54
+  },
+  {
+   "date": "2026-12-25",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 71.8
   }
  ],
  "queries": [
@@ -578,16 +585,16 @@
   {
    "q": "birthday gifts for her",
    "clicks": 0,
-   "impressions": 29,
+   "impressions": 30,
    "ctr": 0,
-   "position": 51.48
+   "position": 52.2
   },
   {
    "q": "birthday gifts her",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 59
+   "position": 64
   },
   {
    "q": "birthday gifts ideas for her",
@@ -1092,6 +1099,13 @@
    "impressions": 2,
    "ctr": 0,
    "position": 42.5
+  },
+  {
+   "q": "gifts for him",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 80
   },
   {
    "q": "gifts for him for $50",
@@ -2519,9 +2533,9 @@
   {
    "page": "https://hotgiftlist.com/guides/birthday-gifts-for-her/",
    "clicks": 1,
-   "impressions": 64,
+   "impressions": 66,
    "ctr": 0.02,
-   "position": 46.61
+   "position": 47.42
   },
   {
    "page": "https://hotgiftlist.com/guides/gifts-for-her-under-100/",
@@ -2568,9 +2582,9 @@
   {
    "page": "https://hotgiftlist.com/",
    "clicks": 0,
-   "impressions": 16,
+   "impressions": 18,
    "ctr": 0,
-   "position": 24.13
+   "position": 28.78
   },
   {
    "page": "https://hotgiftlist.com/about.html",
@@ -3044,9 +3058,9 @@
   {
    "page": "https://hotgiftlist.com/him.html",
    "clicks": 0,
-   "impressions": 4,
+   "impressions": 5,
    "ctr": 0,
-   "position": 4.5
+   "position": 19.6
   },
   {
    "page": "https://hotgiftlist.com/index.html",
